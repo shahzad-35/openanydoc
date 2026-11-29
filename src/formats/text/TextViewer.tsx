@@ -192,6 +192,15 @@ const RIBBON: Record<RibbonTabKey, RibbonGroup[]> = {
   ],
 }
 
+// What each landing page of the text viewer (src/viewers.ts, `openedFrom`) opens on: the toolbar (on a phone, the tools sheet)
+// showing one tab's tools, with one group marked. Nothing is applied to the text until the visitor picks a tool.
+type TextPageMode = { ribbonTab?: RibbonTabKey; markedGroup?: MessageKey }
+const textPageModes: Record<string, TextPageMode> = {
+  '/text-case-converter': { ribbonTab: 'case' },
+  '/sort-lines': { ribbonTab: 'lines', markedGroup: 'text.group.sort' },
+  '/remove-duplicate-lines': { ribbonTab: 'lines', markedGroup: 'text.group.duplicates' },
+}
+
 const SORT_TOOL_IDS: TextTransformId[] = ['sortAscending', 'sortDescending', 'sortNumeric', 'sortNatural', 'sortByLength']
 
 // The tools the chain can run, in the groups of its "Tool to add" list.
@@ -583,10 +592,11 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
   const [cursor, setCursor] = useState({ line: 0, column: 0 })
   const [isEditingLargeFile, setIsEditingLargeFile] = useState(false)
 
-  const [activeTab, setActiveTab] = useState<RibbonTabKey>('home')
+  const pageMode = textPageModes[openedFile.openedFrom ?? ''] ?? {}
+  const [activeTab, setActiveTab] = useState<RibbonTabKey>(pageMode.ribbonTab ?? 'home')
   const [isRibbonCollapsed, setIsRibbonCollapsed] = useState(false)
   const [isRibbonPeekOpen, setIsRibbonPeekOpen] = useState(false)
-  const [isToolsSheetOpen, setIsToolsSheetOpen] = useState(false)
+  const [isToolsSheetOpen, setIsToolsSheetOpen] = useState(pageMode.ribbonTab !== undefined && isPhone)
   const [panelView, setPanelView] = useState<PanelView>('text')
   const [openDialog, setOpenDialog] = useState<OpenDialog>(null)
   const [openPopover, setOpenPopover] = useState<OpenPopover>(null)
@@ -1623,7 +1633,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
         </div>
         <div id="ribbon-panel" role="tabpanel" aria-labelledby={`ribbon-tab-${activeTab}`}>
           {RIBBON[activeTab].map((group) => (
-            <div key={group.labelKey} className="grp" role="group" aria-label={t(group.labelKey)} data-tint={group.tint}>
+            <div key={group.labelKey} className="grp" role="group" aria-label={t(group.labelKey)} data-tint={group.tint} data-marked={group.labelKey === pageMode.markedGroup || undefined}>
               <div className="grp-items">{group.items.map((item) => renderRibbonItem(item, 'ribbon'))}</div>
               <div className="grp-label" aria-hidden="true">
                 {t(group.labelKey)}
@@ -1659,7 +1669,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
             const items = group.items.flatMap((item): RibbonItem[] => ((item[0] === 'big' || item[0] === 'small') && item[1] === 'sortMenu' ? [...SORT_TOOL_IDS.map((id): RibbonItem => ['small', id]), ['small', 'sortIgnoreCase']] : [item]))
             const uniqueItems = items.filter((item) => item[0] !== 'big' && item[0] !== 'small' ? true : !shownKeys.has(item[1]) && Boolean(shownKeys.add(item[1])))
             return (
-              <section key={group.labelKey} className="sg" data-tint={group.tint}>
+              <section key={group.labelKey} className="sg" data-tint={group.tint} data-marked={group.labelKey === pageMode.markedGroup || undefined}>
                 <h3>{t(group.labelKey)}</h3>
                 <div className="sg-grid">{uniqueItems.map((item) => renderRibbonItem(item, 'sheet'))}</div>
               </section>
@@ -2664,6 +2674,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
   return (
     <div
       id="txt-workbench"
+      data-opened-from={openedFile.openedFrom?.slice(1)}
       onPointerOver={(event) => {
         if (event.pointerType !== 'touch') scheduleTooltip((event.target as HTMLElement).closest<HTMLElement>('[data-hint]'))
       }}

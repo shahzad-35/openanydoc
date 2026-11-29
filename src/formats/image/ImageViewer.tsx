@@ -18,6 +18,11 @@ import '../sheet/sheetChrome.css'
 import './imageViewer.css'
 
 const ZOOM_STEPS = [0.1, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 8]
+// What each landing page of the Image viewer (src/viewers.ts, `openedFrom`) opens on: the details panel, also on a phone, where
+// the viewer keeps it closed.
+const imagePageModes: Record<string, { showsInfoPanel?: boolean }> = {
+  '/image-metadata-viewer': { showsInfoPanel: true },
+}
 
 export default function ImageViewer({ openedFile, onOpenAnotherFile, onClose, onOpenInTool }: FormatViewerProps) {
   const { locale, t } = useT()
@@ -28,7 +33,7 @@ export default function ImageViewer({ openedFile, onOpenAnotherFile, onClose, on
   const [problem, setProblem] = useState<'unreadable' | 'heic' | null>(null)
   const [metadata, setMetadata] = useState<ImageMetadata | null>(null)
   const [zoom, setZoom] = useState<number | 'fit'>('fit')
-  const [isInfoShown, setIsInfoShown] = useState(!isNarrow)
+  const [isInfoShown, setIsInfoShown] = useState(!isNarrow || Boolean(imagePageModes[openedFile.openedFrom ?? '']?.showsInfoPanel))
   const [fitScale, setFitScale] = useState(1)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)

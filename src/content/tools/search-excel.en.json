@@ -1,0 +1,84 @@
+{
+  "title": "Search Excel – Find Text Across All Sheets, No Upload",
+  "description": "Search an Excel workbook across every sheet at once: values or formulas, match case or whole cell, results grouped by sheet. Free, no upload.",
+  "heading": "Search Excel: Find Text Across All Sheets",
+  "subtitle": "Drop an Excel file and search every sheet at once, hidden ones too; nothing is uploaded.",
+  "intro": "Search a whole Excel workbook without opening each tab. The file opens with the Search all sheets panel ready: type a word or a number and the matching cells are listed under the name of their sheet, each with its cell address. Options match letter case, match the whole cell only, or look inside formulas as well as the values shown. Click a result to go to that cell. Hidden sheets are searched too. Your file stays on your device.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Grouped by sheet",
+      "text": "Results are listed under each sheet's name with a count, so you see at a glance where a value appears."
+    },
+    {
+      "title": "Works offline",
+      "text": "Once this page has loaded, it keeps working without an internet connection."
+    }
+  ],
+  "stepsTitle": "How it works: search every sheet of a workbook",
+  "steps": [
+    {
+      "title": "Open your workbook",
+      "text": "Drop an .xlsx, .xls, .xlsm or .ods file, choose it, or try a sample."
+    },
+    {
+      "title": "Type what you are looking for",
+      "text": "The search panel is open with the cursor in its box. Matching cells are listed as you type."
+    },
+    {
+      "title": "Narrow the search",
+      "text": "Tick Match case, Whole cell or Look in formulas when you need them."
+    },
+    {
+      "title": "Go to a result",
+      "text": "Click a result to open its sheet and select the cell."
+    }
+  ],
+  "handlesTitle": "What the workbook search covers, and what it does not",
+  "handles": [
+    "Files: Excel workbooks (.xlsx, .xlsm), older .xls files and OpenDocument spreadsheets (.ods).",
+    "Searched: the values the cells show, on every sheet including hidden ones; formulas too when you tick Look in formulas.",
+    "Options: Match case, Whole cell and Look in formulas.",
+    "Results: grouped by sheet with a count, each with its cell address; a click selects the cell.",
+    "Not included: wildcards, regular expressions and replacing."
+  ],
+  "limits": [
+    "The first 1,000 matching cells are listed.",
+    "Plain text search only: no wildcards or regular expressions, and nothing is replaced from this panel.",
+    "Password-protected workbooks cannot be opened."
+  ],
+  "faqTitle": "Search Excel: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. The search runs in your browser on your device; nothing is sent to a server."
+    },
+    {
+      "question": "How do I search all sheets in Excel at once?",
+      "answer": "In Excel, open Find with Ctrl+F, choose Options and set Within to Workbook. Here every sheet is searched by default: type in the panel and the results from all sheets are listed together, grouped by sheet."
+    },
+    {
+      "question": "Does it search hidden sheets?",
+      "answer": "Yes. A match on a hidden sheet is marked \"hidden sheet\", and clicking it shows that sheet."
+    },
+    {
+      "question": "Does it search values or formulas?",
+      "answer": "The values as the cells show them, such as a formatted date or amount. Tick Look in formulas to also match the text of formulas, for example a function name or a reference to another sheet."
+    },
+    {
+      "question": "How many results can it show?",
+      "answer": "The first 1,000 matching cells. If your search reaches that, type a longer word or tick Whole cell to narrow it."
+    },
+    {
+      "question": "Can I replace what I find?",
+      "answer": "Not from this panel: it only finds. The Excel viewer's Edit mode has its own find and replace."
+    },
+    {
+      "question": "Does it find Arabic text?",
+      "answer": "Yes. Arabic and English are both matched, and Match case only matters for scripts that have capital letters."
+    }
+  ]
+}

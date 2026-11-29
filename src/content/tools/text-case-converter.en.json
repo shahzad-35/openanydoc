@@ -1,0 +1,94 @@
+{
+  "title": "Text Case Converter – UPPER, lower, Title, camelCase",
+  "description": "Convert text case in a .txt file or pasted text: UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and kebab-case. No upload.",
+  "heading": "Text Case Converter for Text Files",
+  "subtitle": "Drop a text file or paste text, then click the case you want; nothing is uploaded.",
+  "intro": "Convert text case in your browser. Your .txt file or pasted text opens in the text editor with the eight case tools already in the toolbar: UPPERCASE, lowercase, Title Case, Sentence case, inverse case, camelCase, snake_case and kebab-case. Nothing changes until you click one. Select part of the text to convert only that part, undo any step, and download the result as a text file.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your text is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Whole text or a selection",
+      "text": "With nothing selected a case tool changes the whole text. With text selected, it changes only what you selected."
+    },
+    {
+      "title": "Works offline",
+      "text": "Once this page has loaded, it keeps working without an internet connection."
+    }
+  ],
+  "stepsTitle": "How it works: convert the case of your text",
+  "steps": [
+    {
+      "title": "Open your text",
+      "text": "Drop or choose a .txt file, paste text into the paste box, or try one of the samples. It opens in the editor with the case tools in the toolbar, and nothing is changed yet."
+    },
+    {
+      "title": "Click a case",
+      "text": "Rest the pointer on a toolbar button to read its name, then click UPPERCASE, lowercase, Title Case, Sentence case, inverse case, camelCase, snake_case or kebab-case. On a phone the same tools open in a sheet over the text."
+    },
+    {
+      "title": "Check it, or undo",
+      "text": "The text changes at once and each click is one undo step, so Undo puts it back. Select a word, a sentence or a few lines first to change only those."
+    },
+    {
+      "title": "Download",
+      "text": "Click Download to save the text as a .txt file, with the encoding and line endings you choose. The file on your device is never changed."
+    }
+  ],
+  "handlesTitle": "What the case converter does to your text",
+  "handles": [
+    "Input: plain text .txt files and pasted text.",
+    "UPPERCASE and lowercase: every letter is changed; digits and punctuation stay.",
+    "Title Case: the text is lowercased, then the first letter of every word is capitalized.",
+    "Sentence case: the text is lowercased, then the first letter of each line and of each sentence after a full stop, question mark or exclamation mark is capitalized.",
+    "Inverse case: capital letters become small and small letters become capital.",
+    "camelCase, snake_case and kebab-case: each line becomes one name (\"Order total, net\" becomes orderTotalNet, order_total_net or order-total-net), keeping the line's indentation."
+  ],
+  "limits": [
+    "Title Case capitalizes every word, including small words such as \"of\" and \"the\"; it does not follow a style guide.",
+    "Title Case and Sentence case lowercase the text first, so names and acronyms inside a sentence lose their capitals.",
+    "camelCase, snake_case and kebab-case work on whole lines and drop the punctuation between words.",
+    "Only .txt files and pasted text are read here; for a column of a CSV or Excel table use the Change case page."
+  ],
+  "faqTitle": "Text case converter: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser reads the text and changes it on your device; nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
+      "link": {
+        "text": "how to check that a website does not upload your file",
+        "path": "/check-file-upload"
+      }
+    },
+    {
+      "question": "Which cases can I convert text to?",
+      "answer": "Eight: UPPERCASE, lowercase, Title Case, Sentence case, inverse case, and the three code-name styles camelCase, snake_case and kebab-case."
+    },
+    {
+      "question": "Can I convert only part of the text?",
+      "answer": "Yes. Select it first. UPPERCASE, lowercase, Title Case, Sentence case and inverse case then change exactly the selected characters; camelCase, snake_case and kebab-case change the whole lines the selection touches. With nothing selected, the whole text changes."
+    },
+    {
+      "question": "Does Title Case keep small words like \"of\" and \"the\" in lowercase?",
+      "answer": "No. It capitalizes the first letter of every word, so \"the art of war\" becomes \"The Art Of War\". If your style keeps small words in lowercase, fix those by hand afterwards."
+    },
+    {
+      "question": "What happens to Arabic text?",
+      "answer": "Arabic letters have no capitals, so UPPERCASE, lowercase, Title Case, Sentence case and inverse case leave them as they are and change only the Latin letters around them."
+    },
+    {
+      "question": "How do I change the case of a column in a CSV or Excel file?",
+      "answer": "This page works on plain text. For a table, open the file on the Change case page, which changes one column at a time and leaves the other columns alone.",
+      "link": {
+        "text": "the Change case page",
+        "path": "/change-case"
+      }
+    },
+    {
+      "question": "Is there a size limit?",
+      "answer": "There is no fixed limit; it depends on your device's memory, and files over 50 MB show a warning first. A case tool rewrites the whole text in one step, so a very large file takes longer."
+    }
+  ]
+}

@@ -57,6 +57,7 @@ What it handles:
 - [JSON formatter](https://www.openanydoc.com/en/json-formatter): pretty print with 1, 2, 3, 4 or 8 spaces or a tab, minify, sort keys
 - [JSON validator](https://www.openanydoc.com/en/json-validator): errors with line and column, repair of common mistakes
 - [TXT viewer and editor](https://www.openanydoc.com/en/txt-viewer): line numbers, find and replace, encodings and line endings
+- [Text case converter](https://www.openanydoc.com/en/text-case-converter), [Sort lines](https://www.openanydoc.com/en/sort-lines) and [Remove duplicate lines](https://www.openanydoc.com/en/remove-duplicate-lines): the text editor opened on its case tools (UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, kebab-case), its line sorting (A–Z, Z–A, numeric, natural, by length, reverse, shuffle) or its duplicate-line tools, for .txt files and pasted text
 - [Word viewer](https://www.openanydoc.com/en/word-viewer): DOCX, DOTX, DOCM and ODT documents as pages with fonts, tables, images, headers and footers; Arabic right to left; navigation, search, comments and tracked changes, reading mode, read aloud; zoom, print, save as PDF, export as text, Markdown or HTML
 - [Word to JPG](https://www.openanydoc.com/en/word-to-jpg), [Excel to JPG](https://www.openanydoc.com/en/excel-to-jpg) and [PowerPoint to JPG](https://www.openanydoc.com/en/pptx-to-jpg): each page or slide as a JPG picture, several in a ZIP
 - [Markdown to Word](https://www.openanydoc.com/en/markdown-to-word), [HTML to Word](https://www.openanydoc.com/en/html-to-word) and [Text to Word](https://www.openanydoc.com/en/text-to-word): an editable .docx with real headings, lists, tables and links
@@ -74,6 +75,10 @@ What it handles:
 - [Large CSV viewer](https://www.openanydoc.com/en/large-csv-viewer): files beyond Excel's row limit
 - [TSV viewer](https://www.openanydoc.com/en/tsv-viewer)
 - [XLS viewer](https://www.openanydoc.com/en/xls-viewer): legacy Excel 97-2003 files
+- [Excel formula list](https://www.openanydoc.com/en/excel-formula-list): every formula in a workbook with its sheet, cell and value; [Search Excel](https://www.openanydoc.com/en/search-excel): one search across every sheet, hidden ones included
+- [Read Word aloud](https://www.openanydoc.com/en/read-word-aloud) and [Read PowerPoint aloud](https://www.openanydoc.com/en/read-pptx-aloud): a document, slide text or speaker notes read with the voices installed on the device, English and Arabic
+- [Word comments viewer](https://www.openanydoc.com/en/word-comments-viewer): comments and tracked changes of a .docx as a list, read only; [Word outline](https://www.openanydoc.com/en/word-outline): headings as a clickable outline; [Search Word](https://www.openanydoc.com/en/search-word): matches highlighted and counted, nothing replaced
+- [PowerPoint presenter view](https://www.openanydoc.com/en/pptx-presenter-view): current and next slide, speaker notes and a timer, with a second window for the audience
 - [Excel to CSV converter](https://www.openanydoc.com/en/excel-to-csv): the first sheet opens as a UTF-8 CSV (with BOM for Arabic text) in the CSV viewer
 - [CSV to Excel converter](https://www.openanydoc.com/en/csv-to-excel): opens as .xlsx in the Excel viewer, with a bold header row and columns sized to fit
 - [Excel to JSON converter](https://www.openanydoc.com/en/excel-to-json): opens in the JSON viewer as an array of objects keyed by the header row, numbers kept as numbers
@@ -90,6 +95,14 @@ What it handles:
 - [JSON to YAML](https://www.openanydoc.com/en/json-to-yaml) and [YAML to JSON](https://www.openanydoc.com/en/yaml-to-json): comments are not kept
 - [JSON to XML](https://www.openanydoc.com/en/json-to-xml) and [XML to JSON](https://www.openanydoc.com/en/xml-to-json): XML read by the browser's own parser, attributes as "@name", text as "#text"
 - JSON to code types, written in the browser: [TypeScript interfaces](https://www.openanydoc.com/en/json-to-typescript), [Python dataclasses](https://www.openanydoc.com/en/json-to-python), [Go structs](https://www.openanydoc.com/en/json-to-go), [Java classes](https://www.openanydoc.com/en/json-to-java), [C# classes](https://www.openanydoc.com/en/json-to-csharp)
+- [JSONL viewer](https://www.openanydoc.com/en/jsonl-viewer): opens .jsonl and .ndjson files as a list (one item per line), as a tree or a table; Download writes JSON Lines again
+- [JSON5 viewer](https://www.openanydoc.com/en/json5-viewer): reads .json5 (comments, unquoted keys, single quotes, trailing commas) and shows and saves it as plain JSON; comments are not kept
+- [GeoJSON viewer](https://www.openanydoc.com/en/geojson-viewer): feature count, geometry types, bounding box and a table of every property; no map is drawn
+- [JSON table viewer](https://www.openanydoc.com/en/json-table-viewer): the first list of objects in a document as rows and columns, sortable, cells editable
+- [JSON repair](https://www.openanydoc.com/en/json-repair): fixes trailing and missing commas, single or curly quotes, unquoted keys, comments and True/None, with a line-by-line preview before applying; does not add missing brackets
+- [Remove empty JSON values](https://www.openanydoc.com/en/json-remove-empty): takes out null, "", {} and [] on every level, each kind chosen separately, with a count first
+- [Open JSON from a URL](https://www.openanydoc.com/en/open-json-from-url): the visitor's browser loads an https address directly (up to 10 MB, the site must allow it through CORS); the address is not kept
+- [JSON to Excel converter](https://www.openanydoc.com/en/json-to-excel): a JSON array of objects as an .xlsx workbook in the Excel viewer, nested keys as dot-notation columns, plain numbers as number cells
 - [XML viewer](https://www.openanydoc.com/en/xml-viewer): edit XML beside a tree, check it is well-formed (error line shown), format or minify
 - [YAML formatter and validator](https://www.openanydoc.com/en/yaml-formatter): errors with line and column, format with 2 or 4 spaces, a tree of the data
 - [Base64 encode / decode](https://www.openanydoc.com/en/base64-encode-decode): UTF-8 text or a file (TXT, JSON, XML, CSV, YAML, HTML, SVG, PNG, JPG, GIF, WebP, PDF, ZIP or BIN) to Base64 and back, URL-safe option
@@ -100,7 +113,9 @@ What it handles:
 - [CSV validator](https://www.openanydoc.com/en/csv-validator): delimiter, encoding, BOM, line endings, rows and columns, every unclosed or undoubled quote with its row, uneven rows, mixed types, spaces and repeated rows
 - [Split CSV](https://www.openanydoc.com/en/split-csv) by rows or by size into a ZIP; [Merge CSV](https://www.openanydoc.com/en/merge-csv) (same column names, any order); [Compare CSV](https://www.openanydoc.com/en/compare-csv) by a key column (added, removed, changed rows)
 - [SQL on CSV](https://www.openanydoc.com/en/sql-on-csv) (SQL run in the browser on a CSV or Excel file, results downloadable as CSV or Excel), [Pivot table](https://www.openanydoc.com/en/pivot-table), [Chart maker](https://www.openanydoc.com/en/chart-maker) (bar, line, pie, PNG)
-- [Remove duplicates](https://www.openanydoc.com/en/remove-duplicates), [Transpose](https://www.openanydoc.com/en/transpose), [Change case](https://www.openanydoc.com/en/change-case) for CSV and Excel files; [Change CSV encoding](https://www.openanydoc.com/en/change-csv-encoding) (UTF-8 with BOM for Arabic in Excel, UTF-16, Windows-1256); [Change CSV delimiter](https://www.openanydoc.com/en/change-csv-delimiter)
+- [Parquet viewer](https://www.openanydoc.com/en/parquet-viewer): a .parquet file opened as a table (read only), saved as CSV or Excel; [Column profile](https://www.openanydoc.com/en/column-profile): blanks, distinct values, min, max, mean and top values per column
+- For CSV and Excel files: [Trim spaces](https://www.openanydoc.com/en/trim-spaces) (one column or every cell), [Fill down](https://www.openanydoc.com/en/fill-down) (blank cells take the value above), [Split column](https://www.openanydoc.com/en/split-column) (one column into up to 10 by a separator), [Merge columns](https://www.openanydoc.com/en/merge-columns) (two columns joined into a new one), [Sort CSV](https://www.openanydoc.com/en/sort-csv) (several levels, written to the file), [Find and replace in CSV](https://www.openanydoc.com/en/csv-find-replace) (match case, whole cell, regular expression, one column)
+- [Remove duplicates](https://www.openanydoc.com/en/remove-duplicates),[Transpose](https://www.openanydoc.com/en/transpose), [Change case](https://www.openanydoc.com/en/change-case) for CSV and Excel files; [Change CSV encoding](https://www.openanydoc.com/en/change-csv-encoding) (UTF-8 with BOM for Arabic in Excel, UTF-16, Windows-1256); [Change CSV delimiter](https://www.openanydoc.com/en/change-csv-delimiter)
 - [Test data generator](https://www.openanydoc.com/en/test-data-generator): synthetic names (English and Arabic), example.com emails, fictional 555-01xx phones, dates and numbers, up to 100,000 rows, as CSV, Excel or JSON; no national IDs, IBANs or card numbers
 - [AI-ready file tools](https://www.openanydoc.com/en/ai-tools): files made into text to paste into an AI chat, with the token count; no AI runs on these pages and nothing is sent to any AI service
 - [PDF to Markdown](https://www.openanydoc.com/en/pdf-to-markdown) (headings, lists, simple tables; .md, .txt or .html), [Word to Markdown](https://www.openanydoc.com/en/word-to-markdown), [PowerPoint to Markdown](https://www.openanydoc.com/en/pptx-to-markdown) (slide outline with speaker notes), [Excel to Markdown](https://www.openanydoc.com/en/excel-to-markdown), [CSV to Markdown](https://www.openanydoc.com/en/csv-to-markdown)
@@ -115,9 +130,11 @@ What it handles:
 - [Remove PDF pages](https://www.openanydoc.com/en/remove-pdf-pages): click the pages to delete and download the rest
 - [Extract PDF pages](https://www.openanydoc.com/en/extract-pdf-pages): click the pages to keep, as one PDF or one PDF per page
 - [Organize PDF](https://www.openanydoc.com/en/organize-pdf): drag pages into order, rotate, duplicate, delete, insert blank pages, add another PDF, with undo
+- [Add blank page to PDF](https://www.openanydoc.com/en/add-blank-page-pdf): a blank page after any page, the size of the page before it; move or delete it, with undo
 - [Rotate PDF](https://www.openanydoc.com/en/rotate-pdf): every page or the selected ones, left, right or upside down
 - [JPG to PDF](https://www.openanydoc.com/en/jpg-to-pdf): JPG, PNG, WebP, TIFF, SVG and HEIC with page size, orientation and margin; one PDF or one per picture
 - [PDF to JPG](https://www.openanydoc.com/en/pdf-to-jpg): every page or selected pages as JPG or PNG at 72, 150 or 300 dpi, in a ZIP
+- [PDF to PNG](https://www.openanydoc.com/en/pdf-to-png): every page or selected pages as PNG on a white background at 72, 150 or 300 dpi; one PNG, or a ZIP for several pages
 - [PDF to text](https://www.openanydoc.com/en/pdf-to-text): all the text as a .txt file, Arabic in reading order (scanned PDFs: run OCR PDF first)
 - [Extract images from PDF](https://www.openanydoc.com/en/extract-pdf-images): every embedded picture as PNG in a ZIP
 - [Edit PDF](https://www.openanydoc.com/en/edit-pdf): text boxes, highlights, freehand drawing, shapes and pictures, with undo; existing text can't be rewritten
@@ -148,10 +165,12 @@ What it handles:
 - [OCR PDF](https://www.openanydoc.com/en/ocr-pdf): reads scanned pages (English, Arabic) on the device and adds an invisible text layer; pages unchanged
 - [Translate PDF](https://www.openanydoc.com/en/translate-pdf): English to Arabic or Arabic to English with on-device translation models, saved as an editable Word document
 - [Image viewer](https://www.openanydoc.com/en/image-viewer): JPG, PNG, WebP, AVIF, GIF, BMP, HEIC, TIFF and SVG with zoom and the camera, date and GPS details
+- [Image metadata viewer](https://www.openanydoc.com/en/image-metadata-viewer): opens a photo with its details panel showing: camera, lens, date taken, software, author and GPS position with a map link (reads only)
 - [Compress image](https://www.openanydoc.com/en/compress-image): JPG, PNG, WebP and AVIF with a quality slider, before/after comparison and size saved
 - [Resize image](https://www.openanydoc.com/en/resize-image): pixels, percent, or Instagram, WhatsApp and passport photo sizes
 - [Crop image](https://www.openanydoc.com/en/crop-image): free, square, 4:3, 3:2, 16:9, 9:16, passport or a transparent circle
 - [Rotate image](https://www.openanydoc.com/en/rotate-image): 90 degrees left or right, 180 degrees, flip horizontally or vertically
+- [Flip image](https://www.openanydoc.com/en/flip-image): mirror pictures horizontally or vertically, several at once, with a preview
 - [Watermark image](https://www.openanydoc.com/en/watermark-image): text or logo, size, opacity, angle, nine positions or tiled
 - [Remove image metadata](https://www.openanydoc.com/en/remove-image-metadata): shows the GPS location, camera and date, then saves a clean copy (JPG, PNG and WebP pixels unchanged)
 - [Photo editor](https://www.openanydoc.com/en/photo-editor): brightness, contrast, saturation, warmth, seven filters and text, with undo
@@ -169,6 +188,7 @@ What it handles:
 - [Add text to video](https://www.openanydoc.com/en/add-text-to-video) (English or Arabic, nine positions, shown for a chosen time) and [Blur part of a video](https://www.openanydoc.com/en/blur-video-area) (fixed boxes; they do not follow moving objects)
 - [Video to MP3](https://www.openanydoc.com/en/video-to-mp3) (128 to 320 kbps, or M4A, WAV, OGG), [Video to GIF](https://www.openanydoc.com/en/video-to-gif) (up to 30 seconds) and [Extract video frames](https://www.openanydoc.com/en/extract-video-frames) (PNG or JPG, in a ZIP)
 - [PowerPoint to video](https://www.openanydoc.com/en/pptx-to-video): slides as an MP4 or WebM at 1080p or 720p with the seconds per slide you choose (no animations or sound)
+- [Images to video](https://www.openanydoc.com/en/images-to-video): pictures as an MP4 or WebM slideshow, 1 to 30 seconds per picture, in the shape of the first picture (no transitions or sound)
 - [Screen recorder](https://www.openanydoc.com/en/screen-recorder) and [Webcam recorder](https://www.openanydoc.com/en/webcam-recorder): record in the browser with optional microphone; the recording stays on the device
 - Video tools use the video encoders built into the browser, so what a page can read or make depends on the browser (Chrome and Edge read the most); when a codec can't be read or made, the page names it and suggests one that works.
 - [All tools](https://www.openanydoc.com/en/all-tools), grouped as [PDF tools](https://www.openanydoc.com/en/pdf-tools), [Image tools](https://www.openanydoc.com/en/image-tools), [Video tools](https://www.openanydoc.com/en/video-tools), [Data tools](https://www.openanydoc.com/en/data-tools) and [Office tools](https://www.openanydoc.com/en/office-tools)
@@ -245,9 +265,11 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [حذف صفحات PDF](https://www.openanydoc.com/ar/remove-pdf-pages)
 - [استخراج صفحات PDF](https://www.openanydoc.com/ar/extract-pdf-pages)
 - [ترتيب صفحات PDF](https://www.openanydoc.com/ar/organize-pdf)
+- [إضافة صفحة فارغة إلى PDF](https://www.openanydoc.com/ar/add-blank-page-pdf)
 - [تدوير PDF](https://www.openanydoc.com/ar/rotate-pdf)
 - [تحويل JPG إلى PDF](https://www.openanydoc.com/ar/jpg-to-pdf)
 - [تحويل PDF إلى JPG](https://www.openanydoc.com/ar/pdf-to-jpg)
+- [تحويل PDF إلى PNG](https://www.openanydoc.com/ar/pdf-to-png)
 - [تحويل PDF إلى نص](https://www.openanydoc.com/ar/pdf-to-text)
 - [استخراج الصور من PDF](https://www.openanydoc.com/ar/extract-pdf-images)
 - [تعديل PDF](https://www.openanydoc.com/ar/edit-pdf)
@@ -341,6 +363,7 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [تحويل الفيديو إلى GIF](https://www.openanydoc.com/ar/video-to-gif)
 - [استخراج إطارات الفيديو](https://www.openanydoc.com/ar/extract-video-frames)
 - [تحويل PowerPoint إلى فيديو](https://www.openanydoc.com/ar/pptx-to-video)
+- [تحويل الصور إلى فيديو](https://www.openanydoc.com/ar/images-to-video)
 - [مسجّل الشاشة](https://www.openanydoc.com/ar/screen-recorder)
 - [مسجّل الكاميرا](https://www.openanydoc.com/ar/webcam-recorder)
 - [إزالة بيانات الصور](https://www.openanydoc.com/ar/remove-image-metadata)
@@ -392,8 +415,10 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [كيف تختبر ملف CSV من 3 ملايين صف في 6 أدوات](https://www.openanydoc.com/ar/large-csv-test)
 - [الأدلة](https://www.openanydoc.com/ar/guides)
 - [عارض الصور](https://www.openanydoc.com/ar/image-viewer)
+- [عارض بيانات الصور](https://www.openanydoc.com/ar/image-metadata-viewer)
 - [قص الصورة](https://www.openanydoc.com/ar/crop-image)
 - [تدوير الصورة](https://www.openanydoc.com/ar/rotate-image)
+- [قلب الصورة](https://www.openanydoc.com/ar/flip-image)
 - [علامة مائية على الصور](https://www.openanydoc.com/ar/watermark-image)
 - [محرر الصور](https://www.openanydoc.com/ar/photo-editor)
 - [تحويل الصور](https://www.openanydoc.com/ar/convert-image)
@@ -423,6 +448,14 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [تحويل JSON إلى Go](https://www.openanydoc.com/ar/json-to-go)
 - [تحويل JSON إلى Java](https://www.openanydoc.com/ar/json-to-java)
 - [تحويل JSON إلى C#](https://www.openanydoc.com/ar/json-to-csharp)
+- [عارض JSONL](https://www.openanydoc.com/ar/jsonl-viewer)
+- [عارض JSON5](https://www.openanydoc.com/ar/json5-viewer)
+- [عارض GeoJSON](https://www.openanydoc.com/ar/geojson-viewer)
+- [عارض جدول JSON](https://www.openanydoc.com/ar/json-table-viewer)
+- [إصلاح JSON](https://www.openanydoc.com/ar/json-repair)
+- [إزالة القيم الفارغة من JSON](https://www.openanydoc.com/ar/json-remove-empty)
+- [فتح JSON من رابط](https://www.openanydoc.com/ar/open-json-from-url)
+- [تحويل JSON إلى Excel](https://www.openanydoc.com/ar/json-to-excel)
 - [CSV إلى SQL](https://www.openanydoc.com/ar/csv-to-sql)
 - [Excel إلى SQL](https://www.openanydoc.com/ar/excel-to-sql)
 - [CSV إلى XML](https://www.openanydoc.com/ar/csv-to-xml)
@@ -449,6 +482,14 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [حذف المكررات](https://www.openanydoc.com/ar/remove-duplicates)
 - [تبديل الصفوف والأعمدة](https://www.openanydoc.com/ar/transpose)
 - [تغيير حالة الأحرف](https://www.openanydoc.com/ar/change-case)
+- [عارض Parquet](https://www.openanydoc.com/ar/parquet-viewer)
+- [ملخص الأعمدة](https://www.openanydoc.com/ar/column-profile)
+- [قص المسافات](https://www.openanydoc.com/ar/trim-spaces)
+- [الملء للأسفل](https://www.openanydoc.com/ar/fill-down)
+- [تقسيم عمود](https://www.openanydoc.com/ar/split-column)
+- [دمج الأعمدة](https://www.openanydoc.com/ar/merge-columns)
+- [ترتيب CSV](https://www.openanydoc.com/ar/sort-csv)
+- [البحث والاستبدال في CSV](https://www.openanydoc.com/ar/csv-find-replace)
 - [دمج CSV](https://www.openanydoc.com/ar/merge-csv)
 - [مقارنة CSV](https://www.openanydoc.com/ar/compare-csv)
 - [تغيير ترميز CSV](https://www.openanydoc.com/ar/change-csv-encoding)
@@ -470,7 +511,18 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [تحويل Excel إلى CSV](https://www.openanydoc.com/ar/excel-to-csv)
 - [تحويل Excel إلى JSON](https://www.openanydoc.com/ar/excel-to-json)
 - [عارض XLS](https://www.openanydoc.com/ar/xls-viewer)
+- [قائمة صيغ Excel](https://www.openanydoc.com/ar/excel-formula-list)
+- [البحث في Excel](https://www.openanydoc.com/ar/search-excel)
+- [قراءة Word بصوت مسموع](https://www.openanydoc.com/ar/read-word-aloud)
+- [عارض تعليقات Word](https://www.openanydoc.com/ar/word-comments-viewer)
+- [مخطط عناوين Word](https://www.openanydoc.com/ar/word-outline)
+- [البحث في Word](https://www.openanydoc.com/ar/search-word)
+- [قراءة PowerPoint بصوت مسموع](https://www.openanydoc.com/ar/read-pptx-aloud)
+- [عرض المقدِّم لـ PowerPoint](https://www.openanydoc.com/ar/pptx-presenter-view)
 - [محرر TXT](https://www.openanydoc.com/ar/txt-viewer)
+- [تحويل حالة أحرف النص](https://www.openanydoc.com/ar/text-case-converter)
+- [فرز الأسطر](https://www.openanydoc.com/ar/sort-lines)
+- [حذف الأسطر المكررة](https://www.openanydoc.com/ar/remove-duplicate-lines)
 - [أدوات PDF](https://www.openanydoc.com/ar/pdf-tools)
 - [أدوات البيانات](https://www.openanydoc.com/ar/data-tools)
 - [أدوات المكتب](https://www.openanydoc.com/ar/office-tools)

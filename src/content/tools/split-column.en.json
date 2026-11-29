@@ -1,0 +1,90 @@
+{
+  "title": "Split Column in CSV – Text to Columns Online",
+  "description": "Split one column of a CSV or Excel file into several columns by a separator such as a space or a comma, with a preview, in your browser. No upload.",
+  "heading": "Split a Column into Several Columns",
+  "subtitle": "Drop a CSV or Excel file and split one column at a separator, such as a full name into first and last name; nothing is uploaded.",
+  "intro": "Split a column in your browser, like Text to Columns: the file opens with the Split a column dialog, where you pick the column and type the separator, a space by default. A preview shows how the first rows will be cut. The parts become new columns placed right after the original, named after it with _1, _2 and so on, and you choose whether the original column stays. Undo puts the table back. Excel files open their first sheet. Nothing is uploaded.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Preview before you split",
+      "text": "The dialog shows the parts of the first rows as you type the separator."
+    },
+    {
+      "title": "Works offline",
+      "text": "Once this page has loaded, it keeps working without an internet connection."
+    }
+  ],
+  "stepsTitle": "How it works: split a column in a CSV",
+  "steps": [
+    {
+      "title": "Open your file",
+      "text": "Drop a CSV or Excel file, choose it, paste CSV into the paste box, or try one of the samples."
+    },
+    {
+      "title": "Pick the column and the separator",
+      "text": "Choose the column and type the text that separates its parts: a space, a comma, a dash or any other text."
+    },
+    {
+      "title": "Check the preview and split",
+      "text": "Keep or drop the original column, then apply. The new columns appear right after it."
+    },
+    {
+      "title": "Download",
+      "text": "Save the result as CSV, or as Excel, Markdown, HTML or SQL."
+    }
+  ],
+  "handlesTitle": "What the column splitter handles",
+  "handles": [
+    "Input: CSV and TSV files, and Excel .xlsx and .xls files (the first sheet).",
+    "Separator: any text you type, matched exactly, so \", \" (comma and space) and \",\" are different.",
+    "New columns: up to 10, placed after the original and named name_1, name_2 and so on.",
+    "Rows with fewer parts: their remaining new cells are left empty.",
+    "Original column: kept unless you untick \"Keep the original column\".",
+    "Undo: one step restores the table."
+  ],
+  "limits": [
+    "At most 10 new columns; parts after the tenth are left out, so keep the original column when that can happen.",
+    "The separator is plain text, not a pattern, and one column is split at a time.",
+    "Every row of the table is split, and filters, sorting and hidden columns are cleared.",
+    "Excel files: only the first sheet is opened."
+  ],
+  "faqTitle": "Split a column: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser splits the column on your device; nothing is sent to a server."
+    },
+    {
+      "question": "How do I split a full name into first and last name?",
+      "answer": "Pick the name column and leave the separator as a space. \"Chloé Martin\" becomes two columns; a name with three words becomes three."
+    },
+    {
+      "question": "How many columns can one split make?",
+      "answer": "Up to 10. If a cell has more parts than that, the parts after the tenth are not kept in the new columns, so leave \"Keep the original column\" ticked."
+    },
+    {
+      "question": "What are the new columns called?",
+      "answer": "The original name followed by _1, _2 and so on, for example full_name_1 and full_name_2. Rename them in the table afterwards."
+    },
+    {
+      "question": "Is this the same as splitting a CSV file?",
+      "answer": "No. This page splits one column into several columns of the same table. To cut a big file into several smaller files, use the Split CSV page.",
+      "link": {
+        "text": "Split CSV",
+        "path": "/split-csv"
+      }
+    },
+    {
+      "question": "Can I undo the split?",
+      "answer": "Yes. Undo restores the table in one step."
+    },
+    {
+      "question": "How do I do Text to Columns without Excel?",
+      "answer": "Open the CSV or Excel file in OpenAnyDoc, choose the column and the separator, check the preview and apply. The column is split in your browser and nothing is uploaded; download the result as CSV or Excel."
+    }
+  ]
+}

@@ -54,11 +54,13 @@ async function zipFiles(files: { name: string; bytes: ArrayBuffer }[]) {
 
 type PictureFormat = 'jpg' | 'png'
 
-export function PdfToImages({ files, onResult }: ToolProps) {
+// `target` is a page for one format (PDF to PNG): that format, with no format choice.
+export function PdfToImages({ files, onResult, target }: ToolProps & { target?: PictureFormat }) {
   const { t } = useT()
   const pdf = useReadPdf(files)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
-  const [format, setFormat] = useState<PictureFormat>('jpg')
+  const [format, setFormat] = useState<PictureFormat>(target ?? 'jpg')
+  const idPrefix = `pdf-to-${target ?? 'jpg'}`
   const [quality, setQuality] = useState(85)
   const [dotsPerInch, setDotsPerInch] = useState(150)
   const selectedPageNumbers = [...selectedKeys].map((key) => Number(key.replace('page-', '')) + 1).sort((first, second) => first - second)
@@ -96,19 +98,21 @@ export function PdfToImages({ files, onResult }: ToolProps) {
   }
 
   return (
-    <div id="pdf-to-jpg-tool" className="space-y-4">
+    <div id={`${idPrefix}-tool`} className="space-y-4">
       <p className="text-center text-sm text-ink-soft">{t('tools.toImages.hint')}</p>
       <div className="flex flex-wrap items-end justify-center gap-4 text-start">
-        <label className="flex flex-col gap-1 text-sm font-medium">
-          {t('tools.toImages.format')}
-          <select id="pdf-to-jpg-format-select" value={format} onChange={(event) => setFormat(event.target.value as PictureFormat)} className={fieldClass}>
-            <option value="jpg">JPG</option>
-            <option value="png">PNG</option>
-          </select>
-        </label>
+        {!target && (
+          <label className="flex flex-col gap-1 text-sm font-medium">
+            {t('tools.toImages.format')}
+            <select id="pdf-to-jpg-format-select" value={format} onChange={(event) => setFormat(event.target.value as PictureFormat)} className={fieldClass}>
+              <option value="jpg">JPG</option>
+              <option value="png">PNG</option>
+            </select>
+          </label>
+        )}
         <label className="flex flex-col gap-1 text-sm font-medium">
           {t('tools.toImages.resolution')}
-          <select id="pdf-to-jpg-resolution-select" value={dotsPerInch} onChange={(event) => setDotsPerInch(Number(event.target.value))} className={fieldClass}>
+          <select id={`${idPrefix}-resolution-select`} value={dotsPerInch} onChange={(event) => setDotsPerInch(Number(event.target.value))} className={fieldClass}>
             <option value={72}>{t('tools.toImages.dpi72')}</option>
             <option value={150}>{t('tools.toImages.dpi150')}</option>
             <option value={300}>{t('tools.toImages.dpi300')}</option>
@@ -117,22 +121,24 @@ export function PdfToImages({ files, onResult }: ToolProps) {
         {format === 'jpg' && (
           <label className="flex flex-col gap-1 text-sm font-medium">
             {t('tools.toImages.quality', { quality })}
-            <input id="pdf-to-jpg-quality-input" type="range" min={60} max={100} step={5} value={quality} onChange={(event) => setQuality(Number(event.target.value))} className="min-h-11 w-44" />
+            <input id={`${idPrefix}-quality-input`} type="range" min={60} max={100} step={5} value={quality} onChange={(event) => setQuality(Number(event.target.value))} className="min-h-11 w-44" />
           </label>
         )}
-        <button id="pdf-to-jpg-button" type="button" disabled={!pdf.pdfDocument || pdf.progress !== null} onClick={() => void makePictures()} className="btn btn--primary press">
+        <button id={`${idPrefix}-button`} type="button" disabled={!pdf.pdfDocument || pdf.progress !== null} onClick={() => void makePictures()} className="btn btn--primary press">
           {pdf.progress ? t('tools.working') : t('tools.toImages.button')}
         </button>
       </div>
-      <SelectionBar idPrefix="pdf-to-jpg" total={pdf.cards.length} selectedCount={selectedPageNumbers.length} onSelectAll={() => setSelectedKeys(new Set(pdf.cards.map((card) => card.key)))} onSelectNone={() => setSelectedKeys(new Set())} />
-      <p id="pdf-to-jpg-scope" aria-live="polite" className="text-center text-sm text-ink-soft">
+      <SelectionBar idPrefix={idPrefix} total={pdf.cards.length} selectedCount={selectedPageNumbers.length} onSelectAll={() => setSelectedKeys(new Set(pdf.cards.map((card) => card.key)))} onSelectNone={() => setSelectedKeys(new Set())} />
+      <p id={`${idPrefix}-scope`} aria-live="polite" className="text-center text-sm text-ink-soft">
         {selectedPageNumbers.length ? t('tools.toImages.selectedPages', { pages: describePageNumbers(selectedPageNumbers) }) : t('tools.toImages.allPages')}
       </p>
       {pdf.status}
-      <PdfThumbnailGrid id="pdf-to-jpg-grid" label={t('tools.grid.pagesLabel')} cards={pdf.cards} selectedKeys={selectedKeys} onSelectionChange={setSelectedKeys} />
+      <PdfThumbnailGrid id={`${idPrefix}-grid`} label={t('tools.grid.pagesLabel')} cards={pdf.cards} selectedKeys={selectedKeys} onSelectionChange={setSelectedKeys} />
     </div>
   )
 }
+
+export const PdfToPng = (props: ToolProps) => <PdfToImages {...props} target="png" />
 
 // ---------------------------------------------------------------- PDF to grayscale (beta)
 

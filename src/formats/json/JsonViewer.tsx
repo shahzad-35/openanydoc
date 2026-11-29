@@ -132,8 +132,9 @@ function toYamlInput(value: OrderedJsonValue): unknown {
 }
 
 // What each landing page of the JSON viewer (src/viewers.ts, `openedFrom`) opens on: its notice, its tab, an open JSONPath query,
-// or a step taken as soon as the file is read (validate, expand the tree, show a conversion). Keeps each page's mode its own.
-type JsonPageMode = { notice?: 'formatterHint' | 'escapeMode' | 'minifyMode' | 'sortMode'; view?: StructureView; query?: string; onOpen?: 'validate' | 'expandTwoLevels' | TextTarget }
+// or a step taken as soon as the file is read (validate, expand the tree, show a conversion, Repair's preview, the "Remove empty
+// values" dialog). Keeps each page's mode its own. /jsonl-viewer and /json5-viewer need no row: their files' own format sets the notice.
+type JsonPageMode = { notice?: 'formatterHint' | 'escapeMode' | 'minifyMode' | 'sortMode'; view?: StructureView; query?: string; onOpen?: 'validate' | 'expandTwoLevels' | 'repair' | 'removeEmpties' | TextTarget }
 const jsonPageModes: Record<string, JsonPageMode> = {
   '/json-formatter': { notice: 'formatterHint' },
   '/json-validator': { onOpen: 'validate' },
@@ -152,6 +153,10 @@ const jsonPageModes: Record<string, JsonPageMode> = {
   '/json-to-go': { onOpen: 'go' },
   '/json-to-java': { onOpen: 'java' },
   '/json-to-csharp': { onOpen: 'csharp' },
+  '/geojson-viewer': { view: 'geo' },
+  '/json-table-viewer': { view: 'table' },
+  '/json-repair': { onOpen: 'repair' },
+  '/json-remove-empty': { onOpen: 'removeEmpties' },
 }
 const codeLanguageLabels: Record<CodeLanguage, string> = { typescript: 'TypeScript', python: 'Python', go: 'Go', java: 'Java', csharp: 'C#' }
 // The dialogs: Repair's preview, "Remove empty values", a converted text (YAML, XML, TypeScript) and "Open from a URL".
@@ -649,7 +654,10 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
     hasRunPageStepRef.current = true
     if (pageMode.onOpen === 'validate') void validateNow()
     else if (pageMode.onOpen === 'expandTwoLevels') expandToLevel(2)
-    else void convertToText(pageMode.onOpen)
+    else if (pageMode.onOpen === 'repair') repairText()
+    else if (pageMode.onOpen === 'removeEmpties') {
+      if (parseResult.status === 'ok') setOpenDialog({ kind: 'empties' })
+    } else void convertToText(pageMode.onOpen)
     // The steps read the latest document through refs and state; only the file being read starts this.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [parseResult])

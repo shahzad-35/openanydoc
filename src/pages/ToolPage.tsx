@@ -75,15 +75,17 @@ export default function ToolPage({
   const isMaskTool = toolViewer?.tool === 'mask'
   const aiHub = hubs.find((hub) => hub.category === 'ai')
   const isAiReadyTool = tool.group === 'aiReady' || (aiHub?.sharedTools?.aiReady ?? []).includes(tool.slug)
-  // Pasted text opens as a file of the page's first format: on the JSON and CSV viewers' pages (YAML, XML, HTML or SQL on the
-  // pages that read those), and on the CSV tools (CSV to SQL, Merge CSV ...). Not on Mask data, which takes the file itself.
+  // Pasted text opens as a file of the page's first format: on the JSON, CSV and text viewers' pages (YAML, XML, HTML or SQL on the
+  // pages that read those), and on the CSV tools (CSV to SQL, Merge CSV ...). Not on Mask data, which takes the file itself, nor on
+  // the Parquet page (Parquet is not text).
   const pastedTextExtension =
-    (toolViewer?.id === 'json' || toolViewer?.id === 'csv') && !isMaskTool ? toolViewer.extensions[0] : hasToolComponent && !tool.takesText && tool.inputFormats[0] === '.csv' ? '.csv' : undefined
+    (toolViewer?.id === 'json' || toolViewer?.id === 'csv' || toolViewer?.id === 'text') && !isMaskTool && toolViewer.extensions[0] !== '.parquet' ? toolViewer.extensions[0] : hasToolComponent && !tool.takesText && tool.inputFormats[0] === '.csv' ? '.csv' : undefined
   const [pastedText, setPastedText] = useState('')
   const [chosenFiles, setChosenFiles] = useState<File[]>([])
   const [resultFile, setResultFile] = useState<File | null>(null)
   const [isDownloaded, setIsDownloaded] = useState(false)
-  const [isUrlLoaderShown, setIsUrlLoaderShown] = useState(false)
+  // On its own page the address field is there from the start.
+  const [isUrlLoaderShown, setIsUrlLoaderShown] = useState(tool.slug === 'open-json-from-url')
   // What a conversion page shows while it converts, or why it could not.
   const [isConverting, setIsConverting] = useState(false)
   const [conversionError, setConversionError] = useState<string | null>(null)

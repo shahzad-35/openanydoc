@@ -17,7 +17,9 @@ const A4_SIZE: [number, number] = [595.28, 841.89]
 let nextPageKey = 0
 const newPageKey = () => `organized-${nextPageKey++}`
 
-export default function OrganizePdf({ files, onAddFiles, onResult, onUnsavedEditsChange }: ToolProps) {
+// `insertsBlankPages` is the Add blank page page: the blank-page button comes first, and turning, duplicating and adding another
+// PDF are left to Organize PDF.
+export default function OrganizePdf({ files, onAddFiles, onResult, onUnsavedEditsChange, insertsBlankPages = false }: ToolProps & { insertsBlankPages?: boolean }) {
   const { t } = useT()
   const openedByFile = useOpenedPdfs(files)
   const [history, setHistory] = useState<{ pages: OrganizedPage[][]; position: number }>({ pages: [[]], position: 0 })
@@ -88,7 +90,7 @@ export default function OrganizePdf({ files, onAddFiles, onResult, onUnsavedEdit
     const outputPages: OutputPage[] = pages.map((page) => ('blankSize' in page ? { blankSize: page.blankSize } : { sourceIndex: sourceFiles.indexOf(page.file), pageIndex: page.pageIndex, rotation: page.rotation }))
     const response = await runPdfTask({ type: 'build-pdf', sources: await Promise.all(sourceFiles.map((file) => file.arrayBuffer())), pages: outputPages }).catch(() => null)
     setIsWorking(false)
-    if (response?.status === 'ok' && response.pdf) onResult(pdfResultFile(response.pdf, `${baseNameOf(files[0].name)}-organized.pdf`))
+    if (response?.status === 'ok' && response.pdf) onResult(pdfResultFile(response.pdf, `${baseNameOf(files[0].name)}-${insertsBlankPages ? 'with-blank-pages' : 'organized'}.pdf`))
     else setError(t(response?.status === 'error' ? problemMessageKey(response.reason) : 'tools.pdf.unreadable'))
   }
 
@@ -97,9 +99,12 @@ export default function OrganizePdf({ files, onAddFiles, onResult, onUnsavedEdit
   const icon = (path: string, flipInArabic = false) => (
     <svg aria-hidden="true" viewBox="0 0 24 24" className={`size-5${flipInArabic ? ' rtl:-scale-x-100' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>
   )
+  const blankPageButton = (card: GridCard, index: number) => (
+    <button id={`organize-blank-after-${index + 1}`} type="button" aria-label={t('tools.organize.blankAfter', { name: card.caption })} data-tip={t('tools.organize.blankAfterShort')} onClick={() => void insertBlankPageAfter(index)} className={actionClass}>{icon('M6 3h9l4 4v14H6zM12 10v6M9 13h6')}</button>
+  )
   return (
     <div id="organize-pdf-tool" className="space-y-4">
-      <p className="text-center text-sm text-ink-soft">{t('tools.organize.hint')}</p>
+      <p className="text-center text-sm text-ink-soft">{t(insertsBlankPages ? 'tools.organize.blankHint' : 'tools.organize.hint')}</p>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <button id="organize-undo-button" type="button" disabled={history.position === 0} onClick={() => setHistory((previous) => ({ ...previous, position: previous.position - 1 }))} className="btn btn--quiet btn--compact press">
           {t('tools.organize.undo')}
@@ -107,9 +112,11 @@ export default function OrganizePdf({ files, onAddFiles, onResult, onUnsavedEdit
         <button id="organize-redo-button" type="button" disabled={history.position === history.pages.length - 1} onClick={() => setHistory((previous) => ({ ...previous, position: previous.position + 1 }))} className="btn btn--quiet btn--compact press">
           {t('tools.organize.redo')}
         </button>
-        <button id="organize-add-pdf-button" type="button" onClick={onAddFiles} className="btn btn--quiet btn--compact press">
-          {t('tools.organize.addPdf')}
-        </button>
+        {!insertsBlankPages && (
+          <button id="organize-add-pdf-button" type="button" onClick={onAddFiles} className="btn btn--quiet btn--compact press">
+            {t('tools.organize.addPdf')}
+          </button>
+        )}
         <button id="organize-pdf-button" type="button" disabled={pages.length === 0 || isWorking} onClick={() => void savePdf()} className="btn btn--primary press">
           {isWorking ? t('tools.working') : t('tools.organize.button')}
         </button>
@@ -128,12 +135,13 @@ export default function OrganizePdf({ files, onAddFiles, onResult, onUnsavedEdit
         onReorder={movePage}
         renderActions={(card, index) => (
           <>
+            {insertsBlankPages && blankPageButton(card, index)}
             <button id={`organize-earlier-${index + 1}`} type="button" aria-label={t('tools.grid.moveEarlier', { name: card.caption })} data-tip={t('tools.grid.moveEarlierShort')} disabled={index === 0} onClick={() => movePage(index, index - 1)} className={actionClass}>{icon('m15 6-6 6 6 6', true)}</button>
             <button id={`organize-later-${index + 1}`} type="button" aria-label={t('tools.grid.moveLater', { name: card.caption })} data-tip={t('tools.grid.moveLaterShort')} disabled={index === pages.length - 1} onClick={() => movePage(index, index + 1)} className={actionClass}>{icon('m9 6 6 6-6 6', true)}</button>
-            <button id={`organize-rotate-left-${index + 1}`} type="button" aria-label={t('tools.organize.rotateLeft', { name: card.caption })} data-tip={t('tools.rotate.left')} onClick={() => turnPage(index, -90)} className={actionClass}>{icon('M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5')}</button>
-            <button id={`organize-rotate-right-${index + 1}`} type="button" aria-label={t('tools.organize.rotateRight', { name: card.caption })} data-tip={t('tools.rotate.right')} onClick={() => turnPage(index, 90)} className={actionClass}>{icon('M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5')}</button>
-            <button id={`organize-duplicate-${index + 1}`} type="button" aria-label={t('tools.organize.duplicate', { name: card.caption })} data-tip={t('tools.organize.duplicateShort')} onClick={() => duplicatePage(index)} className={actionClass}>{icon('M9 9h11v11H9zM5 15H4V4h11v1')}</button>
-            <button id={`organize-blank-after-${index + 1}`} type="button" aria-label={t('tools.organize.blankAfter', { name: card.caption })} data-tip={t('tools.organize.blankAfterShort')} onClick={() => void insertBlankPageAfter(index)} className={actionClass}>{icon('M6 3h9l4 4v14H6zM12 10v6M9 13h6')}</button>
+            {!insertsBlankPages && <button id={`organize-rotate-left-${index + 1}`} type="button" aria-label={t('tools.organize.rotateLeft', { name: card.caption })} data-tip={t('tools.rotate.left')} onClick={() => turnPage(index, -90)} className={actionClass}>{icon('M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5')}</button>}
+            {!insertsBlankPages && <button id={`organize-rotate-right-${index + 1}`} type="button" aria-label={t('tools.organize.rotateRight', { name: card.caption })} data-tip={t('tools.rotate.right')} onClick={() => turnPage(index, 90)} className={actionClass}>{icon('M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5')}</button>}
+            {!insertsBlankPages && <button id={`organize-duplicate-${index + 1}`} type="button" aria-label={t('tools.organize.duplicate', { name: card.caption })} data-tip={t('tools.organize.duplicateShort')} onClick={() => duplicatePage(index)} className={actionClass}>{icon('M9 9h11v11H9zM5 15H4V4h11v1')}</button>}
+            {!insertsBlankPages && blankPageButton(card, index)}
             <button id={`organize-delete-${index + 1}`} type="button" aria-label={t('tools.organize.delete', { name: card.caption })} data-tip={t('tools.organize.deleteShort')} disabled={pages.length === 1} onClick={() => deletePage(index)} className={actionClass}>{icon('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13')}</button>
           </>
         )}
@@ -141,3 +149,5 @@ export default function OrganizePdf({ files, onAddFiles, onResult, onUnsavedEdit
     </div>
   )
 }
+
+export const AddBlankPagePdf = (props: ToolProps) => <OrganizePdf {...props} insertsBlankPages />

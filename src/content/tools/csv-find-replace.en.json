@@ -1,0 +1,86 @@
+{
+  "title": "Find and Replace in CSV – Replace Text Online",
+  "description": "Find and replace text in a CSV or Excel file in your browser: all columns or one, match case, whole cell or a regular expression, with a preview.",
+  "heading": "Find and Replace in a CSV File",
+  "subtitle": "Drop a CSV or Excel file, type what to find and what to put in its place, and replace every match at once; nothing is uploaded.",
+  "intro": "Find and replace in a CSV file in your browser: the file opens with the Find and replace panel. Type the text to find and its replacement; the matches are counted and highlighted in the table, and a preview shows the first cells before and after. Narrow the search to one column, match case, match whole cells only, or use a regular expression. Replace all changes every match in one step, and Undo puts the cells back. Excel files open their first sheet. Nothing is uploaded.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Preview before you replace",
+      "text": "The number of matches and the first cells, before and after, are shown before anything changes."
+    },
+    {
+      "title": "Works offline",
+      "text": "Once this page has loaded, it keeps working without an internet connection."
+    }
+  ],
+  "stepsTitle": "How it works: find and replace in a CSV",
+  "steps": [
+    {
+      "title": "Open your file",
+      "text": "Drop a CSV or Excel file, choose it, paste CSV into the paste box, or try one of the samples."
+    },
+    {
+      "title": "Type what to find and the replacement",
+      "text": "Matches are counted and highlighted as you type. Leave the replacement empty to delete the text you find."
+    },
+    {
+      "title": "Narrow it if you need to",
+      "text": "Tick Match case, Whole cell or Regular expression, or choose one column to search."
+    },
+    {
+      "title": "Replace all and download",
+      "text": "Check the preview, press Replace all, then save the result as CSV or Excel. Undo puts the cells back."
+    }
+  ],
+  "handlesTitle": "What find and replace handles",
+  "handles": [
+    "Input: CSV and TSV files, and Excel .xlsx and .xls files (the first sheet).",
+    "Where: all the columns shown, or one column you choose.",
+    "Match case: off by default, so \"active\" also finds \"ACTIVE\".",
+    "Whole cell: only cells whose whole text is the search text.",
+    "Regular expression: a pattern with groups, which the replacement can reuse as $1, $2.",
+    "Replace all: every match in one step, with the number of cells changed."
+  ],
+  "limits": [
+    "There is Replace all but no replacing one match at a time; Next only moves to the next matching cell.",
+    "Rows hidden by a filter and hidden columns are not searched or changed.",
+    "Column names in the header row are not changed.",
+    "Excel files: only the first sheet is opened."
+  ],
+  "faqTitle": "Find and replace in CSV: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser finds and replaces the text on your device; nothing is sent to a server."
+    },
+    {
+      "question": "Can I replace text in one column only?",
+      "answer": "Yes. Choose the column under \"Only in column\"; the other columns are not searched."
+    },
+    {
+      "question": "Can I see the changes before they are made?",
+      "answer": "Yes. The panel shows how many cells match and the first few of them before and after the replacement, and the matches are highlighted in the table."
+    },
+    {
+      "question": "Can I use a regular expression?",
+      "answer": "Yes. Tick Regular expression and type a pattern; groups in round brackets can be reused in the replacement as $1, $2. A pattern that is not valid is reported and nothing is replaced."
+    },
+    {
+      "question": "Can I replace matches one by one?",
+      "answer": "No. Replace all changes every match at once. To change only some, filter the rows or pick one column first, since hidden rows and other columns are left alone."
+    },
+    {
+      "question": "How do I delete a piece of text from every cell?",
+      "answer": "Type it in Find, leave Replace with empty, and press Replace all."
+    },
+    {
+      "question": "How do I find and replace in a large CSV without Excel?",
+      "answer": "Open the file in OpenAnyDoc, type the text to find and its replacement, check the preview and press Replace all. The file is changed in your browser, nothing is uploaded, and you can download it as CSV or Excel."
+    }
+  ]
+}

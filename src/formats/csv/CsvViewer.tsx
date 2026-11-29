@@ -193,8 +193,9 @@ type ColumnDraft = {
 const ID_COLUMN_NAME_PATTERN = /(^|[\s_-])(id|no|number|code|رقم)$|^(id|رقم)([\s_-]|$)/i
 
 // What each landing page of the CSV viewer (src/viewers.ts, `openedFrom`) opens on: a side panel tab, or a step taken as soon as
-// the file is read (the split download, the duplicates or transpose dialog, the change-case bar). Keeps each page's mode its own.
-type CsvPageMode = { dockTab?: DockTab; onOpen?: 'split' | 'dupes' | 'transpose' | 'changeCase' }
+// the file is read (the split download, a clean-up dialog, a column step's bar, the sort or find popover). Keeps each page's mode its own.
+type ColumnStepBar = 'changeCase' | 'trimSpaces' | 'fillDown'
+type CsvPageMode = { dockTab?: DockTab; onOpen?: 'split' | 'dupes' | 'transpose' | 'splitColumn' | 'mergeColumns' | 'sort' | 'find' | ColumnStepBar }
 const csvPageModes: Record<string, CsvPageMode> = {
   '/csv-validator': { dockTab: 'issues' },
   '/split-csv': { onOpen: 'split' },
@@ -204,6 +205,19 @@ const csvPageModes: Record<string, CsvPageMode> = {
   '/remove-duplicates': { onOpen: 'dupes' },
   '/transpose': { onOpen: 'transpose' },
   '/change-case': { onOpen: 'changeCase' },
+  '/column-profile': { dockTab: 'profile' },
+  '/trim-spaces': { onOpen: 'trimSpaces' },
+  '/fill-down': { onOpen: 'fillDown' },
+  '/split-column': { onOpen: 'splitColumn' },
+  '/merge-columns': { onOpen: 'mergeColumns' },
+  '/sort-csv': { onOpen: 'sort' },
+  '/csv-find-replace': { onOpen: 'find' },
+}
+// The bar a column-step page shows above the table: its element id prefix and its name.
+const columnStepBars: Record<ColumnStepBar, { id: string; label: MessageKey }> = {
+  changeCase: { id: 'change-case', label: 'csv.changeCase.label' },
+  trimSpaces: { id: 'trim-spaces', label: 'csv.wb.trimSpaces' },
+  fillDown: { id: 'fill-down', label: 'csv.wb.fillDown' },
 }
 
 // `action`: a fix the issue offers instead of Go to (trim a column, remove duplicate rows).
@@ -598,6 +612,10 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
     const name = nameOf(selectedColumnId)
     const newEdits = transform === 'fillDown' ? withFilledDown(edits, rows, visibleRowIds, selectedColumnId) : withMappedCells(edits, rows, visibleRowIds, [selectedColumnId], cellTextTransforms[transform]).edits
     if (!applyEdits(newEdits, t('csv.wb.columnChanged', { name }))) showToast(t('csv.wb.nothingToChange', { name }))
+  }
+
+  function trimAllCells() {
+    if (!applyEdits(withMappedCells(edits, rows, displayRowIds, displayColumnIds, cellTextTransforms.trim).edits, t('csv.wb.trimmedAll'))) showToast(t('csv.wb.nothingToTrim'))
   }
 
   function trimColumn(columnId: number) {
@@ -1364,9 +1382,7 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
       id: 'clean-menu-trim-all',
       label: t('csv.wb.trimAll'),
       icon: 'grid-x',
-      onSelect: () => {
-        if (!applyEdits(withMappedCells(edits, rows, displayRowIds, displayColumnIds, cellTextTransforms.trim).edits, t('csv.wb.trimmedAll'))) showToast(t('csv.wb.nothingToTrim'))
-      },
+      onSelect: trimAllCells,
     },
     {
       id: 'clean-menu-remove-empty-rows',
@@ -2129,18 +2145,29 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
     setOpenDialog('clean')
   }
 
-  // The page's step on open (Split CSV, Remove duplicates, Transpose, Change case) runs once, as soon as the table is on screen.
+  // The page's step on open (Split CSV, Remove duplicates, Change case, Sort CSV…) runs once, as soon as the table is on screen.
   const hasRunPageStepRef = useRef(false)
-  const [isChangeCaseBarShown, setIsChangeCaseBarShown] = useState(false)
+  const [columnStepBar, setColumnStepBar] = useState<ColumnStepBar | null>(null)
   useEffect(() => {
     if (pageMode.onOpen === undefined || readableCsv === null || hasRunPageStepRef.current) return
     hasRunPageStepRef.current = true
     if (pageMode.onOpen === 'split') {
       setDownloadDraft({ ...defaultDownloadSettings(), splitRowsPerPart: 10000 })
       setOpenDialog('download')
-    } else if (pageMode.onOpen === 'changeCase') {
+    } else if (pageMode.onOpen === 'fillDown') {
+      setSelectedColumnId(displayColumnIds.find((columnId) => displayRowIds.some((rowId) => getText(rowId, columnId).trim() === '')) ?? displayColumnIds[0] ?? null)
+      setColumnStepBar('fillDown')
+    } else if (pageMode.onOpen === 'changeCase' || pageMode.onOpen === 'trimSpaces') {
       setSelectedColumnId(displayColumnIds.find((columnId) => typeOf(columnId) === 'text') ?? displayColumnIds[0] ?? null)
-      setIsChangeCaseBarShown(true)
+      setColumnStepBar(pageMode.onOpen)
+    } else if (pageMode.onOpen === 'splitColumn') {
+      openCleanTool('split')
+    } else if (pageMode.onOpen === 'mergeColumns') {
+      openCleanTool('merge')
+    } else if (pageMode.onOpen === 'sort') {
+      openPopover('sort', document.getElementById(isNarrow ? 'mobile-sort-button' : 'sort-button'))
+    } else if (pageMode.onOpen === 'find') {
+      openPopover('find', document.getElementById(isNarrow ? 'mobile-find-button' : 'find-replace-button'))
     } else {
       openCleanTool(pageMode.onOpen)
     }
@@ -2606,26 +2633,45 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
         />
       )}
 
-      {isChangeCaseBarShown && selectedColumnId !== null && (
-        <div id="change-case-bar" role="group" aria-label={t('csv.changeCase.label')}>
-          <label htmlFor="change-case-column-select">{t('csv.changeCase.column')}</label>
-          <select id="change-case-column-select" value={selectedColumnId} onChange={(event) => setSelectedColumnId(Number(event.target.value))}>
+      {columnStepBar !== null && selectedColumnId !== null && (
+        <div className="column-step-bar" id={`${columnStepBars[columnStepBar].id}-bar`} role="group" aria-label={t(columnStepBars[columnStepBar].label)}>
+          <label htmlFor={`${columnStepBars[columnStepBar].id}-column-select`}>{t('csv.changeCase.column')}</label>
+          <select id={`${columnStepBars[columnStepBar].id}-column-select`} value={selectedColumnId} onChange={(event) => setSelectedColumnId(Number(event.target.value))}>
             {displayColumnIds.map((columnId) => (
               <option key={columnId} value={columnId}>
                 {nameOf(columnId)}
               </option>
             ))}
           </select>
-          <button className="btn sm primary" type="button" id="change-case-upper-button" onClick={() => transformSelectedColumn('upper')}>
-            {t('csv.changeCase.upper')}
-          </button>
-          <button className="btn sm outline" type="button" id="change-case-lower-button" onClick={() => transformSelectedColumn('lower')}>
-            {t('csv.changeCase.lower')}
-          </button>
-          <button className="btn sm outline" type="button" id="change-case-capitalize-button" onClick={() => transformSelectedColumn('capitalize')}>
-            {t('csv.changeCase.capitalize')}
-          </button>
-          <button className="btn sm icon" type="button" id="change-case-close-button" aria-label={t('csv.changeCase.close')} onClick={() => setIsChangeCaseBarShown(false)}>
+          {columnStepBar === 'changeCase' && (
+            <>
+              <button className="btn sm primary" type="button" id="change-case-upper-button" onClick={() => transformSelectedColumn('upper')}>
+                {t('csv.changeCase.upper')}
+              </button>
+              <button className="btn sm outline" type="button" id="change-case-lower-button" onClick={() => transformSelectedColumn('lower')}>
+                {t('csv.changeCase.lower')}
+              </button>
+              <button className="btn sm outline" type="button" id="change-case-capitalize-button" onClick={() => transformSelectedColumn('capitalize')}>
+                {t('csv.changeCase.capitalize')}
+              </button>
+            </>
+          )}
+          {columnStepBar === 'trimSpaces' && (
+            <>
+              <button className="btn sm primary" type="button" id="trim-spaces-column-button" onClick={() => transformSelectedColumn('trim')}>
+                {t('csv.wb.trimSpaces')}
+              </button>
+              <button className="btn sm outline" type="button" id="trim-spaces-all-button" onClick={trimAllCells}>
+                {t('csv.wb.trimAll')}
+              </button>
+            </>
+          )}
+          {columnStepBar === 'fillDown' && (
+            <button className="btn sm primary" type="button" id="fill-down-column-button" onClick={() => transformSelectedColumn('fillDown')}>
+              {t('csv.wb.fillDown')}
+            </button>
+          )}
+          <button className="btn sm icon" type="button" id={`${columnStepBars[columnStepBar].id}-close-button`} aria-label={t('csv.columnStepBar.close')} onClick={() => setColumnStepBar(null)}>
             <Icon name="x" size="sm" />
           </button>
         </div>

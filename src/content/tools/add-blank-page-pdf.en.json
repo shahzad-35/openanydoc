@@ -1,0 +1,83 @@
+{
+  "title": "Add Blank Page to PDF – Insert Empty Pages, No Upload",
+  "description": "Insert a blank page after any page of a PDF, move it where you want and save. The new page matches the size of the page before it; nothing is uploaded.",
+  "heading": "Add a Blank Page to a PDF",
+  "subtitle": "Insert empty pages anywhere in a PDF and save the new file; nothing is uploaded.",
+  "intro": "A blank page is useful more often than it sounds: to make a chapter start on a right-hand page when printing on both sides, to leave room for handwritten notes, or to separate two parts of a file. Each page of your PDF is shown as a thumbnail with a button that adds an empty page right after it.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "The PDF is opened and rebuilt by your own browser and never sent to a server."
+    },
+    {
+      "title": "Matching size",
+      "text": "A blank page takes the width and height of the page before it."
+    },
+    {
+      "title": "Undo and redo",
+      "text": "Every added, moved or deleted page can be undone until you save."
+    }
+  ],
+  "stepsTitle": "How to add a blank page to a PDF",
+  "steps": [
+    {
+      "title": "Choose a PDF",
+      "text": "Pick a PDF or drop it on the page; its pages appear as thumbnails."
+    },
+    {
+      "title": "Add the blank page",
+      "text": "Click the first button under a page to put a blank page after it."
+    },
+    {
+      "title": "Move it if needed",
+      "text": "Drag the blank page, or use the arrow buttons, to place it somewhere else, such as before page 1."
+    },
+    {
+      "title": "Save and download",
+      "text": "Click Save PDF and download the file with its new pages."
+    }
+  ],
+  "handlesTitle": "What Add blank page handles",
+  "handles": [
+    "Insert: a blank page after any page, as many as you need.",
+    "Size: the same as the page it follows, so mixed page sizes stay consistent.",
+    "Place: drag a page or use the earlier and later buttons; a blank page can be moved to the very front.",
+    "Remove: delete a page you added by mistake, or undo the step."
+  ],
+  "limits": [
+    "A blank page is always added after a page; to start the file with one, add it after page 1 and move it earlier.",
+    "The blank page copies the size of the page before it; a custom size can't be typed.",
+    "PDFs that need a password to open can't be changed; remove the password first."
+  ],
+  "faqTitle": "Questions about adding blank pages",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser opens the PDF and builds the new one on your device. Nothing is sent to a server; open your browser's network panel while it works and you will see no upload."
+    },
+    {
+      "question": "How do I add a blank page at the start of a PDF?",
+      "answer": "Add a blank page after page 1, then move it one place earlier with the arrow button or by dragging. It becomes the first page."
+    },
+    {
+      "question": "What size is the blank page?",
+      "answer": "It has the same width and height as the page before it. In a file with mixed sizes, each blank page matches its own neighbour."
+    },
+    {
+      "question": "Can I add several blank pages?",
+      "answer": "Yes. Click the button again for each one, after any page, including after another blank page."
+    },
+    {
+      "question": "Can I also rotate or duplicate pages?",
+      "answer": "Not on this page, which keeps to blank pages, moving and deleting. Organize PDF adds rotating, duplicating and joining another PDF.",
+      "link": {
+        "text": "Organize PDF",
+        "path": "/organize-pdf"
+      }
+    },
+    {
+      "question": "Can I choose a custom size for the blank page?",
+      "answer": "No. The blank page always takes the size of the page it follows; a size can't be typed in."
+    }
+  ]
+}

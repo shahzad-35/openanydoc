@@ -94,6 +94,32 @@ const ARABIC_NOTES_TXT = `ملاحظات الإصدار 2.4 (عينة اصطنا
 
 للتواصل: support@example.com
 `
+// Lines for the text editor's case, sort and duplicate pages (all made up).
+const MIXED_CASE_LINES_TXT = `quarterly SALES report (synthetic sample)
+the art of clear writing
+MEETING NOTES FROM MONDAY
+order total, net
+customer first name
+Shipping address line
+`
+const CHAPTER_LIST_TXT = `chapter10-summary.txt
+chapter2-method.txt
+Chapter1-intro.txt
+chapter12-appendix.txt
+chapter3-results.txt
+notes.txt
+chapter2-method.txt
+`
+const REPEATED_CITIES_TXT = `Riyadh
+Cairo
+Amman
+riyadh
+Dubai
+Cairo
+Tunis
+Amman
+Cairo
+`
 const RECORDS_JSON = `[
   { "id": 1, "name": "Chloé Martin", "city": "Lyon", "orders": 4, "total": 182.5, "active": true },
   { "id": 2, "name": "Jonas Weber", "city": "Graz", "orders": 1, "total": 39.9, "active": false },
@@ -158,6 +184,89 @@ const UNSORTED_CONFIG_JSON = `{
   "database": { "port": 5432, "host": "db.example.com", "name": "orders", "pool": { "min": 2, "max": 10 } },
   "features": { "newCheckout": true, "betaReports": false },
   "allowedOrigins": ["https://example.com", "https://app.example.com"]
+}
+`
+// The JSON viewer's other formats and jobs: JSON Lines, JSON5, GeoJSON, JSON that Repair fixes and JSON with empty values.
+const EVENTS_JSONL = `{"time":"2026-05-04T08:15:02Z","level":"info","service":"checkout","message":"Order placed","orderId":1001}
+{"time":"2026-05-04T08:15:09Z","level":"warn","service":"payments","message":"Retrying card check","orderId":1001,"attempt":2}
+{"time":"2026-05-04T08:15:11Z","level":"info","service":"payments","message":"Payment accepted","orderId":1001}
+{"time":"2026-05-04T08:16:40Z","level":"error","service":"email","message":"Receipt not sent","orderId":1001,"reason":"mailbox full"}
+{"time":"2026-05-04T08:17:05Z","level":"info","service":"checkout","message":"Order placed","orderId":1002}
+`
+const SHIPMENTS_NDJSON = `{"shipment":"SH-501","city":"Lyon","parcels":3,"weightKg":12.4,"delivered":true}
+{"shipment":"SH-502","city":"Porto","parcels":1,"weightKg":2.1,"delivered":false}
+
+{"shipment":"SH-503","city":"Graz","parcels":6,"weightKg":30,"delivered":true}
+{"shipment":"SH-504","city":"Turin","parcels":2,"weightKg":7.75,"delivered":false}
+`
+const SETTINGS_JSON5 = `// Build settings (synthetic sample)
+{
+  name: 'docs-site',
+  version: 3,
+  port: 0x1F90, // a hexadecimal number
+  retryDelaySeconds: .5,
+  output: './dist',
+  plugins: ['search', 'sitemap',],
+  theme: { accent: '#2f5fd0', dark: true, },
+}
+`
+const MENU_JSON5 = `/* A cafe menu kept by hand (synthetic sample) */
+{
+  cafe: 'Demo Corner',
+  openDaily: true,
+  note: 'Prices include tax. \\
+Ask about the daily special.',
+  items: [
+    { name: 'Flat white', price: 3.5, sizes: ['small', 'large'] },
+    { name: 'Mint tea', price: 2.75, sizes: ['pot'] },
+    { name: 'Cheese toast', price: +4, sizes: [], }, // made to order
+  ],
+}
+`
+const CITIES_GEOJSON = `{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [4.8357, 45.764] }, "properties": { "name": "Lyon depot", "country": "FR", "staff": 14, "open": true } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [-8.6291, 41.1579] }, "properties": { "name": "Porto depot", "country": "PT", "staff": 9, "open": true } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [15.4395, 47.0707] }, "properties": { "name": "Graz depot", "country": "AT", "staff": 6, "open": false } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [7.6869, 45.0703] }, "properties": { "name": "Turin depot", "country": "IT", "staff": 11, "open": true } }
+  ]
+}
+`
+const DELIVERY_ZONES_GEOJSON = `{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "geometry": { "type": "Polygon", "coordinates": [[[46.6, 24.6], [46.9, 24.6], [46.9, 24.85], [46.6, 24.85], [46.6, 24.6]]] }, "properties": { "zone": "North", "fee": 12, "sameDay": true } },
+    { "type": "Feature", "geometry": { "type": "Polygon", "coordinates": [[[46.6, 24.4], [46.9, 24.4], [46.9, 24.6], [46.6, 24.6], [46.6, 24.4]]] }, "properties": { "zone": "South", "fee": 15, "sameDay": false } },
+    { "type": "Feature", "geometry": { "type": "LineString", "coordinates": [[46.62, 24.45], [46.75, 24.62], [46.88, 24.8]] }, "properties": { "zone": "Main route", "lengthKm": 48.5 } },
+    { "type": "Feature", "geometry": { "type": "Point", "coordinates": [46.75, 24.62] }, "properties": { "zone": "Warehouse", "sameDay": true } }
+  ]
+}
+`
+// Written the way code and chats write it: comments, single quotes, Python's True and None, a bare key, a missing comma and a
+// trailing comma. Repair fixes all of them.
+const HAND_WRITTEN_JSON = `{
+  // copied from a script's output
+  'title': 'Weekly report',
+  'published': True,
+  'reviewer': None,
+  pages: 12
+  "tags": ["sales", "q2",],
+}
+`
+const EMPTY_VALUES_JSON = `{
+  "id": 318,
+  "name": "Lina Demo",
+  "nickname": "",
+  "email": "lina@example.com",
+  "manager": null,
+  "address": { "city": "Porto", "street": "", "notes": null },
+  "preferences": {},
+  "tags": [],
+  "orders": [
+    { "orderId": 1001, "coupon": null, "items": ["BK-01", ""], "gift": {} },
+    { "orderId": 1002, "coupon": "SPRING", "items": [], "gift": { "message": "" } }
+  ]
 }
 `
 const CONFIG_YAML = `# Service settings (synthetic sample)
@@ -277,6 +386,43 @@ sara AHMED,riyadh,ACTIVE
 JOHN smith,LONDON,inactive
 maría garcía,Madrid,Active
 li WEI,beijing,ACTIVE
+`
+// Spaces before, after and doubled inside the values (quoted, so the spaces are kept as written).
+const UNTIDY_SPACES_CSV = `name,city,plan
+"  Chloé Martin","Lyon ",Pro
+"Jonas   Weber"," Graz","Free "
+" Inês  Costa ",Porto,Team
+Hugo Bernard,"  Bilbao  "," Pro"
+`
+// A report where a group's name is written once and left blank on the rows under it.
+const BLANK_GROUPS_CSV = `region,product,quantity
+North,Laptop,2
+,Phone,5
+,Tablet,3
+South,Laptop,1
+,Phone,4
+East,Tablet,6
+,Laptop,2
+`
+const ARABIC_BLANK_GROUPS_CSV = `المنطقة,المنتج,الكمية
+الشمال,حاسوب محمول,2
+,هاتف,5
+,جهاز لوحي,3
+الجنوب,حاسوب محمول,1
+,هاتف,4
+الشرق,جهاز لوحي,6
+`
+const FULL_NAMES_CSV = `full_name,location,joined
+Chloé Martin,"Lyon, France",2025-02-11
+Jonas Weber,"Graz, Austria",2025-03-02
+Inês Costa,"Porto, Portugal",2025-03-19
+Hugo Bernard,"Bilbao, Spain",2025-04-07
+`
+const NAME_PARTS_CSV = `first_name,last_name,city,country
+Chloé,Martin,Lyon,France
+Jonas,Weber,Graz,Austria
+Inês,Costa,Porto,Portugal
+Hugo,Bernard,Bilbao,Spain
 `
 const JANUARY_CSV = `date,product,quantity,amount
 2026-01-05,Laptop,2,2400
@@ -411,6 +557,9 @@ const samples = {
   arabicTsv: { id: 'arabic-tsv', buildFile: textFile('arabic-products.tsv', ARABIC_TSV, 'text/tab-separated-values') },
   releaseNotesTxt: { id: 'release-notes-txt', buildFile: textFile('release-notes.txt', RELEASE_NOTES_TXT, 'text/plain') },
   arabicNotesTxt: { id: 'arabic-notes-txt', buildFile: textFile('arabic-release-notes.txt', ARABIC_NOTES_TXT, 'text/plain') },
+  mixedCaseLinesTxt: { id: 'mixed-case-lines-txt', buildFile: textFile('mixed-case-lines.txt', MIXED_CASE_LINES_TXT, 'text/plain') },
+  chapterListTxt: { id: 'chapter-list-txt', buildFile: textFile('chapter-files.txt', CHAPTER_LIST_TXT, 'text/plain') },
+  repeatedCitiesTxt: { id: 'repeated-cities-txt', buildFile: textFile('cities-with-repeats.txt', REPEATED_CITIES_TXT, 'text/plain') },
   nestedJson: { id: 'nested-json', buildFile: textFile('store.json', SAMPLE_JSON_TEXT, 'application/json') },
   recordsJson: { id: 'records-json', buildFile: textFile('customers.json', RECORDS_JSON, 'application/json') },
   nestedOrdersJson: { id: 'nested-orders-json', buildFile: textFile('orders.json', NESTED_ORDERS_JSON, 'application/json') },
@@ -483,6 +632,14 @@ const samples = {
   memeBeach: bundledSample('meme-beach', 'meme-beach.jpg', 'image/jpeg', () => import('./meme-beach.jpg?inline')),
   apiResponseJson: { id: 'api-response-json', buildFile: textFile('user-response.json', API_RESPONSE_JSON, 'application/json') },
   unsortedConfigJson: { id: 'unsorted-config-json', buildFile: textFile('service-config.json', UNSORTED_CONFIG_JSON, 'application/json') },
+  eventsJsonl: { id: 'events-jsonl', buildFile: textFile('events.jsonl', EVENTS_JSONL, 'application/jsonl') },
+  shipmentsNdjson: { id: 'shipments-ndjson', buildFile: textFile('shipments.ndjson', SHIPMENTS_NDJSON, 'application/x-ndjson') },
+  settingsJson5: { id: 'settings-json5', buildFile: textFile('build-settings.json5', SETTINGS_JSON5, 'application/json5') },
+  menuJson5: { id: 'menu-json5', buildFile: textFile('cafe-menu.json5', MENU_JSON5, 'application/json5') },
+  citiesGeojson: { id: 'cities-geojson', buildFile: textFile('depots.geojson', CITIES_GEOJSON, 'application/geo+json') },
+  deliveryZonesGeojson: { id: 'delivery-zones-geojson', buildFile: textFile('delivery-zones.geojson', DELIVERY_ZONES_GEOJSON, 'application/geo+json') },
+  handWrittenJson: { id: 'hand-written-json', buildFile: textFile('copied-from-code.json', HAND_WRITTEN_JSON, 'application/json') },
+  emptyValuesJson: { id: 'empty-values-json', buildFile: textFile('profile-with-empty-fields.json', EMPTY_VALUES_JSON, 'application/json') },
   configYaml: { id: 'config-yaml', buildFile: textFile('service-config.yaml', CONFIG_YAML, 'application/yaml') },
   deploymentYaml: { id: 'deployment-yaml', buildFile: textFile('deployment.yaml', DEPLOYMENT_YAML, 'application/yaml') },
   untidyYaml: { id: 'untidy-yaml', buildFile: textFile('invoice.yaml', UNTIDY_YAML, 'application/yaml') },
@@ -499,6 +656,13 @@ const samples = {
   duplicatesCsv: { id: 'duplicates-csv', buildFile: textFile('sign-ups.csv', DUPLICATES_CSV, CSV) },
   quarterlyCsv: { id: 'quarterly-csv', buildFile: textFile('quarterly.csv', QUARTERLY_CSV, CSV) },
   mixedCaseCsv: { id: 'mixed-case-csv', buildFile: textFile('contacts.csv', MIXED_CASE_CSV, CSV) },
+  untidySpacesCsv: { id: 'untidy-spaces-csv', buildFile: textFile('untidy-spaces.csv', UNTIDY_SPACES_CSV, CSV) },
+  blankGroupsCsv: { id: 'blank-groups-csv', buildFile: textFile('report-with-blanks.csv', BLANK_GROUPS_CSV, CSV) },
+  arabicBlankGroupsCsv: { id: 'arabic-blank-groups-csv', buildFile: textFile('arabic-report-with-blanks.csv', ARABIC_BLANK_GROUPS_CSV, CSV) },
+  fullNamesCsv: { id: 'full-names-csv', buildFile: textFile('full-names.csv', FULL_NAMES_CSV, CSV) },
+  namePartsCsv: { id: 'name-parts-csv', buildFile: textFile('name-parts.csv', NAME_PARTS_CSV, CSV) },
+  ordersParquet: bundledSample('orders-parquet', 'orders.parquet', 'application/vnd.apache.parquet', () => import('./orders.parquet?inline')),
+  arabicParquet: bundledSample('arabic-parquet', 'arabic-customers.parquet', 'application/vnd.apache.parquet', () => import('./arabic-customers.parquet?inline')),
   januaryCsv: { id: 'january-csv', buildFile: textFile('sales-january.csv', JANUARY_CSV, CSV) },
   februaryCsv: { id: 'february-csv', buildFile: textFile('sales-february.csv', FEBRUARY_CSV, CSV) },
   oldPricesCsv: { id: 'old-prices-csv', buildFile: textFile('prices-old.csv', OLD_PRICES_CSV, CSV) },
@@ -525,6 +689,9 @@ export const samplesByPage: Record<string, ToolSample[]> = {
   '/csv-to-excel': [samples.customersCsv, samples.arabicCsv],
   '/csv-to-json': [samples.customersCsv, samples.arabicCsv],
   '/txt-viewer': [samples.releaseNotesTxt, samples.arabicNotesTxt],
+  '/text-case-converter': [samples.mixedCaseLinesTxt, samples.releaseNotesTxt],
+  '/sort-lines': [samples.chapterListTxt, samples.repeatedCitiesTxt],
+  '/remove-duplicate-lines': [samples.repeatedCitiesTxt, samples.chapterListTxt],
   '/json-viewer': [samples.nestedJson, samples.recordsJson],
   '/json-formatter': [samples.nestedJson, samples.recordsJson],
   '/json-validator': [samples.brokenJson, samples.nestedJson],
@@ -545,6 +712,14 @@ export const samplesByPage: Record<string, ToolSample[]> = {
   '/json-to-go': [samples.apiResponseJson, samples.nestedOrdersJson],
   '/json-to-java': [samples.apiResponseJson, samples.nestedOrdersJson],
   '/json-to-csharp': [samples.apiResponseJson, samples.nestedOrdersJson],
+  '/jsonl-viewer': [samples.eventsJsonl, samples.shipmentsNdjson],
+  '/json5-viewer': [samples.settingsJson5, samples.menuJson5],
+  '/geojson-viewer': [samples.citiesGeojson, samples.deliveryZonesGeojson],
+  '/json-table-viewer': [samples.recordsJson, samples.nestedOrdersJson],
+  '/json-repair': [samples.handWrittenJson, samples.brokenJson],
+  '/json-remove-empty': [samples.emptyValuesJson, samples.apiResponseJson],
+  '/open-json-from-url': [samples.apiResponseJson, samples.recordsJson],
+  '/json-to-excel': [samples.recordsJson, samples.nestedOrdersJson],
   '/xml-viewer': [samples.catalogXml, samples.feedXml],
   '/yaml-formatter': [samples.untidyYaml, samples.deploymentYaml],
   '/base64-encode-decode': [samples.greetingTxt, samples.greetingBase64Txt],
@@ -583,6 +758,14 @@ export const samplesByPage: Record<string, ToolSample[]> = {
   '/remove-duplicates': [samples.duplicatesCsv, samples.brokenCsv],
   '/transpose': [samples.quarterlyCsv, samples.customersCsv],
   '/change-case': [samples.mixedCaseCsv, samples.customersCsv],
+  '/parquet-viewer': [samples.ordersParquet, samples.arabicParquet],
+  '/column-profile': [samples.ordersCsv, samples.salesXlsx],
+  '/trim-spaces': [samples.untidySpacesCsv, samples.brokenCsv],
+  '/fill-down': [samples.blankGroupsCsv, samples.arabicBlankGroupsCsv],
+  '/split-column': [samples.fullNamesCsv, samples.peopleCsv],
+  '/merge-columns': [samples.namePartsCsv, samples.customersCsv],
+  '/sort-csv': [samples.ordersCsv, samples.arabicCsv],
+  '/csv-find-replace': [samples.mixedCaseCsv, samples.customersCsv],
   '/merge-csv': [samples.januaryCsv, samples.februaryCsv],
   '/compare-csv': [samples.oldPricesCsv, samples.newPricesCsv],
   '/change-csv-encoding': [samples.windows1256Csv, samples.arabicCsv],
@@ -592,6 +775,14 @@ export const samplesByPage: Record<string, ToolSample[]> = {
   '/excel-to-csv': [samples.salesXlsx, samples.arabicXlsx],
   '/excel-to-json': [samples.salesXlsx, samples.arabicXlsx],
   '/xls-viewer': [samples.budgetXls, samples.stockXls],
+  '/excel-formula-list': [samples.salesXlsx, samples.salesV2Xlsx],
+  '/search-excel': [samples.salesXlsx, samples.peopleXlsx],
+  '/read-word-aloud': [samples.quarterlyDocx, samples.arabicDocx],
+  '/word-comments-viewer': [samples.reviewedDocx, samples.quarterlyDocx],
+  '/word-outline': [samples.quarterlyDocx, samples.arabicDocx],
+  '/search-word': [samples.quarterlyDocx, samples.arabicDocx],
+  '/read-pptx-aloud': [samples.reviewPptx, samples.arabicPptx],
+  '/pptx-presenter-view': [samples.reviewPptx, samples.arabicPptx],
   '/word-viewer': [samples.quarterlyDocx, samples.arabicDocx],
   '/powerpoint-viewer': [samples.reviewPptx, samples.arabicPptx],
   '/mask-data': [samples.peopleCsv, samples.peopleXlsx],
@@ -673,6 +864,11 @@ export const samplesByPage: Record<string, ToolSample[]> = {
   '/remove-pdf-metadata': [samples.detailsPdf, samples.arabicDetailsPdf],
   '/flatten-pdf': [samples.feedbackFormPdf, samples.formPdf],
   '/image-viewer': [samples.phonePhotoJpg, samples.phonePhotoHeic],
+  '/image-metadata-viewer': [samples.phonePhotoJpg, samples.photoJpg],
+  '/flip-image': [samples.chartPng, samples.photoJpg],
+  '/images-to-video': [samples.photoJpg, samples.chartPng],
+  '/pdf-to-png': [samples.reportPdf, samples.letterPdf],
+  '/add-blank-page-pdf': [samples.reportPdf, samples.letterPdf],
   '/compress-image': [samples.photoJpg, samples.chartPng],
   '/resize-image': [samples.phonePhotoJpg, samples.chartPng],
   '/crop-image': [samples.phonePhotoJpg, samples.badgePng],

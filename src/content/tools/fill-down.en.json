@@ -1,0 +1,85 @@
+{
+  "title": "Fill Down Blank Cells in CSV or Excel Online",
+  "description": "Fill down blank cells in a CSV or Excel column in your browser: each empty cell takes the value of the filled cell above it, with Undo. No upload.",
+  "heading": "Fill Down: Fill Blank Cells from the Cell Above",
+  "subtitle": "Drop a CSV or Excel file and fill a column's blank cells with the value above them; nothing is uploaded.",
+  "intro": "Fill down blanks in a CSV file in your browser: a bar above the table opens on the first column that has blank cells, and one click copies each filled value into the empty cells under it. It is the fix for reports that write a group name once and leave the rows below empty. Undo puts the blanks back, and download saves the result. Excel files open their first sheet. Nothing is uploaded.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Finds the column for you",
+      "text": "The bar starts on the first column with blank cells; pick another column to fill it too."
+    },
+    {
+      "title": "Works offline",
+      "text": "Once this page has loaded, it keeps working without an internet connection."
+    }
+  ],
+  "stepsTitle": "How it works: fill down blank cells",
+  "steps": [
+    {
+      "title": "Open your file",
+      "text": "Drop a CSV or Excel file, choose it, paste CSV into the paste box, or try one of the samples."
+    },
+    {
+      "title": "Pick the column",
+      "text": "The bar above the table shows the first column that has blanks. Choose another one if you need to."
+    },
+    {
+      "title": "Fill down",
+      "text": "Press Fill down blanks: every empty cell takes the value of the nearest filled cell above it. Undo puts it back."
+    },
+    {
+      "title": "Download",
+      "text": "Save the result as CSV, or as Excel, Markdown, HTML or SQL."
+    }
+  ],
+  "handlesTitle": "What fill down handles",
+  "handles": [
+    "Input: CSV and TSV files, and Excel .xlsx and .xls files (the first sheet).",
+    "Blank cells: empty cells and cells that hold only spaces.",
+    "Value used: the nearest filled cell above, in the rows and order now shown.",
+    "Scope: one column at a time.",
+    "Undo: restores the blank cells."
+  ],
+  "limits": [
+    "Blank cells above the column's first value stay blank.",
+    "Values are copied as they are; a series such as 1, 2, 3 is not continued.",
+    "It fills downwards only, one column at a time.",
+    "Excel files: only the first sheet is opened."
+  ],
+  "faqTitle": "Fill down: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser fills the cells on your device; nothing is sent to a server."
+    },
+    {
+      "question": "What counts as a blank cell?",
+      "answer": "A cell that is empty or holds only spaces. Cells with any other text are left alone and become the value for the blanks under them."
+    },
+    {
+      "question": "What happens to blanks at the top of the column?",
+      "answer": "They stay blank, because there is no value above them to copy."
+    },
+    {
+      "question": "Can I fill several columns?",
+      "answer": "Yes, one after another. Pick the next column in the bar and press Fill down blanks again."
+    },
+    {
+      "question": "Does sorting or filtering change the result?",
+      "answer": "Yes. The fill follows the rows as they are shown: a blank takes the value of the row shown above it, and rows hidden by a filter are not filled. Clear filters and sorting first to fill in file order."
+    },
+    {
+      "question": "Can I undo it?",
+      "answer": "Yes. Undo empties the filled cells again."
+    },
+    {
+      "question": "How do I fill blank cells with the value above in a CSV?",
+      "answer": "In Excel it takes Go To Special and a formula. In OpenAnyDoc, open the CSV or Excel file, pick the column and press Fill down blanks; each empty cell takes the value above it, in your browser and with nothing uploaded."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "title": "PDF to PNG – Convert PDF Pages to PNG Images, No Upload",
+  "description": "Turn every page of a PDF, or only the pages you click, into PNG pictures at 72, 150 or 300 dpi. Sharp text and lines; the file is never uploaded.",
+  "heading": "Convert PDF to PNG",
+  "subtitle": "Save PDF pages as PNG pictures at the resolution you choose; nothing is uploaded.",
+  "intro": "PNG keeps every pixel exactly as it was drawn, so small text, thin lines and flat colours stay crisp where a JPG would smudge them. That makes it the better choice for pages with text, tables, diagrams and screenshots. Choose the pages and a resolution, and each page comes out as its own PNG file.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "The PDF is drawn by your own browser and never sent to a server."
+    },
+    {
+      "title": "Crisp text",
+      "text": "PNG saves pages without loss, so letters and lines keep clean edges."
+    },
+    {
+      "title": "Your pages",
+      "text": "Convert the whole file, or click only the pages you need."
+    }
+  ],
+  "stepsTitle": "How to convert a PDF to PNG",
+  "steps": [
+    {
+      "title": "Choose a PDF",
+      "text": "Pick a PDF or drop it on the page; its pages appear as thumbnails."
+    },
+    {
+      "title": "Pick pages and resolution",
+      "text": "Click the pages you want, or none for all of them, and choose 72, 150 or 300 dpi."
+    },
+    {
+      "title": "Convert and download",
+      "text": "Click Convert to pictures. One page downloads as a PNG; several come in a ZIP."
+    }
+  ],
+  "handlesTitle": "What PDF to PNG handles",
+  "handles": [
+    "Pages: all of them, or the ones you click.",
+    "Resolution: 72 dpi for screens, 150 dpi for most uses, 300 dpi for printing.",
+    "Output: one PNG per page, named with its page number; several pages arrive in one ZIP.",
+    "Background: pages are drawn on white."
+  ],
+  "limits": [
+    "The PNG has a white background, not a transparent one.",
+    "PNG files of photo-heavy pages are large, most of all at 300 dpi; PDF to JPG makes smaller files for those.",
+    "PDFs that need a password to open can't be converted; remove the password first."
+  ],
+  "faqTitle": "Questions about PDF to PNG",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser opens the PDF and draws the pages on your device. Nothing is sent to a server; open your browser's network panel while it works and you will see no upload."
+    },
+    {
+      "question": "When should I choose PNG and not JPG?",
+      "answer": "Choose PNG for text, tables, charts and line drawings: it saves them without loss. For pages that are mostly photographs a JPG is much smaller; PDF to JPG has a quality slider for that.",
+      "link": {
+        "text": "PDF to JPG",
+        "path": "/pdf-to-jpg"
+      }
+    },
+    {
+      "question": "Which resolution should I choose?",
+      "answer": "150 dpi suits most uses, such as slides, documents and web pages. 72 dpi gives small pictures for the screen. 300 dpi is for printing and makes much larger files."
+    },
+    {
+      "question": "Is the PNG background transparent?",
+      "answer": "No. Each page is drawn on a white background, the way it looks in a PDF reader."
+    },
+    {
+      "question": "Can I convert only one page?",
+      "answer": "Yes. Click that page's thumbnail and then Convert to pictures. A single page downloads as one PNG file, not a ZIP."
+    },
+    {
+      "question": "Can I use a password-protected PDF?",
+      "answer": "Not while it needs a password to open. Remove the password with Unlock PDF first, then convert the unlocked file.",
+      "link": {
+        "text": "Unlock PDF",
+        "path": "/unlock-pdf"
+      }
+    }
+  ]
+}

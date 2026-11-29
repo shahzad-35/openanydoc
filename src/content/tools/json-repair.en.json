@@ -1,0 +1,45 @@
+{
+  "title": "JSON Repair Online – Fix Broken JSON, Preview First",
+  "description": "JSON repair online: fix trailing commas, single quotes, unquoted keys, comments and missing commas, and preview every changed line first. No upload.",
+  "heading": "JSON Repair: Fix Broken JSON With a Preview",
+  "subtitle": "Open or paste broken JSON and see, line by line, what Repair will change before you apply it; nothing is uploaded.",
+  "intro": "A free tool for JSON that will not parse. Choose the file, drop it here or paste the text, and the page runs Repair at once and shows a preview: each line that would be removed and the line that would replace it, with a count of what was fixed. It handles the mistakes people make when they write JSON by hand or copy it from code: trailing commas, missing commas, single or curly quotes, keys without quotes, comments, Python's True, False and None, and invisible spaces copied from a web page. Press Apply repair to accept, or Cancel to leave the text as it is. The repair runs in your browser.",
+  "features": [
+    { "title": "Nothing changes unseen", "text": "The preview lists the lines Repair would change. The text is only changed when you press Apply repair." },
+    { "title": "Private and free", "text": "Your JSON is repaired by your own browser and never sent to a server. No account, no watermark." },
+    { "title": "Works offline", "text": "Once this page has loaded, it keeps working without an internet connection." }
+  ],
+  "stepsTitle": "How it works: repair broken JSON",
+  "steps": [
+    { "title": "Open or paste the broken JSON", "text": "Choose a .json file, drop it on the page, paste the text into the box, or try one of the two samples." },
+    { "title": "Read the preview", "text": "A dialog lists what was found, such as “removed 1 trailing comma and quoted 1 key”, and lists the old lines with a minus sign, then the new lines with a plus sign." },
+    { "title": "Apply or cancel", "text": "Apply repair replaces the text in one step that Undo takes back. Cancel closes the preview and changes nothing." },
+    { "title": "Copy or download", "text": "Once the JSON is valid, copy it or download it as a .json file. Format tidies the indentation if you want it." }
+  ],
+  "handlesTitle": "What JSON Repair fixes",
+  "handles": [
+    "Trailing commas before a closing bracket or brace.",
+    "Missing commas between two values or two keys.",
+    "Text in single quotes or curly quotes, rewritten with straight double quotes.",
+    "Keys written without quotes.",
+    "Line comments and block comments, which are removed.",
+    "True, False, None, NaN, undefined and Infinity, replaced with true, false or null.",
+    "Invisible spaces, such as no-break and zero-width spaces, replaced with a normal space."
+  ],
+  "limits": [
+    "Repair does not add missing brackets, braces or closing quotes, and cannot finish a file that was cut off; the error is then shown with its line for you to fix by hand.",
+    "The preview shows up to 200 changed lines; Apply repair still makes every fix.",
+    "Text inside quoted strings is left as it is, so a wrong value is not corrected.",
+    "Files up to 10 MB."
+  ],
+  "faqTitle": "Questions about repairing JSON",
+  "faq": [
+    { "question": "Is my file uploaded?", "answer": "No. The broken JSON is read and repaired by your browser, on your device, and is never sent anywhere. Pasted text stays in this tab." },
+    { "question": "Which mistakes can it fix?", "answer": "Trailing and missing commas, single or curly quotes, keys without quotes, comments, the values True, False, None, NaN, undefined and Infinity, and invisible spaces. These are the usual results of writing JSON by hand or copying an object out of code or a chat." },
+    { "question": "Will Repair change my data?", "answer": "It changes punctuation, not content: text inside strings and the digits of numbers are kept. Two changes do touch values: comments are removed, and NaN, undefined and Infinity become null because JSON has no such values. The preview shows every changed line before you agree." },
+    { "question": "What if the JSON is still invalid after the repair?", "answer": "The page says so and marks the remaining error with its line and column. That happens with problems Repair leaves alone, such as a missing closing brace; fix that spot by hand and the document is checked again as you type." },
+    { "question": "What happens when there is nothing to fix?", "answer": "No preview opens. For valid JSON the page says Repair found nothing to fix. When the JSON still has an error that Repair cannot fix, the page says so and Go to error takes you to the spot.", "link": { "text": "JSON still has an error", "path": "/json-unexpected-token" } },
+    { "question": "Is there a size limit?", "answer": "Files up to 10 MB. The preview lists the first 200 changed lines of a long repair." },
+    { "question": "How do I fix broken JSON online?", "answer": "Paste it into OpenAnyDoc's JSON repair page or open the file. The page previews the fixes for commas, quotes, keys and comments line by line; press Apply repair and copy or download valid JSON. Nothing leaves your browser." }
+  ]
+}

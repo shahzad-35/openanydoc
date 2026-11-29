@@ -37,6 +37,13 @@ const MIME_TYPE_BY_EXTENSION: Record<string, string> = {
   odt: 'application/vnd.oasis.opendocument.text',
 }
 const PAGE_SELECTOR = 'section.docx, .odt-page'
+// The side panel each landing page of the Word viewer (src/viewers.ts, `openedFrom`) opens on.
+const wordPageModes: Record<string, WordPanelTab> = {
+  '/read-word-aloud': 'listen',
+  '/word-comments-viewer': 'notes',
+  '/word-outline': 'navigation',
+  '/search-word': 'search',
+}
 
 // Marks the rendered heading paragraphs (by their style class) and lists the comment marks and tracked changes with what the file
 // says about them, in document order. Changes are matched to the file's list by position.
@@ -88,7 +95,7 @@ export default function WordViewer({ openedFile, onOpenAnotherFile, onClose }: F
   const [facts, setFacts] = useState<WordDocumentFacts | null>(null)
   const [notes, setNotes] = useState<WordNote[]>([])
   const [pageCount, setPageCount] = useState<number | null>(null)
-  const [panelTab, setPanelTab] = useState<WordPanelTab | null>(null)
+  const [panelTab, setPanelTab] = useState<WordPanelTab | null>(wordPageModes[openedFile.openedFrom ?? ''] ?? null)
   const [searchFocusRequest, setSearchFocusRequest] = useState(0)
   const [isMarkupShown, setIsMarkupShown] = useState(true)
   const [isReadingMode, setIsReadingMode] = useState(false)
@@ -409,7 +416,7 @@ export default function WordViewer({ openedFile, onOpenAnotherFile, onClose }: F
     { id: 'search', label: t('word.tab.search') },
     { id: 'info', label: t('word.tab.info') },
     { id: 'listen', label: t('word.tab.listen') },
-    ...(hasNotes ? [{ id: 'notes' as const, label: t('word.tab.notes') }] : []),
+    ...(hasNotes || panelTab === 'notes' ? [{ id: 'notes' as const, label: t('word.tab.notes') }] : []),
   ]
   const panelTitles: Record<WordPanelTab, string> = {
     navigation: t('word.view.navigation'),
@@ -556,7 +563,8 @@ export default function WordViewer({ openedFile, onOpenAnotherFile, onClose }: F
           )}
           <div id="reading-view" ref={readingRef} className={`reading-theme-${readingTheme}`} hidden={!isReadingMode || readingState !== 'ready'} style={{ fontSize: `${readingTextSize}%` }} />
         </main>
-        {panelTab !== null && isReady && facts && (
+        {/* Drawn (empty) while the file is read when a landing page opens on a panel, so the pages are fitted beside it once. */}
+        {panelTab !== null && renderState !== 'failed' && (
           <Sidebar
             tabs={panelTabs}
             activeTab={panelTab}
@@ -568,16 +576,18 @@ export default function WordViewer({ openedFile, onOpenAnotherFile, onClose }: F
             onSheetToggle={() => setPanelTab(null)}
             sheetSummary={panelTitles[panelTab]}
           >
-            <Suspense fallback={<p className="word-panel-note">{t('word.loading')}</p>}>
-              {panelTab === 'navigation' && <NavigationPanel headings={headings} currentHeadingId={currentHeadingId} onJump={jumpTo} />}
-              {panelTab === 'search' && <SearchPanel viewElement={shownView?.element ?? null} viewVersion={shownView?.version ?? 0} isDeletedTextHidden={!isMarkupShown} focusRequest={searchFocusRequest} />}
-              {panelTab === 'info' && <InfoPanel viewElement={shownView?.element ?? null} viewVersion={shownView?.version ?? 0} facts={facts} fileName={fileName} fileSize={formatFileSize(openedFile.file.size)} pageCount={isOpenDocument ? null : pageCount} />}
-              {panelTab === 'listen' && <ListenPanel viewElement={shownView?.element ?? null} viewVersion={shownView?.version ?? 0} />}
-              {panelTab === 'notes' && <NotesPanel notes={notes} onJump={(anchorId) => {
-                setIsReadingMode(false)
-                jumpTo(anchorId)
-              }} />}
-            </Suspense>
+            {isReady && facts && (
+              <Suspense fallback={<p className="word-panel-note">{t('word.loading')}</p>}>
+                {panelTab === 'navigation' && <NavigationPanel headings={headings} currentHeadingId={currentHeadingId} onJump={jumpTo} />}
+                {panelTab === 'search' && <SearchPanel viewElement={shownView?.element ?? null} viewVersion={shownView?.version ?? 0} isDeletedTextHidden={!isMarkupShown} focusRequest={searchFocusRequest} />}
+                {panelTab === 'info' && <InfoPanel viewElement={shownView?.element ?? null} viewVersion={shownView?.version ?? 0} facts={facts} fileName={fileName} fileSize={formatFileSize(openedFile.file.size)} pageCount={isOpenDocument ? null : pageCount} />}
+                {panelTab === 'listen' && <ListenPanel viewElement={shownView?.element ?? null} viewVersion={shownView?.version ?? 0} />}
+                {panelTab === 'notes' && <NotesPanel notes={notes} onJump={(anchorId) => {
+                  setIsReadingMode(false)
+                  jumpTo(anchorId)
+                }} />}
+              </Suspense>
+            )}
           </Sidebar>
         )}
       </div>

@@ -867,6 +867,98 @@ writeSampleFile(
   ),
 )
 
+// The Parquet viewer's samples, written by hand (no Parquet writer is installed): one row group, one uncompressed data page per
+// column, PLAIN values, every column required. `columns`: [name, 'int32' | 'double' | 'text', values]; numbers are not negative.
+function buildParquetFile(columns) {
+  const THRIFT_INT32 = 5
+  const THRIFT_INT64 = 6
+  const THRIFT_BINARY = 8
+  const THRIFT_LIST = 9
+  const THRIFT_STRUCT = 12
+  const varint = (number) => (number < 0x80 ? [number] : [(number % 0x80) | 0x80, ...varint(Math.floor(number / 0x80))])
+  const thriftInt = (number) => varint(number * 2)
+  const thriftText = (text) => [...varint(Buffer.byteLength(text)), ...Buffer.from(text)]
+  const thriftList = (elementType, items) => [...(items.length < 15 ? [(items.length << 4) | elementType] : [0xf0 | elementType, ...varint(items.length)]), ...items.flat()]
+  // `fields`: [field id, Thrift type, encoded value], in id order (each id at most 15 after the one before).
+  const thriftStruct = (fields) => [...fields.flatMap(([id, type, value], position) => [((id - (fields[position - 1]?.[0] ?? 0)) << 4) | type, ...value]), 0]
+
+  const parquetTypes = { int32: 1, double: 5, text: 6 }
+  const plainValueBytes = {
+    int32: (number) => {
+      const bytes = Buffer.alloc(4)
+      bytes.writeInt32LE(number)
+      return bytes
+    },
+    double: (number) => {
+      const bytes = Buffer.alloc(8)
+      bytes.writeDoubleLE(number)
+      return bytes
+    },
+    text: (text) => {
+      const lengthBytes = Buffer.alloc(4)
+      lengthBytes.writeUInt32LE(Buffer.byteLength(text))
+      return Buffer.concat([lengthBytes, Buffer.from(text)])
+    },
+  }
+
+  const rowCount = columns[0][2].length
+  const fileParts = [Buffer.from('PAR1')]
+  let fileOffset = 4
+  const columnChunks = columns.map(([name, kind, values]) => {
+    const pageData = Buffer.concat(values.map(plainValueBytes[kind]))
+    // A data page (type 0) of PLAIN values (0); the level encodings are RLE (3), with no levels to write for required columns.
+    const dataPageHeader = thriftStruct([[1, THRIFT_INT32, thriftInt(rowCount)], [2, THRIFT_INT32, thriftInt(0)], [3, THRIFT_INT32, thriftInt(3)], [4, THRIFT_INT32, thriftInt(3)]])
+    const pageHeader = Buffer.from(thriftStruct([[1, THRIFT_INT32, thriftInt(0)], [2, THRIFT_INT32, thriftInt(pageData.length)], [3, THRIFT_INT32, thriftInt(pageData.length)], [5, THRIFT_STRUCT, dataPageHeader]]))
+    const chunkOffset = fileOffset
+    const chunkSize = pageHeader.length + pageData.length
+    fileParts.push(pageHeader, pageData)
+    fileOffset += chunkSize
+    const columnMetadata = thriftStruct([
+      [1, THRIFT_INT32, thriftInt(parquetTypes[kind])],
+      [2, THRIFT_LIST, thriftList(THRIFT_INT32, [thriftInt(0), thriftInt(3)])],
+      [3, THRIFT_LIST, thriftList(THRIFT_BINARY, [thriftText(name)])],
+      [4, THRIFT_INT32, thriftInt(0)],
+      [5, THRIFT_INT64, thriftInt(rowCount)],
+      [6, THRIFT_INT64, thriftInt(chunkSize)],
+      [7, THRIFT_INT64, thriftInt(chunkSize)],
+      [9, THRIFT_INT64, thriftInt(chunkOffset)],
+    ])
+    return thriftStruct([[2, THRIFT_INT64, thriftInt(chunkOffset)], [3, THRIFT_STRUCT, columnMetadata]])
+  })
+  const schema = [
+    thriftStruct([[4, THRIFT_BINARY, thriftText('schema')], [5, THRIFT_INT32, thriftInt(columns.length)]]),
+    // Repetition 0 is "required"; converted type 0 marks a byte array as UTF-8 text.
+    ...columns.map(([name, kind]) => thriftStruct([[1, THRIFT_INT32, thriftInt(parquetTypes[kind])], [3, THRIFT_INT32, thriftInt(0)], [4, THRIFT_BINARY, thriftText(name)], ...(kind === 'text' ? [[6, THRIFT_INT32, thriftInt(0)]] : [])])),
+  ]
+  const rowGroup = thriftStruct([[1, THRIFT_LIST, thriftList(THRIFT_STRUCT, columnChunks)], [2, THRIFT_INT64, thriftInt(fileOffset - 4)], [3, THRIFT_INT64, thriftInt(rowCount)]])
+  const fileMetadata = Buffer.from(thriftStruct([[1, THRIFT_INT32, thriftInt(1)], [2, THRIFT_LIST, thriftList(THRIFT_STRUCT, schema)], [3, THRIFT_INT64, thriftInt(rowCount)], [4, THRIFT_LIST, thriftList(THRIFT_STRUCT, [rowGroup])]]))
+  const metadataLength = Buffer.alloc(4)
+  metadataLength.writeUInt32LE(fileMetadata.length)
+  return Buffer.concat([...fileParts, fileMetadata, metadataLength, Buffer.from('PAR1')])
+}
+
+writeSampleFile(
+  'orders.parquet',
+  buildParquetFile([
+    ['order_id', 'int32', [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012]],
+    ['region', 'text', ['North', 'South', 'East', 'North', 'West', 'South', 'East', 'North', 'West', 'South', 'East', 'North']],
+    ['product', 'text', ['Laptop', 'Phone', 'Laptop', 'Tablet', 'Phone', 'Laptop', 'Tablet', 'Phone', 'Laptop', 'Tablet', 'Phone', 'Laptop']],
+    ['month', 'text', ['2026-01', '2026-01', '2026-01', '2026-02', '2026-02', '2026-02', '2026-03', '2026-03', '2026-03', '2026-03', '2026-04', '2026-04']],
+    ['quantity', 'int32', [2, 5, 1, 3, 4, 2, 6, 2, 3, 1, 3, 1]],
+    ['amount', 'double', [2400, 3250, 1200, 1350, 2600, 2400, 2700, 1300, 3600, 450, 1950, 1200]],
+  ]),
+)
+writeSampleFile(
+  'arabic-customers.parquet',
+  buildParquetFile([
+    ['الرقم', 'int32', [1, 2, 3, 4, 5, 6, 7]],
+    ['الاسم', 'text', ['سارة أحمد', 'خالد يوسف', 'ليلى عمر', 'يوسف علي', 'مريم حسن', 'عمر خالد', 'نور سالم']],
+    ['المدينة', 'text', ['الرياض', 'جدة', 'الدمام', 'مكة المكرمة', 'المدينة المنورة', 'أبها', 'الرياض']],
+    ['الطلبات', 'int32', [4, 1, 7, 2, 5, 3, 9]],
+    ['المبلغ', 'double', [182.5, 39.9, 410, 75.2, 233.15, 120, 512.75]],
+  ]),
+)
+
 console.log(`Wrote test files to ${outputDirectory.pathname} and sample files to ${sampleDirectory.pathname}`)
 
 // The PDF tools' samples (Merge PDF, Add page numbers): plain A4 pages of made-up text, with fixed dates so every run writes the

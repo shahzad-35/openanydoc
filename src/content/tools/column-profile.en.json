@@ -1,0 +1,86 @@
+{
+  "title": "Column Profile for CSV – Blanks, Distinct, Min and Max",
+  "description": "Profile the columns of a CSV or Excel file in your browser: filled and blank cells, distinct values, min, max, mean and top values. No upload.",
+  "heading": "Column Profile: See What Each Column Holds",
+  "subtitle": "Drop a CSV or Excel file to see how full each column is, then click a column for its counts and chart; nothing is uploaded.",
+  "intro": "Profile a CSV file in your browser: the file opens with the Profile panel, which shows the number of rows, columns and blank cells, and how full each column is next to its type. Click a column header for that column's count, blanks and distinct values; a number column adds min, max, mean and a distribution chart, a date column its earliest and latest date, and a text column its most frequent values. The profile follows your filters. Excel files open their first sheet. Nothing is uploaded.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Follows your filters",
+      "text": "A column's numbers are counted over the rows now shown, so a filter or a search changes the profile with it."
+    },
+    {
+      "title": "Works offline",
+      "text": "Once this page has loaded, it keeps working without an internet connection."
+    }
+  ],
+  "stepsTitle": "How it works: profile the columns of a CSV",
+  "steps": [
+    {
+      "title": "Open your file",
+      "text": "Drop a CSV or Excel file, choose it, paste CSV into the paste box, or try one of the samples."
+    },
+    {
+      "title": "Read the overview",
+      "text": "The Profile panel lists rows, columns and blank cells, then every column with its type and a bar for how many of its cells are filled."
+    },
+    {
+      "title": "Click a column header",
+      "text": "The panel switches to that column: count, blanks, distinct values, and a chart or its top values."
+    },
+    {
+      "title": "Filter from the profile",
+      "text": "Click a top value or a bar of the distribution chart to show only the rows with it."
+    }
+  ],
+  "handlesTitle": "What the column profile shows",
+  "handles": [
+    "Input: CSV and TSV files, and Excel .xlsx and .xls files (the first sheet).",
+    "Overview: rows, columns, blank cells, and filled cells per column with the column's type.",
+    "Every column: count of filled cells, blanks and distinct values.",
+    "Number columns: min, max, mean and a distribution chart.",
+    "Date columns: earliest and latest date, and rows per week.",
+    "Text and true/false columns: the five most frequent values with their counts.",
+    "Types: text, number, date or true/false, worked out from the values; \"Read as\" changes a column's type."
+  ],
+  "limits": [
+    "Top values lists the five most frequent values only.",
+    "One column's details are shown at a time.",
+    "Excel files: only the first sheet is opened."
+  ],
+  "faqTitle": "Column profile: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser counts the values on your device; nothing is sent to a server."
+    },
+    {
+      "question": "What does the profile show for a number column?",
+      "answer": "The count of filled cells, blanks, distinct values, the minimum, maximum and mean, and a chart of how the numbers are spread. Clicking a bar of the chart filters the table to that range."
+    },
+    {
+      "question": "How do I find the blank cells in a column?",
+      "answer": "The overview shows a bar for how full each column is, and a column's own profile gives its exact number of blanks."
+    },
+    {
+      "question": "Does the profile count filtered-out rows?",
+      "answer": "No. A column's profile is counted over the rows now shown, so it changes when you filter or search. The overview counts the whole table."
+    },
+    {
+      "question": "How many top values are listed?",
+      "answer": "The five most frequent values of the column, each with its count. Click one to show only its rows."
+    },
+    {
+      "question": "A column of numbers is read as text. Can I change that?",
+      "answer": "Yes. Open the column's profile and pick the type under \"Read as\"; the stats and the chart follow the new type."
+    },
+    {
+      "question": "How do I profile the columns of a CSV without code?",
+      "answer": "Open the file in a viewer that summarises each column. OpenAnyDoc shows filled and blank cells, distinct values, min, max and mean, and the most frequent values per column, in your browser and without uploading the file."
+    }
+  ]
+}

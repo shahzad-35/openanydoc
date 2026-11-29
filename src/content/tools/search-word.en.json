@@ -1,0 +1,84 @@
+{
+  "title": "Search Word Document – Find Text in DOCX, No Upload",
+  "description": "Search a Word document in your browser: every match highlighted, a match count, next and previous, match case and whole words. Free, no upload.",
+  "heading": "Search a Word Document",
+  "subtitle": "Drop a Word file and type a word to see every match highlighted and counted; nothing is uploaded.",
+  "intro": "Find a word or phrase in a Word document without Word. The file opens with the Search panel ready and the cursor in its box: type, and every match in the text is highlighted, with a count such as 3 of 12. Enter goes to the next match and Shift+Enter to the previous one. Options match letter case or whole words only. The search only finds: the document is not changed. To change text, use Find and replace in Word.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Every match highlighted",
+      "text": "All matches are marked in the text at once, and the current one stands out as you step through them."
+    },
+    {
+      "title": "Words split by formatting",
+      "text": "A word is found even when the file stores it in several pieces, as Word often does after edits."
+    }
+  ],
+  "stepsTitle": "How it works: search inside a Word file",
+  "steps": [
+    {
+      "title": "Open your document",
+      "text": "Drop a .docx, .dotx, .docm or .odt file, choose it, or try a sample."
+    },
+    {
+      "title": "Type your search",
+      "text": "The search box is ready. Matches are highlighted as you type, and the panel shows how many there are."
+    },
+    {
+      "title": "Step through the matches",
+      "text": "Press Enter for the next match and Shift+Enter for the previous one, or use the arrow buttons."
+    },
+    {
+      "title": "Narrow it",
+      "text": "Tick Match case or Whole words only when a short word matches too much."
+    }
+  ],
+  "handlesTitle": "What the document search covers, and what it does not",
+  "handles": [
+    "Files: Word documents (.docx), templates (.dotx), macro-enabled documents (.docm, macros are never run) and OpenDocument text (.odt).",
+    "Searched: the body text, including tables and lists, in the pages or in Reading mode.",
+    "Options: Match case and Whole words only.",
+    "Results: every match highlighted, a count with your position, and next and previous.",
+    "Not included: headers, footers and comment text, wildcards, regular expressions and replacing."
+  ],
+  "limits": [
+    "The body text is searched: headers, footers and comment text are not.",
+    "A phrase is found inside one paragraph; a phrase that runs across two paragraphs is not matched.",
+    "Plain text search only: no wildcards or regular expressions, and no replacing on this page."
+  ],
+  "faqTitle": "Search Word: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser opens and searches the document on your device; nothing is sent to a server."
+    },
+    {
+      "question": "How do I search a Word document without Word?",
+      "answer": "Open it here and type in the search box. Every match is highlighted in the pages, the panel counts them, and Enter moves from one to the next."
+    },
+    {
+      "question": "Can I replace the text I find?",
+      "answer": "Not on this page: it only finds. Find and replace in Word changes the text and gives you the edited file to download."
+    },
+    {
+      "question": "Does it search headers, footers and comments?",
+      "answer": "No. The search covers the body of the document, including tables and lists."
+    },
+    {
+      "question": "Does it find Arabic words?",
+      "answer": "Yes. Arabic and English text are both searched, and Whole words only works for both."
+    },
+    {
+      "question": "Is the search case-sensitive?",
+      "answer": "Not unless you tick Match case. By default, \"report\" also finds \"Report\"."
+    },
+    {
+      "question": "Is my document changed by the highlights?",
+      "answer": "No. The highlights are drawn over the page by your browser; the file itself is untouched."
+    }
+  ]
+}

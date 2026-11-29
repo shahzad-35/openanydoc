@@ -1,0 +1,79 @@
+{
+  "title": "Image Metadata Viewer – Read EXIF & GPS Data, No Upload",
+  "description": "Open a photo and read what it carries: camera, lens, date taken, software, author and GPS position. It is read in your browser; nothing is uploaded.",
+  "heading": "Image Metadata Viewer",
+  "subtitle": "Open a photo to read its camera, date and GPS details in the panel that opens with it; nothing is uploaded.",
+  "intro": "A photo file holds more than the picture. Cameras and phones write the device, the lens, the moment it was taken and often the exact place into the file, and editing apps add their own name. This page opens the picture with its details panel showing, on a phone as well, so you can check what a photo says before you send or post it. It only reads: the file is not changed.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "The photo is read by your own browser and never sent to a server."
+    },
+    {
+      "title": "Details panel open",
+      "text": "The panel with the photo's details is showing as soon as the picture opens, on a computer and on a phone."
+    },
+    {
+      "title": "Location warning",
+      "text": "A photo with a GPS position gets a clear notice with its coordinates and a map link."
+    }
+  ],
+  "stepsTitle": "How to read a photo's metadata",
+  "steps": [
+    {
+      "title": "Choose a photo",
+      "text": "Pick a picture or drop it on the page."
+    },
+    {
+      "title": "Read the details",
+      "text": "The panel lists the size, camera, lens, date taken, software and author the file carries."
+    },
+    {
+      "title": "Check the location",
+      "text": "If the photo holds a GPS position, the panel shows the coordinates and a link to see the place on a map."
+    }
+  ],
+  "handlesTitle": "What the metadata viewer shows",
+  "handles": [
+    "Picture: width and height in pixels, and the file size.",
+    "Camera data (EXIF): camera make and model, lens, the date and time taken, and the software that saved the file.",
+    "Author: the artist or creator name from the EXIF, IPTC or XMP data.",
+    "Location: latitude, longitude and, when stored, altitude in metres, with a link to OpenStreetMap."
+  ],
+  "limits": [
+    "Only the fields listed above are shown; exposure settings such as aperture, shutter speed and ISO are not listed.",
+    "It reads and does not edit: to delete the data, use Remove image metadata.",
+    "The map link opens OpenStreetMap in a new tab and gives it the coordinates; nothing is sent unless you click it."
+  ],
+  "faqTitle": "Questions about image metadata",
+  "faq": [
+    {
+      "question": "Is my photo uploaded?",
+      "answer": "No. Your browser reads the photo on your device and nothing is sent to a server. The one thing that can leave is the pair of coordinates, and only if you click the map link yourself."
+    },
+    {
+      "question": "What is image metadata?",
+      "answer": "It is information stored in the file next to the picture: which camera or phone took it, when, with which lens and software, who the author is, and sometimes the GPS position. EXIF, IPTC and XMP are the names of the standards that hold it."
+    },
+    {
+      "question": "Can I see where a photo was taken?",
+      "answer": "Yes, when the file still holds a GPS position. The panel shows the latitude and longitude, and a link opens that place on OpenStreetMap. A photo taken with location turned off has no position to show."
+    },
+    {
+      "question": "Why does my picture show no details?",
+      "answer": "Screenshots, drawings and pictures saved again by some apps carry no camera data. The panel then lists only what it can still tell: the size in pixels and the file size."
+    },
+    {
+      "question": "Does it show every EXIF field?",
+      "answer": "No. It shows the camera, lens, date taken, software, author and GPS position. Exposure settings such as aperture, shutter speed and ISO are not listed."
+    },
+    {
+      "question": "How do I remove the metadata?",
+      "answer": "Use Remove image metadata. It shows what the photo reveals and saves a clean copy. When a photo has a GPS position, a button in the details panel takes the open photo there.",
+      "link": {
+        "text": "Remove image metadata",
+        "path": "/remove-image-metadata"
+      }
+    }
+  ]
+}

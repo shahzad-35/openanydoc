@@ -1,0 +1,75 @@
+{
+  "title": "Word Outline Viewer – See a Document's Headings Online",
+  "description": "See the outline of a Word document: every heading in a side panel, indented by level. Click a heading to jump to its section. Free, no upload.",
+  "heading": "Word Outline: A Document's Headings as a List",
+  "subtitle": "Drop a Word file to see its headings as an outline and jump to any section; nothing is uploaded.",
+  "intro": "Get the structure of a long Word document at a glance. The file opens with the Headings panel beside the pages: every heading is listed in order and indented by its level, like the navigation pane in Word. Click a heading to go to that section, and as you scroll the panel marks the heading you are under. It works for Word files and OpenDocument text, in English and Arabic, and the file never leaves your device.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Jump to any section",
+      "text": "Click a heading in the outline and the document scrolls to it."
+    },
+    {
+      "title": "Shows where you are",
+      "text": "While you scroll, the outline marks the heading of the section on screen."
+    }
+  ],
+  "stepsTitle": "How it works: see the outline of a Word document",
+  "steps": [
+    {
+      "title": "Open your document",
+      "text": "Drop a .docx, .dotx, .docm or .odt file, choose it, or try a sample."
+    },
+    {
+      "title": "Read the outline",
+      "text": "The Headings panel lists every heading, indented by level, with the number of headings above the list."
+    },
+    {
+      "title": "Jump to a section",
+      "text": "Click a heading to scroll the document to it."
+    }
+  ],
+  "handlesTitle": "What the outline shows, and what it does not",
+  "handles": [
+    "Files: Word documents (.docx), templates (.dotx), macro-enabled documents (.docm, macros are never run) and OpenDocument text (.odt).",
+    "Listed: paragraphs with the Title or Heading 1 to 9 styles and styles based on them; in .odt files, the document's headings.",
+    "Shown: the headings in order, indented by level, with how many there are.",
+    "On the page: a click scrolls to the heading, and the heading of the section on screen is marked.",
+    "Not included: moving, renaming or collapsing headings."
+  ],
+  "limits": [
+    "The outline is built from heading styles (Heading 1 to 9 and Title). Text that is only made bold or larger is not listed.",
+    "The outline is for moving around the document on the page: headings cannot be moved, renamed or collapsed."
+  ],
+  "faqTitle": "Word outline: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser opens the document on your device; nothing is sent to a server."
+    },
+    {
+      "question": "How do I see the outline of a Word document?",
+      "answer": "In Word, tick Navigation Pane on the View tab. Here the same list of headings opens by itself next to the document, and each heading is a link to its section."
+    },
+    {
+      "question": "Why is the outline empty?",
+      "answer": "The document has no heading styles. An outline comes from paragraphs styled as Heading 1, Heading 2 and so on; a line that was only made bold or bigger is ordinary text to the file."
+    },
+    {
+      "question": "Which heading levels are shown?",
+      "answer": "The Title and Heading 1 to Heading 9 styles, and styles based on them. The list is indented down to six levels; deeper headings sit at the sixth."
+    },
+    {
+      "question": "Can I rearrange sections by dragging headings?",
+      "answer": "No. The viewer does not change the document; the outline is only for reading and moving around."
+    },
+    {
+      "question": "Does it work with Arabic documents?",
+      "answer": "Yes. Arabic headings are listed right to left, and the pages keep their own direction."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Word Comments Viewer – Read DOCX Comments, No Upload",
+  "description": "See every comment and tracked change in a Word document as one list with author and date. Click one to find it in the page. Free, no upload.",
+  "heading": "Word Comments Viewer",
+  "subtitle": "Drop a Word file to read its comments and tracked changes in one list; nothing is uploaded.",
+  "intro": "Read the review marks in a Word document without Word. The file opens with the Comments panel showing every comment, insertion and deletion in the order they appear, with who made it and when. Click an item to go to its place on the page. On a wide screen the same notes also sit in the margin beside the text, and a switch hides them when you want a clean read. This page only shows the comments; nothing in the file is changed, and it is never uploaded.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Comments and changes together",
+      "text": "Comments, inserted text and deleted text are in one list, each labelled with its kind, author and date."
+    },
+    {
+      "title": "Nothing is changed",
+      "text": "The page only reads the review marks. Your file is left exactly as it was."
+    }
+  ],
+  "stepsTitle": "How it works: read the comments in a Word file",
+  "steps": [
+    {
+      "title": "Open your document",
+      "text": "Drop a .docx, .dotx or .docm file, choose it, or try the sample with comments."
+    },
+    {
+      "title": "Read the list",
+      "text": "The Comments panel lists each comment and tracked change with its author and date."
+    },
+    {
+      "title": "Find it in the text",
+      "text": "Click an item to scroll to its place in the document, which is briefly highlighted."
+    }
+  ],
+  "handlesTitle": "What the comments viewer shows, and what it does not",
+  "handles": [
+    "Files: Word documents (.docx), templates (.dotx) and macro-enabled documents (.docm, macros are never run).",
+    "Listed: comments, inserted text and deleted text, in document order.",
+    "For each item: its kind, the author, the date and the text.",
+    "On the page: a click goes to the item's place; on a wide screen the notes also sit in the margin, and a switch hides them.",
+    "Not included: replying to, resolving, adding or deleting comments, and comments in .odt files."
+  ],
+  "limits": [
+    "Read only: you cannot reply to, resolve, add or delete comments here. To clear them from a file, use Remove comments from Word.",
+    "Comments in .odt files are not shown, so this page takes Word files only.",
+    "The list cannot be exported as a separate file."
+  ],
+  "faqTitle": "Word comments viewer: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser opens the document on your device; nothing is sent to a server."
+    },
+    {
+      "question": "How can I read the comments in a Word file without Word?",
+      "answer": "Open the file here. Its comments and tracked changes are listed in a side panel with their authors and dates, and each one takes you to its place in the document. Nothing is installed and no account is needed."
+    },
+    {
+      "question": "Does it show tracked changes too?",
+      "answer": "Yes. Inserted and deleted text are listed next to the comments, labelled Inserted or Deleted, with the author and date the file gives."
+    },
+    {
+      "question": "Can I reply to a comment or resolve it?",
+      "answer": "No. This is a viewer: it reads the review marks and changes nothing in the file."
+    },
+    {
+      "question": "How do I remove the comments instead?",
+      "answer": "Use Remove comments from Word. It deletes the comments and accepts or rejects the tracked changes, and gives you a clean copy to download."
+    },
+    {
+      "question": "What if the document has no comments?",
+      "answer": "The panel says that there are no comments or tracked changes, and the document is shown as usual."
+    }
+  ]
+}

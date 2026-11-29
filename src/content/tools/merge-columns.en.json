@@ -1,0 +1,89 @@
+{
+  "title": "Merge Columns in CSV – Join Two Columns Online",
+  "description": "Merge two columns of a CSV or Excel file into a new one in your browser: pick the columns, the text between them and the new name. No upload.",
+  "heading": "Merge Columns: Join Two Columns into One",
+  "subtitle": "Drop a CSV or Excel file and join two columns into a new column, such as first and last name; nothing is uploaded.",
+  "intro": "Merge two columns in your browser: the file opens with the Merge columns dialog, where you pick the first and the second column, the text that joins them, and the name of the new column. A preview shows the first rows. The new column is added after the later of the two, and both originals stay in the table. Undo puts the table back. Excel files open their first sheet. Nothing is uploaded.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "The originals stay",
+      "text": "The joined text goes into a new column; the two columns you merged are left as they were."
+    },
+    {
+      "title": "Works offline",
+      "text": "Once this page has loaded, it keeps working without an internet connection."
+    }
+  ],
+  "stepsTitle": "How it works: merge two columns in a CSV",
+  "steps": [
+    {
+      "title": "Open your file",
+      "text": "Drop a CSV or Excel file, choose it, paste CSV into the paste box, or try one of the samples."
+    },
+    {
+      "title": "Pick the two columns",
+      "text": "Choose the first and the second column; their order is the order of the joined text."
+    },
+    {
+      "title": "Set the joining text and the name",
+      "text": "Type what goes between the two values, a space or \" / \" for example, name the new column and check the preview."
+    },
+    {
+      "title": "Download",
+      "text": "Save the result as CSV, or as Excel, Markdown, HTML or SQL."
+    }
+  ],
+  "handlesTitle": "What the column merger handles",
+  "handles": [
+    "Input: CSV and TSV files, and Excel .xlsx and .xls files (the first sheet).",
+    "Joining text: anything you type, or nothing at all to put the values side by side.",
+    "Empty cells: when one of the two cells is empty, the joining text is left out.",
+    "New column: named by you and placed after the later of the two columns.",
+    "Original columns: both stay; delete them afterwards if you don't need them.",
+    "Undo: one step restores the table."
+  ],
+  "limits": [
+    "Two columns at a time; merge the result with a third column to join more.",
+    "Every row of the table is merged, and filters, sorting and hidden columns are cleared.",
+    "Excel files: only the first sheet is opened."
+  ],
+  "faqTitle": "Merge columns: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser joins the columns on your device; nothing is sent to a server."
+    },
+    {
+      "question": "How do I join first name and last name into one column?",
+      "answer": "Pick the first-name column, then the last-name column, set the joining text to a single space and name the new column, for example full_name."
+    },
+    {
+      "question": "Are the two original columns removed?",
+      "answer": "No. They stay, and the merged text is a new column after the later one. Delete the originals in the table if you no longer need them."
+    },
+    {
+      "question": "Can I merge three or more columns?",
+      "answer": "Not in one step. Merge two, then merge the new column with the next one."
+    },
+    {
+      "question": "What happens when one of the cells is empty?",
+      "answer": "Only the filled value is written, without the joining text, so you don't get a stray separator at the start or the end."
+    },
+    {
+      "question": "Is this the same as merging CSV files?",
+      "answer": "No. This page joins two columns of one table. To put the rows of several files into one file, use the Merge CSV page.",
+      "link": {
+        "text": "Merge CSV",
+        "path": "/merge-csv"
+      }
+    },
+    {
+      "question": "How do I combine two columns without a formula?",
+      "answer": "Open the CSV or Excel file in OpenAnyDoc, choose the two columns and the text between them, and apply. The new column is made in your browser with nothing uploaded; download the result as CSV or Excel."
+    }
+  ]
+}
