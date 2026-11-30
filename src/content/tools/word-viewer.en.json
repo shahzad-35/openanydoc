@@ -1,113 +1,146 @@
 {
-  "title": "DOCX Viewer Online – Open Word Documents Free, No Upload",
-  "description": "DOCX viewer online: open Word documents as real pages with their fonts, tables and images, Arabic right-to-left, then print or save as PDF. No upload.",
-  "heading": "Open Word Document Online: Free DOCX Viewer",
-  "subtitle": "Drop a Word document to read it page by page, zoom in and print it; nothing is uploaded.",
-  "intro": "Open a Word document online in your browser: a free DOCX viewer that shows your .docx as pages, with its fonts, tables, images, lists, headers and footers, and Arabic documents right to left. Zoom in, fit the page to your screen, and print it or save it as PDF. Your file never leaves your device.",
+  "title": "Open DOCX Without Word on a Phone, Chromebook or Work PC",
+  "description": "Open DOCX without Word: .docx, .dotx, .docm and .odt show as pages with tables and tracked changes. View only, no old .doc; the file stays on your device.",
+  "heading": "Open a DOCX File Without Word",
+  "subtitle": "Drop a Word document to read it as pages, search it and print it; the file stays on your device.",
+  "intro": "Someone emails you a .docx and the computer in front of you has no Word: a Chromebook, a work PC that blocks installs, or just your phone. OpenAnyDoc lets you open DOCX without Word in the browser you already have. The document is laid out as pages with its fonts, tables, pictures, headers and footers, Arabic paragraphs run right to left, and comments and tracked changes sit in the margin. Search it, jump from heading to heading, then print it or save it as PDF. It is a viewer: nothing in the document can be changed here.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Real pages, not a strip of text",
+      "text": "The document keeps its page size, margins and page breaks, with each page's header, footer and page number, and its footnotes and endnotes."
     },
     {
-      "title": "Free, no daily cap",
-      "text": "No account, no watermark and no daily cap on files."
+      "title": "Comments and tracked changes",
+      "text": "Review marks appear in the margin with their authors, there is a list of all of them, and one switch hides them when you only want the text."
     },
     {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
+      "title": "Opens with no connection",
+      "text": "Once this page has loaded, a document opens without a network, which helps on a train or behind an office firewall."
     }
   ],
-  "stepsTitle": "How it works: open a Word document online",
+  "stepsTitle": "How it works: from attachment to readable pages",
   "steps": [
     {
-      "title": "Drop your .docx file on the page",
-      "text": "Choose or drop a Word document. It is read in your browser, never uploaded, and laid out as pages with its own page size and margins."
+      "title": "Drop the .docx on the page",
+      "text": "Choose the document or drop it. Your browser unpacks it and lays it out with its own page size and margins."
     },
     {
-      "title": "Read it as Word shows it",
-      "text": "Fonts, bold and colours, tables with shading and merged cells, pictures, bullet and numbered lists, and each page's header and footer with its page number are drawn as in the document."
+      "title": "Read it and find your place",
+      "text": "Scroll the pages, open the side panel for the list of headings, or search: matches are highlighted and Enter moves to the next one."
     },
     {
       "title": "Zoom or fit the page",
-      "text": "Use the zoom buttons to read small print, or Fit to width to fit the page to your screen. On a phone the page starts fitted."
+      "text": "Zoom from 50% to 200%, or use Fit to width. A page wider than the screen, as on any phone, starts fitted."
     },
     {
-      "title": "Print or save as PDF",
-      "text": "Click Print / Save as PDF. Your browser's print dialog opens with the document's pages only; choose your printer, or Save as PDF to make a PDF copy."
+      "title": "Print it or take the text out",
+      "text": "Print / Save as PDF opens your browser's print dialog with the document's pages only. Export as gives plain text, Markdown, a web page or all the pictures in a ZIP."
     }
   ],
-  "handlesTitle": "What the Word viewer handles: DOCX files",
+  "handlesTitle": "What the Word viewer handles",
   "handles": [
-    "Files: Word documents (.docx), Word templates (.dotx), macro-enabled documents (.docm, macros are never run) and OpenDocument text (.odt), made by Word, Google Docs, Pages or LibreOffice. Older .doc files are not supported: save them as .docx first.",
+    "Files: Word documents (.docx), templates (.dotx), macro-enabled documents (.docm) and OpenDocument text (.odt), whichever app saved them.",
     "Layout: page size and margins, page breaks, headers and footers with page numbers, footnotes and endnotes.",
     "Content: fonts and text formatting, tables with borders, shading and merged cells, pictures, and bullet and numbered lists.",
-    "Review: comments and tracked changes in the margin (read only), with a switch to hide them; a navigation pane from the headings; search with highlighted matches; word, character and page counts, reading time, and the author and dates.",
-    "Reading: a reading mode with a comfortable column, larger text and light, sepia or dark pages, and read aloud with the voices installed on your device.",
+    "Review: comments and tracked changes in the margin, read only, plus word, character and page counts, reading time, and the author and dates saved in the file.",
+    "Reading: a reading mode with a narrower column, larger text and light, sepia or dark pages, and read aloud with the voices installed on your device.",
     "Arabic: right-to-left paragraphs and tables, with Arabic and English mixed in one line.",
-    "Output: zoom from 50% to 200% or fit to width, print, save as PDF, export as plain text, Markdown or a web page, save all pictures as a ZIP, or download the original file."
+    "Macros: a .docm opens like any document, with a note that it contains macros. They are never run."
   ],
   "screenshot": {
     "alt": "The Word viewer showing a document as a page with a table, a list and a picture, and the zoom and print buttons above it",
     "caption": "A Word document open as pages: its table, lists and picture, with zoom, fit to width and Print / Save as PDF in the toolbar."
   },
   "comparison": {
-    "title": "Word viewer compared with Word Online and Google Docs",
+    "title": "Ways to open a Word document, compared",
     "columns": [
       "OpenAnyDoc",
-      "Word Online or Google Docs (checked 25 November 2026)"
+      "Word for the web (checked 25 November 2026)",
+      "Google Docs (checked 25 November 2026)",
+      "Tools that upload the file",
+      "Desktop apps"
     ],
     "rows": [
       {
-        "label": "Your file is uploaded",
+        "label": "Free",
         "cells": [
-          "No. It is read in your browser.",
-          "Yes, to Microsoft or Google servers."
+          "Yes",
+          "Free with an account; paid plans for more",
+          "Free with an account; paid plans for more",
+          "Varies by service",
+          "Varies by app"
         ]
       },
       {
-        "label": "Account or sign-in",
+        "label": "Account needed",
         "cells": [
-          "None.",
-          "A Microsoft or Google account."
+          "No",
+          "A Microsoft account",
+          "A Google account",
+          "Varies by service",
+          "Varies by app"
         ]
       },
       {
-        "label": "Edit and save",
+        "label": "Install needed",
         "cells": [
-          "View only; separate tools find and replace, merge, split and watermark a .docx. Print or save as PDF works.",
-          "Yes, in the cloud copy."
+          "No",
+          "No",
+          "No",
+          "No",
+          "Yes"
         ]
       },
       {
-        "label": "Works without a network once you have opened a file",
+        "label": "File leaves your device",
         "cells": [
-          "Yes.",
-          "Google, only after you turn on offline access in Chrome or Edge."
+          "No",
+          "Yes, to Microsoft servers",
+          "Yes, to Google servers",
+          "Yes, to the tool's server",
+          "No"
         ]
       },
       {
-        "label": "Size",
+        "label": "Works offline after first load",
         "cells": [
-          "No fixed limit, except that a file that unpacks to more than 1 GB is refused; otherwise it depends on your browser's memory.",
-          "Set by the service."
+          "Yes",
+          "Set by the service",
+          "Only after you turn on offline access in Chrome or Edge",
+          "No",
+          "Yes"
         ]
       },
       {
-        "label": "Cost",
+        "label": "Maximum file size",
         "cells": [
-          "Free, no ads.",
-          "Free with an account; paid plans for more."
+          "No fixed limit; refused above 1 GB unpacked",
+          "Set by the service",
+          "Set by the service",
+          "Set by the service",
+          "Set by the app"
+        ]
+      },
+      {
+        "label": "Edits or converts, not just views",
+        "cells": [
+          "Views; exports text, Markdown or a web page",
+          "Yes, in the cloud copy",
+          "Yes, in the cloud copy",
+          "Varies by service",
+          "Varies by app"
         ]
       }
     ]
   },
   "limits": [
-    "View only: to change a document, use Find and replace in Word, Merge or Split Word, Watermark Word or Remove Word comments.",
-    "Old .doc files are not supported; save them as .docx first.",
-    "For .odt files the pages are shown as one flowing page, without the comments margin, and Markdown export is for Word files only."
+    "View only. Changing a document is done by separate tools: Find and replace in Word, Merge Word, Split Word, Watermark Word and Remove Word comments.",
+    "Old .doc files are refused with a note to save them as .docx first. A password-protected document does not open either; remove the password in Word first.",
+    "Fonts that are not on your device are replaced by similar ones, so lines can break in other places, and charts, text boxes and some drawing shapes may be simplified.",
+    "An .odt file is shown as one flowing page without the comments margin, and Markdown export is for Word files only.",
+    "A document that unpacks to more than 1 GB is refused; below that the limit is your device's memory, with a warning above 50 MB."
   ],
-  "faqTitle": "Word viewer online: common questions",
+  "faqTitle": "Opening Word documents: common questions",
   "faq": [
     {
       "question": "Is my file uploaded?",
@@ -118,68 +151,52 @@
       }
     },
     {
-      "question": "Can I edit and save it?",
-      "answer": "The Word viewer shows documents. To change one, use Find and replace in Word, Merge or Split Word, Watermark Word or Remove Word comments; Word to PDF saves a copy as PDF.",
-      "link": {
-        "text": "Find and replace in Word",
-        "path": "/word-find-replace"
-      }
-    },
-    {
-      "question": "Is the original changed?",
-      "answer": "No. The document is only read, and the file on your device is never touched."
-    },
-    {
-      "question": "Is there a file size limit?",
-      "answer": "There is no fixed file-size limit, except that a file that unpacks to more than 1 GB is refused; otherwise your browser's memory sets the limit, and files over 50 MB show a warning first. Long documents with many pictures take longer to lay out."
-    },
-    {
-      "question": "Does it work on mobile?",
-      "answer": "Yes. On a phone the page is fitted to the screen width, and you can zoom in to read small print or print to PDF from the phone's share or print menu."
-    },
-    {
-      "question": "Does it work offline?",
-      "answer": "Yes. After you have opened one file here, the page and its Word viewer are kept on your device, so opening documents needs no network. You can also install OpenAnyDoc as an app with Install app at the bottom of the page (on iPhone and iPad: Share, then Add to Home Screen); on a computer, the installed app opens files straight from your file manager."
-    },
-    {
-      "question": "Can my company host its own copy?",
-      "answer": "Yes. The source code is public on GitHub. Build it and serve the folder it produces from any web server on your network, and the files people open still never leave their devices. Questions: support@openanydoc.com."
-    },
-    {
-      "question": "How do I open a DOCX file without Microsoft Word?",
-      "answer": "Without Microsoft Word, a .docx file opens in Google Docs, LibreOffice Writer, Pages on a Mac, or a Word viewer in your browser. In OpenAnyDoc, drop the .docx file on the page and it opens as pages, with its formatting, on Windows, macOS, Linux, ChromeOS, Android or iPhone, with no Word licence, no Office install and no account. For the other free options, see how to open a DOCX file without Word.",
+      "question": "How do I open DOCX without Word installed?",
+      "answer": "Drop the .docx on this page and it opens as pages in your browser, with no Office licence and no account. If you would rather use an app, the guide on how to open a DOCX file without Word lists the other free ways.",
       "link": {
         "text": "how to open a DOCX file without Word",
         "path": "/open-docx-without-word"
       }
     },
     {
+      "question": "Can I open a .docx file on my iPhone or Android phone?",
+      "answer": "Yes. Open this page in the phone's browser and choose the document from your files or downloads. The page starts fitted to the screen width, and you can zoom in to read small print."
+    },
+    {
+      "question": "Can I open a .docx file on a Chromebook?",
+      "answer": "Yes. The viewer runs in Chrome, so there is nothing to install, and after the page has loaded once it opens documents without a network."
+    },
+    {
+      "question": "Why won't my .docx file open?",
+      "answer": "The usual causes are a download that stopped halfway, a password on the document, or a file that is really an old .doc with a new name. Download it again, remove the password in Word, or save a .doc as .docx, then try once more."
+    },
+    {
       "question": "Can I open an old .doc file?",
-      "answer": "No. The viewer opens .docx, .dotx, .docm and .odt files; a .doc file shows a message instead. Open it in Word, Pages or LibreOffice, choose Save As and pick Word Document (.docx), then open the new file here."
+      "answer": "No. A .doc file gets a message instead of pages, because the old format is not read here. Open it in Word, Pages or LibreOffice, save it as a Word document (.docx) and open that file."
     },
     {
-      "question": "Can it open .dotx, .docm and .odt files?",
-      "answer": "Yes. Word templates (.dotx) and macro-enabled documents (.docm) open like any .docx; macros are detected and never run. OpenDocument text files (.odt) from LibreOffice open as one flowing page, with headings, search, counts, read aloud and export."
+      "question": "Can I edit it or only view it?",
+      "answer": "Only view it. To change the words, use Find and replace in Word, which saves a new .docx; other tools merge, split and watermark Word files.",
+      "link": {
+        "text": "Find and replace in Word",
+        "path": "/word-find-replace"
+      }
     },
     {
-      "question": "How do I convert a Word document to PDF?",
-      "answer": "Open the .docx here and click Print / Save as PDF. In the print dialog, choose Save as PDF (or Microsoft Print to PDF on Windows) as the printer. Only the document's pages are printed, without the page around them."
+      "question": "How do I save a Word document as PDF from here?",
+      "answer": "Click Print / Save as PDF and choose Save as PDF as the printer in your browser's print dialog. Only the document's pages are printed, without the page around them."
     },
     {
       "question": "Does it show Arabic Word documents correctly?",
-      "answer": "Yes. Right-to-left paragraphs read from right to left, right-to-left tables keep their columns in order from the right, and English words and numbers inside Arabic sentences stay in place."
+      "answer": "Yes. Right-to-left paragraphs read from the right, right-to-left tables keep their columns in order, and English words and numbers inside Arabic sentences stay in place. If the document's Arabic font is not on your device, a similar one is used."
     },
     {
       "question": "Why does my document look a little different from Word?",
-      "answer": "The pages are drawn by your browser, not by Word. Fonts that are not installed on your device are replaced by similar ones, so lines can break in other places, and charts, text boxes and some drawing shapes may be simplified."
+      "answer": "The pages are drawn by your browser, not by Word. A font missing from your device is swapped for a similar one, which can move line breaks, and charts, text boxes and some shapes may be simplified."
     },
     {
-      "question": "What is a .docx file?",
-      "answer": "A .docx file is a Word document: the format Microsoft Word saves by default, holding text, formatting, tables and pictures in a zipped package. Google Docs, LibreOffice, Pages on a Mac and OpenAnyDoc's Word viewer all open it."
-    },
-    {
-      "question": "How do I open a Word document on my phone?",
-      "answer": "On an iPhone or iPad, tap the .docx file in the Files app or in Mail to preview it; on Android, open it with Google Docs or the Microsoft Word app. OpenAnyDoc also opens it in the phone's browser, fitted to the screen width, with no app to install and no upload."
+      "question": "Is there a file size limit?",
+      "answer": "There is no fixed limit, except that a document that unpacks to more than 1 GB is refused. Files over 50 MB show a warning first, and long documents with many pictures take longer to lay out."
     }
   ]
 }

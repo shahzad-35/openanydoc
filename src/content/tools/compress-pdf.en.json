@@ -1,52 +1,109 @@
 {
-  "title": "Compress PDF – Make a PDF Smaller, Text Kept Sharp",
-  "description": "Compress a PDF in your browser: pictures are saved smaller, text stays sharp and searchable, and you see the size before and after. Nothing is uploaded.",
+  "title": "Compress PDF – Shrink the Pictures, Keep the Text Sharp",
+  "description": "Compress PDF files at three levels: pictures are re-saved as smaller JPEGs and text stays text. No target size in KB; the file stays on your device.",
   "heading": "Compress PDF",
-  "subtitle": "Make a PDF smaller by saving its pictures more compactly while text stays sharp and searchable; nothing is uploaded.",
-  "intro": "Reduce the size of a PDF before you email it or upload it to a form. Choose High quality, Balanced or Smallest: pictures inside the PDF are saved again as JPEG at that quality whenever that makes them smaller, everything else is compressed without loss, and parts that nothing uses are removed. Text and drawn shapes are not touched, so they stay sharp and searchable. The page shows the size before and after, and says so plainly when the saving is small. Your file never leaves your device.",
+  "subtitle": "Make a PDF smaller by re-saving its pictures at one of three levels while the text stays sharp; the file stays on your device.",
+  "intro": "The upload form accepts 2 MB and your scanned contract is far over it, or the email comes back because the attachment is too big. Compress PDF on OpenAnyDoc makes the file smaller in your browser, which matters when the PDF is a contract, a bank letter or a scan of your ID that you would rather not hand to somebody else's server. Pick High quality, Balanced or Smallest file: the pictures inside the PDF are saved again as JPEG at that level, the rest of the file is packed more tightly, and the text is left as text. You see the size before and after, and if the copy is not smaller the page says so and gives you nothing to download.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Three levels to choose from",
+      "text": "High quality, Balanced or Smallest file. Each one saves the pictures at a lower JPEG quality than the one before it."
     },
     {
-      "title": "Three levels",
-      "text": "High quality, Balanced or Smallest: choose how much picture quality to trade for size."
+      "title": "Text stays text",
+      "text": "Words are never turned into pictures, so they stay sharp at any zoom and can still be selected and searched."
     },
     {
-      "title": "Honest result",
-      "text": "See the size before and after; if the copy isn't smaller, you keep the original."
+      "title": "No smaller, no download",
+      "text": "The new size is checked first. If the copy is not smaller than your PDF, the page tells you and your file stays as it is."
     }
   ],
   "stepsTitle": "How to compress a PDF",
   "steps": [
     {
       "title": "Choose your PDF",
-      "text": "Click Choose a file, or drop a PDF on the page."
+      "text": "Click Choose a file or drop a PDF on the page. Its size is shown next to its name."
     },
     {
       "title": "Pick a level",
-      "text": "Balanced suits most files; choose High quality for photos you want crisp, Smallest for the lowest size."
+      "text": "Balanced is the starting choice. High quality keeps photos closer to the original; Smallest file gives up the most picture detail."
     },
     {
       "title": "Compress",
-      "text": "Click Compress PDF and compare the size before and after."
+      "text": "Click Compress PDF. The file is rewritten on your device and the size before and after is shown."
     },
     {
-      "title": "Download",
-      "text": "Check the preview and download the smaller copy."
+      "title": "Check and download",
+      "text": "Look at the preview, zoom into a picture or two, and download the copy. It is saved with -compressed at the end of its name."
     }
   ],
   "handlesTitle": "What Compress PDF handles",
   "handles": [
-    "Pictures: saved again as JPEG at the chosen quality when that makes them smaller.",
-    "Everything else: compressed without loss, and unused parts removed.",
-    "Text and drawn shapes: left as they are, sharp and searchable."
+    "Scanned pages, screenshots and other pictures stored without loss: these are the PDFs that shrink the most.",
+    "Three levels: High quality (JPEG quality 85), Balanced (70) and Smallest file (50).",
+    "PDFs that only restrict printing or copying: they are compressed, and the copy has no restrictions.",
+    "Large files: there is no fixed size ceiling, only your device's memory. Over 50 MB the page warns you and still tries."
   ],
+  "whatHappens": [
+    "Pictures stored in the PDF without loss are saved again as JPEG at quality 85 (High quality), 70 (Balanced) or 50 (Smallest file), and each new version is kept only when it is smaller than the old one. Pictures that are already stored as JPEG are left exactly as they are, and no picture is scaled down: every one keeps its pixel dimensions.",
+    "The rest of the file's data is repacked at the tightest lossless setting, and objects that no page uses are left out. Text, links and the document's title and author details are not changed, so the words can still be selected and searched."
+  ],
+  "comparison": {
+    "title": "Compressing a PDF here and elsewhere",
+    "columns": [
+      "OpenAnyDoc",
+      "Tools that upload the file",
+      "Desktop apps"
+    ],
+    "rows": [
+      {
+        "label": "Free",
+        "cells": [
+          "Yes",
+          "Set by the service",
+          "Set by the app"
+        ]
+      },
+      {
+        "label": "Install needed",
+        "cells": [
+          "No",
+          "Not for those that run in a browser",
+          "Yes"
+        ]
+      },
+      {
+        "label": "File leaves your device",
+        "cells": [
+          "No",
+          "Yes, it is sent to a server",
+          "No, when the app does the work on your computer"
+        ]
+      },
+      {
+        "label": "Works offline after first load",
+        "cells": [
+          "After you have used the tool once",
+          "No, an upload needs a connection",
+          "Yes, once installed"
+        ]
+      },
+      {
+        "label": "Maximum file size",
+        "cells": [
+          "No fixed limit; your device's memory decides",
+          "Set by the service",
+          "Set by the app"
+        ]
+      }
+    ]
+  },
   "limits": [
-    "Pictures keep their resolution, so a scan saved at a very high resolution may stay large.",
-    "A PDF made mostly of text is often compact already, so the saving can be small.",
-    "A PDF that needs a password to open can't be compressed; remove the password first with Unlock PDF. A file that only restricts printing or copying is compressed, and the copy has no restrictions."
+    "There is no target size: you choose a level, not a number of KB or MB.",
+    "Pictures already stored as JPEG are left as they are, so a PDF built from phone photos may barely shrink.",
+    "Pictures keep their pixel dimensions, so a scan saved at a very high resolution can stay large.",
+    "A PDF that needs a password to open can't be compressed; remove the password first with Unlock PDF.",
+    "One PDF at a time."
   ],
   "worksBest": [
     "PDFs with photos or scanned pages",
@@ -65,32 +122,44 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "How do I reduce the size of a PDF?",
-      "answer": "A PDF gets smaller when the pictures inside it are saved more compactly, because pictures usually take most of the space. On a Mac, Preview can do it with File, Export and the Reduce File Size Quartz filter, and LibreOffice can lower picture quality when it exports a PDF. Here, choose the PDF, pick a level and click Compress PDF: the pictures are saved again in your browser, and the text stays sharp."
+      "question": "Can I compress a PDF to exactly 100 KB?",
+      "answer": "No. There is no target size here: you choose one of three levels and see the size that comes out. Try Smallest file for the lowest result. If that is still above your limit, the pictures in the PDF are probably JPEGs already, and those are left as they are."
+    },
+    {
+      "question": "Why didn't my PDF get smaller?",
+      "answer": "Usually because there is little left to squeeze. A PDF that is mostly text is compact already, and pictures already stored as JPEG are not saved again. When the copy would not be smaller, the page says so and your file stays as it is."
     },
     {
       "question": "Will my text get blurry?",
-      "answer": "No. Text and drawn shapes are not changed, so they stay sharp and can still be selected and searched. Only pictures are saved again."
-    },
-    {
-      "question": "Why did my PDF hardly get smaller?",
-      "answer": "A PDF made mostly of text is often compact already, and pictures keep their resolution, so a very high-resolution scan may stay large. The page tells you when the saving is small, and if the copy isn't smaller you keep the original."
+      "answer": "No. Text and drawn shapes are not changed at any level, so they stay sharp and can still be selected and searched. Only pictures are saved again."
     },
     {
       "question": "Which level should I choose?",
-      "answer": "Balanced suits most files. High quality keeps photos closer to the original; Smallest saves the most space and shows more softness in pictures. The three levels save pictures as JPEG at quality 85 (High quality), 70 (Balanced) and 50 (Smallest)."
+      "answer": "Start with Balanced. High quality keeps photos closer to the original, and Smallest file saves the most space with more softness in pictures. If a level gives nothing smaller, the page says so and you can try the next one down."
     },
     {
-      "question": "Can I compress the pictures before I make the PDF?",
-      "answer": "Yes. Compress image makes photos smaller one by one, and you can then put them in a PDF.",
+      "question": "What gets removed?",
+      "answer": "Only data that no page uses. Pictures lose some detail at the lower levels, but pages, text, links and the document's title and author details all stay. To strip those details, use Remove PDF metadata.",
       "link": {
-        "text": "Compress image",
-        "path": "/compress-image"
+        "text": "Remove PDF metadata",
+        "path": "/remove-pdf-metadata"
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Can I compress a password-protected PDF?",
+      "answer": "Not while it needs a password to open: take the password off first with Unlock PDF, then compress the copy. A PDF that only blocks printing or copying is compressed as it is.",
+      "link": {
+        "text": "Unlock PDF",
+        "path": "/unlock-pdf"
+      }
+    },
+    {
+      "question": "Can I compress several PDFs at once?",
+      "answer": "No, one PDF at a time. If they are going out as one attachment anyway, join them with Merge PDF first and compress the result.",
+      "link": {
+        "text": "Merge PDF",
+        "path": "/merge-pdf"
+      }
     }
   ]
 }

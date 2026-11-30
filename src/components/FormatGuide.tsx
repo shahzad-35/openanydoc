@@ -62,6 +62,14 @@ export default function FormatGuide({ content, toolName, fileType, relatedPages,
           </ul>
         </section>
       )}
+      {content.whatHappens && (
+        <section id="what-happens-section">
+          <h2 id="what-happens-heading" className="type-h3">{t('tools.whatHappensHeading')}</h2>
+          {content.whatHappens.map((paragraph, position) => (
+            <p key={paragraph} id={`what-happens-paragraph-${position + 1}`} className="mt-4">{paragraph}</p>
+          ))}
+        </section>
+      )}
       {content.comparison && (
         <section id="comparison-section">
           <h2 id="comparison-heading" className="type-h3">{content.comparison.title}</h2>

@@ -2273,6 +2273,7 @@
   "tools.featuresHeading": "لماذا تستخدم {tool}",
   "tools.howToHeading": "طريقة استخدام {tool}",
   "tools.limitsHeading": "حدود {tool}",
+  "tools.whatHappensHeading": "ماذا يحدث لملفك",
   "tools.faqHeading": "أسئلة وأجوبة",
   "tools.result.ready": "ملفك جاهز:",
   "tools.result.sizeChange": "من {original} إلى {result}، أصغر بنسبة {percent}%.",

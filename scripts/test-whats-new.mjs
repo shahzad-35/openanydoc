@@ -425,11 +425,8 @@ await test('home, format and landing pages carry their own title, h1, intro, que
       const isArabic = address.startsWith('/ar')
       expect((await evaluate(`document.querySelector('#how-to-section h2')?.textContent ?? ''`)).startsWith(isArabic ? 'كيف يعمل' : 'How it works'), `${address}: the steps are not titled "How it works"`)
       expect(await evaluate(`document.querySelectorAll('section#handles-section #handles-list li[id^="handles-item-"]').length >= 4`), `${address}: the "What it handles" list is missing`)
-      const sharedQuestions = isArabic
-        ? ['هل يُرفع ملفي؟', 'هل يمكنني تعديله وحفظه؟', 'هل يتغير الملف الأصلي؟', 'هل هناك حد لحجم الملف؟', 'هل يعمل على الجوال؟', 'هل يعمل بدون إنترنت؟', 'هل يمكن لشركتي استضافة نسخة خاصة بها؟']
-        : ['Is my file uploaded?', 'Can I edit and save it?', 'Is the original changed?', 'Is there a file size limit?', 'Does it work on mobile?', 'Does it work offline?', 'Can my company host its own copy?']
-      // The PDF and image viewers open files read-only, so their questions are their own ("Can I edit and save it?" does not apply).
-      if (!isLandingPage && !['/pdf-viewer', '/image-viewer'].includes(address.slice(3))) expect(faq.mainEntity.slice(0, 7).map((item) => item.name).join('|') === sharedQuestions.join('|'), `${address}: the seven shared questions are not first`)
+      // A format page's first question is the upload question; the rest are that format's own searches.
+      if (!isLandingPage && !['/pdf-viewer', '/image-viewer'].includes(address.slice(3))) expect(faq.mainEntity[0].name === (isArabic ? 'هل يُرفع ملفي؟' : 'Is my file uploaded?'), `${address}: the upload question is not first`)
     }
   }
   expect(new Set(questionLists.values()).size === questionLists.size, 'two pages share the same questions: each page needs its own')
@@ -772,7 +769,7 @@ await test('format pages show a real screenshot and a comparison table in both l
       const image = /<img src="(\/screenshots\/[\w-]+\.webp)" width="1200" height="750" loading="lazy" decoding="async" alt="([^"]+)"/.exec(html)
       expect(image !== null && image[1] === `/screenshots/${locale}-${viewerId}.webp` && image[2].length > 20, `/${locale}${page}: the screenshot is missing its size, lazy loading or alt text`)
       expect(fs.existsSync(path.join(distFolder, image[1])), `/${locale}${page}: ${image[1]} is not a built file`)
-      expect((html.match(/<th scope="row"/g) ?? []).length === 6 && html.includes('id="comparison-table"'), `/${locale}${page}: the comparison table is missing or has the wrong rows`)
+      expect((html.match(/<th scope="row"/g) ?? []).length >= 6 && html.includes('id="comparison-table"'), `/${locale}${page}: the comparison table is missing or has the wrong rows`)
     }
   }
 })

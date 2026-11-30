@@ -1885,6 +1885,7 @@
   "tools.featuresHeading": "Why use {tool}",
   "tools.howToHeading": "How to use {tool}",
   "tools.limitsHeading": "{tool}: what it can't do",
+  "tools.whatHappensHeading": "What happens to your file",
   "tools.faqHeading": "Questions and answers",
   "tools.result.ready": "Your file is ready:",
   "tools.result.sizeChange": "From {original} to {result}, {percent}% smaller.",

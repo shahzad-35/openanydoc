@@ -1,49 +1,105 @@
 {
-  "title": "MOV to MP4 – Convert iPhone Videos Free, No Upload",
-  "description": "Convert MOV videos from an iPhone or camera to MP4 that plays on Windows, Android and the web. Free, in your browser, with nothing uploaded.",
+  "title": "MOV to MP4 Converter – iPhone Video for Windows and Android",
+  "description": "MOV to MP4 for iPhone and camera videos: H.264 picture is copied as it is, HEVC is re-encoded to H.264. One video at a time; the file stays on your device.",
   "heading": "Convert MOV to MP4",
-  "subtitle": "Turn an iPhone or camera MOV into an MP4 that plays on Windows, Android and websites; nothing is uploaded.",
-  "intro": "iPhones, Macs and many cameras save video as MOV, which some Windows apps, Android phones and upload forms refuse. This page makes an MP4 with H.264 picture and AAC sound, the pair nearly every device plays. Most MOV files already hold H.264, so the picture is simply moved into the MP4 box: it takes seconds and the quality stays exactly the same. iPhone videos recorded as HEVC (High Efficiency) are re-encoded to H.264, which works only if your browser can play HEVC.",
+  "subtitle": "Turn an iPhone or camera MOV into an MP4 with H.264 picture and AAC sound; the file stays on your device.",
+  "intro": "You moved a video from your iPhone to a Windows laptop, or tried to attach it to a form, and the .mov file will not play or is not accepted. OpenAnyDoc converts MOV to MP4 in your browser, with nothing to install and no sign-in. The MP4 carries H.264 picture and AAC sound, the pair that Windows, Android, TVs and websites expect. A line above the button tells you, before you start, whether your picture will be copied as it is or encoded again.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your iPhone and camera videos stay on your device: your browser converts them and nothing is sent to a server."
+      "title": "Copies when it can",
+      "text": "A MOV whose picture is already H.264 is re-packed, not re-encoded: the picture in the MP4 is the same data."
     },
     {
-      "title": "Usually lossless",
-      "text": "A MOV with H.264 picture is re-packed, not re-encoded, so the MP4 looks exactly like the original."
+      "title": "Tells you first",
+      "text": "Before you click, a line says whether the picture will be copied or re-encoded to H.264."
     },
     {
-      "title": "Plays everywhere",
-      "text": "The MP4 uses H.264 and AAC, which Windows, Android, smart TVs and websites all play."
+      "title": "H.264 and AAC out",
+      "text": "The MP4 uses the picture and sound formats that Windows, Android, smart TVs and websites play."
     }
   ],
   "stepsTitle": "How to convert MOV to MP4",
   "steps": [
     {
       "title": "Choose the MOV file",
-      "text": "Choose or drop a .mov file from your phone, camera or Mac."
+      "text": "Choose or drop a .mov file from your phone, camera or Mac. The player shows its length and its picture and sound formats."
     },
     {
-      "title": "Check the plan",
-      "text": "The line above the button says whether the picture is copied (H.264) or re-encoded (HEVC from recent iPhones)."
+      "title": "Read the line above the button",
+      "text": "It says the picture is copied as it is (H.264) or will be re-encoded (HEVC from recent iPhones)."
     },
     {
       "title": "Convert and download",
-      "text": "Click Convert to MP4, play the result, then download it."
+      "text": "Click Convert to MP4, play the result on the page, then download it under the same name with .mp4."
     }
   ],
   "handlesTitle": "MOV files it converts",
   "handles": [
-    "MOV files from iPhone, iPad, Mac screen recordings, QuickTime and most cameras.",
+    "MOV files from an iPhone or iPad, Mac screen recordings and most cameras.",
     "H.264 picture: copied into the MP4 without re-encoding.",
-    "HEVC (H.265) picture: re-encoded to H.264 when your browser can play HEVC.",
-    "Sound: AAC is kept; other sound your browser can play is changed to AAC."
+    "HEVC (H.265) picture: re-encoded to H.264 when your browser can read HEVC.",
+    "Sound: AAC is copied; other sound your browser can read is encoded as AAC."
   ],
+  "whatHappens": [
+    "The page reads the MOV and checks its picture format. If the picture is already H.264, it is copied into the MP4 untouched: the job is moving the same data from one container to another, so nothing about the picture changes.",
+    "If the picture is HEVC, which is what most recent iPhones record, it is decoded and encoded again as H.264 by the encoders built into your browser. That takes longer, and a re-encoded picture is never identical to the original. AAC sound is copied; other sound your browser can read is encoded as AAC."
+  ],
+  "comparison": {
+    "title": "Converting MOV to MP4 here and elsewhere",
+    "columns": [
+      "OpenAnyDoc",
+      "Tools that upload the file",
+      "Desktop apps"
+    ],
+    "rows": [
+      {
+        "label": "Free",
+        "cells": [
+          "Yes",
+          "Set by the service",
+          "Set by the app"
+        ]
+      },
+      {
+        "label": "Install needed",
+        "cells": [
+          "No",
+          "Not for those that run in a browser",
+          "Yes"
+        ]
+      },
+      {
+        "label": "File leaves your device",
+        "cells": [
+          "No",
+          "Yes, it is sent to a server",
+          "No, when the app does the work on your computer"
+        ]
+      },
+      {
+        "label": "Works offline after first load",
+        "cells": [
+          "After you have used the tool once",
+          "No, an upload needs a connection",
+          "Yes, once installed"
+        ]
+      },
+      {
+        "label": "Maximum file size",
+        "cells": [
+          "No fixed limit; your device's memory decides",
+          "Set by the service",
+          "Set by the app"
+        ]
+      }
+    ]
+  },
   "limits": [
-    "HEVC MOVs need a browser that can play HEVC, such as Safari or Chrome and Edge on most recent computers.",
-    "ProRes videos from professional cameras can't be read in the browser.",
-    "One video at a time; long HEVC videos take a while to re-encode."
+    "HEVC MOVs are re-encoded, and only in a browser that can read HEVC, such as Safari, or Chrome and Edge on most recent computers.",
+    "ProRes videos from professional cameras can't be read in the browser; the page names the format it can't read.",
+    "One video at a time.",
+    "This page has no quality or codec setting; Video converter has both.",
+    "There is no fixed size ceiling, but the MP4 is built in memory, and re-encoding a long HEVC video takes a while."
   ],
   "faqTitle": "MOV to MP4 questions",
   "faq": [
@@ -52,20 +108,32 @@
       "answer": "No. Your MOV is read and converted by your own browser, on your device, and is never sent anywhere. Your browser's network panel shows no upload while it works."
     },
     {
+      "question": "Will converting MOV to MP4 lose quality?",
+      "answer": "Not when the MOV's picture is H.264: it is copied as it is. HEVC video, which most recent iPhones record, is re-encoded to H.264, and re-encoding always changes the picture a little. The line above the button tells you which of the two will happen."
+    },
+    {
+      "question": "My video is already H.264. Is it re-encoded?",
+      "answer": "No. An H.264 picture is copied into the MP4 unchanged, and AAC sound is copied with it. Only the container around them changes from MOV to MP4."
+    },
+    {
       "question": "Why won't my iPhone video play on Windows?",
-      "answer": "Recent iPhones record in HEVC by default, inside a MOV file. Some Windows apps need a paid extension for HEVC, and some don't open MOV at all. An MP4 with H.264 plays without anything extra."
+      "answer": "Recent iPhones record HEVC inside a MOV file by default, and not every Windows app can decode HEVC or open MOV. An MP4 with H.264 picture needs nothing extra."
     },
     {
-      "question": "My HEVC video says this browser can't play it. What now?",
-      "answer": "Open this page in Safari on a Mac or iPhone, or in Chrome or Edge on a computer with hardware HEVC support. On the iPhone itself, Settings > Camera > Formats > Most Compatible records H.264 from now on."
+      "question": "It says this browser can't read my HEVC video. What now?",
+      "answer": "Open this page in Safari on a Mac or iPhone, or in Chrome or Edge on a computer with hardware HEVC support. On the iPhone itself, Settings > Camera > Formats > Most Compatible records H.264 from then on."
     },
     {
-      "question": "Is MOV to MP4 lossless?",
-      "answer": "When the MOV holds H.264, yes: the picture is copied untouched. The page tells you before you start whether it will copy or re-encode."
+      "question": "Does it keep the sound and the whole length?",
+      "answer": "Yes, the whole video is converted. AAC sound is copied and other sound your browser can read is encoded as AAC. If your browser can't read the sound, the page tells you the MP4 has none."
     },
     {
-      "question": "Does it keep the sound and the length?",
-      "answer": "Yes, the whole video is kept. Its sound is kept too when your browser can play it; sound that MP4 players don't expect is changed to AAC. If your browser can't read the sound, the page tells you the MP4 has none."
+      "question": "Can I convert several MOV files at once?",
+      "answer": "No, one video at a time. Choosing another file replaces the one on the page."
+    },
+    {
+      "question": "What is the maximum file size?",
+      "answer": "There is no fixed limit. The MP4 is built in your device's memory before it downloads, so the ceiling is how much memory is free. Above 50 MB the page warns you and still tries."
     }
   ]
 }
