@@ -1,49 +1,59 @@
 {
-  "title": "Merge PDF – Combine PDF Files Free, No Upload | OpenAnyDoc",
-  "description": "Merge PDF files into one in your browser: put them in order and download a single PDF. Free, no sign-up, no watermark, and nothing is ever uploaded.",
+  "title": "Merge PDF – Combine Files in Your Order, Form Fields Kept",
+  "description": "Merge PDF files into one in the order you set: pages are copied as they are and forms stay fillable. Bookmarks are not kept; the files stay on your device.",
   "heading": "Merge PDF",
-  "subtitle": "Combine several PDF files into one, in the order you choose, right in your browser; nothing is uploaded.",
-  "intro": "Merge PDF files online, free and without uploading them: add as many PDFs as you need, drag their first pages into order and download one combined PDF. Pages are copied exactly, so text stays sharp and selectable, and the work runs on your own device, even offline once you have used it.",
+  "subtitle": "Combine PDF files into one, in the order you choose, with no sign-in; the files stay on your device.",
+  "intro": "The application portal takes one attachment, and you have a CV, a cover letter and three certificates as separate PDFs, or the month's invoices have to reach the accountant as a single file. Merge PDF on OpenAnyDoc joins them in your browser, so statements, contracts and ID scans are not handed to somebody else's server. Add two or more PDFs, drag their cards into order (each card shows the file's first page and its page count) and click Merge PDF. Every page of every file is copied as it is into one new PDF, and you see a preview before you download it.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your PDFs are combined by your own browser. They are never sent to a server, so nobody else ever sees them."
+      "title": "Order by dragging or by arrows",
+      "text": "Each file is a card showing its first page. Drag the cards with a mouse, or use the arrows under a card on a phone."
     },
     {
-      "title": "Free, no daily cap",
-      "text": "No account, no watermark and no daily cap on files or merges."
+      "title": "Pages copied, not re-made",
+      "text": "Text stays selectable, and fonts and pictures are copied without being compressed again."
     },
     {
-      "title": "Works offline",
-      "text": "After you have used it once, merging keeps working without an internet connection."
+      "title": "Fillable forms stay fillable",
+      "text": "Form fields come along. When two files use the same field name, the later file's field gets _2 added, so both keep their own values."
     }
   ],
   "stepsTitle": "How to merge PDF files",
   "steps": [
     {
       "title": "Choose your PDFs",
-      "text": "Click Choose a file, or drop two or more PDF files anywhere on the page. You can add more at any time."
+      "text": "Click Choose a file, or drop two or more PDFs on the page. Add more PDFs brings in further files later."
     },
     {
       "title": "Put them in order",
-      "text": "Drag the thumbnails into order, or use the arrows under each file. The merged PDF follows this order, page by page."
+      "text": "Drag the cards, or use the arrows under each one. The X under a card takes that file out of the list."
     },
     {
-      "title": "Merge and download",
-      "text": "Click Merge PDF, then download the combined file. Nothing leaves your device."
+      "title": "Merge",
+      "text": "Click Merge PDF. The files are joined on your device, page by page, in the order shown."
+    },
+    {
+      "title": "Check and download",
+      "text": "Look through the preview and download the result. It is saved under the first file's name with -merged at the end."
     }
   ],
   "handlesTitle": "What Merge PDF handles",
   "handles": [
-    "Files: any number of PDFs, added at once or a few at a time.",
-    "Order: drag the thumbnails, or use the arrows under each file on a phone.",
-    "Quality: pages are copied as they are, with their fonts, pictures and web links.",
-    "Result: one PDF named after the first file, ready to pass to Add page numbers, Split or Organize."
+    "Two PDFs or many: there is no fixed cap on files or pages, only your device's memory.",
+    "Mixed page sizes: an A4 report and a landscape slide deck keep their own page sizes and directions in the merged file.",
+    "PDFs that only restrict printing or copying: they are merged, and the merged file has no restrictions.",
+    "Fillable forms: fields stay fillable, and clashing field names are renamed.",
+    "Web links on the pages: they still open."
+  ],
+  "whatHappens": [
+    "A new, empty PDF is made and every page of each file is copied into it in the order of the cards. A page brings its text, fonts, pictures, web links and form fields with it and keeps its own size and rotation. Nothing on a page is drawn again or compressed again.",
+    "What belongs to the whole document and not to a page is not copied: bookmarks, the title and author details, and links that jump to another page. A form field whose name an earlier file already uses is renamed with _2 at the end."
   ],
   "limits": [
-    "PDFs that need a password to open can't be merged; remove the password first.",
-    "Bookmarks of the original files don't carry over. Fillable form fields do; when two files use the same field name, the second file's field gets \"_2\" added to its name.",
-    "Very large sets of files are limited by your device's memory."
+    "A PDF that needs a password to open can't be merged; take the password off first with Unlock PDF.",
+    "Bookmarks and links that jump from one page to another are not kept in the merged file.",
+    "Whole files are merged. To leave pages out or mix the pages of different files, use Organize PDF.",
+    "There is no fixed size limit, but all the files are held in your device's memory at once, so a very large set needs a device with enough of it."
   ],
   "faqTitle": "Merge PDF: questions",
   "faq": [
@@ -52,32 +62,44 @@
       "answer": "No. Your PDFs are read and merged by your browser, on your device, and are never sent anywhere. You can check it yourself: open your browser's network panel while you merge and you will see no upload."
     },
     {
-      "question": "How many PDFs can I merge?",
-      "answer": "As many as you like. There is no cap on files or pages; only very large sets are limited by your device's memory."
+      "question": "How do I merge PDF files into one?",
+      "answer": "Add the PDFs, drag them into order and click Merge PDF. You get one PDF with every page of every file in the order shown. The guide on how to merge PDF files goes through it with pictures of each step.",
+      "link": {
+        "text": "how to merge PDF files",
+        "path": "/how-to-merge-pdf-files"
+      }
     },
     {
-      "question": "Will the quality of my PDF change?",
-      "answer": "No. Pages are copied as they are, so text, images and fonts keep their original quality, and text stays selectable."
+      "question": "Can I change the order of the files before merging?",
+      "answer": "Yes. Drag the cards with a mouse, or use the arrows under each file, which is the way to do it on a phone. The merged PDF follows the order of the cards."
+    },
+    {
+      "question": "Will merging lower the quality?",
+      "answer": "No. Pages are copied as they are: text stays text, and pictures are not compressed again."
+    },
+    {
+      "question": "Are bookmarks and form fields kept?",
+      "answer": "Form fields are kept and stay fillable; bookmarks are not. Links to websites still open, but links that jump to another page of the document do not."
     },
     {
       "question": "Can I merge password-protected PDFs?",
-      "answer": "Not directly: a PDF that needs a password to open can't be read by this tool. If you know the password, remove it with Unlock PDF, which also runs in your browser, then merge it.",
+      "answer": "Not one that needs a password to open: remove the password first with Unlock PDF, then merge the copy. A PDF that only blocks printing or copying is merged as it is.",
       "link": {
         "text": "Unlock PDF",
         "path": "/unlock-pdf"
       }
     },
     {
-      "question": "Does it work on my phone?",
-      "answer": "Yes. It works in any modern browser on Android, iPhone, Windows, Mac and Linux, with no app to install."
+      "question": "Is there a limit on how many PDFs I can merge?",
+      "answer": "No fixed limit on files, pages or size. Everything is held in your device's memory while it works, so that is the real ceiling. A file over 50 MB gets a warning and is still tried."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I merge PDF files without uploading them?",
-      "answer": "Use a PDF tool that runs on your own device: Preview on a Mac combines PDFs when you drag pages between their thumbnails, and OpenAnyDoc merges them in your web browser on any device. Add the PDFs, drag them into order and click Merge PDF; the files never leave your device."
+      "question": "Can I merge only some pages of a PDF?",
+      "answer": "Not here: Merge PDF joins whole files. Organize PDF opens several PDFs in one grid, where you can delete, move and turn single pages before saving.",
+      "link": {
+        "text": "Organize PDF",
+        "path": "/organize-pdf"
+      }
     }
   ]
 }

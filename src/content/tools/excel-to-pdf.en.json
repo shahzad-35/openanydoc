@@ -1,21 +1,21 @@
 {
-  "title": "Excel to PDF – Convert XLSX Sheets to PDF Free, No Upload",
-  "description": "Convert Excel sheets to PDF in your browser: each sheet fitted to the page, colours and borders kept, text you can still search. Free, no upload.",
+  "title": "Excel to PDF – Sheets Fitted to A4 or Letter Page Width",
+  "description": "Excel to PDF for .xlsx, .xls and .ods: each sheet fitted to the page width, colours and borders kept. Charts are not drawn; the file stays on your device.",
   "heading": "Excel to PDF",
-  "subtitle": "Save the sheets of a workbook as PDF pages, fitted to the page width, with text you can still search; nothing is uploaded.",
-  "intro": "Convert Excel to PDF online for an invoice, a report or a price list: every visible sheet is laid out with its column widths, merged cells, colours, borders and bold text, fitted to the page width, and split between rows onto as many pages as it needs. Choose A4 or Letter, portrait or landscape, and gridlines. Each page carries its text, so the PDF can be searched, Arabic included. Your file never leaves your device.",
+  "subtitle": "Save the sheets of a workbook as PDF pages, fitted to the page width, with text you can still search; the file stays on your device.",
+  "intro": "A client asks for the quote as a PDF, or a price list has to go out in a form nobody can retype by accident, and the workbook is on a phone or a computer without Excel. OpenAnyDoc converts Excel to PDF in your browser: every visible sheet is laid out with its column widths, merged cells, colours, borders and bold text, fitted to the page width, and split between rows onto as many pages as it needs. Choose A4 or Letter, portrait or landscape, and whether gridlines show. Each page carries its text, so the PDF can be searched, Arabic included.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Fitted to the page width",
+      "text": "A sheet wider than the page is shrunk to fit, down to half size, and cut between rows, never through one."
     },
     {
-      "title": "Searchable PDF",
-      "text": "The pages carry their text, so it can be selected, searched and copied in any PDF reader."
+      "title": "Pick the sheets",
+      "text": "Convert All visible sheets or one sheet by its name. With several sheets, each starts on its own page under its name."
     },
     {
-      "title": "Fits the page",
-      "text": "Each sheet is fitted to the page width and cut between rows, never through one."
+      "title": "Arabic sheets from the right",
+      "text": "A sheet with more Arabic cells than Latin ones is laid out right to left and set against the right margin."
     }
   ],
   "stepsTitle": "How to convert Excel to PDF",
@@ -26,7 +26,7 @@
     },
     {
       "title": "Set the pages",
-      "text": "Choose the sheets, the page size, the orientation and whether to show gridlines."
+      "text": "Under Sheets pick all visible sheets or one, then choose the page size, the orientation and Show gridlines."
     },
     {
       "title": "Convert and download",
@@ -36,16 +36,21 @@
   "handlesTitle": "What Excel to PDF handles",
   "handles": [
     "Workbooks: .xlsx, .xlsm, .xls and .ods.",
-    "Column widths, row heights, merged cells and hidden rows and columns.",
+    "Column widths, row heights and merged cells; hidden rows, columns and sheets are left out.",
     "Colours, borders, bold and alignment from .xlsx and .xlsm files of up to 8 MB.",
+    "Page: A4 or Letter, portrait or landscape, or landscape chosen for you when the sheet is wider than a portrait page.",
     "Right-to-left Arabic sheets, set against the right margin."
+  ],
+  "whatHappens": [
+    "The workbook is read and each chosen sheet is built as a table of the values the file shows, with formulas as their saved results. The table is scaled to the page width, to half size at most; a sheet that is still too wide continues on further pages, cut at column edges.",
+    "Each page is then captured as a JPEG picture at 200 dots per inch, with its words laid over it as invisible text. The PDF holds pictures of the sheet, not live cells: text can be searched and copied, but nothing can be recalculated."
   ],
   "limits": [
     "Charts, pictures and conditional formatting are not drawn.",
-    "Excel's own print settings (print area, page breaks, repeated titles) are not read; sheets are fitted to the page width instead.",
-    "Formulas show the value saved in the file.",
-    "Colours and borders are read from .xlsx and .xlsm files of up to 8 MB only; other formats keep their values and layout.",
-    "Pages are pictures at 200 dpi with their text laid over them: the text can be selected and searched, but zooming in far is less sharp than type."
+    "Excel's own print settings (print area, page breaks, repeated titles, fit to one page) are not read; sheets are fitted to the page width and continue on further pages.",
+    "Formulas show the value saved in the file, and colours and borders are read only from .xlsx and .xlsm files of up to 8 MB.",
+    "Pages are pictures at 200 dpi with their text laid over them: the text can be selected and searched, but zooming in far is less sharp than type.",
+    "Password-protected workbooks are not opened, and one workbook is converted at a time."
   ],
   "worksBest": [
     "Price lists, invoices and reports",
@@ -65,6 +70,14 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
+      "question": "How do I convert Excel to PDF without Excel?",
+      "answer": "Open the .xlsx, .xls or .ods file here, choose the sheets, the page size and the orientation, then click Convert to PDF and download it. The sheet is laid out by your browser, so Excel is not needed on the device."
+    },
+    {
+      "question": "Can it fit a whole sheet on one page?",
+      "answer": "Only when the sheet is short enough. Each sheet is fitted to the page width, not to one page: a long sheet continues down further pages, cut between rows. Landscape gives wide sheets more room."
+    },
+    {
       "question": "What happens to a very wide sheet?",
       "answer": "It is shrunk to fit the page width, down to half size; anything wider continues on further pages, cut between columns."
     },
@@ -81,12 +94,12 @@
       "answer": "No. Charts and pictures in the sheet are not drawn; only the cells are."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I convert an Excel file to PDF without Excel?",
-      "answer": "Open the .xlsx, .xls or .ods file, choose the sheets, page size and orientation, then click Convert to PDF and download it. OpenAnyDoc converts it in your browser, so neither Excel nor an upload is needed, and .xlsx colours and borders are kept."
+      "question": "Do Arabic sheets come out right to left?",
+      "answer": "Yes. A sheet whose cells are mostly Arabic is laid out from the right and its text stays searchable. If Arabic you copy from the PDF comes out in the wrong order in your reader, see how to fix Arabic text copied from a PDF.",
+      "link": {
+        "text": "fix Arabic text copied from a PDF",
+        "path": "/fix-arabic-text-copied-from-pdf"
+      }
     }
   ]
 }

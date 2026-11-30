@@ -1,32 +1,32 @@
 {
-  "title": "JPG to PDF – Convert Images to PDF Free, No Upload",
-  "description": "Convert JPG, PNG, WebP, TIFF, SVG and HEIC images to PDF in your browser, with page size and margins. Free, no watermark, and nothing is uploaded.",
+  "title": "JPG to PDF – Photos, Scans and HEIC Into One PDF, in Order",
+  "description": "JPG to PDF for photos and scans, with PNG, WebP, TIFF, SVG and HEIC, in the order you set. The PDF is pictures, not text; the files stay on your device.",
   "heading": "JPG to PDF",
-  "subtitle": "Turn photos and pictures into one PDF, or one PDF each, with the page size and margin you choose; nothing is uploaded.",
-  "intro": "Convert JPG to PDF online, along with PNG, WebP, TIFF and SVG pictures: drag them into order, choose A4, Letter or the picture's own size, pick a margin, and make one PDF or one PDF per picture. JPG and PNG photos go in without being compressed again (a JPG turned by its EXIF data is redrawn upright first), and nothing is uploaded.",
+  "subtitle": "Turn photos and pictures into one PDF, or one PDF each, with the page size and margin you choose; the files stay on your device.",
+  "intro": "You photographed six receipts for an expense claim, or the pages of a signed form, and the portal accepts one PDF, not a handful of pictures. OpenAnyDoc's JPG to PDF tool puts them into one file in your browser: add the pictures, drag them into order, choose A4, Letter or a page the same size as each picture, and pick a margin. PNG, WebP, TIFF, SVG and iPhone HEIC pictures go in beside JPG. An upright JPG is placed in the PDF exactly as it is, without being compressed again.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
+      "title": "JPGs go in untouched",
+      "text": "An upright JPG is stored in the PDF with its own data, and a PNG keeps every pixel. Only a photo turned by its EXIF data is redrawn upright first."
     },
     {
-      "title": "Many picture formats",
-      "text": "JPG, PNG, WebP, TIFF, SVG and iPhone HEIC photos, in any browser."
+      "title": "Order by dragging",
+      "text": "Drag the pictures, or use the arrows on each one, until the pages are in the order you want. Add more pictures or remove one at any time."
     },
     {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
+      "title": "One PDF, or one each",
+      "text": "Tick One PDF per picture (ZIP) to get a separate PDF for every picture, packed in one ZIP file."
     }
   ],
   "stepsTitle": "How to convert JPG to PDF",
   "steps": [
     {
       "title": "Choose your pictures",
-      "text": "Click Choose a file, or drop pictures on the page. Add more at any time."
+      "text": "Click Choose a file, or drop pictures on the page. Add more pictures brings in others later."
     },
     {
       "title": "Order them and pick the page",
-      "text": "Drag the pictures into order, then choose the page size, orientation and margin."
+      "text": "Drag the pictures into order, then choose the page size, the orientation and the margin."
     },
     {
       "title": "Make the PDF",
@@ -35,15 +35,22 @@
   ],
   "handlesTitle": "What JPG to PDF handles",
   "handles": [
-    "Pictures: JPG, PNG, WebP, TIFF, SVG and HEIC.",
-    "Page: A4, Letter or fit to the picture; portrait, landscape or following each picture; no, small or large margin.",
-    "Orientation: phone photos turned by their EXIF data are drawn upright.",
+    "Pictures: JPG, PNG, WebP, TIFF, SVG, HEIC and HEIF, several at once.",
+    "Page size: A4, Letter or Same as the picture, in portrait, landscape or following each picture.",
+    "Margin: None, Small or Large, with the picture centred and its proportions kept.",
+    "Phone photos turned by their EXIF data: drawn upright.",
     "Output: one PDF, or a ZIP with one PDF per picture."
   ],
+  "whatHappens": [
+    "An upright JPG is placed in the PDF with its own data, so the photo is not compressed a second time, and a PNG is stored without loss. A JPG that its EXIF data turns sideways and a HEIC photo are drawn upright and saved again as JPEG at high quality, which is a new compression. WebP, TIFF and SVG pictures are drawn once and stored without loss.",
+    "Each picture gets its own page and is scaled to fit inside the margin. The PDF holds pictures only: there is no text layer, so the words on a photographed page cannot be searched until OCR is run on the result."
+  ],
   "limits": [
-    "Outside Safari, HEIC photos are decoded by a separate decoder that loads the first time you add one, so the first HEIC takes a moment longer.",
-    "SVG drawings become pictures in the PDF, not vector shapes.",
-    "Very large sets of pictures are limited by your device's memory."
+    "The PDF is made of pictures, so its text can't be searched or copied until you run OCR PDF on it.",
+    "Pictures are not made smaller: a PDF of many large photos is a large file.",
+    "SVG drawings become pictures in the PDF, not vector shapes, and only the first image of a TIFF with several pages is used.",
+    "Where your browser can't read HEIC itself, a decoder is loaded the first time you add one. A HEIC photo that still can't be decoded is marked, with a note to save it as JPG on the phone.",
+    "There is no fixed limit on the number or size of pictures; large sets depend on your device's memory."
   ],
   "faqTitle": "JPG to PDF: questions",
   "faq": [
@@ -52,28 +59,44 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
+      "question": "How do I convert JPG to PDF with several pictures in one file?",
+      "answer": "Add all the pictures, drag them into order, choose the page size and click Make PDF. You get one PDF with one picture per page, in the order shown."
+    },
+    {
       "question": "Is the quality of my photos kept?",
-      "answer": "Yes. JPG and PNG pictures go into the PDF as they are, without being compressed again; only a JPG photo turned by its EXIF data is redrawn upright first."
+      "answer": "Yes for upright JPG and PNG pictures: they go into the PDF without being compressed again. A JPG turned by its EXIF data and a HEIC photo are redrawn upright and saved once more as JPEG at high quality."
     },
     {
       "question": "Can I add iPhone HEIC photos?",
-      "answer": "Yes. Safari reads them itself; in Chrome, Edge and Firefox a HEIC decoder loads the first time you add one, and the photo is still read on your device. A few photos taken with the newest iPhone settings may not decode; save those as JPG first."
+      "answer": "Yes. Your browser reads them itself where it can; where it can't, a HEIC decoder loads the first time you add one, and the photo is still read on your device. A photo that can't be decoded is marked so you can save it as JPG first."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes, it runs in the phone's browser and you choose the pictures from the phone. For the iPhone's own steps, see the guide to putting photos into one PDF.",
+      "link": {
+        "text": "putting photos into one PDF",
+        "path": "/photos-to-one-pdf"
+      }
     },
     {
       "question": "Can I make one PDF per picture?",
-      "answer": "Yes. Tick One PDF per picture and you get a ZIP with a PDF for each picture."
+      "answer": "Yes. Tick One PDF per picture (ZIP) and you get a ZIP with a PDF for each picture, named after it."
     },
     {
-      "question": "What are the page size options?",
-      "answer": "A4 and Letter, in portrait, landscape or following each picture, or a page the same size as the picture, with no, small or large margins."
+      "question": "Can I search the text in the PDF?",
+      "answer": "Not straight away, because the pages are pictures. Open the result in OCR PDF to add a searchable text layer in English or Arabic.",
+      "link": {
+        "text": "OCR PDF",
+        "path": "/ocr-pdf"
+      }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I convert JPG pictures into one PDF?",
-      "answer": "Add the pictures to OpenAnyDoc's JPG to PDF tool, drag them into order, choose the page size and click Make PDF to download one PDF. PNG and iPhone HEIC photos work too, and the pictures never leave your browser."
+      "question": "Why is my PDF so large?",
+      "answer": "Because the pictures are kept at their full size and quality. Make the photos smaller first with Compress image, then build the PDF from those.",
+      "link": {
+        "text": "Compress image",
+        "path": "/compress-image"
+      }
     }
   ]
 }

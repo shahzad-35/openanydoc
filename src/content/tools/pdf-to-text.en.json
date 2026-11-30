@@ -1,21 +1,21 @@
 {
-  "title": "PDF to Text – Extract Text from PDF Free, No Upload",
-  "description": "Extract all the text of a PDF in your browser and save it as a .txt file, with each page marked, Arabic in reading order. Free, nothing is uploaded.",
+  "title": "PDF to Text – Extract Text from PDF, Arabic in Right Order",
+  "description": "PDF to text as one plain .txt file, each page marked, Arabic lines put back in reading order. Scanned PDFs need OCR first; the file stays on your device.",
   "heading": "PDF to text",
-  "subtitle": "Get all the text of a PDF as a plain .txt file, page by page; nothing is uploaded.",
-  "intro": "Convert PDF to text online and download a plain .txt file: the text of every page comes out line by line, with optional markers where each page starts, and Arabic text keeps its right-to-left reading order. Nothing is uploaded, and scanned PDFs are recognised and explained, because they hold pictures instead of text.",
+  "subtitle": "Get all the text of a PDF as one plain .txt file, page by page; the file stays on your device.",
+  "intro": "Selecting forty pages of a PDF by hand to copy them is slow, and what you paste often arrives with broken lines or, in Arabic, with the words backwards. OpenAnyDoc converts PDF to text in one step: every page's text is written line by line into a plain .txt file you can paste into an email, a note, a translation tool or an AI chat. A line such as --- Page 3 --- can mark where each page starts. If the PDF is a scan and holds no text at all, the page tells you so and does not hand over an empty file.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Arabic in reading order",
+      "text": "A right-to-left line stored as separate letters is put back together: Arabic reads right to left, and an English word or a number inside it keeps its own order."
     },
     {
-      "title": "Readable text",
-      "text": "Lines follow the page, each page can be marked, and Arabic text comes out in reading order."
+      "title": "Page markers you can turn off",
+      "text": "Mark where each page starts adds a heading such as --- Page 3 --- before each page's text. Untick it for one unbroken text."
     },
     {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
+      "title": "Scans are named, not guessed",
+      "text": "When no page holds any text, the page says the PDF is probably scanned and needs text recognition first."
     }
   ],
   "stepsTitle": "How to convert PDF to text",
@@ -26,30 +26,41 @@
     },
     {
       "title": "Get the text",
-      "text": "Choose whether to mark where each page starts, then click Get the text."
+      "text": "Leave Mark where each page starts ticked or untick it, then click Get the text."
     },
     {
       "title": "Check and download",
-      "text": "The preview shows the first lines; download the .txt file."
+      "text": "Read the preview, then download the .txt file. It keeps the PDF's name."
     }
   ],
   "handlesTitle": "What PDF to text handles",
   "handles": [
-    "Text: every page in order, lines rebuilt from the page layout.",
-    "Arabic: words come out in reading order, ready to paste.",
+    "Text: every page in order, line by line as the PDF sets its lines.",
+    "Arabic and other right-to-left lines, in reading order with ordinary letters.",
     "Page markers: optional --- Page 3 --- headings between pages.",
-    "Scanned PDFs: detected and explained; run OCR PDF first to read them."
+    "Output: one UTF-8 .txt file for the whole PDF.",
+    "Scanned PDFs: recognised and explained; run OCR PDF first to read them."
+  ],
+  "whatHappens": [
+    "Your browser reads the text the PDF stores for each page, with the place of every piece on the page, and writes it out with a line break wherever a line ends. Fonts, sizes, colours, pictures and the position of text on the page are left behind.",
+    "Some PDFs place every Arabic letter separately, in the order they sit on the page from left to right, which is why copied Arabic can come out reversed. A line that is mostly Arabic is rebuilt from right to left: Latin words and numbers keep their own order, brackets are turned the right way round, shaped letter forms become the letters that were typed, and the cells of a table row stay apart."
   ],
   "limits": [
     "Scanned PDFs hold pictures of pages, so there is no text to get; run OCR PDF first.",
     "Tables and columns come out as lines of text, not as a table.",
-    "PDFs that need a password to open can't be read; remove the password first."
+    "The whole PDF is converted; to get a few pages, cut them out with Extract PDF pages first.",
+    "PDFs that need a password to open can't be read; remove the password first.",
+    "Only text the PDF stores as text is found: words inside pictures, charts and logos are not."
   ],
   "faqTitle": "PDF to text: questions",
   "faq": [
     {
       "question": "Is my file uploaded?",
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+    },
+    {
+      "question": "How do I extract text from a PDF all at once?",
+      "answer": "Choose the PDF here and click Get the text. Every page's text is saved into one .txt file, so there is nothing to select page by page."
     },
     {
       "question": "Why is no text found?",
@@ -60,8 +71,24 @@
       }
     },
     {
-      "question": "Does it work with Arabic PDFs?",
-      "answer": "Yes. Arabic text comes out in reading order, right to left, ready to paste."
+      "question": "Why does Arabic text copied from a PDF come out reversed or broken?",
+      "answer": "Because some PDFs store each Arabic letter on its own, in the order the letters sit on the page. This tool rebuilds such lines in reading order, and the guide to Arabic text copied from a PDF explains the three things that go wrong.",
+      "link": {
+        "text": "guide to Arabic text copied from a PDF",
+        "path": "/fix-arabic-text-copied-from-pdf"
+      }
+    },
+    {
+      "question": "Does PDF to text keep tables and columns?",
+      "answer": "Only as lines. Each row of a table becomes a line of text with spaces between its cells. For a table in cells, use PDF to Excel; for headings and lists, PDF to Markdown."
+    },
+    {
+      "question": "Can I convert only some pages?",
+      "answer": "Not on this page: it always reads the whole PDF. Cut the pages out with Extract PDF pages and convert that smaller file, or keep the page markers on and copy the part you need.",
+      "link": {
+        "text": "Extract PDF pages",
+        "path": "/extract-pdf-pages"
+      }
     },
     {
       "question": "Can I use a password-protected PDF?",
@@ -70,14 +97,6 @@
         "text": "Unlock PDF",
         "path": "/unlock-pdf"
       }
-    },
-    {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I copy text from a PDF?",
-      "answer": "Select the text in any PDF reader and copy it, or save all of it at once as a .txt file with a PDF to text converter; a scanned PDF needs text recognition (OCR) first. OpenAnyDoc's PDF to text saves every page's text in your browser, Arabic in reading order, without uploading the file."
     }
   ]
 }

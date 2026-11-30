@@ -1,21 +1,21 @@
 {
-  "title": "Rotate PDF – Turn PDF Pages Free, No Upload | OpenAnyDoc",
-  "description": "Rotate PDF pages in your browser: turn every page or only the ones you pick, left, right or upside down, and save. Free, and nothing is uploaded.",
-  "heading": "Rotate PDF",
-  "subtitle": "Turn every page, or only the pages you pick, and save the PDF; nothing is uploaded.",
-  "intro": "Rotate PDF pages online and save the result permanently: turn every page, or only the pages you select, 90 degrees left, right or upside down. The thumbnails show the new orientation before you save, the page content is not re-encoded, and nothing is uploaded because the work happens in your browser.",
+  "title": "Rotate PDF and Save It Permanently – All Pages or Some",
+  "description": "Rotate a PDF and save it permanently: turn all pages or only the ones you click, by 90 or 180 degrees and no finer; the file stays on your device.",
+  "heading": "Rotate a PDF and save it permanently",
+  "subtitle": "Turn every page, or only the ones you pick; the file stays on your device.",
+  "intro": "The scan arrived sideways and everyone who opens it has to tilt their head, or every second page of a two-sided scan is upside down. To rotate a PDF and save it permanently, open it with OpenAnyDoc: the pages are turned in your browser and the turn is stored in the new file. Click the pages to turn, or select none to turn them all, then use Turn left, Turn right or Turn upside down. The thumbnails show the new direction straight away, and Save rotated PDF gives you a new file while yours stays as it was.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
       "title": "All pages or a few",
-      "text": "Pick pages to turn, or pick none to turn them all; the thumbnails show the result before you save."
+      "text": "Select pages to turn only those, or select none and the buttons turn every page."
     },
     {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
+      "title": "See it before you save",
+      "text": "Thumbnails turn as you click, and the buttons can be pressed again until every page is upright."
+    },
+    {
+      "title": "Nothing is redrawn",
+      "text": "The turn is saved as each page's rotation setting. Text stays selectable and pictures are not compressed again."
     }
   ],
   "stepsTitle": "How to rotate a PDF",
@@ -25,26 +25,35 @@
       "text": "Click Choose a file, or drop a PDF on the page. Its pages appear as thumbnails."
     },
     {
-      "title": "Turn the pages",
-      "text": "Select pages, or none for all, then turn them left, right or upside down."
+      "title": "Select pages, or none",
+      "text": "Click the pages that need turning. Leave all unselected to turn the whole file."
+    },
+    {
+      "title": "Turn",
+      "text": "Click Turn left, Turn right or Turn upside down. A line under the buttons says which pages they act on."
     },
     {
       "title": "Save and download",
-      "text": "Click Save rotated PDF, check the preview and download it."
+      "text": "Click Save rotated PDF, check the preview and download. The file is saved with -rotated at the end of its name."
     }
   ],
   "handlesTitle": "What Rotate PDF handles",
   "handles": [
-    "Scope: all pages, or only the pages you click.",
-    "Turns: 90 degrees left, 90 degrees right, or 180 degrees, as many times as you like.",
-    "Permanence: the rotation is saved in the PDF, so it opens turned in every PDF app.",
-    "Quality: each page's text and pictures are unchanged apart from the rotation, but bookmarks and links between pages are not kept."
+    "Sideways scans: Turn left or Turn right, 90 degrees a click.",
+    "Upside-down pages: Turn upside down, 180 degrees.",
+    "Mixed files: select only the landscape tables, or only the pages that came out wrong, and turn those.",
+    "Pages that already carry a rotation: your turn is added to it.",
+    "PDFs that only restrict printing or copying: they are rotated, and the copy has no restrictions."
+  ],
+  "whatHappens": [
+    "A new PDF is built by copying every page of yours in the same order. Each page's rotation setting is changed by the turn you chose, added to whatever rotation it had, and the page content is left alone: text, fonts, pictures, web links, form fields and page size are copied unchanged.",
+    "Because the file is rebuilt, bookmarks, the title and author details, and links that jump to another page are not carried over."
   ],
   "limits": [
-    "PDFs that need a password to open can't be rotated; remove the password first.",
-    "Pages turn in steps of 90 degrees.",
+    "Pages turn in steps of 90 degrees; a slightly crooked scan can't be straightened by a few degrees.",
+    "A PDF that needs a password to open can't be rotated; remove the password first with Unlock PDF.",
     "Bookmarks and links between pages are not kept in the rotated copy.",
-    "Very large PDFs are limited by your device's memory."
+    "One PDF at a time."
   ],
   "faqTitle": "Rotate PDF: questions",
   "faq": [
@@ -53,28 +62,44 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Is the rotation permanent?",
-      "answer": "Yes. The new PDF opens with the pages turned in every PDF app; your original file is not changed."
+      "question": "How do I rotate a PDF and save it permanently?",
+      "answer": "Choose the PDF, click Turn left, Turn right or Turn upside down, then Save rotated PDF. The download is a new file with the turn stored in it."
+    },
+    {
+      "question": "Can I rotate only one page?",
+      "answer": "Yes. Click that page's thumbnail so it is selected, then use a turn button. With no page selected, the buttons turn every page."
+    },
+    {
+      "question": "Can I rotate PDF pages back later?",
+      "answer": "Yes. The turn is stored as a setting of each page, so the saved file can be opened here again and turned the other way. Your original file is not changed either."
     },
     {
       "question": "Does rotating lower the quality?",
-      "answer": "No. The page's text and pictures are unchanged apart from the turn. Bookmarks and links between pages are not kept, though."
+      "answer": "No. The text and pictures on a page are not touched, only the direction the page is shown in. Bookmarks and links between pages are not kept, though."
     },
     {
-      "question": "Can I use a password-protected PDF?",
-      "answer": "Not directly: a PDF that needs a password to open can't be read by this tool. If you know the password, remove it with Unlock PDF, which also runs in your browser, then try again.",
+      "question": "Can I straighten a scan that is only slightly tilted?",
+      "answer": "No. Pages turn by 90 or 180 degrees only. For a photo of a paper page taken at an angle, Scan to PDF straightens it from its four corners.",
+      "link": {
+        "text": "Scan to PDF",
+        "path": "/scan-to-pdf"
+      }
+    },
+    {
+      "question": "Can I rotate a password-protected PDF?",
+      "answer": "When the password is needed to open it, take it off first with Unlock PDF. When the PDF only blocks printing or copying, it is rotated as it is.",
       "link": {
         "text": "Unlock PDF",
         "path": "/unlock-pdf"
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I rotate a PDF and save it?",
-      "answer": "Rotate the pages in a PDF tool that saves a new file, because turning a page in a PDF viewer usually changes only the view and is lost when you close it. In OpenAnyDoc, choose the PDF, turn every page or only the selected ones, and download the new PDF; it is turned in your browser and never uploaded."
+      "question": "Can I rotate and reorder pages in one go?",
+      "answer": "Yes, in Organize PDF, where each page has its own turn buttons and can be dragged to a new place.",
+      "link": {
+        "text": "Organize PDF",
+        "path": "/organize-pdf"
+      }
     }
   ]
 }

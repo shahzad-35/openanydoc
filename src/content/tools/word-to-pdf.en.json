@@ -1,21 +1,21 @@
 {
-  "title": "Word to PDF – Convert DOCX to PDF Online Free, No Upload",
-  "description": "Convert a Word document to PDF in your browser: pages as the Word viewer shows them, with text you can still select and search. Free, no upload.",
-  "heading": "Word to PDF",
-  "subtitle": "Save a Word document as a PDF, page by page, with text you can still select and search; nothing is uploaded.",
-  "intro": "Convert DOCX to PDF online without Word: the document is laid out the way this site's Word viewer shows it, with Word's own page size and page breaks, headers, footers, tables and pictures, then saved as PDF pages. Each page carries its text, so the PDF can be searched and copied, Arabic included. Works with .docx, .dotx, .docm and OpenDocument .odt files. Your file never leaves your device.",
+  "title": "Word to PDF Without Word – DOCX Pages With Searchable Text",
+  "description": "Word to PDF without Word: a DOCX or ODT becomes PDF pages with searchable text. Pages are pictures, so links are not kept; the file stays on your device.",
+  "heading": "Word to PDF Without Word",
+  "subtitle": "Save a Word document as a PDF, page by page, with text you can still select and search; the file stays on your device.",
+  "intro": "The application portal wants a PDF, your CV is a DOCX, and the computer in front of you is a Chromebook or a work laptop with no Word on it. OpenAnyDoc converts Word to PDF without Word, in your browser: the document is laid out the way this site's Word viewer shows it, with Word's own page size, headers, footers, tables and pictures, then saved as PDF pages. Each page carries its text as an invisible layer, so the PDF can be searched and copied, Arabic included. It takes .docx, .dotx, .docm and OpenDocument .odt files.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Word's own pages",
+      "text": "The page size saved in the document is kept, with headers, footers, tables and pictures. A page that runs longer than its size is cut between lines, never through one."
     },
     {
       "title": "Searchable PDF",
-      "text": "The pages carry their text, so it can be selected, searched and copied in any PDF reader."
+      "text": "Every page carries its words as an invisible layer, so they can be selected, searched and copied in a PDF reader."
     },
     {
-      "title": "Word's pages",
-      "text": "Word's page size and the page breaks it saved are kept, with headers, footers, tables and pictures."
+      "title": "Arabic drawn readably",
+      "text": "Right-to-left paragraphs keep their direction, and Arabic set in a font your browser doesn't have is drawn in this site's own Arabic font."
     }
   ],
   "stepsTitle": "How to convert Word to PDF",
@@ -26,11 +26,11 @@
     },
     {
       "title": "Convert",
-      "text": "Click Convert to PDF."
+      "text": "Click Convert to PDF and wait while the pages are drawn."
     },
     {
       "title": "Check and download",
-      "text": "The preview shows the first pages; download the PDF."
+      "text": "The preview shows the first pages; download the PDF, which keeps the name of the document."
     }
   ],
   "handlesTitle": "What Word to PDF handles",
@@ -38,12 +38,19 @@
     "Word files: .docx, .dotx and .docm; OpenDocument .odt.",
     "Headers, footers, page numbers, tables, lists and pictures.",
     "Arabic and English, each in its own direction.",
-    "Long documents without Word's page marks: cut into pages between lines."
+    "Long documents without Word's page marks: cut into pages between lines.",
+    ".docm files: converted like .docx, and their macros are never run."
+  ],
+  "whatHappens": [
+    "The document is laid out off screen exactly as the Word viewer here draws it. Each page is then captured as a JPEG picture at 200 dots per inch, and the place of every word is measured so the same words can be laid over the picture as invisible text.",
+    "So the PDF is a set of page pictures with a text layer, not typeset text. A page of plain text takes more room as a picture than as text, it is less sharp when zoomed far in, and links in the document are not clickable."
   ],
   "limits": [
     "The pages follow this site's Word viewer, which is close to Word but not identical; fonts your browser doesn't have are replaced.",
-    "Pages are pictures at 200 dpi with their text laid over them: the text can be selected and searched, but zooming in is less sharp than in Word's own PDF.",
-    "Old .doc files can't be read; save them as .docx first."
+    "Pages are pictures at 200 dpi with their text laid over them: the text can be selected and searched, but zooming in is less sharp than in a PDF saved by Word itself, and links are not clickable.",
+    "Old .doc files are not accepted; save them as .docx first.",
+    "A password-protected document can't be converted.",
+    "One document at a time. A file that unpacks to more than 1 GB is refused."
   ],
   "worksBest": [
     "Letters, reports and CVs",
@@ -63,6 +70,10 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
+      "question": "How do I convert Word to PDF without Word?",
+      "answer": "Choose the .docx file here, click Convert to PDF and download the result. The pages are laid out in your browser with the page size saved in the document, so Word is not needed on the device."
+    },
+    {
       "question": "Will it look exactly like Word?",
       "answer": "Close, not identical: the layout follows this site's Word viewer, and fonts your browser doesn't have are replaced. Open the file in the Word viewer to see how it will come out.",
       "link": {
@@ -71,12 +82,20 @@
       }
     },
     {
-      "question": "Can I search the text of the PDF?",
-      "answer": "Yes. Each page carries its text, so it can be selected, searched and copied, Arabic included."
+      "question": "Can I search and copy the text of the PDF?",
+      "answer": "Yes. Each page carries its text as an invisible layer, so it can be selected, searched and copied, Arabic included. If Arabic you copy comes out in the wrong order in your PDF reader, see how to fix Arabic text copied from a PDF.",
+      "link": {
+        "text": "fix Arabic text copied from a PDF",
+        "path": "/fix-arabic-text-copied-from-pdf"
+      }
+    },
+    {
+      "question": "Why is the PDF bigger than the Word file?",
+      "answer": "Because every page is stored as a picture at 200 dots per inch with its text on top. A page of plain text takes more room that way than as text."
     },
     {
       "question": "Does it work with .doc files?",
-      "answer": "No. Old .doc files can't be read; save them as .docx in Word or LibreOffice first."
+      "answer": "No. Old .doc files are not accepted; save the document as .docx first, then convert it."
     },
     {
       "question": "Can I edit the PDF afterwards?",
@@ -87,12 +106,8 @@
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I convert a Word document to PDF without Word?",
-      "answer": "Without Word, a .docx file can be saved as PDF by any app that opens Word documents, such as Google Docs, LibreOffice or Pages on a Mac. In OpenAnyDoc, choose the .docx file and download the PDF, with Word's page size, page breaks and searchable text; the file is converted in your browser and never uploaded."
+      "question": "Does it work on a phone or a Chromebook?",
+      "answer": "Yes. It runs in the browser, so there is nothing to install. Long documents with many pictures need more memory than a small phone may have."
     }
   ]
 }

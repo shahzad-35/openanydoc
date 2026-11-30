@@ -1,49 +1,59 @@
 {
-  "title": "Extract PDF Pages – Save Selected Pages Free, No Upload",
-  "description": "Extract pages from a PDF in your browser: click the pages you want and save them as a new PDF, or one PDF per page. Free, and nothing is uploaded.",
-  "heading": "Extract pages from a PDF",
-  "subtitle": "Click the pages you want and save them as a new PDF; nothing is uploaded.",
-  "intro": "Extract pages from a PDF online: click the pages you want to keep and save them as a new PDF, or tick One PDF per page to get each one as a separate file in a ZIP. It is free, it runs in your browser so nothing is uploaded, and the extracted pages look exactly like the original.",
+  "title": "Extract Pages from a PDF Free – Click, Save as a New PDF",
+  "description": "Extract pages from a PDF free: click their thumbnails and save one PDF or one PDF per page. They keep the original order; the file stays on your device.",
+  "heading": "Extract pages from a PDF for free",
+  "subtitle": "Click the pages you want and save them as a new PDF; the file stays on your device.",
+  "intro": "The bank statement runs to twelve pages and the landlord asked for one. With OpenAnyDoc you can extract pages from a PDF for free, in your browser, on whatever computer you are at, a shared one included, because nothing is installed and the file is not sent anywhere. Every page appears as a numbered thumbnail: click the ones you want, then Extract pages. They are saved as one new PDF, or tick One PDF per page (ZIP) to get each as its own file.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Pick pages by looking at them",
+      "text": "Click thumbnails instead of typing numbers. Shift+click takes a run of pages, and a counter shows how many are selected."
     },
     {
-      "title": "Pick by clicking",
-      "text": "Click the thumbnails of the pages to keep; Shift+click picks a run of pages."
+      "title": "One PDF, or one per page",
+      "text": "The selected pages go into a single PDF. Tick One PDF per page (ZIP) for separate files."
     },
     {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
+      "title": "Only what you picked is inside",
+      "text": "The new PDF is built from the selected pages alone; the text and pictures of the other pages are not in the file."
     }
   ],
   "stepsTitle": "How to extract pages from a PDF",
   "steps": [
     {
       "title": "Choose your PDF",
-      "text": "Click Choose a file, or drop a PDF on the page. Its pages appear as thumbnails."
+      "text": "Click Choose a file, or drop a PDF on the page. Its pages appear as numbered thumbnails."
     },
     {
       "title": "Select the pages to keep",
-      "text": "Click each page you want. Tick One PDF per page to get each page as its own file."
+      "text": "Click each page you want. Tick One PDF per page (ZIP) if every page should be its own file."
     },
     {
-      "title": "Extract and download",
-      "text": "Click Extract pages, check the preview and download the PDF or the ZIP."
+      "title": "Extract",
+      "text": "Click Extract pages. The selected pages are copied into a new PDF on your device."
+    },
+    {
+      "title": "Check and download",
+      "text": "Check the preview and download. The name carries the pages, such as statement-pages-2,4-6.pdf."
     }
   ],
   "handlesTitle": "What Extract PDF pages handles",
   "handles": [
-    "Picking pages: click thumbnails, Shift+click for a run, Select all or Select none.",
-    "Output: one PDF with the chosen pages in their original order, or one PDF per page in a ZIP.",
-    "File names: built from your PDF's name and the page numbers, such as report-pages-2,4-6.pdf.",
-    "Quality: text stays selectable and pictures are not compressed again."
+    "A single page, a few scattered pages or a long run: Select all and Select none are there too.",
+    "Two kinds of result: one PDF with the chosen pages, or one PDF per page in a ZIP, named statement-page-3.pdf and so on.",
+    "Forms: fields on the extracted pages stay fillable.",
+    "PDFs that only restrict printing or copying: pages are extracted, and the new PDF has no restrictions.",
+    "Large files: there is no fixed size ceiling, only your device's memory. Over 50 MB the page warns you and still tries."
+  ],
+  "whatHappens": [
+    "The selected pages are copied into a new PDF, each with its text, fonts, pictures, web links, form fields, size and rotation. Nothing is compressed again, so the pages look as they did.",
+    "Pages you did not select are not copied, and nothing that only they used ends up in the file. Bookmarks, the title and author details, and links that jump to another page are not carried over."
   ],
   "limits": [
-    "PDFs that need a password to open can't be read; remove the password first.",
-    "Pages keep the order they have in the original PDF.",
-    "Bookmarks of the original PDF are not carried over."
+    "Pages come out in the order they have in the original, whatever order you clicked them in. To reorder them, pass the result to Organize PDF.",
+    "A PDF that needs a password to open can't be read; remove the password first with Unlock PDF.",
+    "Bookmarks and links between pages are not kept in the new PDF.",
+    "One PDF at a time. To take pages from two files, extract from each and join the results with Merge PDF."
   ],
   "faqTitle": "Extract PDF pages: questions",
   "faq": [
@@ -52,28 +62,40 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
+      "question": "How do I save only one page of a PDF?",
+      "answer": "Click that page's thumbnail and click Extract pages. You download a one-page PDF named after your file and the page number."
+    },
+    {
+      "question": "Can I extract pages from a PDF for free?",
+      "answer": "Yes. There is no account, no page limit set by the site and nothing stamped on the pages. Choose the PDF, click the pages and click Extract pages."
+    },
+    {
       "question": "Can I get each page as its own file?",
-      "answer": "Yes. Tick One PDF per page and the pages come as separate PDFs in one ZIP."
+      "answer": "Yes. Tick One PDF per page (ZIP) and the selected pages come as separate PDFs in one ZIP."
     },
     {
-      "question": "Will the quality change?",
-      "answer": "No. Pages are copied as they are, so text stays sharp and selectable."
+      "question": "Can I put the extracted pages in a different order?",
+      "answer": "Not in this tool: pages keep the order of the original. Open the result in Organize PDF and drag them where you want.",
+      "link": {
+        "text": "Organize PDF",
+        "path": "/organize-pdf"
+      }
     },
     {
-      "question": "Can I use a password-protected PDF?",
-      "answer": "Not directly: a PDF that needs a password to open can't be read by this tool. If you know the password, remove it with Unlock PDF, which also runs in your browser, then try again.",
+      "question": "Do the other pages stay hidden inside the new file?",
+      "answer": "No. Only the pages you selected are copied, so the rest of the document is not in the new PDF."
+    },
+    {
+      "question": "Will the pages look different after extracting?",
+      "answer": "No. Each page is copied as it is, so text stays sharp and selectable and pictures are not compressed again."
+    },
+    {
+      "question": "Can I extract pages from a password-protected PDF?",
+      "answer": "If it needs a password to open, no: remove it first with Unlock PDF and extract from the copy. If it only blocks printing or copying, yes.",
       "link": {
         "text": "Unlock PDF",
         "path": "/unlock-pdf"
       }
-    },
-    {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I save only some pages of a PDF?",
-      "answer": "Open the PDF in OpenAnyDoc's Extract pages tool, click the pages you want and click Extract pages to download them as a new PDF. The pages are copied as they are, so text stays sharp, and the original file is never uploaded or changed."
     }
   ]
 }

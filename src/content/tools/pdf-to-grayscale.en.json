@@ -1,21 +1,21 @@
 {
-  "title": "PDF to Grayscale – Remove Colour From Every Page",
-  "description": "Make a PDF black and white in your browser: each page becomes a grey picture and its text stays selectable and searchable. Free, nothing is uploaded.",
+  "title": "PDF to Grayscale – Grey Pages for Black-and-White Printing",
+  "description": "PDF to grayscale for black-and-white printing: each page becomes a grey picture with its text kept. Links and forms go; the file stays on your device.",
   "heading": "PDF to grayscale",
-  "subtitle": "Turn every page of a PDF grey, with its text still selectable and searchable; nothing is uploaded.",
-  "intro": "Convert a PDF to grayscale before printing it in black and white or sending a copy without colour. Each page is drawn again as a grey picture at about 200 dpi, and its text is kept as an invisible layer on top, so you can still select, copy and search it. Everything happens in your browser, so your file never leaves your device.",
+  "subtitle": "Turn every page of a PDF grey, with its text still selectable and searchable; the file stays on your device.",
+  "intro": "The print shop charges more for colour pages, the office printer has only black toner, or a form has to be handed in without colour. OpenAnyDoc converts a PDF to grayscale in your browser, so a payslip or a signed contract is not sent to a server just to lose its colour. Every page is drawn again as a grey picture at 200 dots per inch, and its text is kept as an invisible layer on top, so you can still select, copy and search it. The tool is in beta and the pages become pictures, so look at the preview before you print.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Every colour becomes a grey",
+      "text": "Photos, charts, highlights and coloured text are turned into shades of grey by their brightness, so a light yellow stays lighter than a dark blue."
     },
     {
       "title": "Text still searchable",
       "text": "An invisible text layer keeps the words selectable and searchable, except text set at an angle."
     },
     {
-      "title": "Ready to print",
-      "text": "Grey pages print the way you see them on a black-and-white printer."
+      "title": "Check before you print",
+      "text": "The preview shows the grey copy before you download it, so you can see whether pale colours are still readable."
     }
   ],
   "stepsTitle": "How to convert a PDF to grayscale",
@@ -30,19 +30,26 @@
     },
     {
       "title": "Check and download",
-      "text": "Check the preview and download the grey copy."
+      "text": "Check the preview and download the grey copy, whose name ends in -grayscale."
     }
   ],
   "handlesTitle": "What PDF to Grayscale handles",
   "handles": [
-    "Every page, drawn as a grey picture at about 200 dpi.",
+    "Every page of the file, drawn as a grey picture at 200 dots per inch.",
+    "Colour scans, photos, charts and highlighted text.",
     "The page's text, kept as an invisible layer you can select, copy and search.",
     "Arabic and English text alike."
+  ],
+  "whatHappens": [
+    "Each page is drawn at 200 dots per inch, every dot is replaced by a grey of the same brightness, and the page is saved as a JPEG picture. The words of the page are then laid over the picture as invisible text.",
+    "The copy is a new file made of those pictures. Links, form fields and bookmarks are not carried over, and its size can be larger or smaller than the original, depending on what the pages held."
   ],
   "limits": [
     "This tool is in beta.",
     "Pages become pictures, so links, form fields and bookmarks are not kept, and zooming far in is less sharp.",
-    "The file can grow or shrink, depending on what the pages hold."
+    "All pages are converted; there is no choice of pages.",
+    "The file can grow or shrink, depending on what the pages hold.",
+    "One PDF at a time, and a PDF that needs a password to open can't be read; remove the password first."
   ],
   "worksBest": [
     "Documents to print in black and white",
@@ -62,12 +69,16 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "How do I make a PDF black and white?",
-      "answer": "A black-and-white copy of a PDF is made by drawing every page again in shades of grey. Here, choose the PDF and click Convert to grayscale: each page becomes a grey picture in your browser, with its text still selectable and searchable."
+      "question": "How do I convert a PDF to grayscale for printing?",
+      "answer": "Choose the PDF and click Convert to grayscale: each page becomes a grey picture in your browser, with its text still selectable and searchable. Check the preview, download the copy and print that."
+    },
+    {
+      "question": "Does it convert a PDF to black and white or to shades of grey?",
+      "answer": "Shades of grey. Each colour becomes a grey of the same brightness, so photos and charts keep their light and dark areas; nothing is forced to pure black or pure white."
     },
     {
       "question": "Can I still search and copy the text?",
-      "answer": "Yes. Each page keeps its text as an invisible layer over the grey picture, so you can select, copy and search it as before."
+      "answer": "Yes. Each page keeps its text as an invisible layer over the grey picture, so you can select, copy and search it. Text set at an angle is the exception."
     },
     {
       "question": "Why are my links and form fields gone?",
@@ -82,8 +93,12 @@
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Can I make only some pages grey?",
+      "answer": "No, every page is converted. To keep some pages in colour, take the others out with Split PDF first, convert that part, and join the parts again.",
+      "link": {
+        "text": "Split PDF",
+        "path": "/split-pdf"
+      }
     }
   ]
 }

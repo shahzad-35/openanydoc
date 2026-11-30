@@ -1,24 +1,24 @@
 {
-  "title": "Organize PDF – Reorder, Rotate & Delete Pages, No Upload",
-  "description": "Organize PDF pages in your browser: drag to reorder, rotate, duplicate, delete, add blank pages or another PDF. Free, and nothing is uploaded.",
-  "heading": "Organize PDF pages",
-  "subtitle": "Drag pages into order, turn, duplicate or delete them, and add blank pages or another PDF; nothing is uploaded.",
-  "intro": "Organize PDF pages online in one place: drag pages into a new order, rotate them, duplicate or delete them, insert blank pages and add the pages of another PDF, with undo and redo for every change. It is a free PDF page organizer that runs in your browser, so your document is never uploaded.",
+  "title": "Reorder PDF Pages – Drag, Rotate, Duplicate and Delete Them",
+  "description": "Reorder PDF pages by dragging, turn, duplicate or delete them and add blank pages or a second PDF. Bookmarks are not kept; the file stays on your device.",
+  "heading": "Reorder PDF pages",
+  "subtitle": "Drag pages into order, turn, duplicate or delete them, and add blank pages or another PDF, all on your device.",
+  "intro": "The scan came out with page 7 before page 4 and two pages on their side, or the slide deck needs last quarter's appendix moved to the end. To reorder PDF pages, open the file with OpenAnyDoc and every page appears in one grid in your browser. Drag a page to its new place, or use the buttons under it to move it one step, turn it left or right, duplicate it, add a blank page after it or delete it. Add another PDF puts a second file's pages at the end of the same grid, ready to be moved in between. Undo and Redo step through every change, and nothing is written until you click Save PDF.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Every page has its own buttons",
+      "text": "Move earlier or later, turn left or right, duplicate, add a blank page after, delete."
     },
     {
-      "title": "Every page change in one place",
-      "text": "Reorder by dragging, rotate, duplicate, delete, insert a blank page, or add the pages of another PDF, with undo."
+      "title": "Pages of several PDFs in one grid",
+      "text": "Add another PDF appends its pages, and the caption under each page says which file and page it came from."
     },
     {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
+      "title": "Undo and Redo",
+      "text": "Every move, turn, added file and deletion is a step you can take back until you save."
     }
   ],
-  "stepsTitle": "How to organize PDF pages",
+  "stepsTitle": "How to reorder PDF pages",
   "steps": [
     {
       "title": "Choose your PDF",
@@ -26,58 +26,81 @@
     },
     {
       "title": "Arrange the pages",
-      "text": "Drag pages into order, or use the buttons under each page. Add another PDF to put its pages at the end."
+      "text": "Drag pages into order, or use the buttons under each page. On a phone use the move buttons: dragging needs a mouse."
+    },
+    {
+      "title": "Add pages if needed",
+      "text": "Add another PDF puts a second file's pages at the end; the blank-page button adds an empty page after any page."
     },
     {
       "title": "Save and download",
-      "text": "Click Save PDF, check the preview and download the organized PDF."
+      "text": "Click Save PDF, check the preview and download. The file is saved with -organized at the end of its name."
     }
   ],
-  "handlesTitle": "What Organize PDF handles",
+  "handlesTitle": "What this page handles",
   "handles": [
-    "Reorder: drag thumbnails with a mouse, or use the earlier and later buttons on a phone.",
-    "Page changes: rotate left or right, duplicate, delete, and insert a blank page the size of its neighbour.",
-    "Combine: add another PDF and its pages join the end, ready to move anywhere.",
-    "History: undo and redo every change until you save."
+    "Reordering: drag with a mouse, hold Alt and press the left or right arrow key, or use the move buttons on a touch screen.",
+    "Turning single pages 90 degrees left or right; the turn is added to the rotation the page already has.",
+    "Duplicates and blank pages: a blank page takes the size of the page before it.",
+    "Several PDFs: pages of different sizes keep their own size in the saved file.",
+    "PDFs that only restrict printing or copying: they are organized, and the saved copy has no restrictions."
+  ],
+  "whatHappens": [
+    "Save PDF builds a new file by copying each page in the grid, in the order shown. A page brings its text, fonts, pictures, web links and form fields and keeps its size. A turn is stored as the page's rotation, so nothing on the page is redrawn. A duplicated page is copied twice, and a blank page is an empty page of the size shown.",
+    "Deleted pages are not copied, and what only they used is left out. Bookmarks, the title and author details, and links that jump to another page are not carried over."
   ],
   "limits": [
-    "PDFs that need a password to open can't be organized; remove the password first.",
-    "Bookmarks don't carry over to the new PDF; form fields on the pages you keep stay fillable.",
-    "Very large PDFs are limited by your device's memory."
+    "A PDF that needs a password to open can't be organized; remove the password first with Unlock PDF.",
+    "Bookmarks and links between pages are not kept in the saved PDF.",
+    "The last remaining page can't be deleted: a PDF needs at least one page.",
+    "A second PDF is always added at the end; move its pages from there.",
+    "Dragging works with a mouse; on a touch screen use the buttons under each page."
   ],
-  "faqTitle": "Organize PDF: questions",
+  "faqTitle": "Reordering PDF pages: questions",
   "faq": [
     {
       "question": "Is my file uploaded?",
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
+      "question": "How do I reorder PDF pages, or rearrange pages in a PDF?",
+      "answer": "Drag each page's thumbnail to its new place and click Save PDF. Without a mouse, the two arrow buttons under a page move it one step earlier or later."
+    },
+    {
+      "question": "Can I reorder pages on a phone?",
+      "answer": "Yes, with the buttons under each page, which move it one place earlier or later. Dragging is for a mouse."
+    },
+    {
+      "question": "How do I combine two PDFs and mix their pages?",
+      "answer": "Click Add another PDF: its pages join the end of the grid, and you can move them between the first file's pages. To join whole files end to end, Merge PDF is quicker.",
+      "link": {
+        "text": "Merge PDF",
+        "path": "/merge-pdf"
+      }
+    },
+    {
       "question": "Can I undo a change?",
       "answer": "Yes. Undo and Redo step through every change to the page list until you save."
     },
     {
-      "question": "How do I combine two PDFs here?",
-      "answer": "Click Add another PDF: its pages are added at the end, and you can drag them anywhere."
+      "question": "Do form fields and links survive?",
+      "answer": "Form fields on the pages you keep stay fillable, and web links still open. Bookmarks and links that jump to another page are not kept."
     },
     {
-      "question": "Can I reorder pages on a phone?",
-      "answer": "Yes. Under each page there are buttons to move it earlier or later; dragging works with a mouse."
-    },
-    {
-      "question": "Can I use a password-protected PDF?",
-      "answer": "Not directly: a PDF that needs a password to open can't be read by this tool. If you know the password, remove it with Unlock PDF, which also runs in your browser, then try again.",
+      "question": "Can I organize a password-protected PDF?",
+      "answer": "Not one that needs a password to open; Unlock PDF takes the password off when you know it. A PDF with only printing or copying restrictions opens here as it is.",
       "link": {
         "text": "Unlock PDF",
         "path": "/unlock-pdf"
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I rearrange pages in a PDF?",
-      "answer": "Drag the page thumbnails into the new order in a PDF page organizer, then save a copy. OpenAnyDoc's Organize PDF does it in your browser, where you can also rotate, duplicate or delete pages and insert blank ones, and the file is never uploaded."
+      "question": "Can I rotate all pages at once?",
+      "answer": "Not here: the turn buttons work on one page at a time. Rotate PDF turns every page, or a selection, with one click.",
+      "link": {
+        "text": "Rotate PDF",
+        "path": "/rotate-pdf"
+      }
     }
   ]
 }
