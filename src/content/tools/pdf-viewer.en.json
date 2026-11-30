@@ -1,9 +1,9 @@
 {
-  "title": "Open PDF Without Adobe – Search, Copy Text, Type a Password",
-  "description": "Open PDF without Adobe: thumbnails, search, text you can copy and a password box for locked files. View only, no editing; the file stays on your device.",
-  "heading": "Open a PDF Without Adobe",
+  "title": "PDF Viewer Online – Search, Copy Text, Type a Password",
+  "description": "PDF viewer online: thumbnails, search, text you can copy and a password box for locked files. View only, no editing; the file stays on your device.",
+  "heading": "PDF Viewer Online",
   "subtitle": "Drop a PDF to read it page by page, search it and copy its text; the file stays on your device.",
-  "intro": "A PDF arrives as an attachment and the computer in front of you has no PDF reader you trust, or will not let you install one: a library PC, a locked-down office laptop, a relative's tablet. You can open PDF without Adobe here: OpenAnyDoc draws every page in the browser, in one scroll, with thumbnails down the side. Search the text, select and copy it (Arabic comes out in reading order), zoom up to 400%, rotate the pages, and type the password if the file is locked. It shows the PDF and does not change it; editing, signing and filling forms are separate tools.",
+  "intro": "A PDF arrives as an attachment and the computer in front of you has no PDF reader you trust, or will not let you install one: a library PC, a locked-down office laptop, a relative's tablet. This is a PDF viewer online: OpenAnyDoc draws every page in the browser, in one scroll, with thumbnails down the side. Search the text, select and copy it (Arabic comes out in reading order), zoom up to 400%, rotate the pages, and type the password if the file is locked. It shows the PDF and does not change it; editing, signing and filling forms are separate tools.",
   "features": [
     {
       "title": "Search and copy in reading order",
@@ -115,7 +115,7 @@
     },
     {
       "question": "How do I open PDF without Adobe Acrobat?",
-      "answer": "Drop the PDF on this page and it opens in your browser with thumbnails, search and zoom, with nothing to install and no account. Other free options are in the guide on how to open a PDF without Adobe.",
+      "answer": "Drop the PDF on this page and it opens in your browser with thumbnails, search and zoom, with nothing to install and no account. For the full walkthrough and the other free options, see how to open a PDF without Adobe.",
       "link": {
         "text": "how to open a PDF without Adobe",
         "path": "/open-pdf-without-adobe"

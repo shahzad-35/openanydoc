@@ -1,9 +1,9 @@
 {
-  "title": "Open PPTX Without PowerPoint – Free Slide Viewer (Beta)",
-  "description": "Open PPTX without PowerPoint: slides, speaker notes, full screen and a presenter view. Beta, so animations do not play; the file stays on your device.",
-  "heading": "Open a PPTX File Without PowerPoint (Beta)",
+  "title": "PPTX Viewer Online – Slides, Speaker Notes, Presenter (Beta)",
+  "description": "PPTX viewer online: slides, speaker notes, full screen and a presenter view. Beta, so animations do not play; the file stays on your device.",
+  "heading": "PPTX Viewer Online (Beta)",
   "subtitle": "Drop a presentation to flip through its slides, read the notes and present full screen; the file stays on your device.",
-  "intro": "The deck for tomorrow's meeting lands in your inbox as a .pptx, and the laptop you were lent, or the tablet you are travelling with, has no PowerPoint. OpenAnyDoc can open PPTX without PowerPoint in any current browser. Slides are drawn with their text, pictures, tables and shapes; you move with thumbnails or the arrow keys, read the speaker notes under each slide, and present full screen or from a presenter view. The viewer is in beta: animations and transitions are not played and some effects look different, so look through an important deck before you stand up with it.",
+  "intro": "The deck for tomorrow's meeting lands in your inbox as a .pptx, and the laptop you were lent, or the tablet you are travelling with, has no PowerPoint. OpenAnyDoc is a PPTX viewer online that runs in any current browser. Slides are drawn with their text, pictures, tables and shapes; you move with thumbnails or the arrow keys, read the speaker notes under each slide, and present full screen or from a presenter view. The viewer is in beta: animations and transitions are not played and some effects look different, so look through an important deck before you stand up with it.",
   "features": [
     {
       "title": "Speaker notes and a presenter view",
@@ -152,7 +152,7 @@
     },
     {
       "question": "How do I open PPTX without PowerPoint installed?",
-      "answer": "Drop the .pptx on this page and its slides open in your browser, with thumbnails, notes and full screen, and with no account. The guide on how to open a PPTX file without PowerPoint lists the other free ways.",
+      "answer": "Drop the .pptx on this page and its slides open in your browser, with thumbnails, notes and full screen, and with no account. For the full walkthrough and the other free ways, see how to open a PPTX file without PowerPoint.",
       "link": {
         "text": "how to open a PPTX file without PowerPoint",
         "path": "/open-pptx-without-powerpoint"

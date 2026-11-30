@@ -1,9 +1,9 @@
 {
-  "title": "Open XLSX Without Excel – Edit Cells, Formulas Recalculate",
-  "description": "Open XLSX without Excel: .xlsx, .xls, .ods with every sheet, editable cells and live formulas. Charts are not kept on save; the file stays on your device.",
-  "heading": "Open an XLSX File Without Excel",
+  "title": "Excel Viewer Online – Edit Cells, Formulas Recalculate",
+  "description": "Excel viewer online: .xlsx, .xls and .ods with every sheet, editable cells and live formulas. Charts are not kept on save; the file stays on your device.",
+  "heading": "Excel Viewer Online",
   "subtitle": "Drop a workbook to see every sheet, edit cells and save it in the same format; the file stays on your device.",
-  "intro": "A supplier sends a price list as .xlsx, or an old report turns up as .xls, and the computer you are on has no Excel licence. OpenAnyDoc lets you open XLSX without Excel in the browser. Every sheet is a tab, with its number formats, merged cells, frozen panes and notes; hidden rows, columns and sheets can be shown. Switch to Edit to change values and formulas, which recalculate as you type, then save the workbook in the format it came in. Charts, pictures and pivot tables are not carried into the saved copy, so keep the original when a file has them.",
+  "intro": "A supplier sends a price list as .xlsx, or an old report turns up as .xls, and the computer you are on has no Excel licence. OpenAnyDoc is an Excel viewer online that opens the workbook in your browser. Every sheet is a tab, with its number formats, merged cells, frozen panes and notes; hidden rows, columns and sheets can be shown. Switch to Edit to change values and formulas, which recalculate as you type, then save the workbook in the format it came in. Charts, pictures and pivot tables are not carried into the saved copy, so keep the original when a file has them.",
   "features": [
     {
       "title": "Formulas that recalculate",
@@ -156,7 +156,7 @@
     },
     {
       "question": "How do I open XLSX without Excel installed?",
-      "answer": "Drop the .xlsx on this page and it opens in your browser with its sheets, number formats and merged cells, with no account. For the other free ways and what each one keeps, read how to open an XLSX file without Excel.",
+      "answer": "Drop the .xlsx on this page and it opens in your browser with its sheets, number formats and merged cells, with no account. For the full walkthrough, the other free ways and what each one keeps, read how to open an XLSX file without Excel.",
       "link": {
         "text": "how to open an XLSX file without Excel",
         "path": "/open-xlsx-without-excel"

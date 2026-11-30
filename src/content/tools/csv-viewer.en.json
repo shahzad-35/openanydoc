@@ -1,9 +1,9 @@
 {
-  "title": "Open a CSV File as a Table – Leading Zeros and Arabic Kept",
-  "description": "Open a CSV file as a table: separator detected, leading zeros kept, Arabic read right to left. Values only, no formulas; the file stays on your device.",
-  "heading": "Open a CSV File as a Table",
+  "title": "CSV Viewer Online – Leading Zeros and Arabic Text Kept",
+  "description": "CSV viewer online: separator detected, leading zeros kept, Arabic read right to left. Values only, no formulas; the file stays on your device.",
+  "heading": "CSV Viewer Online",
   "subtitle": "Drop a CSV file to view, search, sort and edit it; the file stays on your device.",
-  "intro": "A bank, a shop system or a database hands you an export as .csv, and you need to read it without a spreadsheet program rewriting what is inside. OpenAnyDoc lets you open a CSV file as a table in your browser. The separator and the encoding are detected, every cell is kept as text exactly as written, so leading zeros and long ID numbers stay, and Arabic shows right to left. A 120,000-row file opened in about half a second in our test. Search, filter, sort and edit, then download a CSV with the same separator.",
+  "intro": "A bank, a shop system or a database hands you an export as .csv, and you need to read it without a spreadsheet program rewriting what is inside. OpenAnyDoc is a CSV viewer online that shows the file as a table in your browser. The separator and the encoding are detected, every cell is kept as text exactly as written, so leading zeros and long ID numbers stay, and Arabic shows right to left. A 120,000-row file opened in about half a second in our test. Search, filter, sort and edit, then download a CSV with the same separator.",
   "features": [
     {
       "title": "Separator and encoding detected",
@@ -156,7 +156,7 @@
     },
     {
       "question": "How do I open a CSV file without Excel?",
-      "answer": "Drop it on this page and it opens as a table in your browser, with nothing to install and no account. The other free ways are in the guide on how to open a CSV without Excel.",
+      "answer": "Drop it on this page and it opens as a table in your browser, with nothing to install and no account. For the full walkthrough and the other free ways, see how to open a CSV without Excel.",
       "link": {
         "text": "open a CSV without Excel",
         "path": "/open-csv-without-excel"

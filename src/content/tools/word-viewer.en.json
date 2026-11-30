@@ -1,9 +1,9 @@
 {
-  "title": "Open DOCX Without Word on a Phone, Chromebook or Work PC",
-  "description": "Open DOCX without Word: .docx, .dotx, .docm and .odt show as pages with tables and tracked changes. View only, no old .doc; the file stays on your device.",
-  "heading": "Open a DOCX File Without Word",
+  "title": "DOCX Viewer Online – Pages, Tracked Changes, Print to PDF",
+  "description": "DOCX viewer online: .docx, .dotx, .docm and .odt show as pages with tables and tracked changes. View only, no old .doc; the file stays on your device.",
+  "heading": "DOCX Viewer Online",
   "subtitle": "Drop a Word document to read it as pages, search it and print it; the file stays on your device.",
-  "intro": "Someone emails you a .docx and the computer in front of you has no Word: a Chromebook, a work PC that blocks installs, or just your phone. OpenAnyDoc lets you open DOCX without Word in the browser you already have. The document is laid out as pages with its fonts, tables, pictures, headers and footers, Arabic paragraphs run right to left, and comments and tracked changes sit in the margin. Search it, jump from heading to heading, then print it or save it as PDF. It is a viewer: nothing in the document can be changed here.",
+  "intro": "Someone emails you a .docx and the computer in front of you has no Word: a Chromebook, a work PC that blocks installs, or just your phone. OpenAnyDoc is a DOCX viewer online: it opens the document in the browser you already have. The document is laid out as pages with its fonts, tables, pictures, headers and footers, Arabic paragraphs run right to left, and comments and tracked changes sit in the margin. Search it, jump from heading to heading, then print it or save it as PDF. It is a viewer: nothing in the document can be changed here.",
   "features": [
     {
       "title": "Real pages, not a strip of text",
@@ -152,7 +152,7 @@
     },
     {
       "question": "How do I open DOCX without Word installed?",
-      "answer": "Drop the .docx on this page and it opens as pages in your browser, with no Office licence and no account. If you would rather use an app, the guide on how to open a DOCX file without Word lists the other free ways.",
+      "answer": "Drop the .docx on this page and it opens as pages in your browser, with no Office licence and no account. For the full walkthrough and the other free ways, see how to open a DOCX file without Word.",
       "link": {
         "text": "how to open a DOCX file without Word",
         "path": "/open-docx-without-word"
