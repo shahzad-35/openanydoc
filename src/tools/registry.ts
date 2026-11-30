@@ -74,7 +74,8 @@ export type ToolContent = {
   handles?: string[]
   // What really happens to the file, in plain technical words (what is copied, what is re-made, what comes out).
   whatHappens?: string[]
-  screenshot?: { alt: string; caption: string }
+  // `image` names a page's own picture (public/screenshots/<locale>-<image>.webp) instead of its viewer's.
+  screenshot?: { alt: string; caption: string; image?: string }
   comparison?: ComparisonTable
   limits: string[]
   // Office conversion pages: what converts well and what may be lost, drawn with a link to report a file that converted badly.
