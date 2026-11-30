@@ -178,6 +178,10 @@ async function runTask(request: ImageTaskRequest): Promise<ImageTaskResponse> {
       return { status: 'error', reason: request.extension === 'heic' || request.extension === 'heif' ? 'heic' : 'unreadable' }
     }
   }
+  if (request.type === 'warm-up') {
+    await Promise.all([loadJpegEncoder(), loadPngEncoder(), loadPngOptimiser(), loadWebpEncoder(), loadResizer(), request.withHeic && import('libheif-js/libheif-wasm/libheif-bundle.mjs')])
+    return { status: 'ok' }
+  }
   if (request.type === 'zip') return { status: 'ok', zip: zipSync(Object.fromEntries(request.files.map((file) => [file.name, file.bytes])), { level: 0 }) }
   const images: MadeImage[] = []
   for (const [position, job] of request.jobs.entries()) {

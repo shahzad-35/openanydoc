@@ -71,6 +71,12 @@ const pageTaskCodeByPath: Record<string, () => Promise<unknown>> = {
   '/token-counter': () => Promise.all([import('./tools/pdf/PdfExtractTools'), import('mammoth'), import('./formats/powerpoint/presentationText'), import('./formats/conversion'), import('./formats/csv/csvExport')]),
 }
 
+// Tools outside the image and video hubs whose task needs the image worker or qpdf (fetched only when used otherwise).
+const pagesReadingPictures = ['images-to-video', 'jpg-to-pdf', 'scan-to-pdf', 'ocr-pdf']
+// The image pages whose own samples are HEIC photos.
+const pagesReadingHeic = ['heic-to-jpg', 'convert-image']
+const pagesRunningQpdf =['compress-pdf', 'protect-pdf', 'unlock-pdf', 'flatten-pdf', 'remove-pdf-metadata']
+
 // Once a page is idle it fetches the file page and the viewer its visitors are about to need (the page's own format, the result's
 // format on a conversion page, CSV on the home page) or the page's tool, with the code its task fetches later (workers are started
 // once), so a file then opens and the task runs with no network and no wait. Offline or after a new
@@ -86,8 +92,13 @@ function preloadFileOpening(path: string) {
     const preloads = [toolPage.loadComponent(), import('./tools/pdf/ToolResultPreview'), pageTaskCode]
     if (toolPage.category === 'pdf' || toolPage.inputFormats.includes('.pdf')) {
       preloads.push(import('./formats/pdf/pdfLibrary').then((pdfLibrary) => pdfLibrary.warmUpPdfWorker()))
-      preloads.push(import('./tools/pdf/pdfTasks').then(({ runPdfTask }) => runPdfTask({ type: 'warm-up' })))
+      preloads.push(import('./tools/pdf/pdfTasks').then(({ runPdfTask }) => runPdfTask({ type: 'warm-up', withQpdf: pagesRunningQpdf.includes(toolPage.slug) })))
     }
+    if (toolPage.category === 'image' || pagesReadingPictures.includes(toolPage.slug)) {
+      preloads.push(import('./tools/image/imageTasks').then(({ runImageTask }) => runImageTask({ type: 'warm-up', withHeic: pagesReadingHeic.includes(toolPage.slug) })))
+      preloads.push(import('exifr'))
+    }
+    if (toolPage.category === 'video') preloads.push(import('./tools/video/videoTasks').then(({ runVideoTask }) => runVideoTask({ type: 'warm-up' })))
     const aiHub = hubs.find((hub) => hub.category === 'ai')
     if (toolPage.group === 'aiReady' || (aiHub?.sharedTools?.aiReady ?? []).includes(toolPage.slug)) {
       preloads.push(import('./tools/ai/textStats').then((textStats) => textStats.countTokens('')))

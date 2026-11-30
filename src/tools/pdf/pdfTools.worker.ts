@@ -374,7 +374,10 @@ function addFormField(pdf: PDFDocument, field: NewFormField) {
 }
 
 async function runTask(request: PdfTaskRequest): Promise<PdfTaskResponse> {
-  if (request.type === 'warm-up') return { status: 'ok' }
+  if (request.type === 'warm-up') {
+    if (request.withQpdf) await Promise.all([import('@neslinesli93/qpdf-wasm'), import('@neslinesli93/qpdf-wasm/dist/qpdf.wasm?url')])
+    return { status: 'ok' }
+  }
   if (request.type === 'count-pages') return { status: 'ok', pageCount: (await PDFDocument.load(request.pdf)).getPageCount() }
   if (request.type === 'build-pdf') {
     const sources = await Promise.all(request.sources.map((sourceBytes) => PDFDocument.load(sourceBytes)))

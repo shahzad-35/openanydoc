@@ -45,6 +45,8 @@ export type ConvertSettings = {
 }
 
 export type VideoTaskRequest =
+  // Fetches the worker, the MP3 encoder and the GIF writer ahead, so a video page also works offline.
+  | { type: 'warm-up' }
   | { type: 'probe'; file: Blob }
   // The codecs this browser can make for a container, at a size: the pages offer only these.
   | { type: 'encodable'; container: OutputContainer; width?: number; height?: number }
