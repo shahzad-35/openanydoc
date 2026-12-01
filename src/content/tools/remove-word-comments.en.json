@@ -2,7 +2,7 @@
   "title": "Remove Word Comments – Clear Tracked Changes in a DOCX",
   "description": "Remove every comment from a Word document and accept or reject all tracked changes in your browser, for a clean .docx to send. Free, no upload.",
   "heading": "Remove comments from Word",
-  "subtitle": "Delete all comments and accept or reject every tracked change in a Word document, for a clean copy to send; nothing is uploaded.",
+  "subtitle": "Delete all comments and accept or reject every tracked change in a Word document, for a clean copy to send.",
   "intro": "Clean a DOCX file before you send it: every comment and its replies is removed, and tracked changes are either all accepted or all rejected, so the reader sees only the final text. It is useful before sending a contract, a CV or a report outside your team. The rest of the document stays as it was. The file is cleaned in your browser and never uploaded.",
   "features": [
     {

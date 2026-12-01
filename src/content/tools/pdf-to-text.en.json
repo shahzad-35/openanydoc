@@ -3,7 +3,7 @@
   "description": "PDF to text as one plain .txt file, each page marked, Arabic lines put back in reading order. Scanned PDFs need OCR first; the file stays on your device.",
   "heading": "PDF to text",
   "subtitle": "Get all the text of a PDF as one plain .txt file, page by page; the file stays on your device.",
-  "intro": "Selecting forty pages of a PDF by hand to copy them is slow, and what you paste often arrives with broken lines or, in Arabic, with the words backwards. OpenAnyDoc converts PDF to text in one step: every page's text is written line by line into a plain .txt file you can paste into an email, a note, a translation tool or an AI chat. A line such as --- Page 3 --- can mark where each page starts. If the PDF is a scan and holds no text at all, the page tells you so and does not hand over an empty file.",
+  "intro": "Selecting forty pages of a PDF by hand to copy them is slow, and what you paste often arrives with broken lines or, in Arabic, with the words backwards. OpenAnyDoc converts PDF to text in one step: every page's text is written line by line into a plain .txt file you can paste into an email, a note, a translation tool or a chatbot. A line such as --- Page 3 --- can mark where each page starts. If the PDF is a scan and holds no text at all, the page tells you so and does not hand over an empty file.",
   "features": [
     {
       "title": "Arabic in reading order",

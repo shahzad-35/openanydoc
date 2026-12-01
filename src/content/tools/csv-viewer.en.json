@@ -188,7 +188,11 @@
     },
     {
       "question": "Does it keep leading zeros and long numbers?",
-      "answer": "Yes. Every cell is read as text exactly as written, so a postcode like 00123 and a long ID number are not turned into numbers or shortened, on screen or in the download."
+      "answer": "Yes. Every cell is read as text exactly as written, so a postcode like 00123 and a long ID number are not turned into numbers or shortened, on screen or in the download. Why Excel drops them is explained in why Excel removes leading zeros from a CSV.",
+      "link": {
+        "text": "why Excel removes leading zeros from a CSV",
+        "path": "/csv-leading-zeros-excel"
+      }
     },
     {
       "question": "Is there a file size or row limit?",

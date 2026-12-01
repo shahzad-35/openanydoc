@@ -68,8 +68,8 @@
       "answer": "Not until the error is fixed, because formatting needs valid JSON. The page shows the line and column of the problem, and Repair fixes common mistakes such as trailing commas, comments and single quotes; then Format works."
     },
     {
-      "question": "Is it safe to format JSON with API keys or tokens in it?",
-      "answer": "The JSON is formatted inside your browser and is not uploaded or stored anywhere, so tokens and internal settings stay on your device."
+      "question": "Is my file uploaded?",
+      "answer": "No. The JSON is formatted inside your browser and is not uploaded or stored anywhere, so API keys, tokens and internal settings stay on your device."
     },
     {
       "question": "How large a JSON file can I format?",

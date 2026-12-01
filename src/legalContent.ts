@@ -3,7 +3,9 @@
 // so the build script can read it. The privacy and terms text are plain-language templates that have not had a legal review yet (DECISIONS.md,
 // 2026-10-17): keep every sentence true to what the site does, and change them only together with the code they describe.
 
-import { LISTING_PROFILES, REPOSITORY_URL, SOCIAL_PROFILES } from './seo.ts'
+import { LISTING_PROFILES, REPOSITORY_URL, SITE_DESCRIPTION, SOCIAL_PROFILES } from './seo.ts'
+import { liveTools } from './tools/registry.ts'
+import { viewers } from './viewers.ts'
 
 type Locale = 'en' | 'ar'
 
@@ -14,6 +16,10 @@ function profileLinks(names: string[]) {
 }
 
 export const CONTACT_EMAIL = 'support@openanydoc.com'
+
+// The facts table on About, read from the code so it stays true: every extension the viewers open, and the number of live tools.
+const viewerExtensions = viewers.flatMap((viewer) => viewer.extensions).join(', ')
+const LICENSE_URL = `${REPOSITORY_URL}/blob/main/LICENSE`
 
 // `links`: phrases of this section's text that become links to other pages (each page linked once per page, its id is made from the path).
 export type InfoSection = { heading: string; paragraphs: string[]; code?: string; list?: string[]; table?: { columns: string[]; rows: string[][] }; links?: { text: string; path: string }[] }
@@ -32,6 +38,25 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
           ],
         },
         {
+          heading: 'OpenAnyDoc at a glance',
+          paragraphs: ['The short version, with where to check each fact:'],
+          table: {
+            columns: ['Fact', 'Detail'],
+            rows: [
+              ['What it is', SITE_DESCRIPTION.en],
+              ['Who builds it', 'The OpenAnyDoc team.'],
+              ['Live tools', `${liveTools.length} free tools, listed on the all tools page.`],
+              ['File formats', `${viewerExtensions}, plus video files (.mp4, .mov, .webm, .mkv and more).`],
+              ['Languages', 'English and Arabic, with Arabic text in files shown right to left.'],
+              ['Price', 'Free, with no account, no ads and no task limit.'],
+              ['Privacy method', "Files are processed in your browser. The site's security policy only lets its code contact openanydoc.com, which you can confirm with the network-panel guide."],
+              ['Licence', 'MIT; the code is public on GitHub.'],
+              ['Launched', '11 November 2026'],
+            ],
+          },
+          links: [{ text: 'all tools page', path: '/all-tools' }, { text: 'network-panel guide', path: '/check-file-upload' }, { text: 'MIT', path: LICENSE_URL }, { text: 'public on GitHub', path: REPOSITORY_URL }],
+        },
+        {
           heading: 'Who makes it',
           paragraphs: [
             'OpenAnyDoc is built and run by the OpenAnyDoc team. It started with a simple observation: people at work keep pasting customer files into online tools that upload them, because opening a CSV or a workbook without the right software is harder than it should be.',
@@ -47,16 +72,16 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
         {
           heading: 'Your files never leave your browser',
           paragraphs: [
-            'Most online viewers upload your file to a server. OpenAnyDoc does not: your browser reads the file and draws it on your screen, and your edits stay in the page until you download them. There is nothing for us to store, see or lose.',
+            'Many online file tools send your file to their server to process it. OpenAnyDoc does not: your browser reads the file and draws it on your screen, and your edits stay in the page until you download them. There is nothing for us to store, see or lose.',
           ],
         },
         {
           heading: 'How you can check that nothing is uploaded',
           paragraphs: [
             "Three things back the promise. The site's security policy lets the site's code fetch only from openanydoc.com itself; the one exception is a web address you type yourself into “Open from a URL” on the JSON page, and that only receives a file, never sends one. So the site's code cannot fetch from, or send to, any other site in the background. An automated test, run before every release, opens the site's main pages and fails if any of them fetches data, contacts another site, sets a cookie or stores anything beyond the theme choice, the colour order of the file-type list and the site's own offline copy. And the source code is public, so anyone can read it.",
-            'You can check it yourself in a minute: open your browser\'s network panel, open a file here and see that no request carries it. The steps are in how to check that a website does not upload your file.',
+            'You can check it yourself in a minute: open your browser\'s network panel, open a file here and see that no request carries it. The steps are in how to check that a website does not upload your file. To roll it out at work or host a copy on your own network, see OpenAnyDoc for teams.',
           ],
-          links: [{ text: 'how to check that a website does not upload your file', path: '/check-file-upload' }],
+          links: [{ text: 'how to check that a website does not upload your file', path: '/check-file-upload' }, { text: 'OpenAnyDoc for teams', path: '/for-teams' }],
         },
         {
           heading: 'Find OpenAnyDoc elsewhere',
@@ -65,17 +90,17 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
         },
         {
           heading: 'File types',
-          paragraphs: ['Today you can open and edit:'],
+          paragraphs: ['Open, edit and download again in the same format:'],
           list: [
-            'CSV and tab-separated files (.csv, .tsv, .tab)',
+            'CSV and tab-separated files (.csv, .tsv, .tab), and Parquet files to read',
             'Excel workbooks (.xlsx, .xls, .xlsm, .ods)',
-            'JSON files (.json)',
+            'JSON, JSON Lines, JSON5, YAML and GeoJSON files',
             'Plain text files (.txt)',
           ],
         },
         {
-          heading: 'View only',
-          paragraphs: ['Word documents (.docx) open as pages that you can zoom, print or save as PDF; editing them is coming. Older .doc files are not supported.', 'PowerPoint presentations (.pptx) open one slide at a time, with thumbnails and full screen, in beta: animations are not played, and older .ppt files are not supported.'],
+          heading: 'Word and PowerPoint files',
+          paragraphs: ['Word documents (.docx, .dotx, .docm) and OpenDocument text (.odt) open as pages that you can search, zoom, print or save as PDF; the Office tools merge, split, compare, watermark and convert them. Older .doc files are not supported.', 'PowerPoint presentations (.pptx, .ppsx, .potx, .pptm) open one slide at a time, with thumbnails, speaker notes and full screen, in beta: animations are not played, and older .ppt files are not supported.'],
         },
         {
           heading: 'PDF files and pictures',
@@ -92,7 +117,7 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
       ],
     },
     '/privacy': {
-      lastUpdated: 'Last updated: 2026-11-24',
+      lastUpdated: 'Last updated: 2026-12-01',
       sections: [
         {
           heading: 'Your files are never uploaded',
@@ -107,9 +132,9 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
           ],
         },
         {
-          heading: 'No analytics, no cookies, no tracking',
+          heading: 'No analytics script, no cookies',
           paragraphs: [
-            'OpenAnyDoc has no analytics, no advertising, no cookies and no tracking of any kind. We do not record which files or file types you open.',
+            'OpenAnyDoc\'s pages have no analytics script, no advertising and no cookies, and they do not follow you across sites. We do not record which files or file types you open.',
           ],
         },
         {
@@ -138,7 +163,7 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
         {
           heading: 'Hosting',
           paragraphs: [
-            'The site is hosted on Cloudflare. To deliver the pages, Cloudflare\'s servers process standard request data, such as your IP address and your browser\'s user agent. We do not receive or store file data, because files never leave your browser.',
+            'The site is hosted on Cloudflare. To deliver the pages, Cloudflare\'s servers process standard request data, such as your IP address and your browser\'s user agent. We do not receive or store file data, because files never leave your browser. From those requests we keep page statistics (the page address, country, status and response time, and the AI assistant that referred a visit), without IP addresses, for about three months.',
           ],
         },
         {
@@ -191,6 +216,25 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
           ],
         },
         {
+          heading: 'OpenAnyDoc باختصار',
+          paragraphs: ['الصورة المختصرة، مع مكان التحقق من كل معلومة:'],
+          table: {
+            columns: ['المعلومة', 'التفاصيل'],
+            rows: [
+              ['ما هو', SITE_DESCRIPTION.ar],
+              ['من يبنيه', 'فريق OpenAnyDoc.'],
+              ['الأدوات المتاحة', `${liveTools.length} أداة مجانية، تجدها في صفحة كل الأدوات.`],
+              ['صيغ الملفات', `\u2066${viewerExtensions}\u2069، إضافة إلى ملفات الفيديو (\u2066.mp4, .mov, .webm, .mkv\u2069 وغيرها).`],
+              ['اللغات', 'العربية والإنجليزية، ويُعرض النص العربي داخل الملفات من اليمين إلى اليسار.'],
+              ['السعر', 'مجاني، بلا حساب ولا إعلانات ولا حد للمهام.'],
+              ['طريقة حماية الخصوصية', 'تُعالَج الملفات في متصفحك. ولا تسمح سياسة أمان الموقع لكوده إلا بالاتصال بـ openanydoc.com، ويمكنك التأكد من ذلك بدليل لوحة الشبكة.'],
+              ['الترخيص', 'MIT؛ والكود منشور للجميع على GitHub.'],
+              ['تاريخ الإطلاق', '11 نوفمبر 2026'],
+            ],
+          },
+          links: [{ text: 'صفحة كل الأدوات', path: '/all-tools' }, { text: 'دليل لوحة الشبكة', path: '/check-file-upload' }, { text: 'MIT', path: LICENSE_URL }, { text: 'منشور للجميع على GitHub', path: REPOSITORY_URL }],
+        },
+        {
           heading: 'من يقف وراءه',
           paragraphs: [
             'يبني OpenAnyDoc ويديره فريق OpenAnyDoc. بدأت الفكرة من ملاحظة بسيطة: كثيرون في العمل يلصقون ملفات العملاء في أدوات على الإنترنت ترفعها إلى خوادمها، لأن فتح ملف CSV أو مصنف من دون البرنامج المناسب أصعب مما ينبغي.',
@@ -206,16 +250,16 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
         {
           heading: 'ملفاتك لا تغادر متصفحك أبدًا',
           paragraphs: [
-            'معظم العارضات على الإنترنت ترفع ملفك إلى خادم. أما OpenAnyDoc فلا يفعل ذلك: يقرأ متصفحك الملف ويرسمه على شاشتك، وتبقى تعديلاتك في الصفحة حتى تنزّلها. لا يوجد ما نخزّنه أو نراه أو نفقده.',
+            'كثير من أدوات الملفات على الإنترنت ترسل ملفك إلى خادمها لمعالجته. أما OpenAnyDoc فلا يفعل ذلك: يقرأ متصفحك الملف ويرسمه على شاشتك، وتبقى تعديلاتك في الصفحة حتى تنزّلها. لا يوجد ما نخزّنه أو نراه أو نفقده.',
           ],
         },
         {
           heading: 'كيف تتحقق بنفسك من أن شيئًا لا يُرفع',
           paragraphs: [
             'ثلاثة أمور تضمن هذا الوعد. سياسة أمان الموقع لا تسمح لكود الموقع بجلب أي شيء إلا من openanydoc.com نفسه؛ والاستثناء الوحيد عنوان ويب تكتبه أنت في «فتح من عنوان URL» في صفحة JSON، وهو يستقبل ملفًا فقط ولا يرسل أي ملف. فلا يستطيع كود الموقع أن يجلب من أي موقع آخر أو يرسل إليه في الخلفية. واختبار آلي يُشغَّل قبل كل إصدار يفتح صفحات الموقع الرئيسية ويفشل إذا جلبت أي منها بيانات أو اتصلت بموقع آخر أو حفظت ملف تعريف ارتباط أو خزّنت أي شيء غير اختيار المظهر وترتيب ألوان قائمة أنواع الملفات ونسخة الموقع نفسه للعمل دون اتصال. والكود المصدري متاح للجميع، فيستطيع أي شخص قراءته.',
-            'ويمكنك التحقق بنفسك خلال دقيقة: افتح لوحة الشبكة في متصفحك، وافتح ملفًا هنا، وتأكد أن أي طلب لا يحمله. الخطوات في دليل كيف تتحقق من أن الموقع لا يرفع ملفك.',
+            'ويمكنك التحقق بنفسك خلال دقيقة: افتح لوحة الشبكة في متصفحك، وافتح ملفًا هنا، وتأكد أن أي طلب لا يحمله. الخطوات في دليل كيف تتحقق من أن الموقع لا يرفع ملفك. ولاعتماده في العمل أو استضافة نسخة على شبكتكم، راجع OpenAnyDoc للفرق.',
           ],
-          links: [{ text: 'كيف تتحقق من أن الموقع لا يرفع ملفك', path: '/check-file-upload' }],
+          links: [{ text: 'كيف تتحقق من أن الموقع لا يرفع ملفك', path: '/check-file-upload' }, { text: 'OpenAnyDoc للفرق', path: '/for-teams' }],
         },
         {
           heading: 'OpenAnyDoc في أماكن أخرى',
@@ -224,17 +268,17 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
         },
         {
           heading: 'أنواع الملفات',
-          paragraphs: ['يمكنك اليوم فتح وتعديل:'],
+          paragraphs: ['افتح وعدّل ونزّل الملف بالصيغة نفسها:'],
           list: [
-            'ملفات CSV والملفات المفصولة بعلامة جدولة (.csv و.tsv و.tab)',
+            'ملفات CSV والملفات المفصولة بعلامة جدولة (.csv و.tsv و.tab)، وملفات Parquet للقراءة',
             'مصنفات Excel (.xlsx و.xls و.xlsm و.ods)',
-            'ملفات JSON (.json)',
+            'ملفات JSON وJSON Lines وJSON5 وYAML وGeoJSON',
             'الملفات النصية العادية (.txt)',
           ],
         },
         {
-          heading: 'للعرض فقط',
-          paragraphs: ['تُفتح مستندات وورد (.docx) صفحاتٍ يمكنك تكبيرها وطباعتها أو حفظها PDF، وتحريرها قادم. ملفات .doc القديمة غير مدعومة.', 'تُفتح عروض باوربوينت (.pptx) شريحةً شريحة، مع صور مصغّرة وملء الشاشة، في نسخة تجريبية: لا تُشغَّل الحركات، وملفات .ppt القديمة غير مدعومة.'],
+          heading: 'ملفات وورد وباوربوينت',
+          paragraphs: ['تُفتح مستندات وورد (.docx و.dotx و.docm) ونصوص OpenDocument (.odt) صفحاتٍ يمكنك البحث فيها وتكبيرها وطباعتها أو حفظها PDF، وتدمجها أدوات المكتب وتقسّمها وتقارنها وتضيف إليها علامة مائية وتحوّلها. ملفات .doc القديمة غير مدعومة.', 'تُفتح عروض باوربوينت (.pptx و.ppsx و.potx و.pptm) شريحةً شريحة، مع صور مصغّرة وملاحظات المتحدث وملء الشاشة، في نسخة تجريبية: لا تُشغَّل الحركات، وملفات .ppt القديمة غير مدعومة.'],
         },
         {
           heading: 'ملفات PDF والصور',
@@ -251,7 +295,7 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
       ],
     },
     '/privacy': {
-      lastUpdated: 'آخر تحديث: 2026-11-24',
+      lastUpdated: 'آخر تحديث: 2026-12-01',
       sections: [
         {
           heading: 'ملفاتك لا تُرفع أبدًا',
@@ -266,9 +310,9 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
           ],
         },
         {
-          heading: 'لا تحليلات ولا ملفات تعريف ارتباط ولا تتبع',
+          heading: 'لا برامج تحليلات ولا ملفات تعريف ارتباط',
           paragraphs: [
-            'لا يستخدم OpenAnyDoc أي أدوات تحليلات أو إعلانات أو ملفات تعريف ارتباط (كوكيز) أو أي نوع من التتبع. ولا نسجّل الملفات أو أنواع الملفات التي تفتحها.',
+            'لا تحتوي صفحات OpenAnyDoc على أي برنامج تحليلات أو إعلانات أو ملفات تعريف ارتباط (كوكيز)، ولا تتبعك عبر المواقع. ولا نسجّل الملفات أو أنواع الملفات التي تفتحها.',
           ],
         },
         {
@@ -297,7 +341,7 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
         {
           heading: 'الاستضافة',
           paragraphs: [
-            'الموقع مستضاف على Cloudflare. ولتوصيل الصفحات تعالج خوادم Cloudflare بيانات الطلب المعتادة، مثل عنوان IP ووكيل المستخدم في متصفحك. ونحن لا نستقبل بيانات الملفات ولا نخزّنها، لأن الملفات لا تغادر متصفحك.',
+            'الموقع مستضاف على Cloudflare. ولتوصيل الصفحات تعالج خوادم Cloudflare بيانات الطلب المعتادة، مثل عنوان IP ووكيل المستخدم في متصفحك. ونحن لا نستقبل بيانات الملفات ولا نخزّنها، لأن الملفات لا تغادر متصفحك. ونحتفظ من هذه الطلبات بإحصاءات للصفحات (عنوان الصفحة والبلد وحالة الاستجابة ومدتها، ومساعد الذكاء الاصطناعي الذي أحال الزيارة) دون عناوين IP، لنحو ثلاثة أشهر.',
           ],
         },
         {

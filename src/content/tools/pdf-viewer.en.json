@@ -171,7 +171,11 @@
     },
     {
       "question": "Can I open a PDF on my iPhone or Android phone?",
-      "answer": "Yes. Open this page in the phone's browser and choose the PDF; there is no app to install. On a phone the thumbnails open from the toolbar."
+      "answer": "Yes. Open this page in the phone's browser and choose the PDF; there is no app to install. On a phone the thumbnails open from the toolbar. On a Chromebook it works in Chrome too; see how to open and edit a PDF on a Chromebook.",
+      "link": {
+        "text": "how to open and edit a PDF on a Chromebook",
+        "path": "/pdf-on-chromebook"
+      }
     },
     {
       "question": "Is there a maximum file size?",

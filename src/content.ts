@@ -9,7 +9,7 @@ export const features: Record<Locale, string[]> = {
   en: [
     'CSV, Excel (XLSX, XLS, XLSM, ODS), JSON, TXT, Word (DOCX) and PowerPoint (PPTX, in beta) files open in your browser today, and so do PDF files.',
     'Edit as well as view, with undo and redo, then download the file in its own format.',
-    'Large files: a 120,000-row CSV opens in under a second, and files over 50 MB show a warning.',
+    'Large files: a 120,000-row CSV opens in under a second on a laptop, and files over 50 MB show a warning.',
     'Arabic and right-to-left text is shown correctly (UTF-8, UTF-16 and Windows-1256), and the whole site is in English and Arabic.',
     'Works in a phone browser, in light and dark themes, with keyboard-friendly controls.',
     'Mask sensitive data (names, emails, phone numbers, IDs, IBANs, card numbers) before you share a file, with an optional private key to restore it.',
@@ -17,7 +17,7 @@ export const features: Record<Locale, string[]> = {
   ar: [
     'تُفتح ملفات CSV وExcel (XLSX وXLS وXLSM وODS) وJSON وTXT وWord (DOCX) وPowerPoint (PPTX، نسخة تجريبية) في متصفحك اليوم، وكذلك ملفات PDF.',
     'عرض وتعديل معًا، مع التراجع والإعادة، ثم تنزيل الملف بصيغته نفسها.',
-    'الملفات الكبيرة: يُفتح ملف CSV من 120,000 صف في أقل من ثانية، وتظهر رسالة تحذير للملفات الأكبر من 50 ميغابايت.',
+    'الملفات الكبيرة: يُفتح ملف CSV من 120,000 صف في أقل من ثانية على حاسوب محمول، وتظهر رسالة تحذير للملفات الأكبر من 50 ميغابايت.',
     'يُعرض النص العربي من اليمين إلى اليسار بشكل صحيح (UTF-8 وUTF-16 وWindows-1256)، والموقع كله بالعربية والإنجليزية.',
     'يعمل في متصفح الجوال، بمظهر فاتح وآخر داكن، مع عناصر تحكم تعمل بلوحة المفاتيح.',
     'أخفِ البيانات الحساسة (الأسماء والبريد وأرقام الهواتف والهويات والآيبان والبطاقات) قبل مشاركة الملف، مع مفتاح خاص اختياري لاستعادتها.',
@@ -50,7 +50,7 @@ export const faqItems: Record<Locale, { question: string; answer: string }[]> = 
   en: [
     {
       question: 'Is OpenAnyDoc really free?',
-      answer: 'Yes. Opening, viewing, editing and downloading your files is free, with no account and no sign-up.',
+      answer: 'Yes: no account, no ads, no watermark.',
     },
     {
       question: 'Is it safe to open my files online? Are they uploaded?',
@@ -68,7 +68,7 @@ export const faqItems: Record<Locale, { question: string; answer: string }[]> = 
     {
       question: 'How big can a file be?',
       answer:
-        "There is no fixed limit for CSV and TXT, and an Excel file is refused only when it unpacks to more than 1 GB; otherwise it depends on your browser's memory. Files over 50 MB show a warning, and OpenAnyDoc still tries to open them. JSON files are the exception: they open up to 10 MB. A 120,000-row CSV file opens in under a second, and a 46 MB text file has been tested.",
+        "There is no fixed limit for CSV and TXT, and an Excel file is refused only when it unpacks to more than 1 GB; otherwise it depends on your browser's memory. Files over 50 MB show a warning, and OpenAnyDoc still tries to open them. JSON files are the exception: they open up to 10 MB. A 120,000-row CSV file opens in under a second on a laptop, and a 46 MB text file has been tested.",
     },
     {
       question: 'Does it handle Arabic and other Unicode text?',
@@ -84,7 +84,7 @@ export const faqItems: Record<Locale, { question: string; answer: string }[]> = 
   ar: [
     {
       question: 'هل OpenAnyDoc مجاني فعلًا؟',
-      answer: 'نعم. فتح ملفاتك وعرضها وتحريرها وتنزيلها مجاني، بدون حساب وبدون تسجيل.',
+      answer: 'نعم. كل الأدوات مجانية، بلا حساب ولا إعلانات ولا علامة مائية.',
     },
     {
       question: 'هل من الآمن فتح ملفاتي اون لاين؟ وهل تُرفع؟',
@@ -102,7 +102,7 @@ export const faqItems: Record<Locale, { question: string; answer: string }[]> = 
     {
       question: 'ما أكبر حجم يمكن فتحه؟',
       answer:
-        'لا يوجد حد ثابت لملفات CSV وTXT، ولا يُرفض ملف Excel إلا إذا تجاوز حجمه بعد فك ضغطه 1 غيغابايت؛ وفيما عدا ذلك يعتمد الأمر على ذاكرة متصفحك. تظهر رسالة تحذير للملفات التي يزيد حجمها على 50 ميغابايت، ويحاول OpenAnyDoc فتحها مع ذلك. والاستثناء ملفات JSON: تُفتح حتى 10 ميغابايت. يُفتح ملف CSV من 120,000 صف في أقل من ثانية، وقد جُرّب ملف نصي بحجم 46 ميغابايت.',
+        'لا يوجد حد ثابت لملفات CSV وTXT، ولا يُرفض ملف Excel إلا إذا تجاوز حجمه بعد فك ضغطه 1 غيغابايت؛ وفيما عدا ذلك يعتمد الأمر على ذاكرة متصفحك. تظهر رسالة تحذير للملفات التي يزيد حجمها على 50 ميغابايت، ويحاول OpenAnyDoc فتحها مع ذلك. والاستثناء ملفات JSON: تُفتح حتى 10 ميغابايت. يُفتح ملف CSV من 120,000 صف في أقل من ثانية على حاسوب محمول، وقد جُرّب ملف نصي بحجم 46 ميغابايت.',
     },
     {
       question: 'هل يدعم النص العربي ونصوص Unicode الأخرى؟',

@@ -146,7 +146,7 @@ export default function InfoPage({ address, onNavigate }: { address: string; onN
                           <tr key={row[0]}>
                             <th scope="row" className="border-b border-rule py-2 pe-3 text-start align-top font-medium">{withInlineLinks(row[0], section.links, onNavigate, linkedPhrases, usedLinkIds)}</th>
                             {row.slice(1).map((cell, cellPosition) => (
-                              <td key={cellPosition} className="border-b border-rule py-2 pe-3 align-top text-ink-soft">{cell}</td>
+                              <td key={cellPosition} className="border-b border-rule py-2 pe-3 align-top text-ink-soft">{withInlineLinks(cell, section.links, onNavigate, linkedPhrases, usedLinkIds)}</td>
                             ))}
                           </tr>
                         ))}

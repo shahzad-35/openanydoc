@@ -3,7 +3,7 @@
   "description": "Convert Markdown to PDF from a .md file or pasted text: headings, tables and code on A4 or Letter. Links are not clickable; the text stays on your device.",
   "heading": "Markdown to PDF",
   "subtitle": "Paste Markdown or open a .md file and download A4 or Letter PDF pages with searchable text; the text stays on your device.",
-  "intro": "You wrote a README, meeting notes or a report in Markdown, or copied an answer out of an AI chat, and the person you are sending it to wants something they can print, not a file full of # and ** signs. OpenAnyDoc lets you convert Markdown to PDF in the browser, which helps on a work laptop that blocks installs or a Chromebook with no Markdown editor. Paste the text or open a .md, .markdown or .txt file and pick A4 or Letter. Headings, nested lists, tables, code blocks and quotes are laid out on pages with 0.75-inch margins, and pages break between lines and between table rows.",
+  "intro": "You wrote a README, meeting notes or a report in Markdown, or copied an answer out of a chatbot, and the person you are sending it to wants something they can print, not a file full of # and ** signs. OpenAnyDoc lets you convert Markdown to PDF in the browser, which helps on a work laptop that blocks installs or a Chromebook with no Markdown editor. Paste the text or open a .md, .markdown or .txt file and pick A4 or Letter. Headings, nested lists, tables, code blocks and quotes are laid out on pages with 0.75-inch margins, and pages break between lines and between table rows.",
   "features": [
     {
       "title": "Tables and code blocks",
@@ -59,7 +59,7 @@
   "worksBest": [
     "README files and documentation",
     "Notes to print or share",
-    "Answers copied from an AI chat",
+    "Answers copied from a chatbot",
     "Reports with tables and code"
   ],
   "mayNotKeep": [
@@ -79,7 +79,7 @@
       "answer": "Paste the Markdown into the box on this page, or open the .md file, choose A4 or Letter and click Convert to PDF. Nothing is installed and there is no account; the pages are made by your browser."
     },
     {
-      "question": "Can I turn an answer copied from an AI chat into a PDF?",
+      "question": "Can I turn an answer copied from a chatbot into a PDF?",
       "answer": "Yes, when you copy it as Markdown. Its headings, lists, tables and code blocks are laid out as formatted pages, and the # and ** signs disappear."
     },
     {

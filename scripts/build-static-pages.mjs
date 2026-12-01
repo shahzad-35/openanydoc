@@ -15,7 +15,7 @@ import { faqItems } from '../src/content.ts'
 import { guidePages } from '../src/guides.ts'
 import { CONTACT_EMAIL, infoPages } from '../src/legalContent.ts'
 import { BREADCRUMB_CHEVRON_PATH, CHECK_ICON_PATH, SEARCH_ICON_PATH, SOCIAL_ICON_PATHS, breadcrumbClasses, headerRowBreak, changelogClasses, changelogIds, footerClasses, legalFooterLinks, navClasses, searchBoxFormats } from '../src/pages/changelogMarkup.ts'
-import { ALL_PROFILE_URLS, AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SOCIAL_PROFILES, X_HANDLE, SITE_ORIGIN, getShareImage, setToolPageWords, openGraphLocales, pageSeo } from '../src/seo.ts'
+import { ALL_PROFILE_URLS, AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SOCIAL_PROFILES, X_HANDLE, SITE_ORIGIN, getShareImage, guideAddresses, setToolPageWords, openGraphLocales, pageSeo } from '../src/seo.ts'
 import { findBreadcrumbParent, findViewerByToolPath, landingPages, mimeTypeByExtension, viewers } from '../src/viewers.ts'
 import { ALL_TOOLS_PATH, findLiveHub, findLiveToolPage, hubs, liveHubs, liveTools, toolContent, toolPath } from '../src/tools/registry.ts'
 const projectRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -369,7 +369,8 @@ function renderSeoPage(locale, address, rootMarkup, shellOptions) {
   }
   // The guides index lists every published guide, in the order it shows them.
   if (address === '/guides') {
-    const publishedGuides = Object.entries(guidePages[locale]).filter(([, guide]) => guide.published)
+    // In the order of guideAddresses (the /guides index and the header search use it), not the order guides.ts lists them.
+    const publishedGuides = guideAddresses.filter((guideAddress) => guidePages[locale][guideAddress]?.published).map((guideAddress) => [guideAddress, guidePages[locale][guideAddress]])
     structuredData.push({
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
@@ -591,11 +592,14 @@ fs.writeFileSync(
   path.join(distFolder, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapEntries.join('\n')}\n</urlset>\n`,
 )
-fs.writeFileSync(path.join(distFolder, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`)
-// llms.txt lists every page by hand, so a new page must be added there too (it was missed twice).
-const llmsText = fs.readFileSync(path.join(projectRoot, 'public', 'llms.txt'), 'utf8')
+// Search engines, AI search and answer engines, the fetchers a person triggers from an AI chat, and training crawlers are all
+// allowed (owner's choice, 2026-11-30, DECISIONS.md). Each is named so the choice is explicit; `*` covers everyone else.
+const allowedCrawlers = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'ChatGPT-User', 'Claude-User', 'Perplexity-User', 'GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', '*']
+fs.writeFileSync(path.join(distFolder, 'robots.txt'), `${allowedCrawlers.map((crawler) => `User-agent: ${crawler}\nAllow: /\n`).join('\n')}\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`)
+// llms-full.txt lists every page by hand, so a new page must be added there too (it was missed twice); llms.txt is the short version.
+const llmsText = fs.readFileSync(path.join(projectRoot, 'public', 'llms-full.txt'), 'utf8')
 const pagesMissingFromLlms = sitemapEntries.map((entry) => /<loc>([^<]+)<\/loc>/.exec(entry)[1]).filter((address) => !llmsText.includes(`(${address})`))
-if (pagesMissingFromLlms.length) throw new Error(`public/llms.txt has no link to ${pagesMissingFromLlms.join(', ')}.`)
+if (pagesMissingFromLlms.length) throw new Error(`public/llms-full.txt has no link to ${pagesMissingFromLlms.join(', ')}.`)
 // pdf.js reads these from the site itself, only when a PDF needs them: character maps (CJK), the 14 standard fonts, image
 // decoders (JPEG 2000, JBIG2), colour profiles and annotation icons. QuickJS (PDF JavaScript) is left out: scripting is off.
 const pdfjsFolder = path.join(projectRoot, 'node_modules', 'pdfjs-dist')

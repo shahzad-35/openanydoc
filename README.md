@@ -1,10 +1,10 @@
 # OpenAnyDoc
 
-**Free, open-source set of file tools that runs in your browser: a viewer, editor and converter for CSV, Excel, JSON and TXT files, viewers for Word, PowerPoint, PDF, image and video files, and PDF, Office, image, video and AI tools. Files stay in your browser: nothing is uploaded.**
+**Free, open-source set of file tools that runs in your browser: a viewer, editor and converter for CSV, Excel, JSON and TXT files, viewers for Word, PowerPoint, PDF, image and video files, and PDF, Office, image and video tools. Files stay in your browser: nothing is uploaded.**
 
 Live site: **https://www.openanydoc.com** (English) · https://www.openanydoc.com/ar (Arabic)
 
-Drop a file on the page. Your browser reads it, draws it, lets you search, sort, filter and edit it, and downloads a copy in the same format. There is no server that ever sees the file, no sign-up, no cookies and no analytics.
+Drop a file on the page. Your browser reads it, draws it, lets you search, sort, filter and edit it, and downloads a copy in the same format. There is no server that ever sees the file, no sign-up, no cookies and no analytics script.
 
 ![The CSV viewer with a table, a column profile and the delimiter and encoding in the status bar](public/screenshots/en-csv.webp)
 
@@ -20,7 +20,7 @@ Behind that:
 
 - The site's `Content-Security-Policy` is `default-src 'self'` with `connect-src 'self'`: the browser itself refuses any request to another origin. The one exception is the JSON page's "Open from a URL": a hidden frame with its own policy (`connect-src https:`) fetches the https address the visitor types. The only inline code is the theme script and the stylesheet, both allowed by their SHA-256 hashes.
 - `npm run test:privacy` builds the site, drives headless Chrome over the DevTools protocol through the site's main pages and every viewer, and **fails** on any `fetch`, XHR, beacon, WebSocket, request to another origin, cookie, IndexedDB, Cache API or service worker other than the site's own `/sw.js` and shared-file cache, or any browser-storage write other than the theme choice and the colour order of the file-type list.
-- No analytics, no fonts from a font host, no third-party script. Fonts and icons are bundled.
+- No analytics script, no fonts from a font host, no third-party script. Fonts and icons are bundled.
 
 ## What it opens
 

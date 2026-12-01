@@ -1,6 +1,6 @@
 {
-  "title": "Compress PDF – Shrink the Pictures, Keep the Text Sharp",
-  "description": "Compress PDF files at three levels: pictures are re-saved as smaller JPEGs and text stays text. No target size in KB; the file stays on your device.",
+  "title": "Compress PDF Without Uploading – Smaller File, Sharp Text",
+  "description": "Compress PDF without uploading: pictures are re-saved at one of three levels, text stays sharp, and you see the size before and after. Free, no sign-up.",
   "heading": "Compress PDF",
   "subtitle": "Make a PDF smaller by re-saving its pictures at one of three levels while the text stays sharp; the file stays on your device.",
   "intro": "The upload form accepts 2 MB and your scanned contract is far over it, or the email comes back because the attachment is too big. Compress PDF on OpenAnyDoc makes the file smaller in your browser, which matters when the PDF is a contract, a bank letter or a scan of your ID that you would rather not hand to somebody else's server. Pick High quality, Balanced or Smallest file: the pictures inside the PDF are saved again as JPEG at that level, the rest of the file is packed more tightly, and the text is left as text. You see the size before and after, and if the copy is not smaller the page says so and gives you nothing to download.",
@@ -122,8 +122,8 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Can I compress a PDF to exactly 100 KB?",
-      "answer": "No. There is no target size here: you choose one of three levels and see the size that comes out. Try Smallest file for the lowest result. If that is still above your limit, the pictures in the PDF are probably JPEGs already, and those are left as they are."
+      "question": "Can I compress a PDF to 1 MB or 100 KB exactly?",
+      "answer": "No. There is no target size here: you choose one of three levels and see the size that comes out. For an upload limit such as 1 MB, start with Smallest file and check the size shown. If that is still above your limit, the pictures in the PDF are probably JPEGs already, and those are left as they are."
     },
     {
       "question": "Why didn't my PDF get smaller?",

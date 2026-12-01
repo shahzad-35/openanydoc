@@ -1,4 +1,5 @@
-// Cloudflare Worker with static assets: dist/ (with its _headers and _redirects) is served as files, and src/worker.ts runs only for "/".
+// Cloudflare Worker with static assets: dist/ (with its _headers and _redirects) is served as files, and src/worker.ts runs only for page
+// addresses ("/" and the /en and /ar pages), where it redirects "/" by language and records page-request events.
 // Having this file stops `wrangler deploy` from auto-configuring the project, which added @cloudflare/vite-plugin and broke the prerender build.
 {
   "name": "openanydoc",
@@ -11,6 +12,8 @@
     "html_handling": "drop-trailing-slash",
     // Unknown addresses get the nearest 404.html (dist/404.html, dist/ar/404.html) with status 404, not the home page with 200 (a soft 404 to search engines).
     "not_found_handling": "404-page",
-    "run_worker_first": ["/"]
-  }
+    "run_worker_first": ["/", "/en", "/en/*", "/ar", "/ar/*"]
+  },
+  // Page-request events (page_request, language_redirect, aireferral, worker_error); fields listed in src/lib/analytics.ts.
+  "analytics_engine_datasets": [{ "binding": "ANALYTICS_EVENT_ENGINE", "dataset": "analytics_event" }]
 }

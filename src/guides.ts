@@ -164,7 +164,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'Option 1: open it in a big-file viewer in your browser',
           paragraphs: ['The large CSV viewer reads the file on your device, draws only the rows on screen, and never uploads it:'],
           list: [
-            'Drop the file on that page. A 120,000-row file opens in under a second; the viewer has no row limit of its own, and a file over 50 MB shows a warning first because the limit is your device\'s memory, not the tool.',
+            'Drop the file on that page. A 120,000-row file opens in under a second on a laptop; the viewer has no row limit of its own, and a file over 50 MB shows a warning first because the limit is your device\'s memory, not the tool.',
             'Search, filter and sort as usual: a filter runs over every row, and a column profile shows blanks, distinct values and a chart.',
             'Keep only the rows you need: choose "Download options" in the More menu and tick "only the shown rows". The result is a CSV Excel opens without complaint.',
           ],
@@ -371,7 +371,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         },
         {
           heading: 'What "processed in your browser" does not cover',
-          paragraphs: ['It keeps the file off the network, not safe on your computer. Anything with access to the device, such as a browser extension allowed to read every site, can still see the page. Use a browser profile without extensions for sensitive files, and close the tab when you are done: the file lives in the page\'s memory and is gone when the tab closes.', 'It also stops at your computer: once you send the file to someone, or paste it into an AI assistant, its contents travel with it. Before that, mask the personal data in it; the guide on how to anonymize a file before sharing it shows the steps.'],
+          paragraphs: ['It keeps the file off the network, not safe on your computer. Anything with access to the device, such as a browser extension allowed to read every site, can still see the page. Use a browser profile without extensions for sensitive files, and close the tab when you are done: the file lives in the page\'s memory and is gone when the tab closes.', 'It also stops at your computer: once you send the file to someone, or paste it into a chatbot, its contents travel with it. Before that, mask the personal data in it; the guide on how to anonymize a file before sharing it shows the steps.'],
           links: [{ text: 'how to anonymize a file before sharing it', path: '/anonymize-data-before-sharing' }],
         },
         {
@@ -680,7 +680,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           links: [{ text: 'Mask data', path: '/mask-data' }],
         },
         {
-          heading: 'Before you paste a file into an AI assistant',
+          heading: 'Before you paste a file into a chatbot',
           paragraphs: ['Mask the file first and paste the masked copy into ChatGPT, Claude, Gemini or any other assistant. Consistent tokens keep the analysis useful: the assistant can still count orders per customer or spot duplicates, because the same customer always has the same token. When it answers with tokens, such as "the rows with EMAIL-000017 have three returns", open the Restore tab with the private key to turn a masked file back into real values on your own computer.'],
         },
         {
@@ -761,11 +761,11 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
     },
     '/pdf-tools-without-upload': {
       published: '2026-11-17',
-      updated: '2026-11-25',
+      updated: '2026-11-30',
       sections: [
         {
           heading: 'The short answer',
-          paragraphs: ['The three popular PDF sites below, iLovePDF, the PDF24 website and Sejda, upload your file to their servers, process it there and delete it later, according to their own pages. That is fine for many documents. If a file must not leave your device, use a tool that processes it locally: OpenAnyDoc in the browser, or a desktop app that works offline, such as PDF24 Creator on Windows. The facts below come from each service\'s own pages, checked on 25 November 2026.'],
+          paragraphs: ['The three popular PDF sites below, iLovePDF, the PDF24 website and Sejda, upload your file to their servers, process it there and delete it later, according to their own pages. That is fine for many documents. If a file must not leave your device, use a tool that processes it locally: OpenAnyDoc or BentoPDF in the browser, or a desktop app that works offline, such as PDF24 Creator on Windows. The facts below come from each service\'s own pages, checked on 25 November 2026.'],
         },
         {
           heading: 'How popular PDF sites handle your file (checked 25 November 2026)',
@@ -778,19 +778,32 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           links: [{ text: 'iLovePDF', path: 'https://www.ilovepdf.com/help/faq' }, { text: 'pricing page', path: 'https://www.ilovepdf.com/pricing' }, { text: 'PDF24 Tools', path: 'https://tools.pdf24.org/en/faq' }, { text: 'Sejda', path: 'https://www.sejda.com/privacy' }],
         },
         {
+          heading: 'Another browser tool: BentoPDF (checked 30 November 2026)',
+          paragraphs: ['BentoPDF also works in the browser instead of uploading. What it says on its own pages:'],
+          list: [
+            'Where files are processed: "All the processing happens locally on your device."',
+            'Price and limits: "100% free to use, with no file limits, no sign-ups, and no watermarks."',
+            'Tools: "100+", including Word, Excel and CSV to PDF, PDF to Excel, and images to and from PDF.',
+            'Licence: the code is public under the AGPL-3.0, and a paid commercial licence is offered for closed-source use.',
+            'Its home page has a "Sponsored" section with an "Advertise here" link.',
+          ],
+          links: [{ text: 'BentoPDF', path: 'https://bentopdf.com/' }],
+        },
+        {
           heading: 'Where those services do more',
           paragraphs: ['To be fair about the choice, these services offer things OpenAnyDoc does not, according to their own pages linked above:'],
           list: [
             'iLovePDF Premium merges up to 500 files in one batch (25 on the free plan), handles up to 4 GB per task, and adds Workflows, PDF to PDF/A and digital signatures. Its desktop and mobile apps are part of Premium too.',
             'PDF24 has no usage limits on its free online tools, and PDF24 Creator brings them to a Windows PC and works offline.',
             'Sejda has a desktop app as well as its website.',
+            'BentoPDF lists more than 100 PDF tools, more than OpenAnyDoc has, and offers a commercial licence for companies that build on its code.',
             'Server tools don\'t depend on the memory of your own device, so very large batches can be easier there.',
             'OpenAnyDoc\'s Compress PDF keeps picture resolution, so a tool that lowers resolution can shrink a scanned PDF further.',
           ],
         },
         {
           heading: 'What OpenAnyDoc does differently',
-          paragraphs: ['Every OpenAnyDoc PDF tool runs in your browser. The file is read, changed and saved on your device, and the page\'s security policy only lets it contact its own site, so there is no upload to delete later. You can check this yourself in the browser\'s network panel while a tool runs. The tools have no account, watermark or daily limit, read Arabic PDFs correctly, and the code is open source. Each tool works offline once you have used it with a connection; OCR PDF and Translate PDF also load their language data from this site the first time.'],
+          paragraphs: ['Every OpenAnyDoc PDF tool runs in your browser. The file is read, changed and saved on your device, and the page\'s security policy only lets it contact its own site, so there is no upload to delete later. You can check this yourself in the browser\'s network panel while a tool runs. The tools have no account, watermark, daily limit or advertising, read Arabic PDFs correctly, and the code is open source. Beyond PDF, the same site opens and edits CSV, Excel, JSON and text files and opens Word and PowerPoint files, in English or Arabic. Each tool works offline once you have used it with a connection; OCR PDF and Translate PDF also load their language data from this site the first time.'],
           links: [{ text: 'check this yourself', path: '/check-file-upload' }],
         },
         {
@@ -961,7 +974,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         },
         {
           heading: 'Files too big for Excel',
-          paragraphs: ['An Excel sheet stops at 1,048,576 rows. The large CSV viewer has no row limit of its own: a 120,000-row file opens in under a second, and the real limit is your device\'s memory, with a warning above 50 MB. Why Excel cuts the file short, and other ways around it, are explained in how to open a large CSV file.'],
+          paragraphs: ['An Excel sheet stops at 1,048,576 rows. The large CSV viewer has no row limit of its own: a 120,000-row file opens in under a second on a laptop, and the real limit is your device\'s memory, with a warning above 50 MB. Why Excel cuts the file short, and other ways around it, are explained in how to open a large CSV file.'],
           links: [{ text: 'large CSV viewer', path: '/large-csv-viewer' }, { text: 'how to open a large CSV file', path: '/csv-too-big-for-excel' }],
         },
         {
@@ -1365,24 +1378,25 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
     },
     '/stirling-pdf-alternative': {
       published: '2026-11-20',
-      updated: '2026-11-25',
+      updated: '2026-11-30',
       sections: [
         {
           heading: 'The short answer',
-          paragraphs: ['Stirling-PDF is a PDF toolkit you run on your own server, so files go from your staff\'s browsers to a machine you control and are processed there. OpenAnyDoc does the work inside each person\'s browser instead, so there is no server to run and the file never leaves the device. Stirling-PDF has far more operations, an API and automation; OpenAnyDoc is the lighter choice when everyday PDF tasks are what people need.'],
+          paragraphs: ['Stirling-PDF is a PDF toolkit you can run on your own server, install as a desktop app or use on Stirling Cloud. Self-hosted, files go from your staff\'s browsers to a machine you control and are processed there. OpenAnyDoc does the work inside each person\'s browser instead, so there is no server to run and the file never leaves the device. Stirling-PDF has far more operations, an API and automation; OpenAnyDoc is the lighter choice when everyday PDF tasks are what people need.'],
         },
         {
-          heading: 'How Stirling-PDF works (checked 25 November 2026)',
+          heading: 'How Stirling-PDF works (checked 30 November 2026)',
           paragraphs: ['What Stirling-PDF says on its own pages; follow the links for the current wording:'],
           list: [
             'Self-hosted server: the GitHub README starts it with one Docker command and describes it as something you can "deploy on your own servers with a private API". The Docker guide lists three images, from a core-only one (about 2 GB of memory suggested) to a full one with a bundled AI engine (6 GB suggested).',
             'Where files are processed: its page on where tools run says that in a self-hosted setup "every tool runs on your server, even ones your computer could run". The desktop app also has a local-only mode in which nothing is uploaded. If an administrator turns on local document processing, documents stay on the device, and the tools that cannot run locally are hidden.',
-            'Features: the README lists "50+ PDF tools", and the pricing page says "60+ PDF tools", including edit, merge, split, sign, redact, convert, OCR and compress, plus no-code pipelines and REST APIs for nearly all tools.',
+            'Where it runs: the pricing page says "Use Stirling Cloud in the browser, install the desktop app, or self-host with Docker, Kubernetes or the JAR."',
+            'Features: the pricing page says "100+ PDF tools, including 48 format conversions" (the README still lists "50+ PDF tools"), including edit, merge, split, sign, redact, convert, OCR and compress, plus no-code pipelines and REST APIs for nearly all tools.',
             'Licence: the README calls Stirling-PDF "open-core". Its LICENSE file is MIT for most of the code, with several directories under their own separate licences.',
-            'Plans: its plans page says a self-hosted server runs on the Free plan (5 users, and 1,000 units a month for automation, AI and API calls) until you add Team or Enterprise. The pricing page lists Team at $99 a month with 100 users; Enterprise is custom and adds air-gapped deployment, SCIM provisioning, and data residency and audit logs; single sign-on is listed from the Team plan.',
+            'Plans: its plans page says a self-hosted server runs on the Free plan (5 users, and 1,000 units a month for automation, AI and API calls) until you add Team or Enterprise. The pricing page lists Team at $1 per user a month, billed yearly, and Enterprise by quote. The plans page lists OAuth2/OIDC single sign-on on every plan, and SAML2 single sign-on, SCIM user provisioning and audit logging on Enterprise.',
             'Stirling Cloud: its files and privacy page says compress, OCR, convert and watermark files are sent to Stirling\'s servers, processed and returned. Files you open in its editor stay in your browser\'s storage unless you sign in and choose to upload or share them.',
           ],
-          links: [{ text: 'GitHub README', path: 'https://github.com/Stirling-Tools/Stirling-PDF' }, { text: 'Docker guide', path: 'https://docs.stirlingpdf.com/Server/Install/Docker/' }, { text: 'page on where tools run', path: 'https://docs.stirlingpdf.com/Desktop/Where-Tools-Run/' }, { text: 'LICENSE file', path: 'https://github.com/Stirling-Tools/Stirling-PDF/blob/main/LICENSE' }, { text: 'plans page', path: 'https://docs.stirlingpdf.com/Server/Licensing/Plans-and-Licences/' }, { text: 'pricing page', path: 'https://stirling.com/pricing' }, { text: 'files and privacy page', path: 'https://docs.stirlingpdf.com/Cloud/Files-and-Privacy/' }],
+          links: [{ text: 'GitHub README', path: 'https://github.com/Stirling-Tools/Stirling-PDF' }, { text: 'Docker guide', path: 'https://docs.stirlingpdf.com/Server/Install/Docker/' }, { text: 'page on where tools run', path: 'https://docs.stirlingpdf.com/Desktop/Where-Tools-Run/' }, { text: 'LICENSE file', path: 'https://github.com/Stirling-Tools/Stirling-PDF/blob/main/LICENSE' }, { text: 'plans page', path: 'https://docs.stirlingpdf.com/Server/Licensing/Plans-and-Licences/' }, { text: 'pricing page', path: 'https://www.stirling.com/pricing' }, { text: 'files and privacy page', path: 'https://docs.stirlingpdf.com/Cloud/Files-and-Privacy/' }],
         },
         {
           heading: 'Where Stirling-PDF does more',
@@ -1391,7 +1405,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
             'Many more operations than OpenAnyDoc has.',
             'Pipelines that chain several steps and run on many files without anyone clicking through them.',
             'A REST API, so other systems in your company can send PDFs to it.',
-            'Accounts, single sign-on and, on the paid plans, audit logging, which matter when you must show who did what.',
+            'Accounts, single sign-on and, on Enterprise, audit logging, which matter when you must show who did what.',
             'Server-side work that does not depend on the speed or memory of each employee\'s computer.',
           ],
         },
@@ -1409,8 +1423,8 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           list: [
             'Where files are processed: Stirling-PDF self-hosted, on your server by default, and an administrator can turn on local processing, which hides the tools that can\'t run locally; OpenAnyDoc, in each user\'s browser.',
             'What you run: Stirling-PDF, a Docker container with 2 to 6 GB of memory suggested, or a desktop app; OpenAnyDoc, nothing, or static files on any web server.',
-            'Users and limits: Stirling-PDF Free, 5 users on a self-hosted server, and 1,000 units a month for automation, AI and API calls (plans page, checked 25 November 2026); OpenAnyDoc, no accounts, and no automation or API to meter.',
-            'Operations: Stirling-PDF, 50+ tools (60+ on its pricing page) with pipelines and an API; OpenAnyDoc, more than 40 PDF tools with no API.',
+            'Users and limits: Stirling-PDF Free, 5 users on a self-hosted server, and 1,000 units a month for automation, AI and API calls (plans page, checked 30 November 2026); OpenAnyDoc, no accounts, and no automation or API to meter.',
+            'Operations: Stirling-PDF, 100+ tools on its pricing page (50+ in its README) with pipelines and an API; OpenAnyDoc, more than 40 PDF tools with no API.',
             'Compression: both; OpenAnyDoc re-saves pictures at three quality levels in the browser and does not lower their resolution.',
             'Large batches: Stirling-PDF, handled by the server; OpenAnyDoc, limited by each device\'s memory.',
           ],
@@ -1486,7 +1500,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         {
           heading: 'What OpenAnyDoc does differently',
           paragraphs: [
-            'Every OpenAnyDoc JSON tool runs in your browser. Pasted JSON and opened files stay in the page\'s memory until you download a copy, and closing the tab discards them. There is no save-online button, no share link and no account, so nothing can become public by mistake. The site has no analytics.',
+            'Every OpenAnyDoc JSON tool runs in your browser. Pasted JSON and opened files stay in the page\'s memory until you download a copy, and closing the tab discards them. There is no save-online button, no share link and no account, so nothing can become public by mistake. The pages have no analytics script.',
             'The page\'s security policy only lets it contact its own site, which you can check yourself in the browser\'s network panel. There is one exception, and you start it: "Open from a URL" on the JSON pages fetches the https address you type directly from your browser, through a separate frame that is allowed to do only that. The pages work offline once loaded, and JSON files up to 10 MB open.',
           ],
           links: [{ text: 'check yourself', path: '/check-file-upload' }],
@@ -1511,7 +1525,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
             'Where JSON is processed: jsonformatter.org validates in the browser, and its pages don\'t say more; Code Beautify says most tools run in the browser; OpenAnyDoc, every tool in the browser.',
             'Save online and share links: both sites, yes (public without login); OpenAnyDoc, no.',
             'Loading from a URL: both sites, yes, and Code Beautify says the data passes through its server; OpenAnyDoc, yes, fetched by your browser directly.',
-            'Analytics: both sites name Google Analytics in their privacy policies; OpenAnyDoc has none.',
+            'Analytics: both sites name Google Analytics in their privacy policies; OpenAnyDoc\'s pages have no analytics script.',
             'Number of converters: both sites, more.',
           ],
         },
@@ -2717,7 +2731,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         {
           heading: 'Why every part needs the header row',
           paragraphs: [
-            'The first line of a CSV names the columns: order_id, order_date, region, amount. A plain cut leaves that line only in the first part. The second part starts in the middle of the data, so Excel shows a row of numbers where the column names should be, an import form maps the columns wrongly or refuses the file, and an AI chat has to guess what each value means.',
+            'The first line of a CSV names the columns: order_id, order_date, region, amount. A plain cut leaves that line only in the first part. The second part starts in the middle of the data, so Excel shows a row of numbers where the column names should be, an import form maps the columns wrongly or refuses the file, and a chatbot has to guess what each value means.',
             'The second trap is a field that holds a line break inside quotes, such as an address or a comment. A tool that counts text lines can cut that record in two, leaving half of it at the end of one part and the rest at the top of the next. Splitting by records, not by lines, avoids it.',
           ],
         },
@@ -2760,7 +2774,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           list: [
             'Excel: up to 1,048,575 data rows per part; 1,000,000 is a safe round number. If Excel is slow even below the row limit, the guide on how to open a large CSV file covers the other options.',
             'An upload form with a size limit, such as 10 MB: use "Size per file" and set it a little lower, for example 9 MB, because each part is about that size, not exactly.',
-            'An AI chat: what counts there is tokens, not rows. Count one part with the Token counter, then pick a number of rows that fits. File too large for ChatGPT explains the limits.',
+            'A chatbot: what counts there is tokens, not rows. Count one part with the Token counter, then pick a number of rows that fits. File too large for ChatGPT explains the limits.',
             'If a part opens in one column in Excel, the split is fine; the separator does not match your PC. CSV opens in one column explains the fix.',
           ],
           links: [
@@ -3307,7 +3321,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           ],
         },
         {
-          heading: 'Printing the notes, or giving them to an AI chat',
+          heading: 'Printing the notes, or giving them to a chatbot',
           paragraphs: ['Print / Save as PDF in the viewer prints the slides one per page, without the notes, and PowerPoint to PDF leaves the notes out too. For notes on paper, print the exported .txt file from any text editor. To hand the notes to ChatGPT, Claude or Gemini, PowerPoint to Markdown makes the same kind of outline with a token count; see giving a PowerPoint deck to an AI chat.'],
           links: [{ text: 'PowerPoint to PDF', path: '/pptx-to-pdf' }, { text: 'PowerPoint to Markdown', path: '/pptx-to-markdown' }, { text: 'giving a PowerPoint deck to an AI chat', path: '/powerpoint-to-ai-chat' }],
         },
@@ -3647,7 +3661,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'OpenAnyDoc JSON formatter',
           paragraphs: [
             'Paste JSON or open a .json file of up to 10 MB, then press Format to pretty print it with 1, 2, 3, 4 or 8 spaces or a tab, or Minify to put it on one line. Sort keys orders every object A to Z, and integers longer than JavaScript can hold are kept digit for digit. If the JSON is invalid, the JSON validator shows the line and column of the error, and Repair fixes trailing commas, comments and single quotes.',
-            'The JSON stays in the page\'s memory until you download a copy. There is no save-online button, no share link, no account and no analytics, and the page\'s security policy only lets it contact its own site. The one exception is Open from a URL, which fetches the https address you type straight from your browser. Once loaded, the page works offline.',
+            'The JSON stays in the page\'s memory until you download a copy. There is no save-online button, no share link, no account and no analytics script, and the page\'s security policy only lets it contact its own site. The one exception is Open from a URL, which fetches the https address you type straight from your browser. Once loaded, the page works offline.',
           ],
           links: [{ text: 'JSON validator', path: '/json-validator' }],
         },
@@ -3689,7 +3703,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           list: [
             'Where the JSON is formatted: Firefox, VS Code and jq on your computer; JSONLint, JSON Crack and OpenAnyDoc in your browser, by their own pages.',
             'Save-online links: jsonformatter.org and Code Beautify offer them; OpenAnyDoc has none.',
-            'Analytics named in the privacy policy: Google Analytics for JSONLint and JSON Crack; OpenAnyDoc has no analytics.',
+            'Analytics named in the privacy policy: Google Analytics for JSONLint and JSON Crack; OpenAnyDoc\'s pages have no analytics script.',
             'Size: JSON Crack about 300 KB; OpenAnyDoc 10 MB; the other pages we checked state no limit.',
             'Offline: Firefox, VS Code and jq always; OpenAnyDoc once the page has loaded.',
           ],
@@ -3919,6 +3933,191 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         },
       ],
     },
+    '/for-teams': {
+      published: '2026-11-30',
+      updated: '2026-11-30',
+      sections: [
+        {
+          heading: 'The short answer',
+          paragraphs: ['OpenAnyDoc is a set of free file tools that run inside each person\'s browser. A CSV export, a payslip PDF or a contract is read and changed on the employee\'s own computer, and nothing is sent to a server. There is no account to create, no licence to buy, no advertising and nothing to install, so a team can start using it today.'],
+        },
+        {
+          heading: 'For HR teams',
+          paragraphs: ['Files about people are the ones that should travel least. Common HR tasks that stay on the device:'],
+          list: [
+            'Merge CVs and application papers into one PDF, in the order you set.',
+            'Sign an offer letter or fill in a PDF form without printing it, with Sign PDF and Fill PDF form.',
+            'Find names, emails, phone numbers and ID numbers in a CSV or Excel export and replace them before you share it, with Mask data.',
+            'Black out personal details in a PDF with Redact PDF: the text under each box is removed from the file, not just covered.',
+          ],
+          links: [{ text: 'Merge CVs', path: '/merge-pdf' }, { text: 'Sign PDF', path: '/sign-pdf' }, { text: 'Fill PDF form', path: '/fill-pdf' }, { text: 'Mask data', path: '/mask-data' }, { text: 'Redact PDF', path: '/redact-pdf' }],
+        },
+        {
+          heading: 'For finance teams',
+          paragraphs: ['Exports from banking, accounting and payment systems are large and sensitive. What helps:'],
+          list: [
+            'Open a large CSV or Excel export without Excel: a 120,000-row CSV opens in under a second on a laptop, and codes with leading zeros stay as they are.',
+            'See what changed between two versions of a statement or contract with Compare PDF.',
+            'Lock a PDF with a password and AES-256 encryption before you email it, with Protect PDF.',
+            'Mask account holders\' details before a file goes to a supplier or into a chatbot.',
+          ],
+          links: [{ text: 'large CSV', path: '/large-csv-viewer' }, { text: 'Excel export', path: '/excel-viewer' }, { text: 'Compare PDF', path: '/compare-pdf' }, { text: 'Protect PDF', path: '/protect-pdf' }],
+        },
+        {
+          heading: 'For schools and universities',
+          paragraphs: ['Students and staff use whatever device they have, often a Chromebook or a phone. OpenAnyDoc needs only a browser:'],
+          list: [
+            'Merge and compress assignments into one PDF small enough to upload, or turn phone photos of written work into one PDF.',
+            'Open PowerPoint and Word files on a computer without Office.',
+            'Use the tools in a Chromebook\'s Chrome browser, as the guide to PDFs on a Chromebook explains.',
+            'Every page is in English and Arabic, and OCR PDF makes scanned pages searchable in either language.',
+          ],
+          links: [{ text: 'compress assignments', path: '/compress-pdf' }, { text: 'phone photos of written work into one PDF', path: '/photos-to-one-pdf' }, { text: 'PowerPoint', path: '/powerpoint-viewer' }, { text: 'Word files', path: '/word-viewer' }, { text: 'guide to PDFs on a Chromebook', path: '/pdf-on-chromebook' }, { text: 'OCR PDF', path: '/ocr-pdf' }],
+        },
+        {
+          heading: 'How your IT team can check that nothing is uploaded',
+          paragraphs: [
+            'The page\'s security policy lets the site\'s code contact only openanydoc.com itself, so a file cannot be sent anywhere else in the background. Anyone can watch this in the browser\'s network panel while a tool runs; the steps are in how to check that a website does not upload your file.',
+            'The source code is public on GitHub, and an automated test run before every release fails if a page sends data, contacts another site or sets a cookie.',
+          ],
+          links: [{ text: 'how to check that a website does not upload your file', path: '/check-file-upload' }],
+        },
+        {
+          heading: 'Host your own copy',
+          paragraphs: ['The site is a folder of static files, so an organisation can serve its own copy on an internal network: build it and serve the folder from a web server that sends the same security headers as this site. There is no database, no user accounts and no processing server to run, and each tool works offline once it has been used with a connection.'],
+        },
+        {
+          heading: 'What it does not do',
+          paragraphs: ['To be clear about the fit, OpenAnyDoc is not built for:'],
+          list: [
+            'Processing thousands of files automatically, or calling the tools from other software: there is no API.',
+            'Accounts, single sign-on or a log of who opened which file.',
+            'Very large batches: the limit is the memory of each person\'s device.',
+          ],
+        },
+        {
+          heading: 'Before you roll it out',
+          paragraphs: ['If your organisation has rules about where files may be processed, ask your IT or compliance team to review OpenAnyDoc first. The privacy policy and the check above are a good place for them to start.'],
+          links: [{ text: 'privacy policy', path: '/privacy' }],
+        },
+        {
+          heading: 'Questions?',
+          paragraphs: [`Write to ${CONTACT_EMAIL} and describe what your team needs, for example hosting a copy on your network (no personal data).`],
+        },
+      ],
+    },
+    '/csv-leading-zeros-excel': {
+      published: '2026-11-30',
+      updated: '2026-11-30',
+      sections: [
+        {
+          heading: 'The short answer',
+          paragraphs: ['Excel turns a code such as 00123 into the number 123 when it opens a CSV, because it treats anything that looks like a number as a number. The zeros are still in the CSV file; only Excel\'s copy loses them. To keep them, import the column as Text instead of double-clicking the file, or open the CSV in a viewer that keeps every cell as written.'],
+        },
+        {
+          heading: 'Why Excel removes leading zeros',
+          paragraphs: ['Microsoft\'s page on keeping leading zeros and large numbers (checked 30 November 2026) says Excel removes leading zeros so that formulas and maths work on the values. The same page says Excel keeps at most 15 significant digits, so a longer ID number has every digit after the 15th turned into a zero.'],
+          list: [
+            'Postcodes, phone numbers, employee and product codes lose their first zeros.',
+            'Card numbers, national ID numbers and long order numbers end in zeros.',
+            'Saving the CSV again from Excel writes the shortened values back to the file.',
+          ],
+          links: [{ text: 'page on keeping leading zeros and large numbers', path: 'https://support.microsoft.com/en-us/office/keeping-leading-zeros-and-large-numbers-1bf7b935-36e1-4985-842f-5dfa51f85fe7' }],
+        },
+        {
+          heading: 'Keep the zeros in Excel: import the column as Text',
+          paragraphs: ['Microsoft\'s steps, in short:'],
+          list: [
+            'Open a blank workbook and choose Data, then From Text/CSV, and pick the file.',
+            'In the preview, choose Edit (or Transform Data) to open the query editor.',
+            'Select the column with the codes, then set its data type to Text and choose Replace current.',
+            'Choose Close & Load. The codes arrive as text, zeros included.',
+          ],
+        },
+        {
+          heading: 'Two quicker fixes, and their limits',
+          paragraphs: ['Microsoft\'s page also gives these:'],
+          list: [
+            'Type an apostrophe before a number (\'00123) and Excel keeps it as text. That works for typing, not for a file of thousands of rows.',
+            'A custom number format such as 00000 shows a five-digit postcode with its zeros. The page warns that it does not bring back zeros that were already removed, and the value underneath is still a number.',
+          ],
+        },
+        {
+          heading: 'Read the file without losing anything',
+          paragraphs: [
+            'To check what a CSV really contains, open it in the CSV viewer. Every cell is kept as text exactly as written, so 00123 and a 19-digit ID show as they are, on screen and in the file you download. The separator and the encoding are detected, and Arabic shows right to left.',
+            'If you need an Excel workbook, CSV to Excel builds one in your browser: plain numbers become numbers, while values with a leading zero, values that start with + and IDs longer than 15 digits stay text. The file is not uploaded.',
+          ],
+          links: [{ text: 'CSV viewer', path: '/csv-viewer' }, { text: 'CSV to Excel', path: '/csv-to-excel' }],
+        },
+        {
+          heading: 'Related problems',
+          paragraphs: ['If the whole row lands in one column, the separator is the problem: see why a CSV opens in one column. If Arabic turns into symbols, see why a CSV shows broken Arabic text in Excel.'],
+          links: [{ text: 'why a CSV opens in one column', path: '/csv-opens-in-one-column' }, { text: 'why a CSV shows broken Arabic text in Excel', path: '/fix-arabic-csv-in-excel' }],
+        },
+        {
+          heading: 'Questions?',
+          paragraphs: [`Write to ${CONTACT_EMAIL} and describe what you need (no personal data).`],
+        },
+      ],
+    },
+    '/pdf-on-chromebook': {
+      published: '2026-11-30',
+      updated: '2026-11-30',
+      sections: [
+        {
+          heading: 'The short answer',
+          paragraphs: ['Double-click a PDF in the Files app and it opens in the Gallery app, which comes with every Chromebook. Google\'s help page on checking, editing and signing PDFs (checked 30 November 2026) says Gallery can fill in PDF forms, add text and highlights, and sign with a free-hand signature. For anything beyond that, such as merging, splitting, compressing or converting a PDF, use a browser tool that works in Chrome without uploading the file.'],
+          links: [{ text: 'help page on checking, editing and signing PDFs', path: 'https://support.google.com/chromebook/answer/12453461' }],
+        },
+        {
+          heading: 'What the Chromebook does on its own',
+          paragraphs: ['According to Google\'s help pages:'],
+          list: [
+            'PDFs open in the Gallery app by default, and you can change the setting so they always open in the Chrome browser.',
+            'In Gallery you can fill in forms, add text annotations and highlights, and sign with a free-hand signature. Google notes that this signature is for convenience and does not provide verification or security.',
+            'In the Chrome browser you cannot add text annotations to a PDF.',
+            'PDF is on Google\'s list of file types that work on a Chromebook.',
+          ],
+          links: [{ text: 'list of file types', path: 'https://support.google.com/chromebook/answer/183093' }],
+        },
+        {
+          heading: 'What it does not do, and the browser tools that do',
+          paragraphs: ['Each of these runs in Chrome on the Chromebook itself, and the file is not uploaded:'],
+          list: [
+            'Merge several PDFs into one, in the order you set, or split one into parts.',
+            'Compress a PDF so it fits an upload limit, and see the size before and after.',
+            'Convert a PDF to Word, or a Word file to PDF.',
+            'Make a scanned PDF searchable with OCR, in English or Arabic.',
+            'Turn photos of written pages into one PDF.',
+          ],
+          links: [{ text: 'Merge several PDFs', path: '/merge-pdf' }, { text: 'split one into parts', path: '/split-pdf' }, { text: 'Compress a PDF', path: '/compress-pdf' }, { text: 'PDF to Word', path: '/pdf-to-word' }, { text: 'Word file to PDF', path: '/word-to-pdf' }, { text: 'OCR', path: '/ocr-pdf' }, { text: 'photos of written pages into one PDF', path: '/photos-to-one-pdf' }],
+        },
+        {
+          heading: 'Step by step: merge two PDFs on a Chromebook',
+          paragraphs: ['The same steps work for the other tools:'],
+          list: [
+            'Open Merge PDF in Chrome.',
+            'Choose your PDFs from the Files app, or drag them onto the page.',
+            'Drag the files into the order you want, then merge.',
+            'Download the result: it is saved to your Downloads folder in the Files app.',
+          ],
+        },
+        {
+          heading: 'Offline and school Chromebooks',
+          paragraphs: ['Each OpenAnyDoc tool works offline once it has been used with a connection, so a tool opened at school still works on the bus. A school Chromebook may block some sites or downloads; if a page does not open, ask the school\'s IT team.'],
+        },
+        {
+          heading: 'Is my file uploaded?',
+          paragraphs: ['No. The PDF is read and changed inside Chrome on your Chromebook, and the page\'s security policy only lets it contact its own site. You can check this in Chrome\'s network panel, as the guide to checking that a website does not upload your file shows.'],
+          links: [{ text: 'guide to checking that a website does not upload your file', path: '/check-file-upload' }],
+        },
+        {
+          heading: 'Questions?',
+          paragraphs: [`Write to ${CONTACT_EMAIL} and describe what you need (no personal data).`],
+        },
+      ],
+    },
     '/guides': {
       sections: [
         {
@@ -3976,6 +4175,9 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
             'Which free JSON formatters don\'t store your data?',
             'OpenAnyDoc vs Google Sheets vs Excel: which opens large CSV files?',
             'How to test a 3-million-row CSV in 6 tools',
+            'OpenAnyDoc for teams: work on files without uploading them',
+            'Why Excel removes leading zeros from a CSV, and how to keep them',
+            'How to open and edit a PDF on a Chromebook',
           ],
           links: [
             { text: 'Why your CSV shows broken Arabic text in Excel', path: '/fix-arabic-csv-in-excel' },
@@ -4029,6 +4231,9 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
             { text: 'Which free JSON formatters don\'t store your data?', path: '/best-free-json-formatters' },
             { text: 'OpenAnyDoc vs Google Sheets vs Excel: which opens large CSV files?', path: '/openanydoc-vs-google-sheets-large-files' },
             { text: 'How to test a 3-million-row CSV in 6 tools', path: '/large-csv-test' },
+            { text: 'OpenAnyDoc for teams: work on files without uploading them', path: '/for-teams' },
+            { text: 'Why Excel removes leading zeros from a CSV, and how to keep them', path: '/csv-leading-zeros-excel' },
+            { text: 'How to open and edit a PDF on a Chromebook', path: '/pdf-on-chromebook' },
           ],
         },
         {
@@ -4206,7 +4411,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'الخيار الأول: افتحه في عارض للملفات الكبيرة في متصفحك',
           paragraphs: ['يقرأ عارض ملفات CSV الكبيرة الملف على جهازك، ويرسم الصفوف الظاهرة على الشاشة فقط، ولا يرفعه أبدًا:'],
           list: [
-            'أفلت الملف على تلك الصفحة. يُفتح ملف من 120,000 صف في أقل من ثانية؛ وليس للعارض حد صفوف خاص به، ويعرض الملف الذي يتجاوز 50 ميغابايت تحذيرًا أولًا لأن الحد هو ذاكرة جهازك لا الأداة.',
+            'أفلت الملف على تلك الصفحة. يُفتح ملف من 120,000 صف في أقل من ثانية على حاسوب محمول؛ وليس للعارض حد صفوف خاص به، ويعرض الملف الذي يتجاوز 50 ميغابايت تحذيرًا أولًا لأن الحد هو ذاكرة جهازك لا الأداة.',
             'ابحث وصفِّ ورتّب كالمعتاد: تعمل التصفية على كل الصفوف، ويعرض ملخص العمود الخلايا الفارغة والقيم المختلفة ومخططًا.',
             'أبقِ الصفوف التي تحتاجها فقط: اختر «خيارات التنزيل» من قائمة «المزيد» وعلّم على «الصفوف الظاهرة فقط». والنتيجة ملف CSV يفتحه Excel بلا اعتراض.',
           ],
@@ -4413,7 +4618,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         },
         {
           heading: 'ما لا تغطيه «المعالجة في المتصفح»',
-          paragraphs: ['هي تُبعد الملف عن الشبكة، لكنها لا تحميه على جهازك. فكل ما له وصول إلى الجهاز، مثل إضافة متصفح مسموح لها بقراءة كل المواقع، يستطيع رؤية الصفحة. استخدم ملفًا شخصيًا في المتصفح بلا إضافات للملفات الحساسة، وأغلق التبويب عند الانتهاء: يبقى الملف في ذاكرة الصفحة ويختفي حين يُغلق التبويب.', 'وهي تتوقف عند جهازك أيضًا: فحين ترسل الملف إلى أحد أو تلصقه في مساعد ذكاء اصطناعي ينتقل محتواه معه. قبل ذلك أخفِ البيانات الشخصية فيه، ويشرح دليل كيف تخفي البيانات الشخصية قبل مشاركة الملف الخطوات.'],
+          paragraphs: ['هي تُبعد الملف عن الشبكة، لكنها لا تحميه على جهازك. فكل ما له وصول إلى الجهاز، مثل إضافة متصفح مسموح لها بقراءة كل المواقع، يستطيع رؤية الصفحة. استخدم ملفًا شخصيًا في المتصفح بلا إضافات للملفات الحساسة، وأغلق التبويب عند الانتهاء: يبقى الملف في ذاكرة الصفحة ويختفي حين يُغلق التبويب.', 'وهي تتوقف عند جهازك أيضًا: فحين ترسل الملف إلى أحد أو تلصقه في روبوت محادثة ينتقل محتواه معه. قبل ذلك أخفِ البيانات الشخصية فيه، ويشرح دليل كيف تخفي البيانات الشخصية قبل مشاركة الملف الخطوات.'],
           links: [{ text: 'كيف تخفي البيانات الشخصية قبل مشاركة الملف', path: '/anonymize-data-before-sharing' }],
         },
         {
@@ -4722,7 +4927,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           links: [{ text: 'إخفاء البيانات', path: '/mask-data' }],
         },
         {
-          heading: 'قبل أن تلصق ملفًا في مساعد ذكاء اصطناعي',
+          heading: 'قبل أن تلصق ملفًا في روبوت محادثة',
           paragraphs: ['أخفِ البيانات أولًا والصق النسخة المخفية في ChatGPT أو Claude أو Gemini أو أي مساعد آخر. تُبقي الرموز الثابتة التحليل مفيدًا: يستطيع المساعد عدّ الطلبات لكل عميل أو اكتشاف التكرار، لأن العميل نفسه يحمل الرمز نفسه دائمًا. وحين يجيب بالرموز، مثل "الصفوف ذات EMAIL-000017 فيها ثلاثة مرتجعات"، افتح تبويب الاستعادة مع المفتاح الخاص لتعيد الملف المخفي إلى قيمه الحقيقية على جهازك.'],
         },
         {
@@ -4803,11 +5008,11 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
     },
     '/pdf-tools-without-upload': {
       published: '2026-11-17',
-      updated: '2026-11-25',
+      updated: '2026-11-30',
       sections: [
         {
           heading: 'الإجابة المختصرة',
-          paragraphs: ['مواقع PDF الشائعة الثلاثة أدناه، iLovePDF وموقع PDF24 وSejda، ترفع ملفك إلى خوادمها وتعالجه هناك ثم تحذفه لاحقًا، بحسب صفحاتها نفسها. وهذا مقبول لكثير من المستندات. أما إن كان الملف لا يجوز أن يغادر جهازك، فاستخدم أداة تعالجه محليًا: OpenAnyDoc في المتصفح، أو تطبيق سطح مكتب يعمل دون اتصال مثل PDF24 Creator على Windows. والمعلومات أدناه من صفحات كل خدمة نفسها، وقد رُوجعت في 25 نوفمبر 2026.'],
+          paragraphs: ['مواقع PDF الشائعة الثلاثة أدناه، iLovePDF وموقع PDF24 وSejda، ترفع ملفك إلى خوادمها وتعالجه هناك ثم تحذفه لاحقًا، بحسب صفحاتها نفسها. وهذا مقبول لكثير من المستندات. أما إن كان الملف لا يجوز أن يغادر جهازك، فاستخدم أداة تعالجه محليًا: OpenAnyDoc أو BentoPDF في المتصفح، أو تطبيق سطح مكتب يعمل دون اتصال مثل PDF24 Creator على Windows. والمعلومات أدناه من صفحات كل خدمة نفسها، وقد رُوجعت في 25 نوفمبر 2026.'],
         },
         {
           heading: 'كيف تتعامل مواقع PDF الشائعة مع ملفك (رُوجع في 25 نوفمبر 2026)',
@@ -4820,19 +5025,32 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           links: [{ text: 'iLovePDF', path: 'https://www.ilovepdf.com/help/faq' }, { text: 'صفحة الأسعار', path: 'https://www.ilovepdf.com/pricing' }, { text: 'PDF24', path: 'https://tools.pdf24.org/en/faq' }, { text: 'Sejda', path: 'https://www.sejda.com/privacy' }],
         },
         {
+          heading: 'أداة أخرى تعمل في المتصفح: BentoPDF (رُوجعت في 30 نوفمبر 2026)',
+          paragraphs: ['تعمل BentoPDF أيضًا في المتصفح بدل رفع الملف. ما تقوله في صفحاتها:'],
+          list: [
+            'أين تُعالَج الملفات: تقول إن كل المعالجة تجري محليًا على جهازك.',
+            'السعر والحدود: تقول إنها مجانية بالكامل، بلا حدود للملفات ولا تسجيل ولا علامات مائية.',
+            'الأدوات: أكثر من 100، منها تحويل Word وExcel وCSV إلى PDF، وPDF إلى Excel، والصور من PDF وإليه.',
+            'الترخيص: الكود منشور بترخيص AGPL-3.0، مع ترخيص تجاري مدفوع لمن يستخدمه في برامج مغلقة المصدر.',
+            'في صفحتها الرئيسية قسم «Sponsored» (برعاية) ورابط «Advertise here» (أعلن هنا).',
+          ],
+          links: [{ text: 'BentoPDF', path: 'https://bentopdf.com/' }],
+        },
+        {
           heading: 'أين تقدّم تلك الخدمات أكثر',
           paragraphs: ['إنصافًا في المقارنة، تقدّم هذه الخدمات أمورًا لا يقدّمها OpenAnyDoc، بحسب صفحاتها المرتبطة أعلاه:'],
           list: [
             'تدمج خطة iLovePDF Premium حتى 500 ملف في دفعة واحدة (25 في الخطة المجانية)، وتعالج حتى 4 غيغابايت في المهمة الواحدة، وتضيف مسارات العمل (Workflows) والتحويل إلى PDF/A والتوقيعات الرقمية. وتطبيقات سطح المكتب والهاتف جزء من Premium أيضًا.',
             'لا حدود لاستخدام أدوات PDF24 المجانية على الإنترنت، ويجلب PDF24 Creator هذه الأدوات إلى حاسوب Windows ويعمل دون اتصال.',
             'لدى Sejda تطبيق سطح مكتب إلى جانب موقعها.',
+            'تذكر BentoPDF أكثر من 100 أداة PDF، أي أكثر مما في OpenAnyDoc، وتقدّم ترخيصًا تجاريًا للشركات التي تبني على الكود الخاص بها.',
             'أدوات الخادم لا تعتمد على ذاكرة جهازك، فقد تكون الدفعات الكبيرة جدًا أسهل فيها.',
             'تحافظ أداة ضغط PDF في OpenAnyDoc على دقة الصور، لذلك قد تصغّر أداةٌ تخفّض الدقة ملفَّ PDF الممسوح ضوئيًا أكثر.',
           ],
         },
         {
           heading: 'ما الذي يفعله OpenAnyDoc بشكل مختلف',
-          paragraphs: ['تعمل كل أدوات PDF في OpenAnyDoc داخل متصفحك. يُقرأ الملف ويُعدَّل ويُحفظ على جهازك، ولا تسمح سياسة أمان الصفحة إلا بالاتصال بموقعها نفسه، فلا يوجد رفع يحتاج إلى حذف لاحقًا. ويمكنك التحقق بنفسك من لوحة الشبكة في المتصفح أثناء عمل الأداة. وتعمل الأدوات بلا حساب ولا علامة مائية ولا حد يومي، وتقرأ ملفات PDF العربية بشكل صحيح، والكود مفتوح المصدر. وتعمل كل أداة دون اتصال بعد أن تستخدمها مرة مع الاتصال؛ وتحمّل «OCR PDF» و«ترجمة PDF» أيضًا بيانات اللغة من هذا الموقع في أول استخدام.'],
+          paragraphs: ['تعمل كل أدوات PDF في OpenAnyDoc داخل متصفحك. يُقرأ الملف ويُعدَّل ويُحفظ على جهازك، ولا تسمح سياسة أمان الصفحة إلا بالاتصال بموقعها نفسه، فلا يوجد رفع يحتاج إلى حذف لاحقًا. ويمكنك التحقق بنفسك من لوحة الشبكة في المتصفح أثناء عمل الأداة. وتعمل الأدوات بلا حساب ولا علامة مائية ولا حد يومي ولا إعلانات، وتقرأ ملفات PDF العربية بشكل صحيح، والكود مفتوح المصدر. وإلى جانب PDF، يفتح الموقع نفسه ملفات CSV وExcel وJSON والنصوص ويعدّلها، ويفتح ملفات Word وPowerPoint، بالعربية أو الإنجليزية. وتعمل كل أداة دون اتصال بعد أن تستخدمها مرة مع الاتصال؛ وتحمّل «OCR PDF» و«ترجمة PDF» أيضًا بيانات اللغة من هذا الموقع في أول استخدام.'],
           links: [{ text: 'التحقق بنفسك', path: '/check-file-upload' }],
         },
         {
@@ -5002,7 +5220,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         },
         {
           heading: 'ملفات أكبر من أن يفتحها اكسل',
-          paragraphs: ['تتوقف ورقة اكسل عند 1,048,576 صفًا. أما عارض ملفات CSV الكبيرة فلا حد للصفوف فيه: يُفتح ملف من 120,000 صف في أقل من ثانية، والحد الحقيقي هو ذاكرة جهازك، مع تنبيه فوق 50 ميغابايت. ولماذا يقطع اكسل الملف، وما الطرق الأخرى لتجاوز ذلك، تجده في دليل كيف تفتح ملف CSV كبيرًا.'],
+          paragraphs: ['تتوقف ورقة اكسل عند 1,048,576 صفًا. أما عارض ملفات CSV الكبيرة فلا حد للصفوف فيه: يُفتح ملف من 120,000 صف في أقل من ثانية على حاسوب محمول، والحد الحقيقي هو ذاكرة جهازك، مع تنبيه فوق 50 ميغابايت. ولماذا يقطع اكسل الملف، وما الطرق الأخرى لتجاوز ذلك، تجده في دليل كيف تفتح ملف CSV كبيرًا.'],
           links: [{ text: 'عارض ملفات CSV الكبيرة', path: '/large-csv-viewer' }, { text: 'كيف تفتح ملف CSV كبيرًا', path: '/csv-too-big-for-excel' }],
         },
         {
@@ -5406,24 +5624,25 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
     },
     '/stirling-pdf-alternative': {
       published: '2026-11-20',
-      updated: '2026-11-25',
+      updated: '2026-11-30',
       sections: [
         {
           heading: 'الإجابة المختصرة',
-          paragraphs: ['Stirling-PDF مجموعة أدوات بي دي اف تشغّلها على خادمك أنت، فتنتقل الملفات من متصفحات الموظفين إلى جهاز تتحكم فيه وتُعالَج هناك. أما OpenAnyDoc فينجز العمل داخل متصفح كل شخص، فلا خادم تحتاج إلى تشغيله ولا يغادر الملف الجهاز. لدى Stirling-PDF عمليات أكثر بكثير وواجهة برمجية وأتمتة؛ وOpenAnyDoc الخيار الأخف حين يحتاج الناس إلى مهام PDF اليومية.'],
+          paragraphs: ['Stirling-PDF مجموعة أدوات بي دي اف يمكنك تشغيلها على خادمك أنت، أو تثبيتها تطبيقًا لسطح المكتب، أو استخدامها على Stirling Cloud. وفي الاستضافة الذاتية تنتقل الملفات من متصفحات الموظفين إلى جهاز تتحكم فيه وتُعالَج هناك. أما OpenAnyDoc فينجز العمل داخل متصفح كل شخص، فلا خادم تحتاج إلى تشغيله ولا يغادر الملف الجهاز. لدى Stirling-PDF عمليات أكثر بكثير وواجهة برمجية وأتمتة؛ وOpenAnyDoc الخيار الأخف حين يحتاج الناس إلى مهام PDF اليومية.'],
         },
         {
-          heading: 'كيف يعمل Stirling-PDF (رُوجع في 25 نوفمبر 2026)',
+          heading: 'كيف يعمل Stirling-PDF (رُوجع في 30 نوفمبر 2026)',
           paragraphs: ['ما يقوله Stirling-PDF في صفحاته؛ اتبع الروابط للاطلاع على النص الحالي:'],
           list: [
             'خادم تستضيفه بنفسك: يشغّله ملف README على GitHub بأمر Docker واحد، ويصفه بأنه شيء يمكنك نشره «على خوادمك مع واجهة برمجية خاصة». ويذكر دليل Docker ثلاث صور، من صورة للأدوات الأساسية فقط (يُقترح لها نحو 2 غيغابايت من الذاكرة) إلى صورة كاملة بمحرك ذكاء اصطناعي مدمج (يُقترح لها 6 غيغابايت).',
             'أين تُعالَج الملفات: تقول صفحة أين تعمل الأدوات إن كل أداة في الاستضافة الذاتية «تعمل على خادمك، حتى التي يستطيع حاسوبك تشغيلها». ولتطبيق سطح المكتب وضع محلي فقط لا يُرفع فيه شيء. وإذا فعّل المسؤول المعالجة المحلية للمستندات، تبقى المستندات على الجهاز وتُخفى الأدوات التي لا تعمل محليًا.',
-            'الميزات: يذكر ملف README أكثر من 50 أداة PDF، وتذكر صفحة الأسعار أكثر من 60، منها التعديل والدمج والتقسيم والتوقيع والتنقيح والتحويل وOCR والضغط، إضافة إلى مسارات عمل دون كود وواجهات REST لمعظم الأدوات.',
+            'أين يعمل: تقول صفحة الأسعار إنك تستطيع استخدام Stirling Cloud في المتصفح، أو تثبيت تطبيق سطح المكتب، أو استضافته بنفسك عبر Docker أو Kubernetes أو ملف JAR.',
+            'الميزات: تذكر صفحة الأسعار أكثر من 100 أداة PDF، منها 48 تحويلًا بين الصيغ (وما زال ملف README يذكر أكثر من 50)، منها التعديل والدمج والتقسيم والتوقيع والتنقيح والتحويل وOCR والضغط، إضافة إلى مسارات عمل دون كود وواجهات REST لمعظم الأدوات.',
             'الترخيص: يصف ملف README مشروع Stirling-PDF بأنه «open-core» (نواة مفتوحة). وملف LICENSE يجعل معظم الكود بترخيص MIT، مع عدة مجلدات لكلٍّ منها ترخيص منفصل.',
-            'الخطط: تقول صفحة الخطط إن الخادم المستضاف ذاتيًا يعمل بالخطة المجانية (5 مستخدمين، و1,000 وحدة شهريًا للأتمتة والذكاء الاصطناعي واستدعاءات الواجهة البرمجية) حتى تضيف خطة Team أو Enterprise. وتذكر صفحة الأسعار خطة Team بـ 99 دولارًا شهريًا لـ 100 مستخدم؛ وEnterprise بسعر مخصص وتضيف النشر المعزول عن الشبكة وتزويد SCIM وإقامة البيانات وسجلات التدقيق؛ ويُذكر الدخول الموحد بدءًا من خطة Team.',
+            'الخطط: تقول صفحة الخطط إن الخادم المستضاف ذاتيًا يعمل بالخطة المجانية (5 مستخدمين، و1,000 وحدة شهريًا للأتمتة والذكاء الاصطناعي واستدعاءات الواجهة البرمجية) حتى تضيف خطة Team أو Enterprise. وتذكر صفحة الأسعار خطة Team بدولار واحد لكل مستخدم شهريًا مع الدفع السنوي، وEnterprise بسعر حسب الطلب. وتذكر صفحة الخطط الدخول الموحد عبر OAuth2/OIDC في كل الخطط، والدخول الموحد عبر SAML2 وتزويد المستخدمين عبر SCIM وسجلات التدقيق في Enterprise.',
             'Stirling Cloud: تقول صفحة الملفات والخصوصية إن ملفات الضغط وOCR والتحويل والعلامة المائية تُرسل إلى خوادم Stirling وتُعالَج ثم تُعاد. أما الملفات التي تفتحها في محرره فتبقى في تخزين متصفحك ما لم تسجّل الدخول وتختر رفعها أو مشاركتها.',
           ],
-          links: [{ text: 'README على GitHub', path: 'https://github.com/Stirling-Tools/Stirling-PDF' }, { text: 'دليل Docker', path: 'https://docs.stirlingpdf.com/Server/Install/Docker/' }, { text: 'صفحة أين تعمل الأدوات', path: 'https://docs.stirlingpdf.com/Desktop/Where-Tools-Run/' }, { text: 'ملف LICENSE', path: 'https://github.com/Stirling-Tools/Stirling-PDF/blob/main/LICENSE' }, { text: 'صفحة الخطط', path: 'https://docs.stirlingpdf.com/Server/Licensing/Plans-and-Licences/' }, { text: 'صفحة الأسعار', path: 'https://stirling.com/pricing' }, { text: 'صفحة الملفات والخصوصية', path: 'https://docs.stirlingpdf.com/Cloud/Files-and-Privacy/' }],
+          links: [{ text: 'README على GitHub', path: 'https://github.com/Stirling-Tools/Stirling-PDF' }, { text: 'دليل Docker', path: 'https://docs.stirlingpdf.com/Server/Install/Docker/' }, { text: 'صفحة أين تعمل الأدوات', path: 'https://docs.stirlingpdf.com/Desktop/Where-Tools-Run/' }, { text: 'ملف LICENSE', path: 'https://github.com/Stirling-Tools/Stirling-PDF/blob/main/LICENSE' }, { text: 'صفحة الخطط', path: 'https://docs.stirlingpdf.com/Server/Licensing/Plans-and-Licences/' }, { text: 'صفحة الأسعار', path: 'https://www.stirling.com/pricing' }, { text: 'صفحة الملفات والخصوصية', path: 'https://docs.stirlingpdf.com/Cloud/Files-and-Privacy/' }],
         },
         {
           heading: 'أين يقدّم Stirling-PDF أكثر',
@@ -5432,7 +5651,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
             'عمليات أكثر بكثير مما في OpenAnyDoc.',
             'مسارات عمل تربط عدة خطوات وتعمل على ملفات كثيرة دون أن ينقر أحد خطوة خطوة.',
             'واجهة REST برمجية، لترسل إليها أنظمة شركتك الأخرى ملفات PDF.',
-            'حسابات ودخول موحد، وفي الخطط المدفوعة سجل تدقيق، وهذا مهم حين يجب أن تُثبت من فعل ماذا.',
+            'حسابات ودخول موحد، وفي خطة Enterprise سجل تدقيق، وهذا مهم حين يجب أن تُثبت من فعل ماذا.',
             'معالجة على الخادم لا تعتمد على سرعة حاسوب كل موظف أو ذاكرته.',
           ],
         },
@@ -5450,8 +5669,8 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           list: [
             'أين تُعالَج الملفات: Stirling-PDF المستضاف ذاتيًا على خادمك افتراضيًا، ويستطيع المسؤول تفعيل المعالجة المحلية فتُخفى الأدوات التي لا تعمل محليًا؛ وOpenAnyDoc في متصفح كل مستخدم.',
             'ما الذي تشغّله: Stirling-PDF حاوية Docker مع 2 إلى 6 غيغابايت ذاكرة مقترحة، أو تطبيق سطح مكتب؛ وOpenAnyDoc لا شيء، أو ملفات ثابتة على أي خادم ويب.',
-            'المستخدمون والحدود: خطة Stirling-PDF المجانية 5 مستخدمين على خادم مستضاف ذاتيًا، و1,000 وحدة شهريًا للأتمتة والذكاء الاصطناعي واستدعاءات الواجهة البرمجية (صفحة الخطط، رُوجعت في 25 نوفمبر 2026)؛ وOpenAnyDoc بلا حسابات، ولا أتمتة أو واجهة برمجية تُحتسب.',
-            'العمليات: Stirling-PDF أكثر من 50 أداة (أكثر من 60 في صفحة الأسعار) مع مسارات عمل وواجهة برمجية؛ وOpenAnyDoc أكثر من 40 أداة PDF دون واجهة برمجية.',
+            'المستخدمون والحدود: خطة Stirling-PDF المجانية 5 مستخدمين على خادم مستضاف ذاتيًا، و1,000 وحدة شهريًا للأتمتة والذكاء الاصطناعي واستدعاءات الواجهة البرمجية (صفحة الخطط، رُوجعت في 30 نوفمبر 2026)؛ وOpenAnyDoc بلا حسابات، ولا أتمتة أو واجهة برمجية تُحتسب.',
+            'العمليات: Stirling-PDF أكثر من 100 أداة في صفحة الأسعار (أكثر من 50 في ملف README) مع مسارات عمل وواجهة برمجية؛ وOpenAnyDoc أكثر من 40 أداة PDF دون واجهة برمجية.',
             'الضغط: كلاهما؛ يحفظ OpenAnyDoc الصور بثلاثة مستويات جودة في المتصفح ولا يخفّض دقتها.',
             'الدفعات الكبيرة: يتولاها خادم Stirling-PDF؛ وفي OpenAnyDoc تحدها ذاكرة كل جهاز.',
           ],
@@ -5552,7 +5771,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
             'أين يُعالَج JSON: يتحقق jsonformatter.org في المتصفح ولا تذكر صفحاته أكثر؛ ويقول Code Beautify إن معظم أدواته تعمل في المتصفح؛ وفي OpenAnyDoc كل الأدوات في المتصفح.',
             'الحفظ على الإنترنت وروابط المشاركة: في الموقعين نعم (عامة دون تسجيل دخول)؛ وفي OpenAnyDoc لا.',
             'التحميل من رابط: في الموقعين نعم، ويقول Code Beautify إن البيانات تمر بخادمه؛ وفي OpenAnyDoc نعم، يجلبه متصفحك مباشرة.',
-            'تحليل الزيارات: يذكر الموقعان Google Analytics في سياسة الخصوصية؛ وOpenAnyDoc بلا تحليل.',
+            'تحليل الزيارات: يذكر الموقعان Google Analytics في سياسة الخصوصية؛ ولا برنامج تحليلات في صفحات OpenAnyDoc.',
             'عدد المحوّلات: أكثر في الموقعين.',
           ],
         },
@@ -6756,7 +6975,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         {
           heading: 'لماذا يحتاج كل جزء إلى صف العناوين',
           paragraphs: [
-            'السطر الأول في ملف CSV يسمّي الأعمدة: order_id وorder_date وregion وamount. والقطع العادي يُبقي هذا السطر في الجزء الأول وحده. أما الجزء الثاني فيبدأ من وسط البيانات، فيعرض Excel صفًا من الأرقام مكان أسماء الأعمدة، ويربط نموذج الاستيراد الأعمدة خطأً أو يرفض الملف، وتضطر محادثة الذكاء الاصطناعي إلى تخمين معنى كل قيمة.',
+            'السطر الأول في ملف CSV يسمّي الأعمدة: order_id وorder_date وregion وamount. والقطع العادي يُبقي هذا السطر في الجزء الأول وحده. أما الجزء الثاني فيبدأ من وسط البيانات، فيعرض Excel صفًا من الأرقام مكان أسماء الأعمدة، ويربط نموذج الاستيراد الأعمدة خطأً أو يرفض الملف، ويضطر روبوت المحادثة إلى تخمين معنى كل قيمة.',
             'والفخ الثاني حقل يحمل سطرًا جديدًا داخل علامات اقتباس، كعنوان أو تعليق. الأداة التي تعدّ أسطر النص قد تقطع هذا السجل نصفين، فيبقى نصفه في آخر جزء وبقيته في أول الجزء التالي. والتقسيم حسب السجلات لا حسب الأسطر يتجنب ذلك.',
           ],
         },
@@ -6799,7 +7018,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           list: [
             'Excel: حتى 1,048,575 صف بيانات في الجزء، و1,000,000 رقم مستدير آمن. وإن كان Excel بطيئًا حتى دون حد الصفوف، فدليل كيف تفتح ملف CSV كبيرًا يشرح الخيارات الأخرى.',
             'نموذج رفع له حد للحجم، مثل 10 ميغابايت: استخدم «حجم كل ملف» واجعله أقل قليلًا، 9 ميغابايت مثلًا، لأن حجم كل جزء تقريبي لا دقيق.',
-            'محادثة ذكاء اصطناعي: المهم هناك الرموز لا الصفوف. عُدّ رموز جزء واحد بأداة عدّاد الرموز، ثم اختر عدد صفوف يتسع. ودليل ملف أكبر من أن يقبله ChatGPT يشرح الحدود.',
+            'روبوت محادثة: المهم هناك الرموز لا الصفوف. عُدّ رموز جزء واحد بأداة عدّاد الرموز، ثم اختر عدد صفوف يتسع. ودليل ملف أكبر من أن يقبله ChatGPT يشرح الحدود.',
             'إن فُتح جزء في عمود واحد في Excel فالتقسيم سليم، لكن الفاصل لا يطابق إعدادات جهازك. ودليل ملف CSV يُفتح في عمود واحد يشرح الحل.',
           ],
           links: [
@@ -7346,7 +7565,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           ],
         },
         {
-          heading: 'طباعة الملاحظات أو إعطاؤها لمحادثة ذكاء اصطناعي',
+          heading: 'طباعة الملاحظات أو إعطاؤها لروبوت محادثة',
           paragraphs: ['«طباعة / حفظ PDF» في العارض يطبع الشرائح شريحةً في كل صفحة دون الملاحظات، وأداة تحويل بوربوينت إلى PDF تترك الملاحظات أيضًا. ولطباعة الملاحظات على الورق، اطبع ملف ‎.txt المصدَّر من أي محرر نصوص. ولإعطاء الملاحظات لـ ChatGPT أو Claude أو Gemini، تصنع أداة تحويل PowerPoint إلى Markdown مخططًا من النوع نفسه مع عدد الرموز؛ راجع دليل إعطاء محادثة ذكاء اصطناعي عرض بوربوينت.'],
           links: [{ text: 'تحويل بوربوينت إلى PDF', path: '/pptx-to-pdf' }, { text: 'تحويل PowerPoint إلى Markdown', path: '/pptx-to-markdown' }, { text: 'إعطاء محادثة ذكاء اصطناعي عرض بوربوينت', path: '/powerpoint-to-ai-chat' }],
         },
@@ -7686,7 +7905,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'منسّق JSON في OpenAnyDoc',
           paragraphs: [
             'الصق JSON أو افتح ملف .json حتى 10 ميغابايت، ثم اضغط «تنسيق» لترتيبه بمسافة واحدة أو 2 أو 3 أو 4 أو 8 مسافات أو Tab، أو «تصغير» لوضعه في سطر واحد. ويرتّب «ترتيب المفاتيح» كل كائن من A إلى Z، وتبقى الأعداد الصحيحة الأطول مما تحتمله JavaScript كما هي رقمًا رقمًا. وإن كان JSON غير صالح، يعرض مدقق JSON سطر الخطأ وعموده، ويعالج «إصلاح» الفواصل الزائدة والتعليقات وعلامات الاقتباس المفردة.',
-            'يبقى JSON في ذاكرة الصفحة حتى تنزّل نسخة. لا يوجد زر حفظ على الإنترنت ولا رابط مشاركة ولا حساب ولا أدوات تحليل للزيارات، ولا تسمح سياسة أمان الصفحة إلا بالاتصال بموقعها نفسه. والاستثناء الوحيد «فتح من عنوان URL»، الذي يجلب عنوان https الذي تكتبه مباشرة من متصفحك. وبعد تحميل الصفحة تعمل دون اتصال.',
+            'يبقى JSON في ذاكرة الصفحة حتى تنزّل نسخة. لا يوجد زر حفظ على الإنترنت ولا رابط مشاركة ولا حساب ولا برنامج لتحليل الزيارات في الصفحة، ولا تسمح سياسة أمان الصفحة إلا بالاتصال بموقعها نفسه. والاستثناء الوحيد «فتح من عنوان URL»، الذي يجلب عنوان https الذي تكتبه مباشرة من متصفحك. وبعد تحميل الصفحة تعمل دون اتصال.',
           ],
           links: [{ text: 'مدقق JSON', path: '/json-validator' }],
         },
@@ -7728,7 +7947,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           list: [
             'أين يُنسَّق JSON: على حاسوبك في Firefox وVS Code وjq؛ وفي متصفحك في JSONLint وJSON Crack وOpenAnyDoc، كما تقول صفحاتها.',
             'روابط الحفظ على الإنترنت: يقدّمها jsonformatter.org وCode Beautify؛ ولا يقدّمها OpenAnyDoc.',
-            'أدوات التحليل المذكورة في سياسة الخصوصية: Google Analytics في JSONLint وJSON Crack؛ ولا تحليل في OpenAnyDoc.',
+            'أدوات التحليل المذكورة في سياسة الخصوصية: Google Analytics في JSONLint وJSON Crack؛ ولا برنامج تحليلات في صفحات OpenAnyDoc.',
             'الحجم: نحو 300 كيلوبايت في JSON Crack؛ و10 ميغابايت في OpenAnyDoc؛ ولا تذكر الصفحات الأخرى التي راجعناها حدًا.',
             'دون اتصال: Firefox وVS Code وjq دائمًا؛ وOpenAnyDoc بعد تحميل الصفحة.',
           ],
@@ -7958,6 +8177,191 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         },
       ],
     },
+    '/for-teams': {
+      published: '2026-11-30',
+      updated: '2026-11-30',
+      sections: [
+        {
+          heading: 'الإجابة المختصرة',
+          paragraphs: ['OpenAnyDoc مجموعة أدوات ملفات مجانية تعمل داخل متصفح كل شخص. يُقرأ ملف CSV المصدَّر أو كشف الراتب بصيغة PDF أو العقد ويُعدَّل على حاسوب الموظف نفسه، ولا يُرسل شيء إلى أي خادم. لا حساب تنشئه ولا ترخيص تشتريه ولا إعلانات ولا شيء تثبّته، فيستطيع الفريق البدء به اليوم.'],
+        },
+        {
+          heading: 'لفرق الموارد البشرية',
+          paragraphs: ['الملفات التي تخص الناس هي أولى الملفات بألا تنتقل. مهام شائعة في الموارد البشرية تبقى على الجهاز:'],
+          list: [
+            'ادمج السير الذاتية وأوراق التقديم في ملف PDF واحد بالترتيب الذي تحدده.',
+            'وقّع خطاب عرض وظيفي أو املأ نموذج PDF دون طباعته، باستخدام توقيع PDF وتعبئة نموذج PDF.',
+            'اعثر على الأسماء والبريد وأرقام الهواتف والهويات في ملف CSV أو Excel واستبدلها قبل المشاركة، باستخدام إخفاء البيانات الحساسة.',
+            'أخفِ البيانات الشخصية في ملف PDF باستخدام تنقيح PDF: يُحذف النص تحت كل مربع من الملف ولا يُغطّى فقط.',
+          ],
+          links: [{ text: 'ادمج السير الذاتية', path: '/merge-pdf' }, { text: 'توقيع PDF', path: '/sign-pdf' }, { text: 'تعبئة نموذج PDF', path: '/fill-pdf' }, { text: 'إخفاء البيانات الحساسة', path: '/mask-data' }, { text: 'تنقيح PDF', path: '/redact-pdf' }],
+        },
+        {
+          heading: 'للفرق المالية',
+          paragraphs: ['الملفات المصدَّرة من أنظمة البنوك والمحاسبة والمدفوعات كبيرة وحساسة. ما يساعد:'],
+          list: [
+            'افتح ملف CSV كبيرًا أو ملف Excel مصدَّرًا دون برنامج Excel: يُفتح ملف CSV من 120,000 صف في أقل من ثانية على حاسوب محمول، وتبقى الأكواد التي تبدأ بأصفار كما هي.',
+            'اعرف ما تغيّر بين نسختين من كشف حساب أو عقد باستخدام مقارنة PDF.',
+            'اقفل ملف PDF بكلمة مرور وتشفير AES-256 قبل إرساله بالبريد، باستخدام حماية PDF.',
+            'أخفِ بيانات أصحاب الحسابات قبل أن يذهب الملف إلى مورّد أو إلى روبوت محادثة.',
+          ],
+          links: [{ text: 'ملف CSV كبيرًا', path: '/large-csv-viewer' }, { text: 'ملف Excel مصدَّرًا', path: '/excel-viewer' }, { text: 'مقارنة PDF', path: '/compare-pdf' }, { text: 'حماية PDF', path: '/protect-pdf' }],
+        },
+        {
+          heading: 'للمدارس والجامعات',
+          paragraphs: ['يستخدم الطلاب والموظفون ما لديهم من أجهزة، وكثيرًا ما يكون كروم بوك أو هاتفًا. لا يحتاج OpenAnyDoc إلا إلى متصفح:'],
+          list: [
+            'ادمج الواجبات واضغطها في ملف PDF واحد صغير بما يكفي لرفعه، أو حوّل صور الهاتف للأوراق المكتوبة إلى ملف PDF واحد.',
+            'افتح ملفات PowerPoint وWord على حاسوب ليس عليه Office.',
+            'استخدم الأدوات في متصفح Chrome على كروم بوك، كما يشرح دليل ملفات PDF على كروم بوك.',
+            'كل صفحة متاحة بالعربية والإنجليزية، ويجعل OCR PDF الصفحات الممسوحة ضوئيًا قابلة للبحث باللغتين.',
+          ],
+          links: [{ text: 'الواجبات واضغطها', path: '/compress-pdf' }, { text: 'صور الهاتف للأوراق المكتوبة إلى ملف PDF واحد', path: '/photos-to-one-pdf' }, { text: 'PowerPoint', path: '/powerpoint-viewer' }, { text: 'Word', path: '/word-viewer' }, { text: 'دليل ملفات PDF على كروم بوك', path: '/pdf-on-chromebook' }, { text: 'OCR PDF', path: '/ocr-pdf' }],
+        },
+        {
+          heading: 'كيف يتحقق فريق تقنية المعلومات من أنه لا يُرفع شيء',
+          paragraphs: [
+            'لا تسمح سياسة أمان الصفحة لكود الموقع إلا بالاتصال بـ openanydoc.com نفسه، فلا يمكن إرسال الملف إلى أي مكان آخر في الخلفية. ويستطيع أي شخص مراقبة ذلك في لوحة الشبكة في المتصفح أثناء عمل الأداة؛ والخطوات في دليل كيف تتحقق من أن الموقع لا يرفع ملفك.',
+            'الكود المصدري منشور على GitHub، واختبار آلي يجري قبل كل إصدار يفشل إذا أرسلت صفحة بيانات أو اتصلت بموقع آخر أو وضعت ملف تعريف ارتباط.',
+          ],
+          links: [{ text: 'كيف تتحقق من أن الموقع لا يرفع ملفك', path: '/check-file-upload' }],
+        },
+        {
+          heading: 'استضف نسختك الخاصة',
+          paragraphs: ['الموقع مجلد من الملفات الثابتة، فتستطيع أي جهة تقديم نسختها الخاصة على شبكتها الداخلية: ابنِه وقدّم المجلد من خادم ويب يرسل ترويسات الأمان نفسها التي يرسلها هذا الموقع. لا قاعدة بيانات ولا حسابات مستخدمين ولا خادم معالجة تشغّله، وتعمل كل أداة دون اتصال بعد أن تُستخدم مرة مع الاتصال.'],
+        },
+        {
+          heading: 'ما لا يفعله',
+          paragraphs: ['حتى تكون الصورة واضحة، OpenAnyDoc ليس مصممًا لما يلي:'],
+          list: [
+            'معالجة آلاف الملفات آليًا، أو تشغيل الأدوات من برامج أخرى: لا توجد واجهة برمجية.',
+            'الحسابات أو الدخول الموحد أو سجل بمن فتح أي ملف.',
+            'الدفعات الكبيرة جدًا: الحد هو ذاكرة جهاز كل شخص.',
+          ],
+        },
+        {
+          heading: 'قبل أن تعتمده',
+          paragraphs: ['إن كانت لدى جهتك قواعد حول أين يجوز معالجة الملفات، فاطلب من فريق تقنية المعلومات أو الامتثال مراجعة OpenAnyDoc أولًا. وسياسة الخصوصية والتحقق المذكور أعلاه نقطة بداية جيدة لهم.'],
+          links: [{ text: 'سياسة الخصوصية', path: '/privacy' }],
+        },
+        {
+          heading: 'أسئلة؟',
+          paragraphs: [`راسلنا على ${CONTACT_EMAIL} وصف ما يحتاجه فريقك، مثل استضافة نسخة على شبكتكم (دون بيانات شخصية).`],
+        },
+      ],
+    },
+    '/csv-leading-zeros-excel': {
+      published: '2026-11-30',
+      updated: '2026-11-30',
+      sections: [
+        {
+          heading: 'الإجابة المختصرة',
+          paragraphs: ['يحوّل Excel كودًا مثل 00123 إلى الرقم 123 عند فتح ملف CSV، لأنه يعامل كل ما يشبه الرقم على أنه رقم. الأصفار ما زالت في ملف CSV؛ نسخة Excel وحدها هي التي تفقدها. ولتبقى، استورد العمود بنوع نص بدل النقر المزدوج على الملف، أو افتح الملف في عارض يُبقي كل خلية كما كُتبت.'],
+        },
+        {
+          heading: 'لماذا يحذف Excel الأصفار في البداية',
+          paragraphs: ['تقول صفحة Microsoft عن الإبقاء على الأصفار البادئة والأرقام الكبيرة (رُوجعت في 30 نوفمبر 2026) إن Excel يحذف الأصفار البادئة لتعمل الصيغ والعمليات الحسابية على القيم. وتقول الصفحة نفسها إن Excel يحفظ 15 رقمًا معنويًا على الأكثر، فيتحوّل كل رقم بعد الخامس عشر في رقم الهوية الطويل إلى صفر.'],
+          list: [
+            'تفقد الرموز البريدية وأرقام الهواتف وأكواد الموظفين والمنتجات أصفارها الأولى.',
+            'تنتهي أرقام البطاقات والهويات الوطنية وأرقام الطلبات الطويلة بأصفار.',
+            'حفظ ملف CSV من Excel مرة أخرى يكتب القيم المقصوصة في الملف.',
+          ],
+          links: [{ text: 'صفحة Microsoft عن الإبقاء على الأصفار البادئة والأرقام الكبيرة', path: 'https://support.microsoft.com/en-us/office/keeping-leading-zeros-and-large-numbers-1bf7b935-36e1-4985-842f-5dfa51f85fe7' }],
+        },
+        {
+          heading: 'أبقِ الأصفار في Excel: استورد العمود بنوع نص',
+          paragraphs: ['خطوات Microsoft باختصار:'],
+          list: [
+            'افتح مصنفًا فارغًا واختر Data ثم From Text/CSV، واختر الملف.',
+            'في المعاينة اختر Edit (أو Transform Data) لفتح محرر الاستعلام.',
+            'حدد العمود الذي فيه الأكواد، واجعل نوع بياناته Text، واختر Replace current.',
+            'اختر Close & Load. تصل الأكواد نصًا ومعها أصفارها.',
+          ],
+        },
+        {
+          heading: 'حلّان أسرع، وحدودهما',
+          paragraphs: ['تذكر صفحة Microsoft أيضًا:'],
+          list: [
+            'اكتب فاصلة عليا قبل الرقم (\'00123) فيحفظه Excel نصًا. هذا ينفع عند الكتابة، لا لملف فيه آلاف الصفوف.',
+            'تنسيق أرقام مخصص مثل 00000 يعرض رمزًا بريديًا من خمسة أرقام بأصفاره. وتنبّه الصفحة إلى أنه لا يعيد الأصفار التي حُذفت من قبل، وتبقى القيمة رقمًا.',
+          ],
+        },
+        {
+          heading: 'اقرأ الملف دون أن تفقد شيئًا',
+          paragraphs: [
+            'لترى ما في ملف CSV فعلًا، افتحه في عارض CSV. تبقى كل خلية نصًا كما كُتبت، فيظهر 00123 ورقم هوية من 19 رقمًا كما هما، على الشاشة وفي الملف الذي تنزّله. ويُكتشف الفاصل والترميز تلقائيًا، ويظهر النص العربي من اليمين إلى اليسار.',
+            'وإن احتجت مصنف Excel، فإن تحويل CSV إلى Excel يبنيه في متصفحك: تصبح الأرقام العادية أرقامًا، وتبقى القيم التي تبدأ بصفر أو بعلامة + والأرقام الأطول من 15 رقمًا نصًا. ولا يُرفع الملف.',
+          ],
+          links: [{ text: 'عارض CSV', path: '/csv-viewer' }, { text: 'تحويل CSV إلى Excel', path: '/csv-to-excel' }],
+        },
+        {
+          heading: 'مشكلات قريبة',
+          paragraphs: ['إن ظهر الصف كله في عمود واحد فالمشكلة في الفاصل: راجع لماذا يُفتح ملف CSV في عمود واحد. وإن تحوّلت العربية إلى رموز، فراجع لماذا تظهر العربية في ملف CSV برموز غريبة.'],
+          links: [{ text: 'لماذا يُفتح ملف CSV في عمود واحد', path: '/csv-opens-in-one-column' }, { text: 'لماذا تظهر العربية في ملف CSV برموز غريبة', path: '/fix-arabic-csv-in-excel' }],
+        },
+        {
+          heading: 'أسئلة؟',
+          paragraphs: [`راسلنا على ${CONTACT_EMAIL} وصف ما تحتاج إليه (دون بيانات شخصية).`],
+        },
+      ],
+    },
+    '/pdf-on-chromebook': {
+      published: '2026-11-30',
+      updated: '2026-11-30',
+      sections: [
+        {
+          heading: 'الإجابة المختصرة',
+          paragraphs: ['انقر نقرًا مزدوجًا على ملف PDF في تطبيق الملفات فيُفتح في تطبيق Gallery الموجود في كل كروم بوك. وتقول صفحة مساعدة Google عن فحص ملفات PDF وتعديلها وتوقيعها (رُوجعت في 30 نوفمبر 2026) إن Gallery يملأ نماذج PDF ويضيف النصوص والتظليل ويوقّع بتوقيع يدوي. ولما هو أبعد من ذلك، كدمج ملف PDF أو تقسيمه أو ضغطه أو تحويله، استخدم أداة تعمل في Chrome دون رفع الملف.'],
+          links: [{ text: 'صفحة مساعدة Google عن فحص ملفات PDF وتعديلها وتوقيعها', path: 'https://support.google.com/chromebook/answer/12453461' }],
+        },
+        {
+          heading: 'ما يفعله كروم بوك وحده',
+          paragraphs: ['بحسب صفحات مساعدة Google:'],
+          list: [
+            'تُفتح ملفات PDF في تطبيق Gallery افتراضيًا، ويمكنك تغيير الإعداد لتُفتح دائمًا في متصفح Chrome.',
+            'في Gallery تستطيع ملء النماذج وإضافة تعليقات نصية وتظليل والتوقيع بتوقيع يدوي. وتنبّه Google إلى أن هذا التوقيع للتسهيل ولا يوفّر تحققًا ولا حماية.',
+            'في متصفح Chrome لا يمكنك إضافة تعليقات نصية إلى ملف PDF.',
+            'صيغة PDF ضمن قائمة Google لأنواع الملفات التي تعمل على كروم بوك.',
+          ],
+          links: [{ text: 'قائمة Google لأنواع الملفات', path: 'https://support.google.com/chromebook/answer/183093' }],
+        },
+        {
+          heading: 'ما لا يفعله، والأدوات التي تفعله في المتصفح',
+          paragraphs: ['كلٌّ منها يعمل في Chrome على كروم بوك نفسه، ولا يُرفع الملف:'],
+          list: [
+            'دمج عدة ملفات PDF في ملف واحد بالترتيب الذي تحدده، أو تقسيم ملف إلى أجزاء.',
+            'ضغط ملف PDF ليناسب حد الرفع، مع رؤية الحجم قبل الضغط وبعده.',
+            'تحويل PDF إلى Word، أو ملف Word إلى PDF.',
+            'جعل ملف PDF الممسوح ضوئيًا قابلًا للبحث بتقنية OCR، بالعربية أو الإنجليزية.',
+            'تحويل صور الأوراق المكتوبة إلى ملف PDF واحد.',
+          ],
+          links: [{ text: 'دمج عدة ملفات PDF', path: '/merge-pdf' }, { text: 'تقسيم ملف إلى أجزاء', path: '/split-pdf' }, { text: 'ضغط ملف PDF', path: '/compress-pdf' }, { text: 'تحويل PDF إلى Word', path: '/pdf-to-word' }, { text: 'ملف Word إلى PDF', path: '/word-to-pdf' }, { text: 'OCR', path: '/ocr-pdf' }, { text: 'صور الأوراق المكتوبة إلى ملف PDF واحد', path: '/photos-to-one-pdf' }],
+        },
+        {
+          heading: 'خطوة بخطوة: دمج ملفي PDF على كروم بوك',
+          paragraphs: ['الخطوات نفسها تصلح للأدوات الأخرى:'],
+          list: [
+            'افتح أداة دمج PDF في Chrome.',
+            'اختر ملفات PDF من تطبيق الملفات، أو اسحبها إلى الصفحة.',
+            'اسحب الملفات إلى الترتيب الذي تريده، ثم ادمجها.',
+            'نزّل النتيجة: تُحفظ في مجلد التنزيلات في تطبيق الملفات.',
+          ],
+        },
+        {
+          heading: 'دون اتصال، وأجهزة كروم بوك المدرسية',
+          paragraphs: ['تعمل كل أداة في OpenAnyDoc دون اتصال بعد أن تُستخدم مرة مع الاتصال، فالأداة التي فتحتها في المدرسة تعمل في الحافلة أيضًا. وقد يحظر جهاز كروم بوك المدرسي بعض المواقع أو التنزيلات؛ فإن لم تُفتح صفحة، فاسأل فريق تقنية المعلومات في المدرسة.'],
+        },
+        {
+          heading: 'هل يُرفع ملفي؟',
+          paragraphs: ['لا. يُقرأ ملف PDF ويُعدَّل داخل Chrome على كروم بوك، ولا تسمح سياسة أمان الصفحة إلا بالاتصال بموقعها نفسه. ويمكنك التحقق من ذلك في لوحة الشبكة في Chrome، كما يبيّن دليل التحقق من أن الموقع لا يرفع ملفك.'],
+          links: [{ text: 'دليل التحقق من أن الموقع لا يرفع ملفك', path: '/check-file-upload' }],
+        },
+        {
+          heading: 'أسئلة؟',
+          paragraphs: [`راسلنا على ${CONTACT_EMAIL} وصف ما تحتاج إليه (دون بيانات شخصية).`],
+        },
+      ],
+    },
     '/guides': {
       sections: [
         {
@@ -8015,6 +8419,9 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
             'ما منسّقات JSON المجانية التي لا تخزّن بياناتك؟',
             'OpenAnyDoc أم Google Sheets أم Excel: أيها يفتح ملفات CSV الكبيرة؟',
             'كيف تختبر ملف CSV من 3 ملايين صف في 6 أدوات',
+            'OpenAnyDoc للفرق: اعمل على الملفات دون رفعها',
+            'لماذا يحذف Excel الأصفار من بداية ملف CSV، وكيف تبقيها',
+            'كيف تفتح ملف PDF وتعدّله على كروم بوك',
           ],
           links: [
             { text: 'لماذا تظهر العربية في ملف CSV برموز غريبة في Excel', path: '/fix-arabic-csv-in-excel' },
@@ -8068,6 +8475,9 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
             { text: 'ما منسّقات JSON المجانية التي لا تخزّن بياناتك؟', path: '/best-free-json-formatters' },
             { text: 'OpenAnyDoc أم Google Sheets أم Excel: أيها يفتح ملفات CSV الكبيرة؟', path: '/openanydoc-vs-google-sheets-large-files' },
             { text: 'كيف تختبر ملف CSV من 3 ملايين صف في 6 أدوات', path: '/large-csv-test' },
+            { text: 'OpenAnyDoc للفرق: اعمل على الملفات دون رفعها', path: '/for-teams' },
+            { text: 'لماذا يحذف Excel الأصفار من بداية ملف CSV، وكيف تبقيها', path: '/csv-leading-zeros-excel' },
+            { text: 'كيف تفتح ملف PDF وتعدّله على كروم بوك', path: '/pdf-on-chromebook' },
           ],
         },
         {
