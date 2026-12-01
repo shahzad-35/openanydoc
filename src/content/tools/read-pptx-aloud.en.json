@@ -1,0 +1,76 @@
+{
+  "title": "Read PowerPoint Aloud – Listen to PPTX Slides or Notes",
+  "description": "Have a PowerPoint read aloud in your browser: the slide text or the speaker notes, one slide or to the end, with voices from your device. No upload.",
+  "heading": "Read a PowerPoint Aloud",
+  "subtitle": "Drop a presentation and press Start reading to hear its slide text or speaker notes; nothing is uploaded.",
+  "intro": "Listen to a presentation instead of reading it. The file opens in the PowerPoint viewer (beta) with the Listen panel ready. Choose what to read, the slide text or the speaker notes, and how far, this slide only or from this slide to the end, then press Start reading. The slide on screen follows the voice. Only voices installed on your device are offered, in English and Arabic, so the words of your slides are not sent to a speech service.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Slides or speaker notes",
+      "text": "Hear what is on the slides, or the notes written under them, which is handy for rehearsing a talk."
+    },
+    {
+      "title": "The slides follow along",
+      "text": "When the reading moves to the next slide, the viewer shows that slide."
+    }
+  ],
+  "stepsTitle": "How it works: listen to a presentation",
+  "steps": [
+    {
+      "title": "Open your presentation",
+      "text": "Drop a .pptx, .ppsx, .potx or .pptm file, choose it, or try a sample."
+    },
+    {
+      "title": "Choose what to read",
+      "text": "In the Listen panel pick the slide text or the speaker notes, and this slide only or from this slide to the end."
+    },
+    {
+      "title": "Press Start reading",
+      "text": "Reading starts only when you press the button. Pause, Resume and Stop are next to it."
+    }
+  ],
+  "handlesTitle": "What is read aloud from a presentation, and what is not",
+  "handles": [
+    "Files: PowerPoint presentations (.pptx), slide shows (.ppsx), templates (.potx) and macro-enabled presentations (.pptm, macros are never run).",
+    "Read: each slide's title and text, including table cells, or its speaker notes.",
+    "Scope: the slide on screen, or from that slide to the end.",
+    "Voices: the English and Arabic voices installed on your device, at 0.75×, 1×, 1.25× or 1.5×.",
+    "Not read: text inside pictures and charts."
+  ],
+  "limits": [
+    "Reading uses the voices installed on your device. Text in a language with no installed voice is skipped, and only English and Arabic voices are offered.",
+    "Only text stored as text is read: words inside pictures and charts are not.",
+    "Nothing is saved: there is no audio file to download."
+  ],
+  "faqTitle": "Read PowerPoint aloud: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. The presentation is read by your browser with a voice that is already on your device, so neither the text nor the audio is sent anywhere."
+    },
+    {
+      "question": "Can it read the speaker notes instead of the slides?",
+      "answer": "Yes. Choose The speaker notes in the Read list. A slide without notes is passed over."
+    },
+    {
+      "question": "Can it read the whole presentation?",
+      "answer": "Yes. Go to the first slide, choose From this slide to the end and press Start reading. The slides change as the reading reaches them."
+    },
+    {
+      "question": "Does reading start by itself?",
+      "answer": "No. The panel opens ready, and reading begins when you press Start reading."
+    },
+    {
+      "question": "Why is a slide silent?",
+      "answer": "Either it has no text of the kind you chose, its text is part of a picture, or your device has no voice for its language. Install a voice in your system's speech or accessibility settings and open the page again."
+    },
+    {
+      "question": "Can I save the narration as audio or video?",
+      "answer": "Not here. This page speaks through your browser and records nothing."
+    }
+  ]
+}

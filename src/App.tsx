@@ -32,6 +32,8 @@ const loadJsonCodeWriter = () => Promise.all([import('./formats/json/jsonConvert
 // The code a page's own task fetches only once a file is chosen (a panel the page opens on, a converter, a reader), by address.
 const pageTaskCodeByPath: Record<string, () => Promise<unknown>> = {
   '/chart-maker': () => import('./formats/csv/CsvChartPanel'),
+  // A Parquet file is read inside the CSV parse worker, which fetches its Parquet reader then.
+  '/parquet-viewer': () => import('./formats/csv/CsvViewer').then((csvViewer) => csvViewer.parseCsvInWorker(new ArrayBuffer(0), 'auto', 'auto', true)),
   '/sql-on-csv': () => Promise.all([import('./formats/csv/CsvQueryPanel'), startSqlWorker()]),
   '/sql-to-csv': startSqlWorker,
   '/xml-to-csv': () => import('./formats/json/jsonConvert'),
@@ -51,10 +53,29 @@ const pageTaskCodeByPath: Record<string, () => Promise<unknown>> = {
   '/json-to-go': loadJsonCodeWriter,
   '/json-to-java': loadJsonCodeWriter,
   '/json-to-csharp': loadJsonCodeWriter,
+  // JSON Lines and JSON5 are turned into JSON inside the parse worker, which fetches their reader then.
+  '/jsonl-viewer': () => import('./formats/json/jsonModel').then((jsonModel) => jsonModel.parseJsonText('{}', 'en', 'jsonLines')),
+  '/json5-viewer': () => import('./formats/json/jsonModel').then((jsonModel) => jsonModel.parseJsonText('{}', 'en', 'json5')),
+  '/geojson-viewer': () => import('./formats/json/JsonGeoPanel'),
+  '/json-to-excel': startJsonParseWorker,
   '/word-to-markdown': () => Promise.all([import('./formats/word/wordDocument'), import('mammoth'), import('./formats/csv/csvExport')]),
   '/pptx-to-markdown': () => import('./formats/powerpoint/presentationText'),
+  '/excel-formula-list': () => import('./formats/excel/ExcelPanels'),
+  '/search-excel': () => import('./formats/excel/ExcelPanels'),
+  '/read-word-aloud': () => import('./formats/word/WordPanels'),
+  '/word-comments-viewer': () => import('./formats/word/WordPanels'),
+  '/word-outline': () => import('./formats/word/WordPanels'),
+  '/search-word': () => import('./formats/word/WordPanels'),
+  '/read-pptx-aloud': () => import('./formats/powerpoint/PowerPointPanels'),
+  '/pptx-presenter-view': () => import('./formats/powerpoint/PowerPointPanels'),
   '/token-counter': () => Promise.all([import('./tools/pdf/PdfExtractTools'), import('mammoth'), import('./formats/powerpoint/presentationText'), import('./formats/conversion'), import('./formats/csv/csvExport')]),
 }
+
+// Tools outside the image and video hubs whose task needs the image worker or qpdf (fetched only when used otherwise).
+const pagesReadingPictures = ['images-to-video', 'jpg-to-pdf', 'scan-to-pdf', 'ocr-pdf']
+// The image pages whose own samples are HEIC photos.
+const pagesReadingHeic = ['heic-to-jpg', 'convert-image']
+const pagesRunningQpdf =['compress-pdf', 'protect-pdf', 'unlock-pdf', 'flatten-pdf', 'remove-pdf-metadata']
 
 // Once a page is idle it fetches the file page and the viewer its visitors are about to need (the page's own format, the result's
 // format on a conversion page, CSV on the home page) or the page's tool, with the code its task fetches later (workers are started
@@ -71,8 +92,13 @@ function preloadFileOpening(path: string) {
     const preloads = [toolPage.loadComponent(), import('./tools/pdf/ToolResultPreview'), pageTaskCode]
     if (toolPage.category === 'pdf' || toolPage.inputFormats.includes('.pdf')) {
       preloads.push(import('./formats/pdf/pdfLibrary').then((pdfLibrary) => pdfLibrary.warmUpPdfWorker()))
-      preloads.push(import('./tools/pdf/pdfTasks').then(({ runPdfTask }) => runPdfTask({ type: 'warm-up' })))
+      preloads.push(import('./tools/pdf/pdfTasks').then(({ runPdfTask }) => runPdfTask({ type: 'warm-up', withQpdf: pagesRunningQpdf.includes(toolPage.slug) })))
     }
+    if (toolPage.category === 'image' || pagesReadingPictures.includes(toolPage.slug)) {
+      preloads.push(import('./tools/image/imageTasks').then(({ runImageTask }) => runImageTask({ type: 'warm-up', withHeic: pagesReadingHeic.includes(toolPage.slug) })))
+      preloads.push(import('exifr'))
+    }
+    if (toolPage.category === 'video') preloads.push(import('./tools/video/videoTasks').then(({ runVideoTask }) => runVideoTask({ type: 'warm-up' })))
     const aiHub = hubs.find((hub) => hub.category === 'ai')
     if (toolPage.group === 'aiReady' || (aiHub?.sharedTools?.aiReady ?? []).includes(toolPage.slug)) {
       preloads.push(import('./tools/ai/textStats').then((textStats) => textStats.countTokens('')))

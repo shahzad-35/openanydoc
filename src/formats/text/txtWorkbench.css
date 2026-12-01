@@ -72,6 +72,9 @@
 #txt-workbench [data-tint="sky"]{--gt-ink:var(--sky-ink)}
 #txt-workbench [data-tint="butter"]{--gt-ink:var(--butter-ink)}
 #txt-workbench [data-tint="lilac"]{--gt-ink:var(--lilac-ink)}
+/* The group a landing page opens on (textPageModes): its tools sit on the group's tint */
+#txt-workbench .grp[data-marked] .grp-items{padding-inline:3px;border-radius:9px;background:color-mix(in srgb,var(--gt-ink) 14%,transparent)}
+#txt-workbench .sg[data-marked] .sg-grid .ib{border-color:var(--gt-ink);background:color-mix(in srgb,var(--gt-ink) 10%,var(--surface-2))}
 
 /* Icon buttons: 32px, 8px radius */
 #txt-workbench .ib{display:inline-grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--ink-2);flex:none;position:relative;transition:background-color .12s,color .12s,box-shadow .12s}

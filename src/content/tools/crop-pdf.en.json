@@ -1,21 +1,21 @@
 {
-  "title": "Crop PDF – Trim PDF Margins Online for Free, No Upload",
-  "description": "Crop PDF pages in your browser: drag a box over the part to keep and cut the same margins from every page or chosen pages. Free, nothing is uploaded.",
-  "heading": "Crop PDF",
-  "subtitle": "Drag a box over the part of the page to keep and cut the rest off every page you choose; nothing is uploaded.",
-  "intro": "Crop a PDF online to cut wide margins, a scanner's dark edges or a printer's crop marks: drag the box on any page, see the size in millimetres, and apply it to all pages or to the pages you type. By default what lies outside the box is removed from the file and the text inside stays selectable; turn that off to keep sharp vector pages that only hide the outside. Nothing leaves your device.",
+  "title": "Crop PDF Margins – Trim White Edges and Scanner Borders",
+  "description": "Crop PDF margins by dragging one box: trim white margins or scanner edges on every page you choose. One file at a time; the file stays on your device.",
+  "heading": "Crop PDF Margins",
+  "subtitle": "Drag a box over the part of the page to keep and cut the rest off every page you choose; the file stays on your device.",
+  "intro": "A scanned contract arrives with dark scanner edges, or a textbook chapter has margins so wide that the text is tiny on a phone or an e-reader. OpenAnyDoc lets you crop PDF margins in your browser, with no program to install and no account. Drag the box over the part to keep on any page, read its size in millimetres under the page, and apply the same area to all pages or only to the pages you type. With Remove what's outside the box ticked, the cut-off part is taken out of the file. Untick it and the pages keep their sharp vector content, with the outside only hidden.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
+      "title": "One box for every page",
+      "text": "The box is a share of the page, so the same area is kept on each chosen page. Pick another page under Page shown to see where it falls there."
     },
     {
-      "title": "Really cut",
-      "text": "What lies outside the box is removed from the file, and the text inside it stays selectable and searchable."
+      "title": "Cut out, or only hidden",
+      "text": "Tick Remove what's outside the box and the cropped pages are rebuilt from the kept part alone. Untick it and only the visible area changes."
     },
     {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
+      "title": "Size in millimetres",
+      "text": "The width and height of the kept area are shown under the page while you drag, so you can aim for a known size."
     }
   ],
   "stepsTitle": "How to crop a PDF",
@@ -26,7 +26,7 @@
     },
     {
       "title": "Drag the box",
-      "text": "Move and resize the box over the part to keep; pick another page to check it there."
+      "text": "Move the box and pull the round handle in its corner until it covers the part to keep. Reset the box puts it back."
     },
     {
       "title": "Choose the pages",
@@ -34,20 +34,27 @@
     },
     {
       "title": "Crop and download",
-      "text": "Click Crop PDF, check the preview and download the new file."
+      "text": "Click Crop PDF, check the preview and download the copy, whose name ends in -cropped."
     }
   ],
   "handlesTitle": "What Crop PDF handles",
   "handles": [
-    "Margins: the same share of every chosen page is kept, so pages of one size line up.",
+    "Wide white margins, dark scanner edges and printer crop marks, trimmed from all pages or from the ones you type.",
     "Turned pages: the box is placed as the page is shown, whatever its rotation.",
-    "Keyboard: arrow keys move the box and Shift with an arrow resizes it.",
-    "Removed or hidden: remove what's outside the box (pages rebuilt as pictures with selectable text), or only hide it and keep vector pages."
+    "Keyboard: arrow keys move the box by one hundredth of the page, and Shift with an arrow resizes it.",
+    "Pages left out of your choice: they stay exactly as they were.",
+    "Phones and tablets: the box is dragged with a finger."
+  ],
+  "whatHappens": [
+    "With Remove what's outside the box ticked, each chosen page is drawn at 200 dots per inch, the part inside the box is saved as a JPEG picture, and the words that lie fully inside the box are laid over it as invisible text. The new page holds only that picture and that text, so nothing outside the box is left in the file. Pages you did not choose are copied across unchanged.",
+    "With it unticked, the page's content is not touched: only its visible area is set to the box. Text and drawings stay sharp at any zoom, but what lies outside is still in the file, only hidden."
   ],
   "limits": [
-    "With Remove what's outside the box on, cropped pages become pictures with an invisible text layer: text can be selected and searched but not edited, and zooming in is less sharp. Turn it off to keep vector pages; the outside is then only hidden.",
+    "With Remove what's outside the box on, cropped pages are pictures with an invisible text layer: text can be selected and searched but not edited, zooming far in is less sharp, and links, form fields and bookmarks are not kept. Text set at an angle is left out of that layer.",
     "The box is a share of each page, so pages of different sizes are cut in proportion, not by the same millimetres.",
-    "PDFs that need a password to open can't be read; remove the password first."
+    "One box per run. To cut different pages differently, crop the result again with another box and another page list.",
+    "PDFs that need a password to open can't be read; remove the password first.",
+    "One PDF at a time. There is no fixed size limit: a file over 50 MB gets a warning and depends on your device's memory."
   ],
   "faqTitle": "Crop PDF: questions",
   "faq": [
@@ -56,19 +63,27 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Is the cropped part deleted?",
-      "answer": "Yes, by default: the page is rebuilt from the part inside the box, so nothing outside it stays in the file. Turn off Remove what's outside the box to keep vector pages; the outside is then hidden, not deleted."
+      "question": "How do I crop PDF margins on every page at once?",
+      "answer": "Open the file, drag the box over the part of the page to keep, choose all pages or only some, then click Crop PDF and download the copy. The same area is kept on every chosen page."
+    },
+    {
+      "question": "Is the cropped part really deleted from the file?",
+      "answer": "Yes, while Remove what's outside the box is ticked, which it is at the start: the page is rebuilt from the part inside the box, so nothing outside it stays in the file. Unticked, the outside is hidden, not deleted."
     },
     {
       "question": "Can I crop only some pages?",
       "answer": "Yes. Choose Only these pages and type them, such as 1-3, 5. The other pages stay as they are."
     },
     {
-      "question": "Does the text stay selectable?",
-      "answer": "Yes. The text inside the box is kept as an invisible layer over the cropped page, so it can be selected, searched and copied. With Remove what's outside the box off, the page is not changed at all, only its visible area."
+      "question": "Does the text stay selectable after cropping?",
+      "answer": "Yes. The words inside the box are kept as an invisible layer over the cropped page, so they can be selected, searched and copied. With Remove what's outside the box unticked, the page's own text is not changed at all."
     },
     {
-      "question": "Can I use a password-protected PDF?",
+      "question": "Why do the cropped pages look less sharp when I zoom in?",
+      "answer": "Because a page whose outside is removed is rebuilt as a picture at 200 dots per inch. Untick Remove what's outside the box to keep the original vector page; the outside is then only hidden."
+    },
+    {
+      "question": "Can I crop a password-protected PDF?",
       "answer": "Not directly: a PDF that needs a password to open can't be read by this tool. If you know the password, remove it with Unlock PDF, which also runs in your browser, then try again.",
       "link": {
         "text": "Unlock PDF",
@@ -76,12 +91,8 @@
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I crop the margins of a PDF?",
-      "answer": "Open the PDF, drag the box over the part of the page to keep, choose all pages or only some, then click Crop PDF and download the new file. OpenAnyDoc crops it in your browser, so the PDF is never uploaded, and what lies outside the box is removed."
+      "question": "Can I crop a PDF on my phone?",
+      "answer": "Yes. The page opens in the phone's browser and the box is moved and resized with a finger. Long files take more memory than a phone may have."
     }
   ]
 }

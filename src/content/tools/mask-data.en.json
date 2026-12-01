@@ -54,7 +54,7 @@
   "faq": [
     {
       "question": "What is data masking?",
-      "answer": "Data masking replaces sensitive values in a file, such as names, emails, phone numbers, ID numbers, IBANs and card numbers, with harmless stand-ins, so the file can be shared, tested or pasted into an AI assistant without exposing the people in it. The rows, columns and other values stay as they were."
+      "answer": "Data masking replaces sensitive values in a file, such as names, emails, phone numbers, ID numbers, IBANs and card numbers, with harmless stand-ins, so the file can be shared, tested or pasted into a chatbot without exposing the people in it. The rows, columns and other values stay as they were."
     },
     {
       "question": "Can I mask a column the scan did not flag?",

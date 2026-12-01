@@ -1,20 +1,20 @@
 {
-  "title": "Video to MP3 – Extract Audio from Video, No Upload",
-  "description": "Turn a video's sound into an MP3 at 128 to 320 kbps, or into M4A, WAV or OGG, and keep only the part you need. It all happens in your browser.",
+  "title": "Video to MP3 – Pull the Audio Out of MP4, MOV or MKV",
+  "description": "Video to MP3 from MP4, MOV, WebM or MKV at 128 to 320 kbps, or M4A, WAV and OGG, with an optional trim. One file at a time; the file stays on your device.",
   "heading": "Convert Video to MP3",
   "subtitle": "Save the sound of an MP4, MOV, WebM or MKV video as an MP3 file; the video never leaves your device.",
-  "intro": "Keep the soundtrack of a talk, a song from a clip or the voice from a phone video as an audio file you can play anywhere. Choose MP3 at the quality you want, or M4A, WAV or OGG, and tick the box to keep only a part, from a start time to an end time. Your browser reads the video and writes the audio file itself, so even long or private recordings stay on your device.",
+  "intro": "You recorded a lecture, a meeting or a voice note as a video and only need the sound, or you want one song out of a concert clip. OpenAnyDoc turns video to MP3 in your browser, so a private recording is not sent to a converter site on the way. Pick MP3 at 128, 192, 256 or 320 kbps, or M4A, WAV or OGG, and tick the box if you want only the part between two times. The player shows the video's length and its sound format before you start.",
   "features": [
     {
-      "title": "Private",
-      "text": "The video is read by your own browser and never sent to a server, so a family video or a meeting recording stays yours."
+      "title": "MP3 at 128 to 320 kbps",
+      "text": "Four bitrates: smaller files for speech, larger ones for music. 192 kbps is the starting choice."
     },
     {
-      "title": "MP3 at your quality",
-      "text": "Choose 128, 192, 256 or 320 kbps: smaller files for speech, higher quality for music."
+      "title": "M4A without re-encoding",
+      "text": "If the video's sound is AAC, as in most phone videos, choosing M4A copies it out unchanged."
     },
     {
-      "title": "Just the part you need",
+      "title": "Only the part you need",
       "text": "Type a start and an end to keep one song or one answer instead of the whole soundtrack."
     }
   ],
@@ -26,7 +26,7 @@
     },
     {
       "title": "Choose the format",
-      "text": "Keep MP3 and pick a quality, or open Other formats for M4A, WAV or OGG. Tick the box to keep only a part."
+      "text": "Keep MP3 and pick a quality, or look under Other formats for M4A, WAV or OGG. Tick Keep only part of the sound to set a start and an end."
     },
     {
       "title": "Save and download",
@@ -35,15 +35,71 @@
   ],
   "handlesTitle": "Videos it turns into MP3",
   "handles": [
-    "Videos: MP4, MOV, WebM, MKV, M4V and other files your browser can play.",
-    "Audio out: MP3 (128 to 320 kbps), M4A (AAC), WAV and OGG (Opus).",
-    "Part of the sound: a start and end time, typed as minutes and seconds.",
+    "Videos: MP4, MOV, WebM, MKV, M4V and 3GP files whose sound your browser can read.",
+    "Audio out: MP3 (128, 192, 256 or 320 kbps), M4A (AAC), WAV and OGG (Opus).",
+    "Part of the sound: a start and an end time, typed as minutes and seconds.",
     "Names: holiday.mp4 becomes holiday.mp3."
   ],
+  "whatHappens": [
+    "The picture is dropped and only the sound track is read. For MP3, the sound is always decoded and encoded again at the bitrate you choose, 192 kbps unless you change it.",
+    "The other formats can skip that step. M4A keeps AAC sound exactly as it is in the video and OGG keeps Opus sound the same way; sound in any other format is encoded to AAC or Opus. WAV stores the sound uncompressed, which makes the largest file."
+  ],
+  "comparison": {
+    "title": "Getting the audio out of a video here and elsewhere",
+    "columns": [
+      "OpenAnyDoc",
+      "Tools that upload the file",
+      "Desktop apps"
+    ],
+    "rows": [
+      {
+        "label": "Free",
+        "cells": [
+          "Yes",
+          "Set by the service",
+          "Set by the app"
+        ]
+      },
+      {
+        "label": "Install needed",
+        "cells": [
+          "No",
+          "Not for those that run in a browser",
+          "Yes"
+        ]
+      },
+      {
+        "label": "File leaves your device",
+        "cells": [
+          "No",
+          "Yes, it is sent to a server",
+          "No, when the app does the work on your computer"
+        ]
+      },
+      {
+        "label": "Works offline after first load",
+        "cells": [
+          "After you have used the tool once",
+          "No, an upload needs a connection",
+          "Yes, once installed"
+        ]
+      },
+      {
+        "label": "Maximum file size",
+        "cells": [
+          "No fixed limit; your device's memory decides",
+          "Set by the service",
+          "Set by the app"
+        ]
+      }
+    ]
+  },
   "limits": [
     "A video with no sound track has nothing to save; the page tells you so before you start.",
-    "The sound is read with your browser's own decoders: a sound format your browser can't play (such as AC-3 in some browsers) can't be converted.",
-    "Very long videos take longer and use more memory, since the audio file is built in memory before it downloads."
+    "The sound is read with your browser's own decoders, so a sound format your browser can't play (such as AC-3 in some browsers) can't be converted.",
+    "An MP3 is always a new encode: it cannot sound better than the sound in the video, whatever bitrate you pick.",
+    "One video at a time.",
+    "The audio file is built in memory before it downloads, so very long videos take longer and need more free memory."
   ],
   "faqTitle": "Video to MP3 questions",
   "faq": [
@@ -52,8 +108,16 @@
       "answer": "No. Your browser reads the video and makes the audio file on your device; nothing is sent anywhere. Open your browser's network panel while it works and you will see no upload."
     },
     {
+      "question": "Does the MP3 lose quality?",
+      "answer": "A little, always: MP3 is made by encoding the sound again, at 128, 192, 256 or 320 kbps. To get the sound exactly as it is in the video, choose M4A when the video's sound is AAC, or OGG when it is Opus; those are copied, not re-encoded."
+    },
+    {
       "question": "Which MP3 quality should I choose?",
-      "answer": "128 kbps is plenty for speech, podcasts and lectures. 192 kbps suits most music, and 256 or 320 kbps keeps music closest to the original at a larger size."
+      "answer": "128 kbps is plenty for speech, podcasts and lectures. 192 kbps suits most music, and 256 or 320 kbps stays closest to the sound in the video at a larger size."
+    },
+    {
+      "question": "Should I choose MP3 or M4A?",
+      "answer": "Choose MP3 when the file has to play on anything, including old car stereos and players. Choose M4A when the video's sound is AAC and you want it untouched; phones and current players handle it."
     },
     {
       "question": "Can I keep only part of the sound?",
@@ -61,15 +125,15 @@
     },
     {
       "question": "Why does it say the video has no sound?",
-      "answer": "Some videos, such as screen recordings made without a microphone or clips saved without audio, have no sound track at all. There is nothing to extract from them."
+      "answer": "The file has no sound track at all, which happens with screen recordings made without a microphone and clips saved muted. There is nothing to extract from it."
     },
     {
-      "question": "Which browsers does it work in?",
-      "answer": "Recent Chrome and Edge read and make the most formats; Safari and Firefox work with most videos. If your browser can't read or make a codec, the page names it and says what to try instead."
+      "question": "Can I convert several videos to MP3 at once?",
+      "answer": "No, video to MP3 works on one file at a time. Choose the next video when the first download is done."
     },
     {
-      "question": "Should I choose MP3 or M4A?",
-      "answer": "MP3 plays everywhere, from old car stereos to every phone. M4A (AAC) sounds a little better at the same size and plays well on Apple devices and most modern players."
+      "question": "Which browsers and phones does it work in?",
+      "answer": "Recent Chrome and Edge read and make the most formats, on a computer or a phone; Safari and Firefox work with most videos. If your browser can't read a video's sound format, the page names it and says what to try instead."
     }
   ]
 }

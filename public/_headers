@@ -31,6 +31,9 @@
   ! Content-Security-Policy
   X-Frame-Options: SAMEORIGIN
 
-# llms.txt has an Arabic section: name the charset so agents don't read it as Latin-1.
+# llms.txt and llms-full.txt have Arabic sections: name the charset so agents don't read them as Latin-1.
 /llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
   Content-Type: text/plain; charset=utf-8

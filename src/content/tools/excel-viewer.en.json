@@ -1,108 +1,150 @@
 {
-  "title": "Open XLSX File Online – Free Excel Viewer, No Upload",
-  "description": "Open an XLSX file online without uploading it: view every sheet, edit cells with formulas that recalculate, and save the workbook. XLS and ODS work too.",
-  "heading": "Open an XLSX File Online, Without Uploading It",
-  "subtitle": "Drop an Excel file to view every sheet, edit cells and save it; nothing is uploaded.",
-  "intro": "A free Excel viewer online: open an XLSX file without Excel, with all its sheets, formats and merged cells, edit cells and formulas, and save the workbook in the same format. XLS, XLSM and ODS files open too, and your file never leaves your device.",
+  "title": "Excel Viewer Online – Edit Cells, Formulas Recalculate",
+  "description": "Excel viewer online: .xlsx, .xls and .ods with every sheet, editable cells and live formulas. Charts are not kept on save; the file stays on your device.",
+  "heading": "Excel Viewer Online",
+  "subtitle": "Drop a workbook to see every sheet, edit cells and save it in the same format; the file stays on your device.",
+  "intro": "A supplier sends a price list as .xlsx, or an old report turns up as .xls, and the computer you are on has no Excel licence. OpenAnyDoc is an Excel viewer online that opens the workbook in your browser. Every sheet is a tab, with its number formats, merged cells, frozen panes and notes; hidden rows, columns and sheets can be shown. Switch to Edit to change values and formulas, which recalculate as you type, then save the workbook in the format it came in. Charts, pictures and pivot tables are not carried into the saved copy, so keep the original when a file has them.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Formulas that recalculate",
+      "text": "Change a cell and the formulas that depend on it show the new result, for common functions such as SUM, IF, COUNTIF, VLOOKUP and INDEX/MATCH."
     },
     {
-      "title": "Free, no daily cap",
-      "text": "No account, no watermark and no daily cap on files."
+      "title": "Saved in the file's own format",
+      "text": "An .xlsx is saved as .xlsx, an .xls as .xls, an .ods as .ods. The file you opened is never overwritten; the save is a new download."
     },
     {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
+      "title": "Nothing stays hidden",
+      "text": "Show hidden rows, columns and sheets, switch every cell to its formula, or list all formulas in the workbook before you trust its numbers."
     }
   ],
-  "stepsTitle": "How to open an XLSX file online",
+  "stepsTitle": "How it works: open, check, edit and save a workbook",
   "steps": [
     {
-      "title": "Drop your XLSX file on the page",
-      "text": "Choose an .xlsx file, or an .xls, .xlsm or .ods one. Your browser reads it on your device, so it is never uploaded."
+      "title": "Drop the workbook on the page",
+      "text": "Choose an .xlsx, .xls, .xlsm or .ods file or drop it. Your browser reads it and opens the first sheet."
     },
     {
       "title": "Move between sheets",
-      "text": "Every sheet is a tab at the bottom, like in Excel. Dates, percentages and currencies are shown as formatted in the file, and merged cells are drawn as one cell."
+      "text": "Every sheet is a tab at the bottom. Dates, percentages and currencies appear as the file formats them, and merged cells are drawn as one cell."
     },
     {
-      "title": "Edit and save",
-      "text": "Switch to Edit and type values or formulas such as =SUM(B2:B10), which recalculate as you go. The toolbar changes number formats, rows, columns and sheets and, in .xlsx files, bold, colours and borders. The save icon downloads the workbook in the same format; the original file is never changed."
+      "title": "Switch to Edit",
+      "text": "Click a cell and type a value or a formula such as =SUM(B2:B10). Insert or delete rows, columns and sheets, merge cells and change number formats from the toolbar."
+    },
+    {
+      "title": "Save the workbook",
+      "text": "The save icon downloads the edited workbook in the same format. A note tells you what that format keeps."
     }
   ],
-  "handlesTitle": "What the free XLSX viewer handles: XLSX, XLS, XLSM and ODS",
+  "handlesTitle": "What the Excel viewer handles",
   "handles": [
-    "Files: .xlsx, .xls (Excel 97 to 2003), .xlsm (macro-enabled) and .ods (OpenDocument), with every sheet. Workbooks encrypted with a password to open can't be opened; sheet protection alone can be removed with Unprotect Excel.",
-    "Display: number, date, percentage and currency formats and merged cells; fonts, colours and fills in .xlsx and .xlsm files up to 8 MB; frozen panes, hidden rows and columns (with Show hidden), hidden sheets, notes and clickable links (Ctrl+click).",
-    "Editing: values and formulas that recalculate, rows, columns and sheets, merged cells and number formats; in .xlsx files also bold, italic, colours, fills and alignment.",
-    "Tools: column filters and a column profile, Show formulas and a list of every formula, search across all sheets, compare two sheets or two workbooks, one file per sheet, merging sheets from several workbooks, every sheet as CSV in one ZIP, print or save as PDF, and Workbook info (macros are detected, never run).",
-    "Kept on save: values, formulas with their results, number formats, merged cells, column widths, notes, hidden sheets and hidden rows and columns, in the file's own format. Cell styles and frozen panes are saved only in .xlsx files.",
-    "Not kept on save: charts, images, pivot tables, conditional formats, data validation, defined names and macros.",
-    "Size: no fixed limit, except that a file that unpacks to more than 1 GB is refused; files over 50 MB show a warning first, and cell styles are read only for files up to 8 MB."
+    "Files: .xlsx, .xls (Excel 97 to 2003), .xlsm (macro-enabled) and .ods (OpenDocument), with every sheet.",
+    "Display: number, date, percentage and currency formats, merged cells, frozen panes, notes and links; fonts, colours and fills in .xlsx and .xlsm files up to 8 MB.",
+    "Hidden content: hidden rows and columns with Show hidden rows and columns, and hidden sheets.",
+    "Editing: values and formulas, rows, columns and sheets, merged cells and number formats; in .xlsx files also bold, italic, colours, fills and alignment.",
+    "Checking: column filters and a column profile, Show formulas, search across all sheets, and a comparison of two sheets or two workbooks.",
+    "Output: the workbook in its own format, every sheet as CSV in one ZIP, one file per sheet, or print and save as PDF.",
+    "Macros: an .xlsm opens like any workbook and Workbook info says that it contains macros. They are never run."
+  ],
+  "whatHappens": [
+    "Saving writes a new workbook in the format the file came in: .xlsx, .xls, .xlsm or .ods. Values, formulas with their latest results, number formats, merged cells, column widths and sheet names are written back.",
+    "Fonts, colours, borders and frozen panes are written only to .xlsx files. Charts, pictures, pivot tables, conditional formats, data validation, defined names and macros are not carried into the saved copy, so keep the original when a workbook has any of them."
   ],
   "screenshot": {
     "alt": "The Excel viewer showing a workbook with its sheet tabs, formulas and merged cells, and the formatting toolbar",
     "caption": "An XLSX workbook open in the viewer: sheet tabs, number formats and the formatting toolbar."
   },
   "comparison": {
-    "title": "Excel viewer compared with Excel Online and Google Sheets",
+    "title": "Ways to open an Excel file, compared",
     "columns": [
       "OpenAnyDoc",
-      "Excel Online or Google Sheets (checked 25 November 2026)"
+      "Excel for the web (checked 25 November 2026)",
+      "Google Sheets (checked 25 November 2026)",
+      "Tools that upload the file",
+      "Desktop apps"
     ],
     "rows": [
       {
-        "label": "Your file is uploaded",
+        "label": "Free",
         "cells": [
-          "No. It is read in your browser.",
-          "Yes, to Microsoft or Google servers."
+          "Yes",
+          "Free with a Microsoft account; paid plans for more",
+          "Free with a Google account; paid plans for more",
+          "Varies by service",
+          "Varies by app"
         ]
       },
       {
-        "label": "Edit and save",
+        "label": "Account needed",
         "cells": [
-          "Yes. Download keeps the file's own format.",
-          "Yes, in the cloud copy."
+          "No",
+          "A Microsoft account",
+          "A Google account",
+          "Varies by service",
+          "Varies by app"
         ]
       },
       {
-        "label": "Works without a network once you have opened a file",
+        "label": "Install needed",
         "cells": [
-          "Yes.",
-          "Google, only after you turn on offline access in Chrome or Edge."
+          "No",
+          "No",
+          "No",
+          "No",
+          "Yes"
         ]
       },
       {
-        "label": "Size",
+        "label": "File leaves your device",
         "cells": [
-          "Your device's memory; a warning above 50 MB. Cell styles are read up to 8 MB.",
-          "Set by the service."
+          "No",
+          "Yes, to Microsoft servers",
+          "Yes, to Google servers",
+          "Yes, to the tool's server",
+          "No"
         ]
       },
       {
-        "label": "Several people editing at once",
+        "label": "Works offline after first load",
         "cells": [
-          "No. Each person edits a copy on their own device.",
-          "Yes, in the shared cloud copy."
+          "Yes",
+          "Set by the service",
+          "Only after you turn on offline access in Chrome or Edge",
+          "No",
+          "Yes"
         ]
       },
       {
-        "label": "Cost and account",
+        "label": "Maximum file size",
         "cells": [
-          "Free, no account, no ads.",
-          "Free with a Microsoft or Google account; paid plans for more."
+          "No fixed limit; refused above 1 GB unpacked",
+          "Set by the service",
+          "Set by the service",
+          "Set by the service",
+          "Set by the app"
+        ]
+      },
+      {
+        "label": "Edits or converts, not just views",
+        "cells": [
+          "Edits and saves in the same format; sheets to CSV",
+          "Yes, in the cloud copy",
+          "Yes, in the cloud copy",
+          "Varies by service",
+          "Varies by app"
         ]
       }
     ]
   },
   "limits": [
-    "Cell styles are read for files up to 8 MB.",
-    "Charts, images, pivot tables, conditional formats, data validation, defined names and macros are not kept when you save."
+    "A workbook encrypted with a password to open is not opened; remove the password in Excel first. Sheet protection alone can be removed with Unprotect Excel.",
+    "Charts, pictures, pivot tables, conditional formats, data validation, defined names and macros are not kept when you save.",
+    "Fonts, colours and fills are read only from .xlsx and .xlsm files up to 8 MB. Larger workbooks, and .xls and .ods files, open as values, formulas and number formats.",
+    "A formula that uses a function the viewer does not know keeps the result saved in the file and is not recalculated.",
+    "A workbook that unpacks to more than 1 GB is refused; below that the limit is your device's memory, with a warning above 50 MB."
   ],
-  "faqTitle": "Excel viewer online: common questions",
+  "faqTitle": "Opening Excel files: common questions",
   "faq": [
     {
       "question": "Is my file uploaded?",
@@ -113,80 +155,56 @@
       }
     },
     {
-      "question": "How do I open an XLSX file online without Excel?",
-      "answer": "An XLSX file opens online without Excel in OpenAnyDoc's Excel viewer: drop the .xlsx file on the page. It opens in your browser with its sheets, formatting and merged cells, and you can edit it and save it again, with no Excel, no account and no upload. For the other free ways, and what each keeps, read how to open an XLSX file without Excel.",
+      "question": "How do I open XLSX without Excel installed?",
+      "answer": "Drop the .xlsx on this page and it opens in your browser with its sheets, number formats and merged cells, with no account. For the full walkthrough, the other free ways and what each one keeps, read how to open an XLSX file without Excel.",
       "link": {
         "text": "how to open an XLSX file without Excel",
         "path": "/open-xlsx-without-excel"
       }
     },
     {
-      "question": "Can I edit and save it?",
-      "answer": "Yes. Switch to Edit to change cells and formulas, insert or delete rows, columns and sheets, merge cells and change number formats, then save the workbook in its own format: .xlsx, .xls, .xlsm or .ods."
+      "question": "Can I open an .xlsx file on my iPhone or Android phone?",
+      "answer": "Yes. The page adapts to a phone screen, so you can open a workbook, move between its sheets and edit a cell in the phone's browser. Wide sheets are easier on a larger screen."
     },
     {
-      "question": "Is the original changed?",
-      "answer": "No. Your edits stay in the page's memory until you download a copy, and the file on your device is never touched. Closing the tab discards the edits; if there are unsaved ones, the browser asks first."
+      "question": "Can I open an .xlsx file on a Chromebook?",
+      "answer": "Yes. The viewer runs in Chrome with nothing to install, and after the page has loaded once it opens and edits workbooks without a network."
     },
     {
-      "question": "Is there a file size limit?",
-      "answer": "There is no fixed file-size limit, except that a file that unpacks to more than 1 GB is refused; otherwise your browser's memory sets the limit. A sheet with 100,000 rows opened in about three seconds in our test, and files over 50 MB show a warning first. Cell styles are read only for files up to 8 MB, so larger workbooks open as values and formulas."
-    },
-    {
-      "question": "Does it work on mobile?",
-      "answer": "Yes. The Excel page adapts to a phone screen, so you can open, view and edit a workbook in a phone browser. Big sheets are easier to work with on a larger screen."
-    },
-    {
-      "question": "Does it work offline?",
-      "answer": "Yes. After you have opened one file here, the page and its Excel viewer are kept on your device, so opening and editing files need no network. You can also install OpenAnyDoc as an app with Install app at the bottom of the page (on iPhone and iPad: Share, then Add to Home Screen); on a computer, the installed app opens files straight from your file manager."
-    },
-    {
-      "question": "Can my company host its own copy?",
-      "answer": "Yes. The source code is public on GitHub. Build it and serve the folder it produces from any web server on your network, and the files people open still never leave their devices. Questions: support@openanydoc.com."
-    },
-    {
-      "question": "Do formulas recalculate when I edit a cell?",
-      "answer": "Yes. After you change a cell, formulas that depend on it show the new result, including common functions such as SUM, AVERAGE, IF, COUNTIF, SUMIF, VLOOKUP and INDEX/MATCH. If a formula uses a function that is not supported, it keeps the result saved in the file."
-    },
-    {
-      "question": "Will I lose formatting when I save the workbook?",
-      "answer": "In .xlsx files, cell styles (bold, colours, fonts, borders, alignment), merged cells, number formats and column widths are kept. In .xls, .ods and .xlsm files, values, formulas, number formats, merged cells and column widths are kept but cell styles are not. Charts, images and macros are not kept in any format."
-    },
-    {
-      "question": "Can I open an old .xls file or an .ods spreadsheet online?",
-      "answer": "Yes. .xls (Excel 97 to 2003), .xlsm (macro-enabled) and .ods (OpenDocument, from LibreOffice) files open the same way as .xlsx, and are saved back in their own format."
-    },
-    {
-      "question": "Can I open a password-protected Excel file?",
-      "answer": "No. Workbooks encrypted with a password to open can't be opened, because the file has to be read in your browser without sending it anywhere; remove the password in Excel first. Sheet protection alone can be removed with Unprotect Excel.",
+      "question": "Why won't my .xlsx file open?",
+      "answer": "Most often the workbook is encrypted with a password to open, which this viewer cannot read, or the download is incomplete. Remove the password in Excel (File, Info, Protect Workbook) or download the file again. If only the sheets are locked against editing, use Unprotect Excel.",
       "link": {
         "text": "Unprotect Excel",
         "path": "/unprotect-excel"
       }
     },
     {
-      "question": "Why won't my XLSX file open?",
-      "answer": "Three causes cover most files. If it asks for a password to open, the workbook is encrypted and can't be opened without that password; protection on sheets alone is different and can be removed with Unprotect Excel. If the file is damaged, for example by a download that stopped, Repair Excel reads what it can and saves the data in a new, clean workbook. If the file was renamed to .xlsx but is really something else, such as a CSV or a web page, give it back its real extension and open it with the matching program.",
+      "question": "Can I edit it or only view it?",
+      "answer": "You can edit it. Switch to Edit to change values and formulas, insert or delete rows, columns and sheets, merge cells and change number formats, then save the workbook as .xlsx, .xls, .xlsm or .ods, whichever it was."
+    },
+    {
+      "question": "Will I lose formatting when I save the workbook?",
+      "answer": "In an .xlsx file, bold, colours, fonts, borders and alignment are kept along with merged cells, number formats and column widths. In .xls, .ods and .xlsm files the cell styles are not saved. Charts, pictures and macros are not kept in any format."
+    },
+    {
+      "question": "Do formulas recalculate when I edit a cell?",
+      "answer": "Yes. After you change a cell, the formulas that depend on it show the new result. A formula with a function that is not supported keeps the result saved in the file."
+    },
+    {
+      "question": "Can I open an old .xls file or an .ods spreadsheet?",
+      "answer": "Yes. An .xls from Excel 97 to 2003 and an .ods from LibreOffice open the same way and are saved back in their own format. Their fonts and colours are not shown, only values, formulas and number formats."
+    },
+    {
+      "question": "Is there a file size limit?",
+      "answer": "There is no fixed limit, except that a workbook that unpacks to more than 1 GB is refused. In our test a sheet with 100,000 rows opened in about 2.8 seconds on a laptop, and files over 50 MB show a warning first."
+    },
+    {
+      "question": "Why does Arabic turn into symbols when a sheet saved as CSV is opened in Excel?",
+      "answer": "A CSV is plain text that does not say which encoding it uses, so the program opening it has to guess, and a wrong guess shows Arabic letters as symbols. The guide broken Arabic in a CSV shows how to fix the file.",
       "link": {
-        "text": "Repair Excel",
-        "path": "/repair-excel"
+        "text": "broken Arabic in a CSV",
+        "path": "/fix-arabic-csv-in-excel"
       }
-    },
-    {
-      "question": "Can I anonymize an Excel workbook before sending it?",
-      "answer": "Yes. Press Mask in the top bar: every sheet is scanned for names, emails, phone numbers, IDs, IBANs and card numbers, and you choose how to mask each column. The masked copy downloads as .xlsx, CSV or JSON; see Mask data for the details.",
-      "link": {
-        "text": "Mask data",
-        "path": "/mask-data"
-      }
-    },
-    {
-      "question": "What program opens an .xlsx file?",
-      "answer": "Microsoft Excel opens .xlsx files, and so do LibreOffice Calc on Windows, Mac and Linux, Numbers on a Mac or iPhone, and Google Sheets. OpenAnyDoc's Excel viewer opens one in any browser, on a computer or a phone, with its sheets, formatting and formulas, and without uploading it."
-    },
-    {
-      "question": "What is an .xlsx file?",
-      "answer": "An .xlsx file is an Excel workbook: the standard spreadsheet format of Microsoft Excel, holding one or more sheets of cells, formulas and formatting packed into one zipped file. Most spreadsheet apps can read it, and OpenAnyDoc opens it in the browser for viewing and editing."
     }
   ]
 }

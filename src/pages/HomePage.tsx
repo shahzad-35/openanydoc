@@ -147,7 +147,7 @@ export default function HomePage({
 
         <section id="popular-tools" className="section-gap">
           <h2 id="popular-tools-heading" className="type-h2 text-center">{t('home.popularTools')}</h2>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {popularToolSlugs.flatMap((slug) => {
               const tool = findLiveTool(slug)
               if (!tool) return []

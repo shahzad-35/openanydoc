@@ -1,0 +1,88 @@
+{
+  "title": "Images to Video – Make an MP4 Slideshow from Photos",
+  "description": "Turn photos into an MP4 or WebM slideshow: set the seconds per picture, drag them into order and download. Made in your browser; nothing is uploaded.",
+  "heading": "Turn Images into a Video",
+  "subtitle": "Make an MP4 or WebM slideshow from your pictures, each shown for the seconds you choose; nothing is uploaded.",
+  "intro": "Some places only take a video: a screen in a shop window, a social post, a slide in a presentation. Add your pictures, put them in order and say how long each one stays on screen. The video takes the shape of your first picture, so portrait photos make a portrait video and landscape photos a landscape one.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your pictures become a video in your own browser and are never sent to a server."
+    },
+    {
+      "title": "Your timing",
+      "text": "Each picture stays on screen for the number of seconds you set, from 1 to 30."
+    },
+    {
+      "title": "Your order",
+      "text": "Drag the pictures into the order they should play."
+    }
+  ],
+  "stepsTitle": "How to make a video from images",
+  "steps": [
+    {
+      "title": "Add pictures",
+      "text": "Choose or drop your pictures; add more at any time."
+    },
+    {
+      "title": "Set order and timing",
+      "text": "Drag the pictures into order and type the seconds each one is shown."
+    },
+    {
+      "title": "Choose size and format",
+      "text": "Pick 1920 or 1280 pixels for the longer side, and MP4 or WebM."
+    },
+    {
+      "title": "Make and download",
+      "text": "Click Make video, wait for the progress bar and download the result."
+    }
+  ],
+  "handlesTitle": "What Images to video handles",
+  "handles": [
+    "Pictures: JPG, PNG, WebP, AVIF, GIF, BMP, HEIC, TIFF and SVG, where your browser or this page can read them.",
+    "Timing: the same 1 to 30 seconds for every picture.",
+    "Frame: the shape of the first picture, its longer side 1920 or 1280 pixels; a picture of another shape is fitted inside with black bars.",
+    "Output: MP4 or WebM with no sound, at 10 frames per second, which is enough for still pictures and keeps the file small."
+  ],
+  "limits": [
+    "There are no transitions, zoom effects, captions or music: each picture is shown still, then the next one replaces it.",
+    "Every picture is shown for the same time; one picture can't stay longer than the others.",
+    "Transparent parts of a picture turn black, and an animated GIF is used as one still picture.",
+    "All pictures are held in memory while the video is made, so a very long list may need the smaller size."
+  ],
+  "faqTitle": "Questions about making a video from images",
+  "faq": [
+    {
+      "question": "Are my pictures uploaded?",
+      "answer": "No. The video is made by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it works and you will see no upload."
+    },
+    {
+      "question": "How long will the video be?",
+      "answer": "The number of pictures times the seconds per picture. Twelve pictures at 3 seconds each make a 36-second video."
+    },
+    {
+      "question": "Can I add music or a voice-over?",
+      "answer": "Not here; the video is silent. Make it first, then put a sound file on it with Add audio to video.",
+      "link": {
+        "text": "Add audio to video",
+        "path": "/add-audio-to-video"
+      }
+    },
+    {
+      "question": "What happens to pictures of different shapes?",
+      "answer": "The video takes the shape of the first picture. Any picture with another shape is made to fit inside that frame, whole and not stretched, with black bars on two sides."
+    },
+    {
+      "question": "Can one picture stay longer than the others?",
+      "answer": "No, every picture gets the same time. A simple way round it is to add the same picture twice in a row."
+    },
+    {
+      "question": "Which browsers can make the video?",
+      "answer": "Recent Chrome and Edge make both MP4 and WebM; other browsers may make only one. If yours can't make the format you chose, the page says so and you can try the other format."
+    },
+    {
+      "question": "Are there transitions between pictures?",
+      "answer": "No. Each picture is replaced by the next with a plain cut; there are no fades or zoom effects."
+    }
+  ]
+}

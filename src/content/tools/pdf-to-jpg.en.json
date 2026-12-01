@@ -1,21 +1,21 @@
 {
-  "title": "PDF to JPG – Convert PDF Pages to Images, No Upload",
-  "description": "Convert PDF pages to JPG or PNG images in your browser: every page or the ones you pick, at the quality you choose, in a ZIP. Free, nothing is uploaded.",
-  "heading": "PDF to JPG",
-  "subtitle": "Turn every page, or the pages you pick, into JPG or PNG pictures; nothing is uploaded.",
-  "intro": "Convert PDF to JPG online: turn every page, or only the pages you pick, into JPG or PNG pictures at 72, 150 or 300 dpi, with a quality slider for JPG. One page downloads as a picture and several come in a ZIP named after your PDF. It is free and runs in your browser, so the PDF is never uploaded.",
+  "title": "PDF to JPG High Quality – 300 dpi Pages, Quality Slider",
+  "description": "PDF to JPG high quality: every page or the ones you click, up to 300 dpi with a quality slider. Locked PDFs need unlocking; the file stays on your device.",
+  "heading": "PDF to JPG High Quality",
+  "subtitle": "Turn every page, or only the pages you click, into JPG pictures at the resolution you choose; the file stays on your device.",
+  "intro": "A form on a website accepts only pictures, a chat app shows a PDF as a bare attachment, or you need one page of a report inside a slide. OpenAnyDoc does PDF to JPG high quality conversion in the browser, at up to 300 dpi and a JPG quality you set yourself, so a contract or a bank statement is not sent to a conversion site to become a picture. Open the PDF, click the pages you want or leave them all, and choose a resolution and a JPG quality. One page downloads as a single .jpg, and several pages arrive together in a ZIP.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Three resolutions",
+      "text": "Screen (72 dpi), Standard (150 dpi) or Print (300 dpi). An A4 page comes out at about 1240 × 1754 pixels at 150 dpi and about 2480 × 3508 at 300 dpi."
     },
     {
-      "title": "Your choice of quality",
-      "text": "JPG or PNG, at screen, standard or print resolution, with a JPG quality slider."
+      "title": "A quality slider",
+      "text": "Set JPG quality from 60% to 100%; it starts at 85%. Lower numbers give smaller files and more visible blur around small text."
     },
     {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
+      "title": "Only the pages you need",
+      "text": "Click thumbnails to pick pages. With none picked, every page is converted, and a line under the buttons says which it will be."
     }
   ],
   "stepsTitle": "How to convert PDF to JPG",
@@ -26,24 +26,31 @@
     },
     {
       "title": "Pick pages and quality",
-      "text": "Select pages, or none for all, then choose JPG or PNG, the resolution and the quality."
+      "text": "Click the pages you want, or none for all of them. Leave Format on JPG, then set the Resolution and the JPG quality."
     },
     {
       "title": "Convert and download",
-      "text": "Click Convert to pictures. One page downloads as a picture; several come in a ZIP."
+      "text": "Click Convert to pictures. One page downloads as a .jpg; several come in a ZIP named after your PDF."
     }
   ],
   "handlesTitle": "What PDF to JPG handles",
   "handles": [
-    "Pages: all of them, or the ones you click.",
-    "Formats: JPG with a quality from 60 to 100, or PNG for sharp text and lines.",
-    "Resolution: 72 dpi for screens, 150 dpi for most uses, 300 dpi for printing.",
-    "Long files: page after page with a progress bar."
+    "Pages: all of them, or the ones you click, in page order.",
+    "Resolution: 72 dpi for screens and chat, 150 dpi for documents and slides, 300 dpi for printing.",
+    "JPG quality from 60% to 100% in steps of 5.",
+    "File names: the PDF's name with -page-01, -page-02 and so on, so the pictures sort in page order.",
+    "A PNG option in the Format list, for pages that are mostly text or line drawings."
+  ],
+  "whatHappens": [
+    "Your browser draws each chosen page onto a white canvas at the resolution you picked, with its text, vector drawings and pictures together, exactly as a PDF reader would show it. The canvas is then saved as a JPEG at your quality setting.",
+    "A JPG is a flat picture: the text on it can no longer be selected or searched, and form fields and links stop working. When you convert more than one page, the pictures are packed into one ZIP file on your device; a single page is handed over as a plain .jpg with no ZIP around it."
   ],
   "limits": [
-    "PDFs that need a password to open can't be converted; remove the password first.",
-    "Print resolution (300 dpi) makes large files and takes longer for long PDFs.",
-    "Very large PDFs are limited by your device's memory."
+    "PDFs that need a password to open can't be converted; remove the password with Unlock PDF first.",
+    "JPG has no transparency, so pages are always drawn on a white background.",
+    "JPG compression softens the edges of small text; for pages of text or diagrams, PDF to PNG stays sharper.",
+    "One PDF at a time. All the pictures are held in memory until the ZIP is made, so a long PDF at 300 dpi needs time and free memory.",
+    "This page turns whole pages into pictures. To pull out the photos stored inside a PDF, use Extract images from PDF."
   ],
   "faqTitle": "PDF to JPG: questions",
   "faq": [
@@ -52,12 +59,20 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Which resolution should I choose?",
-      "answer": "150 dpi suits most screens and documents; 300 dpi is for printing; 72 dpi makes the smallest files."
+      "question": "How do I convert a PDF to JPG on a phone?",
+      "answer": "Open this page in the phone's browser, choose the PDF from your files, and tap Convert to pictures. A single page is saved as one .jpg; several pages come in a ZIP, which the phone's file app can open."
     },
     {
-      "question": "JPG or PNG?",
-      "answer": "JPG makes smaller files and suits pages with photos; PNG keeps text and lines perfectly sharp but is larger."
+      "question": "Which resolution should I choose?",
+      "answer": "Standard (150 dpi) suits most documents, slides and uploads. Print (300 dpi) is for paper and makes files about four times as large in pixels. Screen (72 dpi) gives the smallest pictures, enough for a preview."
+    },
+    {
+      "question": "PDF to JPG high quality: which settings should I use?",
+      "answer": "Choose Print (300 dpi) and move JPG quality to 100%. A page still becomes a picture with a fixed number of pixels, and JPG compression leaves a little blur around letters at lower settings; for pages of text, PNG in the Format list stays sharper."
+    },
+    {
+      "question": "Can I convert only one page of the PDF?",
+      "answer": "Yes. Click that page's thumbnail and then Convert to pictures. The page downloads as a single .jpg file, not a ZIP."
     },
     {
       "question": "Can I use a password-protected PDF?",
@@ -68,12 +83,16 @@
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "How do I get the photos inside a PDF, not pictures of whole pages?",
+      "answer": "Use Extract images from PDF. It saves the pictures a PDF holds as separate files, without the text around them.",
+      "link": {
+        "text": "Extract images from PDF",
+        "path": "/extract-pdf-images"
+      }
     },
     {
-      "question": "How do I convert a PDF to JPG?",
-      "answer": "Save each PDF page as a picture with a PDF to JPG converter, which does every page at once. OpenAnyDoc converts every page, or the ones you pick, in your browser at 72, 150 or 300 dpi, with several pages in one ZIP, and nothing is uploaded."
+      "question": "Is there a page or size limit?",
+      "answer": "There is no fixed limit. Pages are drawn one after another with a progress bar, and your device's memory decides how far a very long PDF at 300 dpi gets."
     }
   ]
 }

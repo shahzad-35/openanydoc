@@ -1,0 +1,85 @@
+{
+  "title": "PowerPoint Presenter View Online – Notes, Timer, Next Slide",
+  "description": "Present a PPTX from your browser with a presenter view: current and next slide, speaker notes, timer and clock, and an audience window. No upload.",
+  "heading": "PowerPoint Presenter View",
+  "subtitle": "Drop a presentation to present with notes, the next slide and a timer; nothing is uploaded.",
+  "intro": "Present without PowerPoint installed. The file opens in the PowerPoint viewer (beta) straight into its presenter view: the current slide, a preview of the next one, your speaker notes in a size you can change, a timer and the time of day. Press Open audience window to show the slide alone in a second window that you can move to a projector or shared screen and make full screen; it follows every slide change. The presentation stays on your device.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Notes for you, slides for them",
+      "text": "You see the notes, the next slide and the timer; the audience window shows only the current slide."
+    },
+    {
+      "title": "No installation",
+      "text": "It runs in the browser on the computer you present from, with no account and no add-in."
+    }
+  ],
+  "stepsTitle": "How it works: present with a presenter view",
+  "steps": [
+    {
+      "title": "Open your presentation",
+      "text": "Drop a .pptx, .ppsx, .potx or .pptm file, choose it, or try a sample. The presenter view opens."
+    },
+    {
+      "title": "Open the audience window",
+      "text": "Press Open audience window, drag that window to the screen your audience sees, and press its Full screen button."
+    },
+    {
+      "title": "Present",
+      "text": "Move with the Previous slide and Next slide buttons or the arrow keys. Your notes, the next slide and the timer stay in front of you."
+    },
+    {
+      "title": "Finish",
+      "text": "Press Exit to go back to the viewer; the audience window closes with it."
+    }
+  ],
+  "handlesTitle": "What the presenter view has, and what it does not",
+  "handles": [
+    "Files: PowerPoint presentations (.pptx), slide shows (.ppsx), templates (.potx) and macro-enabled presentations (.pptm, macros are never run).",
+    "For you: the current slide, the next slide, speaker notes with adjustable text size, a slide counter, a timer with pause and reset, and the time of day.",
+    "For the audience: a second window with the current slide only and its own Full screen button; it follows your slide changes.",
+    "Moving: the Previous slide and Next slide buttons, and the arrow keys in either window.",
+    "Not included: animations, transitions, a laser pointer and drawing on slides."
+  ],
+  "limits": [
+    "Animations and transitions are not played, and embedded video may not play: each slide is shown as a still.",
+    "The audience window is a pop-up and opens only on your click. If the browser blocks it, allow pop-ups for this site or present in this tab.",
+    "The timer starts when the presenter view opens; use Reset timer when you begin.",
+    "The viewer is in beta: a slide it cannot draw shows a note instead."
+  ],
+  "faqTitle": "Presenter view: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. The presentation is opened by your browser and stays on your device, including in the audience window."
+    },
+    {
+      "question": "How do I use presenter view without PowerPoint?",
+      "answer": "Open the .pptx here. The presenter view shows the current and next slide, your notes and a timer in this tab, and Open audience window puts the slide alone in a second window for the projector or the screen you share."
+    },
+    {
+      "question": "How do I show the slides on a second screen?",
+      "answer": "Press Open audience window, drag the new window to the other screen and press its Full screen button. A browser only allows full screen from a click inside that window, so that step is yours."
+    },
+    {
+      "question": "Does it work in a video call?",
+      "answer": "Yes. Share the audience window in your call and keep this tab, with your notes, to yourself."
+    },
+    {
+      "question": "Are animations and transitions played?",
+      "answer": "No. Slides are shown as stills, without animations, transitions or guaranteed video playback. For a talk that depends on them, present from PowerPoint."
+    },
+    {
+      "question": "What if my presentation has no speaker notes?",
+      "answer": "The notes area says there are no notes for the slide. The current slide, next slide, timer and clock work the same."
+    },
+    {
+      "question": "Can I make the notes bigger?",
+      "answer": "Yes. The A+ and A− buttons above the notes change their text size."
+    }
+  ]
+}

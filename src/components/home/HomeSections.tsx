@@ -4,7 +4,7 @@ import { isolateLeftToRight, useT } from '../../i18n'
 import type { MessageKey } from '../../i18n'
 import { pageSeo } from '../../seo'
 import { LARGE_FILE_WARNING_BYTES } from '../../useFileIntake'
-import { ALL_TOOLS_PATH } from '../../tools/registry'
+import { ALL_TOOLS_PATH, findLiveTool, findToolIcon, liveTools } from '../../tools/registry'
 import { viewers } from '../../viewers'
 import type { Viewer } from '../../viewers'
 import { getReleasedFormats } from '../../whatsNew'
@@ -16,19 +16,20 @@ import type { MiniFormat } from '../KitIcon'
 
 const MEGABYTE = 1024 * 1024
 
-// Three numbers, all read from the code: live formats, their extensions, and the bytes that leave the device.
+// Four numbers, all read from the code: live tools, live formats, their extensions, and the bytes that leave the device.
 export function StatsRow() {
   const { t } = useT()
   const releasedFormats = getReleasedFormats()
   const extensions = releasedFormats.flatMap(({ viewer }) => viewer.extensions)
   const stats = [
+    { id: 'tools', value: liveTools.length, title: t('stats.tools.title'), text: t('stats.tools.text') },
     { id: 'types', value: releasedFormats.length, title: t('stats.types.title'), text: t('stats.types.text') },
     { id: 'extensions', value: extensions.length, title: t('stats.extensions.title'), text: extensions.join('  '), isCode: true },
     { id: 'bytes', value: 0, title: t('stats.bytes.title'), text: t('stats.bytes.text') },
   ]
   return (
     <section id="stats" aria-label={t('stats.label')} className="section-gap">
-      <ul className="grid gap-10 sm:grid-cols-3">
+      <ul className="grid gap-10 sm:grid-cols-2">
         {stats.map((stat) => (
           <li key={stat.id} id={`stat-${stat.id}`}>
             <p className="stat-number">{stat.value}</p>
@@ -109,6 +110,7 @@ export function FormatGrid({ onNavigate }: { onNavigate: (path: string) => void 
             <p className="mt-5 text-sm text-ink-soft">{t(group.noteKey, noteValues)}</p>
           </div>
         ))}
+        <VideoFormatCard onNavigate={onNavigate} />
       </div>
       {/* Cards for tool pages that work across formats (Mask data), under the format groups. */}
       {toolCards[locale]
@@ -134,6 +136,31 @@ export function FormatGrid({ onNavigate }: { onNavigate: (path: string) => void 
         ))}
       </ul>
     </section>
+  )
+}
+
+// Video has no viewer in the format registry, so its card links the video player and the video tools hub instead of extension rows.
+function VideoFormatCard({ onNavigate }: { onNavigate: (path: string) => void }) {
+  const { locale, t } = useT()
+  const videoPlayer = findLiveTool('video-player')
+  if (!videoPlayer) return null
+  return (
+    <div id="format-group-video" className="soft-card">
+      <h3 className="type-h3 flex items-center gap-3">
+        <span aria-hidden="true" className={`nav-icon nav-icon-${findToolIcon(videoPlayer)} shrink-0`} />
+        {t('formats.group.video')}
+      </h3>
+      <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+        {['/video-player', '/video-tools'].map((path) => (
+          <li key={path}>
+            <PageLink id={`format-video-link-${path.slice(1)}`} path={path} onNavigate={onNavigate} className="font-semibold underline-offset-4 hover:text-accent hover:underline">
+              {pageSeo[locale][path].linkText}
+            </PageLink>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-5 text-sm text-ink-soft">{t('formats.note.video')}</p>
+    </div>
   )
 }
 

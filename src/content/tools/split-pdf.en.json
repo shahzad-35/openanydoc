@@ -1,49 +1,60 @@
 {
-  "title": "Split PDF – Separate PDF Pages Free, No Upload | OpenAnyDoc",
-  "description": "Split a PDF into several files in your browser: by page ranges, every few pages, or one file per page in a ZIP. Free, and nothing is uploaded.",
+  "title": "Split PDF – By Page Ranges, Every Few Pages or Page by Page",
+  "description": "Split PDF files by page ranges, every few pages or one file per page; several parts come in a ZIP. One PDF at a time; the file stays on your device.",
   "heading": "Split PDF",
-  "subtitle": "Split one PDF into several by page ranges, every few pages, or one file per page; nothing is uploaded.",
-  "intro": "Split a PDF online into separate files without uploading it: type page ranges such as 1-3, 5, cut the PDF every few pages, or save every page as its own PDF. Several files come in one ZIP, named after your PDF and its page numbers, and the pages keep their original quality.",
+  "subtitle": "Split one PDF into several by page ranges, every few pages, or one file per page; the file stays on your device.",
+  "intro": "You scanned a stack of invoices into one long PDF and each one has to be filed on its own, or a 200-page report came by email and a colleague needs only chapter 3. Split PDF on OpenAnyDoc cuts the file in your browser, with nothing to install on a work laptop. Choose one of three ways: By page ranges (type 1-3, 5, 8-10 and each range becomes its own PDF), Every few pages (set Pages per file), or One file per page. A line under the options says how many PDFs you will get before you click. A single part downloads as a PDF; several come in one ZIP, each named after your file and its page numbers.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
       "title": "Three ways to split",
-      "text": "Type ranges such as 1-3, 5, 8-10, cut every few pages, or make one file per page."
+      "text": "By page ranges, Every few pages, or One file per page. The page counts the PDFs you will get before you start."
     },
     {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
+      "title": "Ranges the way you type them",
+      "text": "1-3, 5, 8-10 makes three PDFs. Arabic digits and the Arabic comma are read too, and a range outside the file is flagged at once."
+    },
+    {
+      "title": "Names that say what is inside",
+      "text": "Each part is named after your PDF and its pages, such as report-pages-1-3.pdf, and several parts arrive in one ZIP."
     }
   ],
   "stepsTitle": "How to split a PDF",
   "steps": [
     {
       "title": "Choose your PDF",
-      "text": "Click Choose a file, or drop a PDF on the page. Its pages appear as thumbnails."
+      "text": "Click Choose a file, or drop a PDF on the page. Its pages appear as numbered thumbnails."
     },
     {
       "title": "Pick how to split",
-      "text": "Type page ranges, choose how many pages go in each file, or make one file per page."
+      "text": "Choose By page ranges, Every few pages or One file per page, then type the ranges or the number of pages per file."
     },
     {
-      "title": "Split and download",
-      "text": "Click Split PDF and check the preview. Several files come in one ZIP."
+      "title": "Split",
+      "text": "Click Split PDF. A progress bar counts the files as they are made."
+    },
+    {
+      "title": "Check and download",
+      "text": "Check the result, then download the PDF or the ZIP."
     }
   ],
   "handlesTitle": "What Split PDF handles",
   "handles": [
-    "Page ranges: 1-3, 5, 8-10 makes three PDFs; Arabic digits and the Arabic comma work too.",
-    "Every N pages: cut a long PDF into equal parts.",
+    "Page ranges: 1-3, 5, 8-10 makes three PDFs. Ranges may overlap, so one page can go into two files.",
+    "Every few pages: a 30-page PDF at 10 pages per file gives three parts, and the last part takes whatever pages are left.",
     "One file per page: every page as its own PDF, all in one ZIP.",
-    "Long files: a progress bar shows how far the split has got."
+    "PDFs that only restrict printing or copying: they are split, and the parts have no restrictions.",
+    "Long files: there is no fixed size ceiling, only your device's memory. Over 50 MB the page warns you and still tries."
+  ],
+  "whatHappens": [
+    "Each part is a new PDF built by copying the pages of its range out of your file. A copied page keeps its text, fonts, pictures, web links, size and rotation, and nothing is compressed again. A form field stays in the part that holds its page.",
+    "Bookmarks, the title and author details, and links that jump to another page are not copied into the parts. Whatever belonged only to pages that went elsewhere is left out, so a part does not carry the content of the others."
   ],
   "limits": [
-    "PDFs that need a password to open can't be split; remove the password first.",
-    "Bookmarks and links between pages may not carry over to the new files.",
-    "Very large PDFs are limited by your device's memory."
+    "One PDF at a time.",
+    "A PDF that needs a password to open can't be split; remove the password first with Unlock PDF.",
+    "Bookmarks and links between pages are not carried into the parts.",
+    "Splitting is by page numbers only: not by bookmark, by chapter title or by file size.",
+    "The thumbnails are there to look at; pages are picked by typing numbers, not by clicking."
   ],
   "faqTitle": "Split PDF: questions",
   "faq": [
@@ -52,28 +63,44 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
+      "question": "How do I split PDF pages into separate files?",
+      "answer": "Choose One file per page and click Split PDF. Every page becomes its own PDF, and they download together in one ZIP."
+    },
+    {
       "question": "How do I write page ranges?",
-      "answer": "Separate them with commas: 1-3, 5, 8-10 makes three PDFs, with pages 1 to 3, page 5, and pages 8 to 10."
+      "answer": "Separate them with commas: 1-3, 5, 8-10 makes three PDFs, with pages 1 to 3, page 5 and pages 8 to 10. If a number is outside the file, the page shows the range you can use."
     },
     {
-      "question": "Will the quality change?",
-      "answer": "No. Pages are copied as they are, so text, pictures and fonts keep their quality and text stays selectable."
+      "question": "Can I split a PDF in half?",
+      "answer": "Yes. Choose Every few pages and type half the page count: for a 40-page PDF, 20 pages per file gives two parts. Typing the two ranges, 1-20, 21-40, does the same."
     },
     {
-      "question": "Can I use a password-protected PDF?",
-      "answer": "Not directly: a PDF that needs a password to open can't be read by this tool. If you know the password, remove it with Unlock PDF, which also runs in your browser, then try again.",
+      "question": "Can I split a PDF by file size?",
+      "answer": "No. This tool splits by page numbers only. If the aim is a smaller attachment, run each part through Compress PDF.",
+      "link": {
+        "text": "Compress PDF",
+        "path": "/compress-pdf"
+      }
+    },
+    {
+      "question": "Does splitting change the quality?",
+      "answer": "No. Pages are copied as they are, so text stays selectable and pictures are not compressed again. Bookmarks are not carried into the parts."
+    },
+    {
+      "question": "Can I split a password-protected PDF?",
+      "answer": "Not while it needs a password to open; take it off first with Unlock PDF. A PDF that only blocks printing or copying is split as it is.",
       "link": {
         "text": "Unlock PDF",
         "path": "/unlock-pdf"
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I split a PDF into separate pages?",
-      "answer": "Save every page of the PDF as its own file with a PDF split tool, so each page becomes a separate PDF. In OpenAnyDoc, choose the PDF, pick one file per page and download the ZIP; the pages are split in your browser at their original quality and never uploaded."
+      "question": "I only need a few pages. Is there a quicker way?",
+      "answer": "Yes. Extract PDF pages lets you click the pages you want and saves them as one new PDF.",
+      "link": {
+        "text": "Extract PDF pages",
+        "path": "/extract-pdf-pages"
+      }
     }
   ]
 }

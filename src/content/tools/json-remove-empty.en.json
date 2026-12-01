@@ -1,0 +1,45 @@
+{
+  "title": "Remove Null and Empty Values From JSON Online, Free",
+  "description": "Remove null values, empty strings, empty objects and empty arrays from JSON online. Choose which kinds go and see the count first. No upload.",
+  "heading": "Remove Empty Values From JSON",
+  "subtitle": "Open or paste JSON, tick which empty kinds to drop, see the count and remove them; nothing is uploaded.",
+  "intro": "A free cleaner for JSON that carries keys with nothing in them. Choose a .json file, drop it here or paste the text, and the page opens the “Remove nulls and empty values” box straight away. Four boxes are ticked: null values, empty text, empty objects and empty lists. Untick the kinds you want to keep and the count under them updates to show how many values will be removed. Press Remove and they are taken out of every level of the document, including an object or list that the removal left empty. It all happens in your browser.",
+  "features": [
+    { "title": "Choose what counts as empty", "text": "null, \"\", {} and [] each have their own tick box, so you can drop nulls and keep empty text, for example." },
+    { "title": "Private and free", "text": "Your JSON is cleaned by your own browser and never sent to a server. No account, no watermark." },
+    { "title": "Works offline", "text": "Once this page has loaded, it keeps working without an internet connection." }
+  ],
+  "stepsTitle": "How it works: remove empty values from JSON",
+  "steps": [
+    { "title": "Open or paste your JSON", "text": "Choose a .json file, drop it on the page, paste the text into the box, or try one of the two samples." },
+    { "title": "Tick the kinds to remove", "text": "The box lists null values, empty text, empty objects and empty lists. The line under them says how many values will be removed." },
+    { "title": "Press Remove", "text": "The values are taken out on every level and a notice gives the number removed. Undo puts them all back." },
+    { "title": "Copy or download", "text": "Copy the cleaned JSON or download it as a .json file." }
+  ],
+  "handlesTitle": "What “Remove empty values” handles",
+  "handles": [
+    "null values, in objects and in lists.",
+    "Empty text: a value written as \"\".",
+    "Empty objects {} and empty lists [].",
+    "Every level of nesting, in one pass.",
+    "An object or list left empty by the removal is removed too, when its kind is ticked.",
+    "A count of the values to be removed, before you remove them."
+  ],
+  "limits": [
+    "0, false and text that holds only spaces are not empty and are always kept.",
+    "Removing an item from a list moves the items after it up one place.",
+    "The top value of the document always stays, even when it ends up empty.",
+    "The JSON must be valid first; a file with a syntax error opens with the error marked instead of the box.",
+    "Files up to 10 MB."
+  ],
+  "faqTitle": "Questions about removing empty values",
+  "faq": [
+    { "question": "Is my file uploaded?", "answer": "No. Your JSON is read and cleaned by your browser, on your device, and is never sent anywhere. Pasted text stays in this tab." },
+    { "question": "Can I remove nulls but keep empty strings?", "answer": "Yes. Leave “null values” ticked and untick “Empty text”. Each of the four kinds is chosen on its own, and the count shows the effect before you press Remove." },
+    { "question": "Are keys removed along with their values?", "answer": "Yes. In an object the whole key and value pair goes, so \"phone\": null disappears. In a list the item goes and the list gets shorter." },
+    { "question": "What about an object that only held nulls?", "answer": "Once its nulls are gone it is an empty object. If “Empty objects” is ticked it is removed too, and so on up the document; if not, it stays as {}." },
+    { "question": "Does it remove 0 or false?", "answer": "No. Zero and false are real values and are never treated as empty. Text made only of spaces is kept as well." },
+    { "question": "Is there a size limit?", "answer": "Files up to 10 MB. Larger files are refused before they are read." },
+    { "question": "How do I remove null values from a JSON file?", "answer": "Open the file in OpenAnyDoc's remove empty values page, keep “null values” ticked and press Remove. Every null key and list item is taken out on all levels, in your browser, and you download the cleaned .json file." }
+  ]
+}

@@ -1,91 +1,156 @@
 {
-  "title": "Image Viewer Online – Open HEIC, WebP & TIFF, No Upload",
-  "description": "Open any picture in your browser: JPG, PNG, WebP, AVIF, HEIC, TIFF and SVG, with zoom and the photo's camera, date and GPS details. Free, nothing uploaded.",
-  "heading": "Image Viewer: Open Any Picture Online",
-  "subtitle": "Drop a picture to zoom in and see the details it carries; nothing is uploaded.",
-  "intro": "Open a picture online, including formats your computer may not open: iPhone HEIC photos, WebP, AVIF, TIFF and SVG. Zoom in, fit it to the window and see transparent parts on a checkerboard. The details panel lists the camera, lens, date taken and, when the photo carries it, the GPS location, with a link to clean it out.",
+  "title": "Image Viewer – Open HEIC, WebP, AVIF and TIFF in a Browser",
+  "description": "Image viewer for JPG, PNG, WebP, AVIF, HEIC, TIFF and SVG, with zoom, camera, date and GPS data. A GIF shows one frame; the file stays on your device.",
+  "heading": "Image Viewer: Open HEIC, WebP and TIFF",
+  "subtitle": "Drop a picture to zoom in and see the details it carries; the file stays on your device.",
+  "intro": "A photo comes off an iPhone as .heic, a picture saved from a website turns out to be .webp or .avif, a scan arrives as .tiff, and the photo app on your computer will not show it. OpenAnyDoc is an image viewer that opens all of these in the browser, next to JPG, PNG, GIF, BMP and SVG. Zoom from 10% to 800%, see transparent areas on a checkerboard, and open the details panel: pixel size, camera, lens and date taken, and a warning when the photo carries a GPS location. It shows pictures and does not change them.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your pictures are read and changed by your own browser and never sent to a server, so nobody else sees them."
+      "title": "Formats your photo app may refuse",
+      "text": "HEIC and HEIF from phones, WebP and AVIF from websites, TIFF from scanners and SVG drawings open the same way as a JPG."
     },
     {
-      "title": "See what a photo reveals",
-      "text": "Camera, lens, date taken and GPS location, read from the file's own metadata."
+      "title": "See what a photo gives away",
+      "text": "Camera, lens, date taken, software and author are read from the file, and a notice tells you when it holds your GPS position."
     },
     {
-      "title": "Works offline",
-      "text": "Once this page has loaded, the viewer keeps working without an internet connection; only the first HEIC or TIFF file you open needs one."
+      "title": "Hand the picture on",
+      "text": "Compress, Resize, Remove metadata and Make a PDF take the open picture straight to that tool, so you do not choose the file again."
     }
   ],
-  "stepsTitle": "How it works: open a picture online",
+  "stepsTitle": "How it works: from an odd file type to a picture on screen",
   "steps": [
     {
-      "title": "Drop your picture",
-      "text": "Choose or drop a JPG, PNG, WebP, AVIF, GIF, BMP, HEIC, TIFF or SVG file."
+      "title": "Drop the picture on the page",
+      "text": "Choose a JPG, PNG, WebP, AVIF, GIF, BMP, HEIC, TIFF or SVG file or drop it. It is decoded on your device."
     },
     {
-      "title": "Look around",
-      "text": "Zoom in and out, fit the picture to the window, and open the details panel."
+      "title": "Zoom and look around",
+      "text": "Zoom in and out, switch between Fit to window and Actual size, and check transparent areas against the checkerboard."
+    },
+    {
+      "title": "Open the details",
+      "text": "Photo details lists what the file carries. If there is a GPS position, Open in OpenStreetMap shows where it points, only when you click it."
     },
     {
       "title": "Take the next step",
-      "text": "Compress it, resize it, remove its metadata or turn it into a PDF without choosing the file again."
+      "text": "Compress it, resize it, remove its metadata or turn it into a PDF from the buttons above the picture."
     }
   ],
   "handlesTitle": "What the image viewer handles",
   "handles": [
     "Formats: JPG, PNG, WebP, AVIF, GIF (first frame), BMP, HEIC and HEIF, TIFF (first page) and SVG.",
-    "View: zoom from 10% to 800%, fit to the window, and a checkerboard behind transparent parts.",
+    "View: zoom from 10% to 800%, fit to window or actual size, and a checkerboard behind transparent areas.",
     "Details: size in pixels, file size, camera, lens, date taken, software and author.",
-    "Location: the GPS position a photo carries, with a link to open it on OpenStreetMap when you choose to."
+    "Location: the GPS position a photo carries, with a link to OpenStreetMap that is followed only if you click it.",
+    "Download: the picture as it is, unchanged."
   ],
+  "comparison": {
+    "title": "Ways to open a picture, compared",
+    "columns": [
+      "OpenAnyDoc",
+      "Tools that upload the file",
+      "Desktop apps"
+    ],
+    "rows": [
+      {
+        "label": "Account needed",
+        "cells": [
+          "No",
+          "Varies by service",
+          "Varies by app"
+        ]
+      },
+      {
+        "label": "Install needed",
+        "cells": [
+          "No",
+          "No",
+          "Yes"
+        ]
+      },
+      {
+        "label": "File leaves your device",
+        "cells": [
+          "No",
+          "Yes, to the tool's server",
+          "No"
+        ]
+      },
+      {
+        "label": "Works offline after first load",
+        "cells": [
+          "Yes; a first HEIC or TIFF needs a connection",
+          "No",
+          "Yes"
+        ]
+      },
+      {
+        "label": "Maximum file size",
+        "cells": [
+          "No fixed limit; your device's memory",
+          "Set by the service",
+          "Set by the app"
+        ]
+      }
+    ]
+  },
   "limits": [
-    "GIF animations show their first frame, and multi-page TIFF files their first page.",
-    "A few HEIC photos taken with the newest iPhone settings may not decode; save those as JPG on the phone first.",
-    "Very large pictures (above about 100 megapixels) are limited by your device's memory."
+    "View only. Compressing, resizing, converting and removing metadata are separate tools, reached from the buttons above the picture.",
+    "An animated GIF shows its first frame, and a multi-page TIFF its first page.",
+    "A few HEIC photos taken with newer iPhone settings cannot be decoded; export those as JPG on the phone first.",
+    "The first HEIC or TIFF file you open needs a connection to load its decoder. Everything else opens offline once the page has loaded.",
+    "There is no fixed size limit; very large pictures are limited by your device's memory."
   ],
-  "faqTitle": "Image viewer: questions",
+  "faqTitle": "Opening pictures: common questions",
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No. Your browser decodes the picture on your device and nothing is sent to a server. You can check it: open your browser's network panel while you open a picture and you will see no upload."
     },
     {
       "question": "How do I open a HEIC photo on Windows?",
-      "answer": "Windows opens HEIC photos in its Photos app once the HEIF Image Extensions and the HEVC Video Extensions from the Microsoft Store are installed (checked 24 November 2026). Without them, open the photo in OpenAnyDoc's image viewer: Chrome, Edge and Firefox can't show HEIC themselves, so a HEIC decoder loads the first time you open one, and the photo is still read on your device."
+      "answer": "Drop it on this page. Where the browser cannot show HEIC itself, a decoder loads the first time you open one, and the photo is still read on your device. Windows' own options are in the guide on how to open HEIC photos on Windows.",
+      "link": {
+        "text": "open HEIC photos on Windows",
+        "path": "/open-heic-on-windows"
+      }
+    },
+    {
+      "question": "Can I open a .heic or .webp file on my Android phone or iPhone?",
+      "answer": "Yes. Open this page in the phone's browser and choose the picture. The details panel opens from the toolbar, so you can check a photo's location data before you send it on."
+    },
+    {
+      "question": "Why won't my picture open?",
+      "answer": "Either the file is damaged, often after a download that stopped early, or it is a HEIC taken with a newer iPhone setting that is not supported yet. Export the photo again as JPG or PNG and open that."
     },
     {
       "question": "Why does it say my photo contains my location?",
-      "answer": "Phones save the GPS position in each photo unless location is turned off for the camera. Anyone you send the original file to can read it.",
+      "answer": "Phones save the GPS position in each photo unless location is turned off for the camera, and anyone who gets the original file can read it. Remove metadata saves a copy without it.",
       "link": {
-        "text": "GPS position",
+        "text": "Remove metadata",
         "path": "/remove-image-metadata"
       }
     },
     {
-      "question": "Can I edit the picture here?",
-      "answer": "The viewer only shows it. Use the next steps above the picture to compress, resize or clean it, or make a PDF; the file moves over without being chosen again."
+      "question": "Can I edit a picture in the image viewer or only view it?",
+      "answer": "Only view it. The buttons above the picture pass it to Compress, Resize, Remove metadata or Make a PDF without choosing the file again."
     },
     {
-      "question": "Why does an animated GIF not move?",
-      "answer": "The viewer shows the first frame of an animation. Your browser can still play the GIF itself."
-    },
-    {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I open a HEIC photo on a Mac or an Android phone?",
-      "answer": "A Mac opens HEIC photos in Photos and Preview with nothing to install, and Google Photos opens them on Android (checked 24 November 2026). When an app or website still refuses one, open it in OpenAnyDoc's image viewer in any browser, or turn it into a JPG with the HEIC to JPG converter.",
+      "question": "How do I turn a HEIC photo into a JPG?",
+      "answer": "Use the HEIC to JPG converter, which also runs on your device and takes several photos at once.",
       "link": {
         "text": "HEIC to JPG converter",
         "path": "/heic-to-jpg"
       }
     },
     {
-      "question": "What program opens a .webp file?",
-      "answer": "Every current web browser opens .webp pictures: Chrome, Edge, Firefox and Safari (checked 24 November 2026). OpenAnyDoc's image viewer shows a WebP file with zoom and its details, and the next steps can turn it into a JPG or PNG without uploading it."
+      "question": "Why does an animated GIF not move?",
+      "answer": "The viewer shows one frame of an animation, the first. The same goes for a TIFF with several pages: you see page one."
+    },
+    {
+      "question": "Is there a maximum picture size?",
+      "answer": "No fixed one. A picture is decoded into memory at its full pixel size, so the limit is your device's memory, and files over 50 MB show a warning first."
     }
   ]
 }

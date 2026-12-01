@@ -1,0 +1,80 @@
+{
+  "title": "Excel Formula List – See Every Formula in a Workbook",
+  "description": "List every formula in an Excel workbook with its sheet, cell and current value. Filter by function and click to jump to the cell. Free, no upload.",
+  "heading": "Excel Formula List: Every Formula in a Workbook",
+  "subtitle": "Drop an Excel file to list every formula on every sheet with its cell and value; nothing is uploaded.",
+  "intro": "See all the formulas in an Excel workbook in one list. The file opens in the Excel viewer with the Formulas panel already open: each formula is shown with its sheet, its cell address and the value it gives now. Type a function name such as SUM or VLOOKUP to filter the list, tick This sheet only to narrow it, and click a formula to go to its cell. Formulas on hidden sheets are listed too and marked as hidden. The file is read in your browser and never uploaded.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Every sheet in one list",
+      "text": "One list covers the whole workbook, hidden sheets included, so you do not click through the tabs to find a formula."
+    },
+    {
+      "title": "Works offline",
+      "text": "Once this page has loaded, it keeps working without an internet connection."
+    }
+  ],
+  "stepsTitle": "How it works: list the formulas in a workbook",
+  "steps": [
+    {
+      "title": "Open your workbook",
+      "text": "Drop an .xlsx, .xls, .xlsm or .ods file, choose it, or try a sample. It is read in your browser."
+    },
+    {
+      "title": "Read the list",
+      "text": "The Formulas panel opens beside the sheet. Each row shows the sheet and cell, the formula, and its current value."
+    },
+    {
+      "title": "Filter it",
+      "text": "Type part of a formula, such as SUM or a cell reference, or tick This sheet only."
+    },
+    {
+      "title": "Go to a cell",
+      "text": "Click a formula to select its cell in the grid, on whichever sheet it is."
+    }
+  ],
+  "handlesTitle": "What the formula list shows, and what it does not",
+  "handles": [
+    "Files: Excel workbooks (.xlsx, .xlsm), older .xls files and OpenDocument spreadsheets (.ods).",
+    "Listed for each formula: its sheet and cell address, the formula as written, and its current value.",
+    "Scope: every sheet, hidden sheets included, or only the sheet that is open.",
+    "Filter: any part of the formula's text, such as a function name; letter case is ignored.",
+    "Not included: an export of the list, and more than 2,000 formulas listed at a time."
+  ],
+  "limits": [
+    "The first 2,000 formulas are listed; the count above the list is the full total, and the filter narrows it.",
+    "The list is for reading on the page: it has no export of its own.",
+    "Password-protected workbooks cannot be opened."
+  ],
+  "faqTitle": "Excel formula list: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser reads the workbook on your device; nothing is sent to a server."
+    },
+    {
+      "question": "How do I see all the formulas in an Excel workbook?",
+      "answer": "In Excel, Ctrl+` shows formulas instead of values, one sheet at a time. Here the Formulas panel lists every formula in the workbook with its sheet, cell and value, so you read them all without switching tabs. The same shortcut also works in this viewer's grid."
+    },
+    {
+      "question": "Are formulas on hidden sheets listed?",
+      "answer": "Yes. They carry a \"hidden sheet\" tag, and clicking one shows that sheet and selects the cell."
+    },
+    {
+      "question": "How do I find every cell that uses one function?",
+      "answer": "Type the function's name, for example VLOOKUP, in the filter box. The filter matches any part of the formula's text and ignores letter case."
+    },
+    {
+      "question": "Is there a limit on how many formulas are listed?",
+      "answer": "The panel lists the first 2,000 formulas and shows the full count above them. In a larger workbook, use the filter or This sheet only to bring the ones you need into the list."
+    },
+    {
+      "question": "Does the list show the formula or its result?",
+      "answer": "Both: the formula as written and, under it, the value the cell shows now. After you edit a cell in Edit mode, the values in the list follow."
+    }
+  ]
+}

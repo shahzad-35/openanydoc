@@ -1,21 +1,21 @@
 {
-  "title": "OCR PDF – Make a Scanned PDF Searchable, Free, No Upload",
-  "description": "Make a scanned PDF searchable in your browser: English and Arabic text is read and laid over the pages, which stay as they are. Free, no upload.",
-  "heading": "OCR PDF",
-  "subtitle": "Turn a scanned PDF into one you can search, select and copy, in English or Arabic; nothing is uploaded.",
-  "intro": "OCR a PDF online without sending it anywhere: pages that are pictures, from a scanner or a phone, are read by text recognition running in your browser, and the words found are laid over each page as invisible text. The pages look exactly as before, but Ctrl+F finds words, text can be copied, and PDF to text or PDF to Word can now read it. English, Arabic or both. The first time, the text reader (up to about 10 MB) is loaded from this site and kept by your browser.",
+  "title": "Make a Scanned PDF Searchable Free – English and Arabic OCR",
+  "description": "Make a scanned PDF searchable, free, with OCR for English, Arabic or both. The first use needs a connection for the reader; the file stays on your device.",
+  "heading": "Make a Scanned PDF Searchable",
+  "subtitle": "Turn a scanned PDF into one you can search, select and copy, in English or Arabic; the file stays on your device.",
+  "intro": "The contract came back from the scanner as a PDF of pictures: Ctrl+F finds nothing and no sentence can be copied out. OpenAnyDoc's OCR PDF tool lets you make a scanned PDF searchable for free in your browser, which matters when the scan is an ID, a bank letter or a signed agreement you would rather not hand to a server. Pages that are pictures are read by text recognition on your device, and the words found are laid over each page as invisible text. The pages look exactly as before, but search finds words, text can be copied, and PDF to text or PDF to Word can now read the file. Pick English, Arabic, or Arabic and English for pages that mix the two.",
   "features": [
     {
-      "title": "Private",
-      "text": "The text is read on your device; your file never goes to a server."
+      "title": "Arabic and English together",
+      "text": "Choose English, Arabic, or Arabic and English for pages that mix both, such as a bilingual contract or form."
     },
     {
-      "title": "Pages unchanged",
-      "text": "The scan stays as sharp as it was; only an invisible text layer is added."
+      "title": "The scan itself is untouched",
+      "text": "The page pictures are not redrawn or compressed again. An invisible text layer is added to the same pages."
     },
     {
-      "title": "English and Arabic",
-      "text": "Reads English, Arabic or both on the same page."
+      "title": "Skips pages that have text",
+      "text": "With Leave pages that already have text ticked, a page that already carries text is passed over, so a mixed file is not read twice."
     }
   ],
   "stepsTitle": "How to make a scanned PDF searchable",
@@ -26,29 +26,35 @@
     },
     {
       "title": "Pick the language",
-      "text": "Choose English, Arabic or both."
+      "text": "Under Language of the text choose English, Arabic, or Arabic and English."
     },
     {
       "title": "Make it searchable",
-      "text": "Click Make searchable; each page is read in turn."
+      "text": "Click Make searchable. The first time, the text reader is loaded; then each page is read in turn."
     },
     {
       "title": "Download",
-      "text": "Download the searchable PDF and search it in any reader."
+      "text": "Download the copy, whose name ends in -searchable, and search it in any PDF reader."
     }
   ],
   "handlesTitle": "What OCR PDF handles",
   "handles": [
-    "Scanned pages and photos of paper, in English, Arabic or both.",
-    "Pages that already have text: left as they are, unless you choose otherwise.",
-    "Slightly tilted scans: words follow their line's slope.",
-    "Any number of pages, read one at a time on your device."
+    "Scanned pages and phone photos of paper saved as PDF, in English, Arabic or both.",
+    "Mixed files: pages that already have text are left alone unless you untick the box.",
+    "Slightly tilted scans: each word follows the slope of its line.",
+    "Turned and cropped pages: the words are placed as the page is shown.",
+    "Long files: pages are read one at a time on your device."
+  ],
+  "whatHappens": [
+    "Each page without text is drawn at 250 dots per inch and read by an on-device text recognition model. Every word it is reasonably sure of is written into the PDF as invisible text at the place where it sits on the page; words it is unsure of are left out instead of guessed.",
+    "The file you chose is the one that is saved: its pictures, page sizes and existing text stay as they are, and only the text layer is added. The model and the data for the language you choose are read from this site on first use (up to about 10 MB) and then kept by your browser."
   ],
   "limits": [
-    "Text recognition makes mistakes, more so on blurry, small or handwritten text; check what matters.",
-    "The first use loads the text reader (up to about 10 MB) from this site; after that it works offline.",
-    "Reading takes a few seconds a page, depending on your device.",
-    "Tables and columns are read as lines of words, not as a table."
+    "Text recognition makes mistakes, more so on blurry, small or handwritten text. Check the names, numbers and dates that matter.",
+    "The first use needs a connection: the text reader and the language data (up to about 10 MB) are read from this site, then kept by your browser.",
+    "Only English and Arabic are read. Text in other languages comes out wrong or is left out.",
+    "Tables and columns become words in their places, not a table structure.",
+    "One PDF at a time, and a PDF that needs a password to open can't be read; remove the password first."
   ],
   "faqTitle": "OCR PDF: questions",
   "faq": [
@@ -57,32 +63,44 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Does the scan change?",
+      "question": "How do I make a scanned PDF searchable for free?",
+      "answer": "Choose the PDF, pick the language, click Make searchable and download the copy. OCR PDF reads the words in the page pictures and adds them as invisible text, so search and copy work. If search still finds nothing afterwards, the guide on why a scanned PDF is not searchable explains the usual causes.",
+      "link": {
+        "text": "why a scanned PDF is not searchable",
+        "path": "/make-scanned-pdf-searchable"
+      }
+    },
+    {
+      "question": "Does it read Arabic scans?",
+      "answer": "Yes. Choose Arabic, or Arabic and English when a page mixes both. If Arabic you copy from the result comes out in the wrong order in your PDF reader, see how to fix Arabic text copied from a PDF.",
+      "link": {
+        "text": "fix Arabic text copied from a PDF",
+        "path": "/fix-arabic-text-copied-from-pdf"
+      }
+    },
+    {
+      "question": "Does the scan itself change?",
       "answer": "No. The pages stay exactly as they were; the recognised words are added as invisible text over them."
     },
     {
-      "question": "What does the first use download?",
-      "answer": "The text reader and the data for the language you choose, up to about 10 MB (English alone is about 8 MB), from this site itself. Your browser keeps them, so later uses start at once and work offline."
+      "question": "Why does the first use need a connection?",
+      "answer": "The text reader and the data for the language you choose, up to about 10 MB (English alone is about 8 MB), are read from this site itself the first time. Your browser keeps them, and your PDF is not sent anywhere at any point."
     },
     {
       "question": "Does it read handwriting?",
-      "answer": "Not reliably. It is made for printed text; handwriting usually comes out wrong."
+      "answer": "Not reliably. It is made for printed text, and handwriting usually comes out wrong."
     },
     {
       "question": "How do I get the text out afterwards?",
-      "answer": "Open the searchable PDF in PDF to text or PDF to Word.",
+      "answer": "Open the searchable PDF in PDF to text, or in PDF to Word when you want to edit it.",
       "link": {
         "text": "PDF to text",
         "path": "/pdf-to-text"
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I make a scanned PDF searchable?",
-      "answer": "Run text recognition (OCR) on it: the words in the page pictures are read and added as invisible text, so search and copy work. OpenAnyDoc's OCR PDF does this in your browser for English and Arabic: choose the PDF, pick the language, click Make searchable and download the copy, with nothing uploaded."
+      "question": "Why were no words found on my pages?",
+      "answer": "Usually the language is wrong or the scan is too faint: check the Language of the text choice, or scan again more sharply. If every page already has text, untick Leave pages that already have text to read them again."
     }
   ]
 }

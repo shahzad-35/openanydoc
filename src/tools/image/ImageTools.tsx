@@ -445,14 +445,17 @@ export const ImageToWebp = (props: ToolProps) => <ConvertImage {...props} target
 
 // ---------------------------------------------------------------- Rotate and flip
 
-export function RotateImage({ files, onFilesChange, onResult }: ToolProps) {
+// `flipsOnly` is the Flip image page: only the two mirror buttons, starting on a left-to-right mirror.
+export function RotateImage({ files, onFilesChange, onResult, flipsOnly = false }: ToolProps & { flipsOnly?: boolean }) {
   const { t } = useT()
   const readByFile = useReadImages(files)
   const pictures = readablePictures(files, readByFile)
   const [quarterTurns, setQuarterTurns] = useState<0 | 1 | 2 | 3>(0)
-  const [flipHorizontal, setFlipHorizontal] = useState(false)
+  const [flipHorizontal, setFlipHorizontal] = useState(flipsOnly)
   const [flipVertical, setFlipVertical] = useState(false)
   const [quality, setQuality] = useState(92)
+  const idPrefix = flipsOnly ? 'flip-image' : 'rotate-image'
+  const resultSuffix = flipsOnly ? 'flipped' : 'rotated'
   const previewRef = useRef<HTMLImageElement>(null)
   const batch = useBatch(onResult)
   const first = pictures[0]
@@ -466,9 +469,9 @@ export function RotateImage({ files, onFilesChange, onResult }: ToolProps) {
     void batch.run(async (onProgress) => {
       const jobs = pictures.map(({ file }) => {
         const outputFormat = keptFormatOf(file.name)
-        return { name: outputNameOf(file.name, 'rotated', outputFormat), steps: [{ type: 'rotate', quarterTurns, flipHorizontal, flipVertical } as ImageStep], output: { format: outputFormat, quality, optimisePng: false } }
+        return { name: outputNameOf(file.name, resultSuffix, outputFormat), steps: [{ type: 'rotate', quarterTurns, flipHorizontal, flipVertical } as ImageStep], output: { format: outputFormat, quality, optimisePng: false } }
       })
-      return (await runImageBatch(jobs, pictures.map(({ picture }) => picture), zipNameOf(files, 'rotated'), onProgress)).file
+      return (await runImageBatch(jobs, pictures.map(({ picture }) => picture), zipNameOf(files, resultSuffix), onProgress)).file
     })
   }
 
@@ -481,10 +484,10 @@ export function RotateImage({ files, onFilesChange, onResult }: ToolProps) {
     ['flip-vertical', 'tools.image.rotate.flipVertical', () => setFlipVertical((isFlipped) => !isFlipped), flipVertical],
   ]
   return (
-    <div id="rotate-image-tool" className="space-y-5 text-start">
+    <div id={`${idPrefix}-tool`} className="space-y-5 text-start">
       <div className="flex flex-wrap justify-center gap-2">
-        {buttons.map(([id, labelKey, onClick, isPressed]) => (
-          <button key={id} id={`image-${id}-button`} type="button" aria-pressed={id.startsWith('flip') ? isPressed : undefined} onClick={onClick} className="btn btn--quiet btn--compact press">
+        {buttons.filter(([id]) => !flipsOnly || id.startsWith('flip')).map(([id, labelKey, onClick, isPressed]) => (
+          <button key={id} id={`image-${id}-button`} type="button" aria-pressed={id.startsWith('flip') ? isPressed : undefined} onClick={onClick} className="btn btn--quiet btn--compact press aria-pressed:bg-accent/20">
             {t(labelKey)}
           </button>
         ))}
@@ -496,15 +499,17 @@ export function RotateImage({ files, onFilesChange, onResult }: ToolProps) {
       )}
       <label className="flex flex-col items-center gap-1 text-sm font-medium">
         {t('tools.image.quality', { quality })}
-        <input id="rotate-image-quality-input" type="range" min="50" max="100" step="5" value={quality} onChange={(event) => setQuality(Number(event.target.value))} className="min-h-11 w-44" />
+        <input id={`${idPrefix}-quality-input`} type="range" min="50" max="100" step="5" value={quality} onChange={(event) => setQuality(Number(event.target.value))} className="min-h-11 w-44" />
       </label>
-      <ActionButton id="rotate-image-button" label={t('tools.image.rotateButton', { count: pictures.length })} isDisabled={pictures.length === 0 || !hasChange} isRunning={batch.isRunning} onClick={rotateAll} />
+      <ActionButton id={`${idPrefix}-button`} label={t('tools.image.rotateButton', { count: pictures.length })} isDisabled={pictures.length === 0 || !hasChange} isRunning={batch.isRunning} onClick={rotateAll} />
       {batch.progressBar}
       {batch.errorLine}
-      <ImageFileGrid id="rotate-image-grid" files={files} readByFile={readByFile} onFilesChange={onFilesChange} />
+      <ImageFileGrid id={`${idPrefix}-grid`} files={files} readByFile={readByFile} onFilesChange={onFilesChange} />
     </div>
   )
 }
+
+export const FlipImage = (props: ToolProps) => <RotateImage {...props} flipsOnly />
 
 // ---------------------------------------------------------------- Watermark
 

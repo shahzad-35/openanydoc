@@ -118,6 +118,12 @@ function firstRowLooksLikeHeader(rowCount: number, columnCount: number, readFirs
   return columnCount > 0 && firstRowCells.every((cell) => cell?.t === 's')
 }
 
+// The side panel each landing page of the Excel viewer (src/viewers.ts, `openedFrom`) opens on.
+const excelPageModes: Record<string, ExcelPanelTab> = {
+  '/excel-formula-list': 'formulas',
+  '/search-excel': 'search',
+}
+
 // The Excel viewer. In view mode it only reads; in edit mode the editing components (loaded on first Edit) add the menus, the
 // value bar and find and replace. Every change goes through the shared edit session as an overlay on the parsed workbook.
 export default function ExcelViewer({
@@ -159,7 +165,7 @@ export default function ExcelViewer({
   // Filters belong to the sheet on screen and are cleared when another sheet is shown.
   const [columnFilters, setColumnFilters] = useState<ColumnFilter[]>([])
   const [filterRowDrafts, setFilterRowDrafts] = useState<ReadonlyMap<number, string>>(new Map())
-  const [panelTab, setPanelTab] = useState<ExcelPanelTab | null>(null)
+  const [panelTab, setPanelTab] = useState<ExcelPanelTab | null>(excelPageModes[openedFile.openedFrom ?? ''] ?? null)
   const [workbookDialog, setWorkbookDialog] = useState<ExcelWorkbookDialog | null>(null)
   // Hidden sheets the visitor chose to see get a tab.
   const [revealedSheetIds, setRevealedSheetIds] = useState<ReadonlySet<number>>(new Set())

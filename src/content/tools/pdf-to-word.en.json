@@ -1,48 +1,54 @@
 {
-  "title": "PDF to Word – Convert PDF to Editable DOCX Free, No Upload",
-  "description": "Convert a PDF to an editable Word document in your browser: paragraphs, headings, lists and pictures, Arabic included. Free, nothing is uploaded.",
-  "heading": "PDF to Word",
-  "subtitle": "Turn a PDF into an editable Word document with its paragraphs, headings, lists and pictures; nothing is uploaded.",
-  "intro": "Convert PDF to Word online and edit the text in Word, Pages, LibreOffice or Google Docs: lines are joined back into paragraphs, larger text becomes headings, bulleted lines become lists, columns of a line are kept apart with tab stops, and pictures go where they were. Arabic paragraphs come out right to left. The layout is close to the PDF, not an exact copy. Your file never leaves your device.",
+  "title": "PDF to Word Without Uploading – Editable DOCX, Arabic Too",
+  "description": "PDF to Word without uploading: an editable .docx with paragraphs, headings, lists and pictures. Tables become tabbed lines; the file stays on your device.",
+  "heading": "PDF to Word Without Uploading",
+  "subtitle": "Turn a PDF into an editable Word document with its paragraphs, headings, lists and pictures; the file stays on your device.",
+  "intro": "You were sent a contract, a CV or a report as a PDF and have to change the wording, and it is not a file you want to hand to a conversion site. OpenAnyDoc converts PDF to Word without uploading it: your browser does the work and gives you a .docx you can edit in Word, Pages, LibreOffice or Google Docs. Lines are joined back into paragraphs, clearly larger text becomes headings, bulleted lines become a list, and pictures are put back where they sat on the page. The result is close to the PDF, not a copy of it: it is meant for editing the text, not for reproducing the design.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Paragraphs, not text boxes",
+      "text": "Lines of the same size that sit close together are joined into one paragraph, so the text reflows when you edit it."
     },
     {
-      "title": "Editable text",
-      "text": "Real Word paragraphs, headings and lists, not pictures of pages."
+      "title": "Headings and bullets",
+      "text": "Text clearly larger than the body becomes Heading 1, 2 or 3, and lines that start with a bullet become a Word bulleted list. Sizes, bold and italic are kept."
     },
     {
-      "title": "Arabic too",
-      "text": "Arabic paragraphs are written right to left, in reading order."
+      "title": "Arabic right to left",
+      "text": "Arabic lines are read in reading order and written as right-to-left paragraphs, so they can be edited like any Arabic document."
     }
   ],
   "stepsTitle": "How to convert PDF to Word",
   "steps": [
     {
       "title": "Choose your PDF",
-      "text": "Click Choose a file, or drop a PDF on the page."
+      "text": "Click Choose a file, or drop a PDF on the page. Its pages appear as thumbnails."
     },
     {
       "title": "Convert",
-      "text": "Click Convert to Word."
+      "text": "Click Convert to Word. A progress bar counts the pages as they are read."
     },
     {
       "title": "Download",
-      "text": "Download the .docx file and open it in Word or any word processor."
+      "text": "Check the preview, download the .docx file and open it in Word or another word processor."
     }
   ],
   "handlesTitle": "What PDF to Word handles",
   "handles": [
-    "Paragraphs rebuilt from lines, with their size, bold and italic.",
-    "Headings from larger text, and bulleted lists.",
-    "Pictures, placed in the flow where they sat on the page.",
-    "Arabic and English, each in its own direction."
+    "Paragraphs rebuilt from lines, with their font size, bold and italic.",
+    "Headings on three levels from larger text, and bulleted lists.",
+    "Pictures, in the order they sit down the page and indented to where they were.",
+    "Lines with wide gaps, such as a table row or a label and its value: kept apart with tab stops.",
+    "Arabic and English, each paragraph in its own direction; every PDF page starts a new page."
+  ],
+  "whatHappens": [
+    "Your browser reads each page's text with its position, size and font, and the pictures with the place they are drawn in. Text on the same baseline forms a line, and neighbouring lines of the same size and left edge form a paragraph. A new .docx is then written from those blocks, with the page size of the PDF's first page.",
+    "Nothing of the PDF's own drawing is carried over. The text is written in one standard font at its original size, without its colours, and shapes, lines, backgrounds and text turned at an angle are left out. A table is not rebuilt as a Word table: each row becomes a line whose cells are separated by tab stops at their old positions."
   ],
   "limits": [
-    "The layout is close, not exact: drawn shapes, colours, backgrounds and multi-column page layouts are not kept.",
+    "The layout is close, not exact: drawn shapes, colours, backgrounds and the PDF's own fonts are not kept.",
     "Tables come out as lines with tab stops, not Word tables; PDF to Excel reads tables into cells.",
+    "Pages set in two or more columns are read line by line across the page, so their text may need reordering.",
     "Scanned PDFs hold pictures of pages, so there is no text to convert; run OCR PDF first.",
     "PDFs that need a password to open must be unlocked first, with Unlock PDF."
   ],
@@ -53,12 +59,20 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Will it look exactly like the PDF?",
-      "answer": "Close, not exact. The text, headings, lists and pictures come through as editable Word content; shapes, colours and page backgrounds are left out."
+      "question": "How do I convert PDF to Word without uploading the file?",
+      "answer": "Choose the PDF on this page, click Convert to Word and download the .docx. The conversion runs in your browser, so the PDF is read on your device and no copy is sent to a server."
     },
     {
-      "question": "Does it work with Arabic PDFs?",
-      "answer": "Yes. Arabic paragraphs are written right to left in reading order."
+      "question": "Will it look exactly like the PDF?",
+      "answer": "No, close but not exact. The text, headings, lists and pictures come through as editable Word content; fonts, colours, shapes and page backgrounds are left out."
+    },
+    {
+      "question": "What happens to tables?",
+      "answer": "They come out as lines with tab stops, not as Word tables. To get a table into cells, use PDF to Excel.",
+      "link": {
+        "text": "PDF to Excel",
+        "path": "/pdf-to-excel"
+      }
     },
     {
       "question": "Does it work with scanned PDFs?",
@@ -69,20 +83,24 @@
       }
     },
     {
-      "question": "What about tables?",
-      "answer": "They come out as lines with tab stops. To get a table into cells, use PDF to Excel.",
+      "question": "Does PDF to Word work with Arabic PDFs?",
+      "answer": "Yes. Arabic lines are put in reading order and written as right-to-left paragraphs. Why Arabic comes out reversed elsewhere is explained in the guide to Arabic text copied from a PDF.",
       "link": {
-        "text": "PDF to Excel",
-        "path": "/pdf-to-excel"
+        "text": "guide to Arabic text copied from a PDF",
+        "path": "/fix-arabic-text-copied-from-pdf"
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "I only need to change a few words. Do I have to convert the PDF?",
+      "answer": "Not always. Converting suits rewriting whole paragraphs. For a small fix, the guide on why PDF text is hard to edit shows how to cover a few words and type new ones on top.",
+      "link": {
+        "text": "why PDF text is hard to edit",
+        "path": "/cant-edit-text-in-pdf"
+      }
     },
     {
-      "question": "How do I convert a PDF to Word without uploading it?",
-      "answer": "Use a converter that runs on your own device: desktop Word can open a PDF and convert it, and OpenAnyDoc converts it to an editable .docx in your web browser, so the file never leaves your device. Choose the PDF, click Convert to Word and download the file."
+      "question": "Is there a page limit?",
+      "answer": "There is no fixed limit. Pages are read one by one and the document is built in memory, so a long PDF with many pictures takes longer and needs more free memory."
     }
   ]
 }

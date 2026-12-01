@@ -512,6 +512,10 @@ async function picturesToVideo(request: Extract<VideoTaskRequest, { type: 'pictu
 // ---------------------------------------------------------------- the message
 
 async function answer(request: VideoTaskRequest): Promise<VideoTaskResponse> {
+  if (request.type === 'warm-up') {
+    await Promise.all([import('@mediabunny/mp3-encoder'), import('gifenc')])
+    return { status: 'ok' }
+  }
   if (request.type === 'probe') return { status: 'ok', info: await probe(request.file) }
   if (request.type === 'encodable') {
     const format = outputFormatOf(request.container)

@@ -1,0 +1,99 @@
+{
+  "title": "Sort Lines Online – A–Z, Numeric, Natural or by Length",
+  "description": "Sort the lines of a text file or a pasted list: A–Z, Z–A, numeric, natural or by length, plus reverse and shuffle. Runs in your browser, no upload.",
+  "heading": "Sort Lines of Text: Alphabetical, Numeric or Natural",
+  "subtitle": "Drop a text file or paste a list, then pick the order for its lines; nothing is uploaded.",
+  "intro": "Sort lines of text in your browser. Your .txt file or pasted list opens in the text editor with the line tools in the toolbar and the Sort group marked: A–Z, Z–A, numeric, natural order and by length, with reverse and shuffle beside them. The lines stay as they are until you pick an order. Select some lines to sort only those, undo any step, and download the sorted text.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your list is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "Five orders, plus reverse and shuffle",
+      "text": "Alphabetical both ways, by the first number in each line, natural order for numbered names, and shortest line first."
+    },
+    {
+      "title": "Works offline",
+      "text": "Once this page has loaded, it keeps working without an internet connection."
+    }
+  ],
+  "stepsTitle": "How it works: sort the lines of a text file",
+  "steps": [
+    {
+      "title": "Open your list",
+      "text": "Drop or choose a .txt file, paste the lines into the paste box, or try one of the samples. It opens in the editor with the Sort tools marked in the toolbar, and the order is not changed yet."
+    },
+    {
+      "title": "Pick an order",
+      "text": "Click Sort A–Z, Sort Z–A, Natural sort or Sort by length, or open the Sort lines button for the full list with Sort numeric. Turn on Ignore case first if capital and small letters should count as the same."
+    },
+    {
+      "title": "Reverse, shuffle or undo",
+      "text": "Reverse lines turns the current order upside down and Shuffle lines puts them in a random order. Each click is one undo step."
+    },
+    {
+      "title": "Download",
+      "text": "Click Download to save the sorted lines as a .txt file. The file on your device is never changed."
+    }
+  ],
+  "handlesTitle": "How each sort order works",
+  "handles": [
+    "Sort A–Z and Sort Z–A: whole lines in alphabetical order, the way a dictionary orders words rather than by character code.",
+    "Sort numeric: by the first number found in each line, decimals and negative numbers included; lines with no number go to the end.",
+    "Natural sort: alphabetical, but numbers inside the text count as numbers, so file2 comes before file10.",
+    "Sort by length: the shortest line first.",
+    "Ignore case: applies to A–Z, Z–A and natural sort.",
+    "Reverse lines and Shuffle lines: the same lines in the opposite or a random order.",
+    "A selection: only the lines the selection touches are sorted; the rest stay where they are."
+  ],
+  "limits": [
+    "Whole lines are compared; there is no sorting by a column or field inside the line.",
+    "Blank lines are sorted like any other line, so they gather together instead of staying between your paragraphs.",
+    "One general alphabetical order is used for every language; a language's own alphabet rules cannot be chosen.",
+    "Shuffle is random each time and cannot be repeated; Undo brings back the order from before."
+  ],
+  "faqTitle": "Sorting lines: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser reads the text and sorts it on your device; nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
+      "link": {
+        "text": "how to check that a website does not upload your file",
+        "path": "/check-file-upload"
+      }
+    },
+    {
+      "question": "What is the difference between Sort A–Z and Natural sort?",
+      "answer": "Sort A–Z compares lines character by character, so \"file10\" comes before \"file2\". Natural sort reads the digits as a number, so \"file2\" comes before \"file10\". Use natural sort for numbered names, versions and chapters."
+    },
+    {
+      "question": "How do I sort lines by number?",
+      "answer": "Open the Sort lines button and choose Sort numeric. Each line is placed by the first number in it, wherever that number is, and lines without a number go to the end."
+    },
+    {
+      "question": "Can I sort only some of the lines?",
+      "answer": "Yes. Select them first; only the lines the selection touches are sorted and the rest of the text stays where it is. With nothing selected, every line is sorted."
+    },
+    {
+      "question": "Are capital and small letters sorted separately?",
+      "answer": "No. Words are ordered as in a dictionary, so \"apple\" comes before \"Banana\". When two lines differ only in capitals, the one with the capital letter comes first, unless Ignore case is on, which treats them as equal and keeps them in their original order."
+    },
+    {
+      "question": "Can I sort by the second word or by a column?",
+      "answer": "Not here: whole lines are compared from their first character. For a table, open the file in the CSV viewer and sort by any column.",
+      "link": {
+        "text": "the CSV viewer",
+        "path": "/csv-viewer"
+      }
+    },
+    {
+      "question": "How do I remove repeated lines after sorting?",
+      "answer": "Click Remove duplicate lines in the same toolbar; it keeps the first of each line. The lines do not have to be sorted first. See the Remove duplicate lines page for how lines are compared.",
+      "link": {
+        "text": "the Remove duplicate lines page",
+        "path": "/remove-duplicate-lines"
+      }
+    }
+  ]
+}

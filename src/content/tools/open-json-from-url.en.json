@@ -1,0 +1,45 @@
+{
+  "title": "Open JSON From a URL Online – View a JSON Link, Free",
+  "description": "Open JSON from a URL: type an https address and your browser loads the file straight from that site into a tree you can search, edit and format.",
+  "heading": "Open JSON From a URL in Your Browser",
+  "subtitle": "Type the https address of a JSON file and press Load: your browser fetches it straight from that site and opens it here.",
+  "intro": "A free way to read the JSON behind a link without downloading it first. Type or paste an https address into the field on this page and press Load. Your own browser contacts that site, reads the file and opens it in the JSON viewer: a tree beside the text, with search, formatting, editing and download. JSON Lines, JSON5, GeoJSON and YAML files open the same way. OpenAnyDoc's servers take no part, and the address is not kept anywhere. Some sites do not let other pages read their files; the page then tells you to download the file and open it here instead.",
+  "features": [
+    { "title": "Straight from the site", "text": "The request goes from your browser to the address you typed. It does not pass through this site's servers." },
+    { "title": "The address is not kept", "text": "No history of addresses is stored, the field starts empty each time, and the address never goes into this page's own." },
+    { "title": "Works offline", "text": "Files and pasted text open without a connection once this page has loaded. Loading from an address needs the internet." }
+  ],
+  "stepsTitle": "How it works: open JSON from a web address",
+  "steps": [
+    { "title": "Type the address", "text": "Put the full https:// address of the file in the field under the drop zone." },
+    { "title": "Press Load", "text": "Your browser asks that site for the file. No cookies are sent with the request." },
+    { "title": "Read it in the viewer", "text": "The file opens as a tree beside its text. Search it, format it, edit a value or view a list of objects as a table." },
+    { "title": "Keep a copy if you want", "text": "Download saves the file to your device. Nothing is stored on this site." }
+  ],
+  "handlesTitle": "What “Open from a URL” handles",
+  "handles": [
+    "Addresses that start with https://.",
+    "JSON, JSON Lines (.jsonl, .ndjson), JSON5, GeoJSON and YAML files.",
+    "Files up to 10 MB; the download stops as soon as that size is passed.",
+    "Redirects from one address to another are followed.",
+    "The file takes its name from the last part of the address; an address with no known ending is opened as .json, or as .yaml when the site says it is YAML.",
+    "A file from your device or pasted text, through the drop zone on the same page."
+  ],
+  "limits": [
+    "Only https:// addresses are loaded; http:// addresses are refused.",
+    "The site must allow other pages to read the file (CORS). Many do not, and the page cannot work around that: download the file and open it instead.",
+    "No cookies or sign-in are sent, so an address that needs you to be logged in will not load.",
+    "A site that does not answer within 20 seconds is given up on.",
+    "Files up to 10 MB."
+  ],
+  "faqTitle": "Questions about opening JSON from a URL",
+  "faq": [
+    { "question": "Is my file uploaded?", "answer": "No. Nothing is sent to OpenAnyDoc. Your browser downloads the file directly from the address you typed, and the file then stays in this tab. The site at that address sees a request from your browser, as it would if you opened the link yourself." },
+    { "question": "Why does it say the file could not be read?", "answer": "Most often the site does not allow other web pages to read its files, a browser rule called CORS. It can also mean the address is wrong or the site is down; the browser does not say which. Download the file in the usual way and open it on this page." },
+    { "question": "Does OpenAnyDoc see the address I type?", "answer": "No. The address is used once, in your browser, to make the request. It is not sent to this site, not saved, and not added to this page's address." },
+    { "question": "Can I load an API that needs a login or a key?", "answer": "Not if it relies on cookies or headers: the request is sent without them. An address that carries its key inside itself works, but remember that the site you call sees that address." },
+    { "question": "Can I load an http:// address?", "answer": "No. Only https:// addresses are loaded, so the file cannot be read or changed on its way to you." },
+    { "question": "Is there a size limit?", "answer": "10 MB. If the site reports a larger size, or more than 10 MB arrives, the download is stopped and the page says the file is too large." },
+    { "question": "How do I view a JSON file from a link?", "answer": "Paste the https link into OpenAnyDoc's Open JSON from a URL page and press Load. Your browser fetches the file from that site and shows it as a searchable tree beside the text; no server of OpenAnyDoc handles it." }
+  ]
+}

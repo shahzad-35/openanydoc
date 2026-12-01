@@ -1,49 +1,60 @@
 {
-  "title": "Remove PDF Pages – Delete Pages Free, No Upload | OpenAnyDoc",
-  "description": "Delete pages from a PDF in your browser: click the thumbnails of the pages to remove and download the rest, in order. Free, and nothing is uploaded.",
-  "heading": "Remove pages from a PDF",
-  "subtitle": "Click the pages you don't want and download the PDF without them; nothing is uploaded.",
-  "intro": "Remove pages from a PDF online for free: every page appears as a thumbnail, you click the ones to delete, and you download the PDF without them. Nothing is uploaded, the remaining pages keep their order and quality, and your original file stays as it was.",
+  "title": "Delete Pages from a PDF Without Acrobat – Click and Remove",
+  "description": "Delete pages from a PDF without Acrobat: click their thumbnails and download the rest, copied unchanged. One page must stay; the file stays on your device.",
+  "heading": "Delete pages from a PDF without Acrobat",
+  "subtitle": "Click the pages you don't want and download the rest; the file stays on your device.",
+  "intro": "The scanner added a blank back side after every sheet, the export put an advert on the last page, or the contract has an annex the other party should not receive. With OpenAnyDoc you can delete pages from a PDF without Acrobat and without installing anything: the file opens in your browser as a grid of numbered thumbnails. Click each page you want gone and it is crossed out; click it again to keep it. Remove pages then builds a new PDF from the pages that are left, in their original order, and your own file is not touched.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Click, Shift+click or Select all",
+      "text": "Click a thumbnail to mark it. Shift+click marks every page from the last one you clicked to this one."
     },
     {
-      "title": "Click to remove",
-      "text": "Every page is a thumbnail: click the ones to delete, or Shift+click to mark a run of pages."
+      "title": "Gone, not hidden",
+      "text": "The new PDF is built only from the pages you kept, so the removed pages' text and pictures are not inside the file."
     },
     {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
+      "title": "A name that records what you did",
+      "text": "The download is named after your file and the pages taken out, such as contract-without-pages-2,5-7.pdf."
     }
   ],
-  "stepsTitle": "How to delete pages from a PDF",
+  "stepsTitle": "How to remove pages from a PDF",
   "steps": [
     {
       "title": "Choose your PDF",
-      "text": "Click Choose a file, or drop a PDF on the page. Its pages appear as thumbnails."
+      "text": "Click Choose a file, or drop a PDF on the page. Its pages appear as numbered thumbnails."
     },
     {
       "title": "Mark the pages to remove",
-      "text": "Click each page you don't want; it is crossed out. Click again to keep it."
+      "text": "Click each page you don't want; it is crossed out. A counter shows how many pages are marked."
     },
     {
-      "title": "Remove and download",
-      "text": "Click Remove pages, check the preview and download the new PDF."
+      "title": "Remove",
+      "text": "Click Remove pages. The pages that are left are copied into a new PDF in the same order."
+    },
+    {
+      "title": "Check and download",
+      "text": "Look through the preview to see that the right pages went, then download the new PDF."
     }
   ],
   "handlesTitle": "What Remove PDF pages handles",
   "handles": [
-    "Picking pages: click a thumbnail to mark it, Shift+click to mark a run, or Select all.",
-    "Safety: a PDF must keep at least one page, so removing every page is refused.",
-    "Quality: the pages you keep are copied unchanged.",
-    "Next: pass the result to Organize, Rotate or Merge without downloading it first."
+    "One page or many: click single pages, Shift+click a run, or Select all and then click the few to keep.",
+    "Blank backs from a two-sided scan, cover sheets, adverts and annexes.",
+    "Forms: fields on the pages you keep stay fillable; fields that sat only on removed pages go with them.",
+    "PDFs that only restrict printing or copying: pages are removed, and the copy has no restrictions.",
+    "Large files: there is no fixed size ceiling, only your device's memory. Over 50 MB the page warns you and still tries."
+  ],
+  "whatHappens": [
+    "The pages you did not mark are copied into a new PDF in their original order, each with its text, fonts, pictures, web links, form fields, size and rotation. Nothing is compressed again.",
+    "The removed pages are not copied at all, and anything only they used is dropped from the file. A link on a kept page that pointed at a removed page stops working. Bookmarks and the document's title and author details are not carried over."
   ],
   "limits": [
-    "At least one page must stay in the PDF.",
-    "PDFs that need a password to open can't be changed; remove the password first.",
-    "Bookmarks of the original PDF are not carried over."
+    "At least one page must stay: removing every page is refused.",
+    "A PDF that needs a password to open can't be changed; remove the password first with Unlock PDF.",
+    "Bookmarks and links between pages are not kept in the new PDF.",
+    "Pages are picked by clicking; there is no box for typing page numbers.",
+    "One PDF at a time."
   ],
   "faqTitle": "Remove PDF pages: questions",
   "faq": [
@@ -52,28 +63,40 @@
       "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Is the original PDF changed?",
-      "answer": "No. You download a new PDF; the file on your device stays as it was."
+      "question": "How do I delete pages from a PDF without Acrobat?",
+      "answer": "Open the PDF on this page, click the pages you don't want and click Remove pages. It runs in your browser, so there is nothing to install and no account to make."
+    },
+    {
+      "question": "Is a deleted page really gone from the file?",
+      "answer": "Yes. The new PDF is built only from the pages you kept, so the removed pages' text and pictures are not in it. Your original file still has them, so send the new one."
+    },
+    {
+      "question": "Is my original PDF changed?",
+      "answer": "No. You download a new PDF, and the file on your device stays as it was."
     },
     {
       "question": "Can I remove many pages at once?",
-      "answer": "Yes. Shift+click marks every page between the last one you clicked and this one, and Select all marks them all."
+      "answer": "Yes. Shift+click marks every page between the last one you clicked and this one. To keep only a handful of pages, Extract PDF pages is quicker.",
+      "link": {
+        "text": "Extract PDF pages",
+        "path": "/extract-pdf-pages"
+      }
     },
     {
-      "question": "Can I use a password-protected PDF?",
-      "answer": "Not directly: a PDF that needs a password to open can't be read by this tool. If you know the password, remove it with Unlock PDF, which also runs in your browser, then try again.",
+      "question": "Why can't I remove all the pages?",
+      "answer": "A PDF needs at least one page, so the button is switched off when every page is marked. Leave one page unmarked."
+    },
+    {
+      "question": "Can I delete pages from a password-protected PDF?",
+      "answer": "Only after the password is off: a PDF that needs one to open is refused, and Unlock PDF removes it when you know it. A PDF that only blocks printing or copying works as it is.",
       "link": {
         "text": "Unlock PDF",
         "path": "/unlock-pdf"
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I delete pages from a PDF?",
-      "answer": "Mark the pages you don't want in a PDF page tool and save a new copy without them; Preview on a Mac does it from its thumbnail sidebar. OpenAnyDoc removes the pages you click in your browser, keeps the rest in order and quality, and never uploads the file."
+      "question": "Does it work on a phone?",
+      "answer": "Yes. Tap a thumbnail to mark it and tap again to unmark. Shift+click needs a keyboard, so on a phone tap the pages one by one or use Select all."
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "title": "JSON5 Viewer Online – Open .json5 Files as JSON, Free",
+  "description": "JSON5 viewer online: open a .json5 file with comments, single quotes and trailing commas, read it as a tree and save it as plain JSON. No upload.",
+  "heading": "JSON5 Viewer: Open .json5 Files as Plain JSON",
+  "subtitle": "Open a .json5 file and it is shown as plain JSON in a tree you can search and edit, ready to save as .json; nothing is uploaded.",
+  "intro": "A free viewer for JSON5, the relaxed way of writing JSON that config files use. Choose a .json5 file, drop it here or paste its text: comments, unquoted keys, single-quoted text, trailing commas, hexadecimal numbers and text that runs over several lines are all read. The page shows the same data as plain JSON, in a tree beside the text, and Download saves a .json file any program can read. Comments are not carried over. Everything happens in your browser.",
+  "features": [
+    { "title": "JSON5 in, JSON out", "text": "The file is shown as standard JSON with 2-space indentation, and Download saves it as a .json file." },
+    { "title": "Private and free", "text": "The file is read by your own browser and never sent to a server. No account, no watermark." },
+    { "title": "Works offline", "text": "Once this page has loaded, it keeps working without an internet connection." }
+  ],
+  "stepsTitle": "How it works: open a JSON5 file",
+  "steps": [
+    { "title": "Open or paste JSON5", "text": "Choose a .json5 file, drop it on the page, paste the text into the box, or try one of the two samples." },
+    { "title": "Read it as JSON", "text": "The data appears as plain JSON beside a collapsible tree. Search keys and values, or change one." },
+    { "title": "Save plain JSON", "text": "Download saves a .json file with the same name. Copy takes the JSON text instead." }
+  ],
+  "handlesTitle": "What the JSON5 viewer handles",
+  "handles": [
+    "Files ending in .json5, and pasted JSON5 text, up to 10 MB.",
+    "Line comments and block comments.",
+    "Keys without quotes, and text in single quotes.",
+    "Trailing commas in objects and lists.",
+    "Hexadecimal numbers, a leading plus sign and numbers that start or end with a point.",
+    "Text continued on the next line with a backslash."
+  ],
+  "limits": [
+    "Comments are not kept: JSON has no place for them.",
+    "Download saves JSON, not JSON5.",
+    "Whole numbers above 9,007,199,254,740,991 are rounded when JSON5 is read, and Infinity and NaN become null.",
+    "Keys that are whole numbers move to the front of their object.",
+    "Files up to 10 MB."
+  ],
+  "faqTitle": "Questions about JSON5 files",
+  "faq": [
+    { "question": "Is my file uploaded?", "answer": "No. The .json5 file is read and turned into JSON by your browser, on your device, and is never sent anywhere. Pasted text stays in this tab." },
+    { "question": "What is a .json5 file?", "answer": "JSON written the way people write code: comments, keys without quotes, single quotes and a comma after the last item are allowed. Build tools and editors use it for settings because it is easier to write by hand." },
+    { "question": "What happens to my comments?", "answer": "They are read past and not kept. The page shows the data only, and the .json file you download has no comments. Keep the original .json5 file if you need them." },
+    { "question": "Can I save the file as JSON5 again?", "answer": "No. This page reads JSON5 and writes standard JSON. That is what most programs and APIs expect." },
+    { "question": "My JSON5 file will not open. Why?", "answer": "It has a mistake that JSON5 does not allow either, such as a missing bracket. The page shows the message with the line where reading stopped." },
+    { "question": "Is there a size limit?", "answer": "Files up to 10 MB. Larger files are refused before they are read." },
+    { "question": "How do I convert JSON5 to JSON?", "answer": "Open the .json5 file in OpenAnyDoc's JSON5 viewer and press Download: the data is saved as a standard .json file with 2-space indentation and no comments. The file is converted in your browser." }
+  ]
+}

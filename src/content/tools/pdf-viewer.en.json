@@ -1,164 +1,185 @@
 {
-  "title": "PDF Viewer Online – Open PDF Files Free, No Upload",
-  "description": "Open PDF files online in your browser: scroll pages with thumbnails, zoom, rotate, search and select text, Arabic too. Free, with no upload.",
-  "heading": "Open PDF Online: Free PDF Viewer",
-  "subtitle": "Drop a PDF to read it page by page, search it and zoom in; nothing is uploaded.",
-  "intro": "Open a PDF online in your browser: a free PDF viewer that shows every page in one scroll, with page thumbnails, zoom, fit to width and rotation. Search the text with highlights, select and copy it, Arabic included, and open password-protected PDFs by typing the password here. Your file never leaves your device.",
+  "title": "PDF Viewer Online – Search, Copy Text, Type a Password",
+  "description": "PDF viewer online: thumbnails, search, text you can copy and a password box for locked files. View only, no editing; the file stays on your device.",
+  "heading": "PDF Viewer Online",
+  "subtitle": "Drop a PDF to read it page by page, search it and copy its text; the file stays on your device.",
+  "intro": "A PDF arrives as an attachment and the computer in front of you has no PDF reader you trust, or will not let you install one: a library PC, a locked-down office laptop, a relative's tablet. This is a PDF viewer online: OpenAnyDoc draws every page in the browser, in one scroll, with thumbnails down the side. Search the text, select and copy it (Arabic comes out in reading order), zoom up to 400%, rotate the pages, and type the password if the file is locked. It shows the PDF and does not change it; editing, signing and filling forms are separate tools.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your PDF is opened by your own browser and never sent to a server. A password you type is used only on this page."
+      "title": "Search and copy in reading order",
+      "text": "Find a word across every page with highlighted matches, match case or whole words, and copy text that keeps its order, right to left for Arabic."
     },
     {
-      "title": "Search and select",
-      "text": "Find words across every page with highlighted matches, and select text to copy it, right to left for Arabic."
+      "title": "Password-protected PDFs",
+      "text": "A locked PDF asks for its password in a box on this page. The password is used only in this tab and is never stored or sent."
     },
     {
-      "title": "Works offline",
-      "text": "Once this page has loaded, PDFs keep opening without an internet connection."
+      "title": "Opens with no connection",
+      "text": "Once this page has loaded, a PDF opens without a network."
     }
   ],
-  "stepsTitle": "How it works: open a PDF online",
+  "stepsTitle": "How it works: from attachment to searchable pages",
   "steps": [
     {
-      "title": "Drop your PDF on the page",
-      "text": "Choose or drop a .pdf file. It is read in your browser, never uploaded, and its pages appear in one scroll."
+      "title": "Drop the PDF on the page",
+      "text": "Choose the .pdf or drop it. Your browser reads it and the pages appear in one scroll, drawn as you reach them."
     },
     {
       "title": "Move around",
-      "text": "Click a thumbnail, type a page number, or scroll. Zoom in or out, fit the page to the width, or rotate it."
+      "text": "Click a thumbnail, type a page number and press Enter, or scroll. Zoom in or out, fit the page to the width or to the window, or rotate it."
     },
     {
       "title": "Search and copy",
       "text": "Press Ctrl+F (⌘F on a Mac) to search; matches are highlighted on the page. Select any text to copy it."
     },
     {
-      "title": "Open a protected PDF",
-      "text": "If the PDF has a password, type it in the box that appears. It is used only in this tab and never stored."
+      "title": "Type the password if it asks",
+      "text": "A protected PDF shows a password box. A wrong password lets you try again, and cancelling leaves the file closed."
     }
   ],
   "handlesTitle": "What the PDF viewer handles",
   "handles": [
-    "Files: PDF documents (.pdf) from any app, including long ones: pages are drawn as you reach them.",
+    "Files: PDF documents (.pdf) from any app, including long ones, because pages are drawn as you reach them.",
     "Navigation: page thumbnails, a page counter with go to page, previous and next, and continuous scrolling.",
-    "View: zoom from 50% to 400%, fit to width or to the page, and rotate the pages.",
+    "View: zoom from 50% to 400%, fit to width or to the page, and rotation.",
     "Text: search with highlighted matches, match case and whole words, and text you can select and copy.",
     "Arabic: text is searched and selected in reading order, right to left.",
-    "Protected files: a password prompt for PDFs that need one; the password stays in this tab.",
-    "Forms: fillable form fields are shown with their values."
+    "Protected files: a password prompt for PDFs that need one.",
+    "Forms: fillable fields are shown with their values."
   ],
   "screenshot": {
     "alt": "The PDF viewer showing a page with thumbnails on the side and the page counter, zoom and search in the toolbar",
     "caption": "A PDF open as one scroll of pages, with thumbnails, the page counter, zoom, rotation and search in the toolbar."
   },
   "comparison": {
-    "title": "PDF viewer compared with your browser's built-in PDF viewer",
+    "title": "Ways to open a PDF, compared",
     "columns": [
       "OpenAnyDoc",
-      "Your browser's built-in PDF viewer (checked 24 November 2026)"
+      "Tools that upload the file",
+      "Desktop apps"
     ],
     "rows": [
       {
-        "label": "Your file is uploaded",
+        "label": "Account needed",
         "cells": [
-          "No. It is read in your browser.",
-          "No."
+          "No",
+          "Varies by service",
+          "Varies by app"
         ]
       },
       {
-        "label": "Account or sign-in",
+        "label": "Install needed",
         "cells": [
-          "None.",
-          "None."
+          "No",
+          "No",
+          "Yes"
         ]
       },
       {
-        "label": "Arabic interface",
+        "label": "File leaves your device",
         "cells": [
-          "Yes, the page and viewer are in Arabic too.",
-          "Follows the browser's language."
+          "No",
+          "Yes, to the tool's server",
+          "No"
         ]
       },
       {
-        "label": "Opens next to CSV, Excel, Word and PowerPoint files",
+        "label": "Works offline after first load",
         "cells": [
-          "Yes, one page for every format.",
-          "No, PDF only."
+          "Yes",
+          "No",
+          "Yes"
         ]
       },
       {
-        "label": "Works without a network once loaded",
+        "label": "Maximum file size",
         "cells": [
-          "Yes.",
-          "Yes."
-        ]
-      },
-      {
-        "label": "Ink, highlights and form filling in the viewer",
-        "cells": [
-          "No. Form fields can be typed into but are not saved; Edit PDF, Sign PDF and Fill PDF form are separate tools.",
-          "Depends on the browser; Microsoft's page on the Edge PDF reader lists ink, highlights and form filling."
-        ]
-      },
-      {
-        "label": "Cost",
-        "cells": [
-          "Free, no ads.",
-          "Free."
+          "No fixed limit; your device's memory",
+          "Set by the service",
+          "Set by the app"
         ]
       }
     ]
   },
   "limits": [
-    "View only: PDFs can't be edited here; form fields can be typed into, but the entries are not saved into the file.",
-    "Scanned PDFs show their pictures; with no text layer there is nothing to select or search until you run OCR PDF.",
-    "Very large PDFs are limited by your device's memory."
+    "View only. You can type into form fields, but the entries are not saved into the file; Edit PDF, Sign PDF and Fill PDF form are separate tools.",
+    "A scanned PDF is a picture of each page. With no text layer there is nothing to select or search until you run OCR PDF.",
+    "Without the password a protected PDF stays closed.",
+    "There is no fixed size limit; very large PDFs are limited by your device's memory, and files over 50 MB show a warning first."
   ],
-  "faqTitle": "PDF viewer online: common questions",
+  "faqTitle": "Opening PDF files: common questions",
   "faq": [
     {
       "question": "Is my file uploaded?",
       "answer": "No. Your browser reads the PDF itself and draws its pages on your screen. Nothing is sent to a server, so the file never leaves your device. To check, open your browser's network panel while you open a PDF and you will see no upload."
     },
     {
-      "question": "Can I open a password-protected PDF?",
-      "answer": "Yes. A box asks for the password, and the PDF opens when it is right. The password is used only by this page in your browser: it is never stored or sent anywhere."
-    },
-    {
-      "question": "Does it show Arabic PDFs correctly?",
-      "answer": "Yes. Pages are drawn exactly as the PDF lays them out, and Arabic text can be searched and selected in reading order, right to left."
-    },
-    {
-      "question": "Why can't I select or search the text of a scanned PDF?",
-      "answer": "A scanned PDF is a picture of each page, with no text inside, so there is nothing to find or copy. OCR PDF reads the words on each page, in English or Arabic, and saves a copy you can search and select.",
-      "link": {
-        "text": "OCR PDF",
-        "path": "/ocr-pdf"
-      }
-    },
-    {
-      "question": "Can I fill in or edit the PDF?",
-      "answer": "The OpenAnyDoc PDF viewer shows the PDF and does not change it: you can type into its form fields, but the entries are not saved into the file. To combine PDFs or number their pages, use Merge PDF or Add page numbers."
-    },
-    {
-      "question": "Does it work on my phone?",
-      "answer": "Yes. It works in any modern browser on Android, iPhone, Windows, Mac and Linux, with no app to install. On a phone, the thumbnails open from the toolbar."
-    },
-    {
-      "question": "What program opens a PDF file?",
-      "answer": "Every web browser opens a PDF file, on a computer or a phone, so no extra program is needed: Edge or Chrome on Windows, Preview or Safari on a Mac, and the Files or Books app on iPhone; Adobe Acrobat Reader is optional. OpenAnyDoc also opens PDFs in your browser, with thumbnails and search, without uploading them. More options are in how to open a PDF without Adobe.",
+      "question": "How do I open PDF without Adobe Acrobat?",
+      "answer": "Drop the PDF on this page and it opens in your browser with thumbnails, search and zoom, with nothing to install and no account. For the full walkthrough and the other free options, see how to open a PDF without Adobe.",
       "link": {
         "text": "how to open a PDF without Adobe",
         "path": "/open-pdf-without-adobe"
       }
     },
     {
+      "question": "Can I open a password-protected PDF?",
+      "answer": "Yes, if you know the password. A box asks for it and the PDF opens when it is right; the password is used only by this page in your browser. To save a copy that no longer asks, use Unlock PDF.",
+      "link": {
+        "text": "Unlock PDF",
+        "path": "/unlock-pdf"
+      }
+    },
+    {
       "question": "Why won't my PDF open?",
-      "answer": "A PDF usually won't open because it needs a password or because the file is damaged, often after a download or attachment that broke off. A password-protected PDF opens in the OpenAnyDoc viewer once you type the password, and Unlock PDF saves a copy without it; a damaged file can often be fixed with Repair PDF. If it opens but its text can't be searched, it is a scan, and OCR PDF adds the text.",
+      "answer": "A PDF usually will not open because it needs a password or because the file is damaged, often after a download or attachment that broke off. Type the password when the box asks, or try Repair PDF on a damaged file.",
       "link": {
         "text": "Repair PDF",
         "path": "/repair-pdf"
       }
+    },
+    {
+      "question": "Why can't I select or search the text of a scanned PDF?",
+      "answer": "A scanned PDF holds a picture of each page and no text, so there is nothing to find or copy. OCR PDF reads the words on each page, in English or Arabic, and saves a copy you can search and select.",
+      "link": {
+        "text": "OCR PDF",
+        "path": "/ocr-pdf"
+      }
+    },
+    {
+      "question": "Why does Arabic text come out reversed or broken when I copy it from a PDF?",
+      "answer": "Many PDFs store Arabic letter by letter in drawing order, not reading order, so a plain copy scrambles it. This viewer rebuilds each line right to left before you select it; the guide fix Arabic text copied from a PDF explains the cause and what to do with a file that still comes out wrong.",
+      "link": {
+        "text": "fix Arabic text copied from a PDF",
+        "path": "/fix-arabic-text-copied-from-pdf"
+      }
+    },
+    {
+      "question": "Can I translate a PDF between English and Arabic?",
+      "answer": "Not in the viewer, which only shows the file. Translate PDF does it on your device, English to Arabic or Arabic to English, and gives you the translated text as a Word document.",
+      "link": {
+        "text": "Translate PDF",
+        "path": "/translate-pdf"
+      }
+    },
+    {
+      "question": "Can I fill in or edit the PDF?",
+      "answer": "Not here. You can type into form fields to read a form through, but the entries are not saved into the file. Fill PDF form saves your answers, and Edit PDF and Sign PDF are separate tools too.",
+      "link": {
+        "text": "Fill PDF form",
+        "path": "/fill-pdf"
+      }
+    },
+    {
+      "question": "Can I open a PDF on my iPhone or Android phone?",
+      "answer": "Yes. Open this page in the phone's browser and choose the PDF; there is no app to install. On a phone the thumbnails open from the toolbar. On a Chromebook it works in Chrome too; see how to open and edit a PDF on a Chromebook.",
+      "link": {
+        "text": "how to open and edit a PDF on a Chromebook",
+        "path": "/pdf-on-chromebook"
+      }
+    },
+    {
+      "question": "Is there a maximum file size?",
+      "answer": "No fixed one. Pages are drawn only as you reach them, so long PDFs open, and the real limit is your device's memory. Files over 50 MB show a warning first and are still tried."
     }
   ]
 }

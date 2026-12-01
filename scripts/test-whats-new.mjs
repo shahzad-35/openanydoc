@@ -117,10 +117,19 @@ socket.onmessage = (message) => {
     send('Page.handleJavaScriptDialog', { accept: true })
   }
 }
+// A browser command that never answers fails its test after 2 minutes instead of stopping the whole run.
+const SEND_TIMEOUT_MS = 120_000
 const send = (method, params = {}) =>
   new Promise((resolve, reject) => {
     const id = ++nextMessageId
-    pendingReplies.set(id, (reply) => (reply.error ? reject(new Error(`${method}: ${JSON.stringify(reply.error)}`)) : resolve(reply.result)))
+    const timer = setTimeout(() => {
+      pendingReplies.delete(id)
+      reject(new Error(`${method} got no answer in ${SEND_TIMEOUT_MS / 1000} s${params.expression ? `: ${params.expression.slice(0, 120)}` : ''}`))
+    }, SEND_TIMEOUT_MS)
+    pendingReplies.set(id, (reply) => {
+      clearTimeout(timer)
+      reply.error ? reject(new Error(`${method}: ${JSON.stringify(reply.error)}`)) : resolve(reply.result)
+    })
     socket.send(JSON.stringify({ id, method, params }))
   })
 const evaluate = async (expression) => {
@@ -209,18 +218,22 @@ async function openPage(pathname) {
 // ---------------------------------------------------------------- the tests
 
 const formatPages = ['/csv-viewer', '/excel-viewer', '/json-viewer', '/txt-viewer', '/word-viewer', '/powerpoint-viewer', '/pdf-viewer', '/image-viewer']
-const conversionPages = ['/excel-to-csv', '/csv-to-excel', '/excel-to-json', '/csv-to-json', '/json-to-csv']
+const conversionPages = ['/excel-to-csv', '/csv-to-excel', '/excel-to-json', '/csv-to-json', '/json-to-csv', '/json-to-excel']
 // Tools for several formats: last in the header's Convert menu, under Home only in the breadcrumb.
 const toolPages = ['/mask-data']
 // The JSON viewer's landing pages, each opening the viewer in its own mode (jsonPageModes in JsonViewer.tsx).
-const jsonLandingPages = ['/json-formatter', '/json-validator', '/json-escape', '/json-minify', '/json-sort', '/json-tree-viewer', '/json-graph', '/json-compare', '/json-schema', '/jsonpath', '/json-to-yaml', '/yaml-to-json', '/json-to-xml', '/xml-to-json', '/json-to-typescript', '/json-to-python', '/json-to-go', '/json-to-java', '/json-to-csharp']
+const jsonLandingPages = ['/json-formatter', '/json-validator', '/json-escape', '/json-minify', '/json-sort', '/json-tree-viewer', '/json-graph', '/json-compare', '/json-schema', '/jsonpath', '/json-to-yaml', '/yaml-to-json', '/json-to-xml', '/xml-to-json', '/json-to-typescript', '/json-to-python', '/json-to-go', '/json-to-java', '/json-to-csharp', '/jsonl-viewer', '/json5-viewer', '/geojson-viewer', '/json-table-viewer', '/json-repair', '/json-remove-empty', '/open-json-from-url']
 // The CSV viewer's landing pages: other formats read as a table, and the viewer opened on one job (csvPageModes in CsvViewer.tsx).
-const csvLandingPages = ['/xml-to-csv', '/yaml-to-csv', '/html-table-to-csv', '/sql-to-csv', '/csv-validator', '/split-csv', '/sql-on-csv', '/pivot-table', '/chart-maker', '/remove-duplicates', '/transpose', '/change-case']
-const landingPages = [...jsonLandingPages, ...csvLandingPages, '/tsv-viewer', '/large-csv-viewer', '/xls-viewer', ...conversionPages, ...toolPages]
+const csvLandingPages = ['/xml-to-csv', '/yaml-to-csv', '/html-table-to-csv', '/sql-to-csv', '/csv-validator', '/split-csv', '/sql-on-csv', '/pivot-table', '/chart-maker', '/remove-duplicates', '/transpose', '/change-case', '/parquet-viewer', '/column-profile', '/trim-spaces', '/fill-down', '/split-column', '/merge-columns', '/sort-csv', '/csv-find-replace']
+// The text editor's landing pages, each opening it on one set of its tools (textPageModes in TextViewer.tsx).
+const textLandingPages = ['/text-case-converter', '/sort-lines', '/remove-duplicate-lines']
+// The Excel, Word and PowerPoint viewers' landing pages, each opening its viewer on one panel (excelPageModes, wordPageModes, powerPointPageModes).
+const officeLandingPages = ['/excel-formula-list', '/search-excel', '/read-word-aloud', '/word-comments-viewer', '/word-outline', '/search-word', '/read-pptx-aloud', '/pptx-presenter-view']
+const landingPages = [...officeLandingPages, ...jsonLandingPages, ...csvLandingPages, ...textLandingPages, '/tsv-viewer', '/large-csv-viewer', '/xls-viewer', '/image-metadata-viewer', ...conversionPages, ...toolPages]
 // The CSV and Excel to SQL, XML, YAML, Markdown, HTML, LaTeX and fixed-width pages (src/tools/data/TableToText.tsx).
 const tableTextPages = ['csv', 'excel'].flatMap((source) => ['sql', 'xml', 'yaml', 'markdown', 'html', 'latex', 'fixed-width'].map((format) => `/${source}-to-${format}`))
 // Pages of the tool engine (src/tools/registry.ts): tools drawn by ToolPage, and the hubs.
-const registryToolPages = ['/merge-pdf', '/add-page-numbers', '/split-pdf', '/remove-pdf-pages', '/extract-pdf-pages', '/organize-pdf', '/rotate-pdf', '/jpg-to-pdf', '/pdf-to-jpg', '/pdf-to-text', '/extract-pdf-images', '/edit-pdf', '/sign-pdf', '/fill-pdf', '/watermark-pdf', '/header-footer-pdf', '/crop-pdf', '/redact-pdf', '/compare-pdf', '/pdf-to-markdown', '/repair-pdf', '/scan-to-pdf', '/pdf-forms', '/protect-pdf', '/unlock-pdf', '/pdf-to-word', '/pdf-to-excel', '/pdf-to-powerpoint', '/word-to-pdf', '/excel-to-pdf', '/compress-pdf', '/pdf-to-grayscale', '/remove-pdf-metadata', '/flatten-pdf', '/pptx-to-pdf', '/markdown-to-pdf', '/text-to-pdf', '/csv-to-pdf', '/html-to-pdf', '/pptx-to-jpg', '/word-to-jpg', '/excel-to-jpg', '/markdown-to-word', '/html-to-word', '/text-to-word', '/images-to-pptx', '/merge-word', '/split-word', '/compare-word', '/word-counter', '/word-find-replace', '/remove-word-comments', '/word-metadata', '/extract-word-images', '/watermark-word', '/word-mail-merge', '/merge-excel', '/split-excel', '/compare-excel', '/unprotect-excel', '/repair-excel', '/excel-metadata', '/excel-to-word', '/merge-pptx', '/split-pptx', '/extract-pptx-media', '/search-pptx', '/pptx-metadata', '/pptm-to-pptx', '/watermark-pptx', '/ocr-pdf', '/translate-pdf', '/blur-face', '/remove-background', '/upscale-image', '/image-to-text', '/compress-image', '/resize-image', '/crop-image', '/rotate-image', '/watermark-image', '/remove-image-metadata', '/photo-editor', '/convert-image', '/heic-to-jpg', '/webp-to-jpg', '/png-to-jpg', '/jpg-to-png', '/svg-to-png', '/image-to-webp', '/meme-generator', '/pptx-to-video', '/xml-viewer', '/yaml-formatter', '/base64-encode-decode', '/url-encode-decode', '/jwt-decoder', ...tableTextPages, '/merge-csv', '/compare-csv', '/change-csv-encoding', '/change-csv-delimiter', '/test-data-generator', '/word-to-markdown', '/pptx-to-markdown', '/token-counter', '/json-to-toon', '/ai-summarizer', '/translate-document', '/chat-with-pdf']
+const registryToolPages = ['/video-player', '/video-converter', '/mov-to-mp4', '/webm-to-mp4', '/mkv-to-mp4', '/compress-video', '/resize-video', '/trim-video', '/crop-video', '/rotate-video', '/flip-video', '/merge-videos', '/loop-video', '/change-video-speed', '/mute-video', '/add-audio-to-video', '/add-text-to-video', '/blur-video-area', '/video-to-mp3', '/video-to-gif', '/extract-video-frames', '/screen-recorder', '/webcam-recorder', '/merge-pdf', '/add-page-numbers', '/split-pdf', '/remove-pdf-pages', '/extract-pdf-pages', '/organize-pdf', '/add-blank-page-pdf', '/rotate-pdf', '/jpg-to-pdf', '/pdf-to-jpg', '/pdf-to-png', '/pdf-to-text', '/extract-pdf-images', '/edit-pdf', '/sign-pdf', '/fill-pdf', '/watermark-pdf', '/header-footer-pdf', '/crop-pdf', '/redact-pdf', '/compare-pdf', '/pdf-to-markdown', '/repair-pdf', '/scan-to-pdf', '/pdf-forms', '/protect-pdf', '/unlock-pdf', '/pdf-to-word', '/pdf-to-excel', '/pdf-to-powerpoint', '/word-to-pdf', '/excel-to-pdf', '/compress-pdf', '/pdf-to-grayscale', '/remove-pdf-metadata', '/flatten-pdf', '/pptx-to-pdf', '/markdown-to-pdf', '/text-to-pdf', '/csv-to-pdf', '/html-to-pdf', '/pptx-to-jpg', '/word-to-jpg', '/excel-to-jpg', '/markdown-to-word', '/html-to-word', '/text-to-word', '/images-to-pptx', '/merge-word', '/split-word', '/compare-word', '/word-counter', '/word-find-replace', '/remove-word-comments', '/word-metadata', '/extract-word-images', '/watermark-word', '/word-mail-merge', '/merge-excel', '/split-excel', '/compare-excel', '/unprotect-excel', '/repair-excel', '/excel-metadata', '/excel-to-word', '/merge-pptx', '/split-pptx', '/extract-pptx-media', '/search-pptx', '/pptx-metadata', '/pptm-to-pptx', '/watermark-pptx', '/ocr-pdf', '/translate-pdf', '/blur-face', '/remove-background', '/upscale-image', '/image-to-text', '/compress-image', '/resize-image', '/crop-image', '/rotate-image', '/flip-image', '/watermark-image', '/remove-image-metadata', '/photo-editor', '/convert-image', '/heic-to-jpg', '/webp-to-jpg', '/png-to-jpg', '/jpg-to-png', '/svg-to-png', '/image-to-webp', '/meme-generator', '/pptx-to-video', '/images-to-video', '/xml-viewer', '/yaml-formatter', '/base64-encode-decode', '/url-encode-decode', '/jwt-decoder', ...tableTextPages, '/merge-csv', '/compare-csv', '/change-csv-encoding', '/change-csv-delimiter', '/test-data-generator', '/word-to-markdown', '/pptx-to-markdown', '/token-counter', '/json-to-toon', '/ai-summarizer', '/translate-document', '/chat-with-pdf']
 const hubPages = ['/pdf-tools', '/image-tools', '/video-tools', '/data-tools', '/office-tools', '/ai-tools', '/all-tools']
 
 const sampleJson = path.join(scratchFolder, 'sample.json')
@@ -237,6 +250,7 @@ fs.writeFileSync(legacyPresentation, 'not a real presentation')
 const results = []
 async function test(name, run) {
   if (process.env.TEST_ONLY && !new RegExp(process.env.TEST_ONLY).test(name)) return
+  if (process.env.TEST_PROGRESS) console.log(`RUN   ${name}`)
   const problemsBefore = networkProblems.length
   try {
     await run()
@@ -404,7 +418,7 @@ await test('home, format and landing pages carry their own title, h1, intro, que
     expect(imageHeader.readUInt32BE(16) === 1200 && imageHeader.readUInt32BE(20) === 630, `${address}: the og:image is not 1200 x 630`)
     expect(html.includes('name="twitter:card" content="summary_large_image"') && html.includes('name="twitter:image"'), `${address}: the twitter tags are missing`)
     await openPage(address)
-    const visibleQuestions = await evaluate(`document.querySelectorAll('dt').length`)
+    const visibleQuestions = await evaluate(`document.querySelectorAll('#format-faq-list dt, #faq-list dt').length`)
     expect(faq.mainEntity.length === visibleQuestions, `${address}: FAQ data has ${faq.mainEntity.length} questions but the page shows ${visibleQuestions}`)
     expect(await evaluate(`document.querySelectorAll('h1').length === 1`), `${address}: the page must have exactly one h1`)
     const visibleText = await evaluate(`document.body.innerText`)
@@ -421,11 +435,8 @@ await test('home, format and landing pages carry their own title, h1, intro, que
       const isArabic = address.startsWith('/ar')
       expect((await evaluate(`document.querySelector('#how-to-section h2')?.textContent ?? ''`)).startsWith(isArabic ? 'كيف يعمل' : 'How it works'), `${address}: the steps are not titled "How it works"`)
       expect(await evaluate(`document.querySelectorAll('section#handles-section #handles-list li[id^="handles-item-"]').length >= 4`), `${address}: the "What it handles" list is missing`)
-      const sharedQuestions = isArabic
-        ? ['هل يُرفع ملفي؟', 'هل يمكنني تعديله وحفظه؟', 'هل يتغير الملف الأصلي؟', 'هل هناك حد لحجم الملف؟', 'هل يعمل على الجوال؟', 'هل يعمل بدون إنترنت؟', 'هل يمكن لشركتي استضافة نسخة خاصة بها؟']
-        : ['Is my file uploaded?', 'Can I edit and save it?', 'Is the original changed?', 'Is there a file size limit?', 'Does it work on mobile?', 'Does it work offline?', 'Can my company host its own copy?']
-      // The PDF and image viewers open files read-only, so their questions are their own ("Can I edit and save it?" does not apply).
-      if (!isLandingPage && !['/pdf-viewer', '/image-viewer'].includes(address.slice(3))) expect(faq.mainEntity.slice(0, 7).map((item) => item.name).join('|') === sharedQuestions.join('|'), `${address}: the seven shared questions are not first`)
+      // A format page's first question is the upload question; the rest are that format's own searches.
+      if (!isLandingPage && !['/pdf-viewer', '/image-viewer'].includes(address.slice(3))) expect(faq.mainEntity[0].name === (isArabic ? 'هل يُرفع ملفي؟' : 'Is my file uploaded?'), `${address}: the upload question is not first`)
     }
   }
   expect(new Set(questionLists.values()).size === questionLists.size, 'two pages share the same questions: each page needs its own')
@@ -559,7 +570,7 @@ await test('security headers: HSTS, the inline theme script allowed by its hash 
   expect((await evaluate(`document.documentElement.style.getPropertyValue('--ext-pill-1')`)) !== '', 'the inline theme script did not run (blocked by the CSP?)')
 })
 
-const guidePagesList = ['/fix-arabic-csv-in-excel', '/csv-opens-in-one-column', '/csv-too-big-for-excel', '/json-unexpected-token', '/check-file-upload', '/open-json-file', '/open-xlsx-without-excel', '/open-docx-without-word', '/csv-vs-excel-vs-json', '/anonymize-data-before-sharing', '/sign-pdf-without-adobe', '/pdf-tools-without-upload', '/open-txt-file', '/open-csv-without-excel', '/open-pptx-without-powerpoint', '/open-pdf-without-adobe', '/fix-arabic-text-copied-from-pdf', '/cant-edit-text-in-pdf', '/fill-pdf-form-without-acrobat', '/stirling-pdf-alternative', '/jsonformatter-alternative', '/pdf-to-ai-chat-with-tables', '/how-many-tokens-is-my-pdf', '/word-document-to-ai-chat', '/powerpoint-to-ai-chat', '/spreadsheet-to-ai-chat', '/make-markdown-table-from-csv', '/what-is-toon-format', '/how-to-merge-pdf-files', '/how-to-split-a-pdf', '/photos-to-one-pdf', '/password-protect-pdf-free', '/make-scanned-pdf-searchable', '/reduce-photo-file-size', '/open-heic-on-windows', '/remove-location-from-photo', '/remove-background-without-upload', '/convert-excel-to-json-for-api', '/split-large-csv', '/json-vs-json-lines', '/compare-two-json-files', '/excel-row-and-column-limits', '/find-hidden-sheets-in-excel', '/excel-to-csv-without-breaking-arabic', '/read-speaker-notes-without-powerpoint', '/compress-video-without-upload', '/file-too-large-for-chatgpt', '/best-free-csv-viewers', '/best-free-json-formatters', '/openanydoc-vs-google-sheets-large-files', '/large-csv-test']
+const guidePagesList = ['/fix-arabic-csv-in-excel', '/csv-opens-in-one-column', '/csv-too-big-for-excel', '/json-unexpected-token', '/check-file-upload', '/open-json-file', '/open-xlsx-without-excel', '/open-docx-without-word', '/csv-vs-excel-vs-json', '/anonymize-data-before-sharing', '/sign-pdf-without-adobe', '/pdf-tools-without-upload', '/open-txt-file', '/open-csv-without-excel', '/open-pptx-without-powerpoint', '/open-pdf-without-adobe', '/fix-arabic-text-copied-from-pdf', '/cant-edit-text-in-pdf', '/fill-pdf-form-without-acrobat', '/stirling-pdf-alternative', '/jsonformatter-alternative', '/pdf-to-ai-chat-with-tables', '/how-many-tokens-is-my-pdf', '/word-document-to-ai-chat', '/powerpoint-to-ai-chat', '/spreadsheet-to-ai-chat', '/make-markdown-table-from-csv', '/what-is-toon-format', '/how-to-merge-pdf-files', '/how-to-split-a-pdf', '/photos-to-one-pdf', '/password-protect-pdf-free', '/make-scanned-pdf-searchable', '/reduce-photo-file-size', '/open-heic-on-windows', '/remove-location-from-photo', '/remove-background-without-upload', '/convert-excel-to-json-for-api', '/split-large-csv', '/json-vs-json-lines', '/compare-two-json-files', '/excel-row-and-column-limits', '/find-hidden-sheets-in-excel', '/excel-to-csv-without-breaking-arabic', '/read-speaker-notes-without-powerpoint', '/compress-video-without-upload', '/file-too-large-for-chatgpt', '/best-free-csv-viewers', '/best-free-json-formatters', '/openanydoc-vs-google-sheets-large-files', '/large-csv-test', '/for-teams', '/csv-leading-zeros-excel', '/pdf-on-chromebook']
 const contentPages = ['', ...formatPages, ...landingPages, ...registryToolPages, ...hubPages, '/about', '/privacy', '/terms', '/guides', ...guidePagesList, '/changelog']
 
 await test('every page: hreflang en, ar and x-default match the canonical addresses, lang and dir are right, no link ends with a slash', async () => {
@@ -658,8 +669,9 @@ await test('every JSON-LD block is valid data with the fields search engines nee
           expect(block.offers?.['@type'] === 'Offer' && block.offers.price === '0' && block.offers.priceCurrency === 'USD', problem('offers is not a free Offer in USD'))
           expect(block.applicationCategory === 'UtilitiesApplication' && block.operatingSystem === 'Any (web browser)', problem('applicationCategory or operatingSystem is wrong'))
           expect(Array.isArray(block.featureList) && block.featureList.length > 0, problem('featureList is empty'))
-          // A format or landing page lists its format's features from src/viewers.ts (three, plus the landing page's own name).
-          if (page !== '' && page !== '/mask-data') expect([3, 4].includes(block.featureList.length), problem(`featureList has ${block.featureList.length} items, not the format's features`))
+          // A format or landing page lists its format's features from src/viewers.ts (three, plus the landing page's own name);
+          // a tool page of the registry lists its own "handles" lines, as many as it has.
+          if ([...formatPages, ...landingPages].includes(page) && page !== '/mask-data') expect([3, 4].includes(block.featureList.length), problem(`featureList has ${block.featureList.length} items, not the format's features`))
           expect(block.url === canonical && block.inLanguage === locale, problem('url or inLanguage is wrong'))
           expect(!('aggregateRating' in block) && !('review' in block), problem('ratings or reviews must not be published'))
         } else if (type === 'FAQPage') {
@@ -758,7 +770,8 @@ await test('About, Privacy, Terms and guide pages: one h1, their own title and d
   }
   await openPage('/en/privacy')
   const privacyText = await evaluate('document.body.innerText')
-  expect(privacyText.includes('Last updated: 2026-11-12') && privacyText.includes('No analytics, no cookies, no tracking') && privacyText.includes('Cloudflare'), 'the privacy policy is missing a required part')
+  // The page statistics the Worker keeps (src/lib/analytics.ts) must stay disclosed in the Hosting section.
+  expect(privacyText.includes('Last updated: 2026-12-01') && privacyText.includes('No analytics script, no cookies') && privacyText.includes('Cloudflare') && privacyText.includes('we keep page statistics'), 'the privacy policy is missing a required part')
 })
 
 await test('format pages show a real screenshot and a comparison table in both languages', async () => {
@@ -768,7 +781,7 @@ await test('format pages show a real screenshot and a comparison table in both l
       const image = /<img src="(\/screenshots\/[\w-]+\.webp)" width="1200" height="750" loading="lazy" decoding="async" alt="([^"]+)"/.exec(html)
       expect(image !== null && image[1] === `/screenshots/${locale}-${viewerId}.webp` && image[2].length > 20, `/${locale}${page}: the screenshot is missing its size, lazy loading or alt text`)
       expect(fs.existsSync(path.join(distFolder, image[1])), `/${locale}${page}: ${image[1]} is not a built file`)
-      expect((html.match(/<th scope="row"/g) ?? []).length === 6 && html.includes('id="comparison-table"'), `/${locale}${page}: the comparison table is missing or has the wrong rows`)
+      expect((html.match(/<th scope="row"/g) ?? []).length >= 6 && html.includes('id="comparison-table"'), `/${locale}${page}: the comparison table is missing or has the wrong rows`)
     }
   }
 })
@@ -799,8 +812,8 @@ await test('the footer has About, Privacy and Terms links and the Microsoft disc
       expect((await evaluate(`document.querySelector('footer nav#footer-legal #footer-link-${page}')?.getAttribute('href')`)) === `/${locale}/${page}`, `${address}: the ${page} link is missing from the footer`)
     }
     const disclaimer = await evaluate(`document.querySelector('footer p#footer-disclaimer')?.textContent ?? ''`)
-    const expected = locale === 'en' ? 'OpenAnyDoc is not affiliated with Microsoft. Word, Excel and PowerPoint are trademarks of Microsoft Corporation.' : 'OpenAnyDoc غير تابع لشركة Microsoft.'
-    expect(disclaimer.includes(expected), `${address}: the footer disclaimer is "${disclaimer}"`)
+    const expected = locale === 'en' ? ['OpenAnyDoc is not affiliated with Microsoft', 'Word, Excel and PowerPoint are trademarks of Microsoft Corporation'] : ['OpenAnyDoc غير تابع لشركات Microsoft', 'علامات تجارية لشركة Microsoft Corporation']
+    expect(expected.every((phrase) => disclaimer.includes(phrase)), `${address}: the footer disclaimer is "${disclaimer}"`)
   }
   for (const locale of ['en', 'ar']) {
     const html = await (await fetch(`${siteOrigin}/${locale}/changelog`)).text()
@@ -1907,7 +1920,7 @@ await test('the app installs, opens every format from the desktop, and keeps a v
   await waitFor(`document.querySelector('#offline-ready')`, 'the Available offline line', 20000)
   const cachedViewer = await evaluate(`caches.keys().then(async (cacheNames) => {
     const pageCached = await caches.match('/en/csv-viewer')
-    const viewerScripts = performance.getEntriesByType('resource').map((entry) => entry.name).filter((url) => /\/assets\/CsvViewer-/.test(url))
+    const viewerScripts = performance.getEntriesByType('resource').map((entry) => entry.name).filter((url) => /\\/assets\\/CsvViewer-/.test(url))
     return Boolean(pageCached) && viewerScripts.length > 0 && Boolean(await caches.match(viewerScripts[0])) && cacheNames.includes('tool-libraries')
   })`)
   expect(cachedViewer, 'the service worker did not keep /en/csv-viewer and its viewer')

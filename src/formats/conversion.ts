@@ -172,7 +172,9 @@ export async function readInputTables(file: File, contents: ArrayBuffer, inputVi
   const parseResult = await parseJsonText(new TextDecoder().decode(contents), locale)
   if (parseResult.status === 'error') return { status: 'error', message: parseResult.message }
   const rows = readJsonRecordsAsTable(parseResult.value)
-  return rows ? { status: 'ok', tables: [{ sheetName: '', rows }] } : { status: 'error', message: translate(locale, 'convert.notATable') }
+  if (!rows) return { status: 'error', message: translate(locale, 'convert.notATable') }
+  // A workbook gets number cells (as from a CSV file), so Excel can add them up; CSV text is the same either way.
+  return { status: 'ok', tables: [{ sheetName: '', rows: convertTo === 'xlsx' ? rows.map((row, rowPosition) => (rowPosition === 0 ? row : row.map((cell) => readNumberOrText(getCellText(cell))))) : rows }] }
 }
 
 // Header cells as object keys: an empty one becomes its column letter, a repeated one gets _2, _3 ...

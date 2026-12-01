@@ -1,0 +1,93 @@
+{
+  "title": "Remove Duplicate Lines Online – Keep the First of Each",
+  "description": "Remove duplicate lines from a text file or pasted list: the first of each line stays, in its original order. Or keep only the repeated lines. No upload.",
+  "heading": "Remove Duplicate Lines from a Text File or List",
+  "subtitle": "Drop a text file or paste a list, then remove its repeated lines; nothing is uploaded.",
+  "intro": "Remove duplicate lines in your browser. Your .txt file or pasted list opens in the text editor with the Duplicates group marked in the toolbar. Remove duplicate lines keeps the first copy of every line and leaves the order alone; Only duplicate lines does the opposite and shows which lines were repeated. Nothing is removed until you click, every step can be undone, and you download the cleaned list as a text file.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "Your list is opened by your own browser and never sent to a server, so nobody else sees it."
+    },
+    {
+      "title": "The order is kept",
+      "text": "The first copy of each line stays where it was, so the list does not need to be sorted first and is not reordered."
+    },
+    {
+      "title": "Works offline",
+      "text": "Once this page has loaded, it keeps working without an internet connection."
+    }
+  ],
+  "stepsTitle": "How it works: remove repeated lines from text",
+  "steps": [
+    {
+      "title": "Open your list",
+      "text": "Drop or choose a .txt file, paste the lines into the paste box, or try one of the samples. It opens in the editor with the two duplicate tools marked in the toolbar, and no line is removed yet."
+    },
+    {
+      "title": "Click Remove duplicate lines",
+      "text": "Every later copy of a line is deleted and the first one stays in place. Turn on Ignore case first if \"Apple\" and \"apple\" should count as the same line."
+    },
+    {
+      "title": "Or see what was repeated",
+      "text": "Only duplicate lines keeps one copy of each line that occurs more than once and removes all the others. Undo brings the full text back."
+    },
+    {
+      "title": "Download",
+      "text": "The status line shows how many lines are left. Click Download to save them as a .txt file; the file on your device is never changed."
+    }
+  ],
+  "handlesTitle": "How duplicate lines are found",
+  "handles": [
+    "Input: plain text .txt files and pasted text, one item per line.",
+    "Remove duplicate lines: the first copy of each line is kept, wherever the other copies are in the text.",
+    "Only duplicate lines: each line that occurs more than once is kept once, in the order it first appears; lines that occur once are removed.",
+    "Ignore case: makes Remove duplicate lines treat capital and small letters as the same.",
+    "A selection: only the lines the selection touches are checked; the rest of the text stays as it is."
+  ],
+  "limits": [
+    "Lines must match exactly: an extra space at the end or a different spelling makes two lines different. Trim the spaces first with the Clean tools.",
+    "Whole lines are compared; duplicates in one column of a table need the Remove duplicates page for CSV and Excel files.",
+    "Blank lines are never treated as duplicates by Remove duplicate lines, so they all stay.",
+    "Only duplicate lines always compares capital and small letters exactly; Ignore case does not change it."
+  ],
+  "faqTitle": "Removing duplicate lines: questions and answers",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser reads the text and removes the lines on your device; nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
+      "link": {
+        "text": "how to check that a website does not upload your file",
+        "path": "/check-file-upload"
+      }
+    },
+    {
+      "question": "Which copy of a repeated line is kept?",
+      "answer": "The first one. It stays in its place and every later copy is deleted, so the remaining lines keep their original order."
+    },
+    {
+      "question": "Do I have to sort the lines first?",
+      "answer": "No. Copies are found anywhere in the text, not only next to each other, so nothing has to be sorted and nothing is reordered."
+    },
+    {
+      "question": "Are \"Apple\" and \"apple\" the same line?",
+      "answer": "Not unless you turn on Ignore case, which sits in the Sort group of the same toolbar. With it on, Remove duplicate lines keeps whichever spelling comes first."
+    },
+    {
+      "question": "Why is a line that looks the same still there?",
+      "answer": "It is probably not identical: a space or tab at the end, or a different invisible character, makes it a different line. Trim trailing spaces in the Clean menu, then remove duplicates again."
+    },
+    {
+      "question": "How do I see which lines were repeated?",
+      "answer": "Click Only duplicate lines. The text is replaced by one copy of each line that occurred more than once; Undo brings everything back."
+    },
+    {
+      "question": "How do I remove duplicate rows from a CSV or Excel file?",
+      "answer": "This page compares whole lines of plain text. For a table, use the Remove duplicates page, which compares rows by the columns you choose.",
+      "link": {
+        "text": "the Remove duplicates page",
+        "path": "/remove-duplicates"
+      }
+    }
+  ]
+}

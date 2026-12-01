@@ -5,6 +5,7 @@ import { useT } from '../../i18n'
 import type { ToolProps } from '../registry'
 import { parsePageRanges } from '../pdf/PdfToolParts'
 import { resultFileOf, runVideoTask } from './videoTasks'
+import { ImageFileGrid, useReadImages } from '../image/ImageToolParts'
 import { ActionButton, fieldClass, useVideoJob } from './VideoToolParts'
 
 // Slides don't move, so a low frame rate keeps the file small and the encoding quick.
@@ -125,6 +126,89 @@ export function PptxToVideo({ files, onResult }: ToolProps) {
       )}
       {job.progressBar}
       {job.errorLine}
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------- Images to video
+
+// The picture fitted inside a frame of the video's size, on black: the worker draws every picture at the size of the first.
+async function fitPictureInFrame(picture: ImageBitmap, frameWidth: number, frameHeight: number) {
+  const canvas = document.createElement('canvas')
+  canvas.width = frameWidth
+  canvas.height = frameHeight
+  const context = canvas.getContext('2d')!
+  context.fillStyle = '#000'
+  context.fillRect(0, 0, frameWidth, frameHeight)
+  const scale = Math.min(frameWidth / picture.width, frameHeight / picture.height)
+  const shownWidth = picture.width * scale
+  const shownHeight = picture.height * scale
+  context.drawImage(picture, (frameWidth - shownWidth) / 2, (frameHeight - shownHeight) / 2, shownWidth, shownHeight)
+  return createImageBitmap(canvas)
+}
+
+// The chosen pictures in the order of the grid, each shown for the same number of seconds. The frame has the shape of the first
+// picture, its longer side at the chosen size.
+export function ImagesToVideo({ files, onFilesChange, onResult }: ToolProps) {
+  const { t } = useT()
+  const job = useVideoJob(onResult)
+  const readByFile = useReadImages(files)
+  const [secondsEach, setSecondsEach] = useState(3)
+  const [size, setSize] = useState<VideoSize>('1080p')
+  const [container, setContainer] = useState<'mp4' | 'webm'>('mp4')
+  const pictures = files.flatMap((file) => {
+    const read = readByFile.get(file)
+    return read && 'picture' in read ? [read.picture] : []
+  })
+  const isSecondsInvalid = !(secondsEach >= 1 && secondsEach <= 30)
+
+  function makeVideo() {
+    void job.run(async (onProgress, signal) => {
+      const scale = WIDTH_BY_SIZE[size] / Math.max(pictures[0].width, pictures[0].height)
+      const frameWidth = Math.round(pictures[0].width * scale)
+      const frameHeight = Math.round(pictures[0].height * scale)
+      const frames: ImageBitmap[] = []
+      try {
+        for (const picture of pictures) {
+          if (signal.aborted) throw new DOMException('Cancelled', 'AbortError')
+          frames.push(await fitPictureInFrame(picture, frameWidth, frameHeight))
+        }
+        const answer = await runVideoTask({ type: 'pictures-to-video', pictures: frames, secondsEach, container, frameRate: SLIDE_FRAME_RATE }, onProgress, signal)
+        return resultFileOf(answer, files[0].name, 'slideshow')
+      } finally {
+        frames.forEach((frame) => frame.close())
+      }
+    })
+  }
+
+  return (
+    <div id="images-to-video-tool" className="space-y-4 text-start">
+      <div className="flex flex-wrap items-end justify-center gap-4">
+        <label className="grid gap-1 text-sm font-medium">
+          {t('tools.video.pictures.seconds')}
+          <input id="images-to-video-seconds" type="number" dir="ltr" min="1" max="30" step="1" inputMode="numeric" value={Number.isNaN(secondsEach) ? '' : secondsEach} onChange={(event) => setSecondsEach(event.target.valueAsNumber)} aria-invalid={isSecondsInvalid} className={`${fieldClass} w-28 text-center`} />
+        </label>
+        <label className="grid gap-1 text-sm font-medium">
+          {t('tools.video.slides.size')}
+          <select id="images-to-video-size" value={size} onChange={(event) => setSize(event.target.value as VideoSize)} className={fieldClass}>
+            <option value="1080p">{t('tools.video.pictures.size1920')}</option>
+            <option value="720p">{t('tools.video.pictures.size1280')}</option>
+          </select>
+        </label>
+        <label className="grid gap-1 text-sm font-medium">
+          {t('tools.video.slides.format')}
+          <select id="images-to-video-format" value={container} onChange={(event) => setContainer(event.target.value as 'mp4' | 'webm')} className={fieldClass}>
+            <option value="mp4">MP4</option>
+            <option value="webm">WebM</option>
+          </select>
+        </label>
+      </div>
+      <p className="text-center text-xs text-ink-soft">{t('tools.video.pictures.hint')}</p>
+      {isSecondsInvalid && <p className="text-center text-sm text-danger">{t('tools.video.slides.invalidSeconds')}</p>}
+      <ActionButton id="images-to-video-button" label={t('tools.video.slides.button')} isDisabled={pictures.length === 0 || isSecondsInvalid} isRunning={job.isRunning} onClick={makeVideo} />
+      {job.progressBar}
+      {job.errorLine}
+      <ImageFileGrid id="images-to-video-grid" files={files} readByFile={readByFile} onFilesChange={onFilesChange} />
     </div>
   )
 }

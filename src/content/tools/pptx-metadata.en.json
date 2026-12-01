@@ -2,7 +2,7 @@
   "title": "PowerPoint Metadata – View and Remove PPTX Author Info",
   "description": "See a PowerPoint file's author, company, dates and revision in your browser, then remove them in one click and download a clean copy. No upload.",
   "heading": "View and remove PowerPoint metadata",
-  "subtitle": "See who wrote and last changed a PowerPoint presentation, and remove those details in one click; nothing is uploaded.",
+  "subtitle": "See who wrote and last changed a presentation, then remove that in one click.",
   "intro": "Check PPTX properties without PowerPoint: choose a presentation to see its title, subject, author, last modified by, created and modified dates, revision number, application and company. One click removes them, with any custom properties, and downloads a clean copy; the slides are not touched. Works with .pptx, .ppsx, .potx and .pptm files. Your file never leaves your device.",
   "features": [
     {

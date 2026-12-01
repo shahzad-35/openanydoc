@@ -1,118 +1,150 @@
 {
-  "title": "CSV Viewer Online – Free CSV File Editor, No Upload",
-  "description": "CSV viewer online: open a CSV file as a table, search, sort and edit cells, with Arabic text shown correctly, then download it. Free, nothing uploaded.",
-  "heading": "CSV Viewer Online and CSV Editor",
-  "subtitle": "Drop a CSV file to view, edit, sort and search it; nothing is uploaded.",
-  "intro": "A free CSV viewer online and CSV editor: open a CSV or TSV file as a searchable table, view large CSV files (a 120,000-row file opens in under a second) and edit CSV in your browser before you download it. Your file never leaves your device.",
+  "title": "CSV Viewer Online – Leading Zeros and Arabic Text Kept",
+  "description": "CSV viewer online: separator detected, leading zeros kept, Arabic read right to left. Values only, no formulas; the file stays on your device.",
+  "heading": "CSV Viewer Online",
+  "subtitle": "Drop a CSV file to view, search, sort and edit it; the file stays on your device.",
+  "intro": "A bank, a shop system or a database hands you an export as .csv, and you need to read it without a spreadsheet program rewriting what is inside. OpenAnyDoc is a CSV viewer online that shows the file as a table in your browser. The separator and the encoding are detected, every cell is kept as text exactly as written, so leading zeros and long ID numbers stay, and Arabic shows right to left. A 120,000-row file opened in about half a second in our test. Search, filter, sort and edit, then download a CSV with the same separator.",
   "features": [
     {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
+      "title": "Separator and encoding detected",
+      "text": "Comma, semicolon, tab or pipe is found for you, and so is the encoding, including Windows-1256 for older Arabic files. Both can be changed by hand in the status bar."
     },
     {
-      "title": "Free, no daily cap",
-      "text": "No account, no watermark and no daily cap on files."
+      "title": "Cells kept exactly as written",
+      "text": "Nothing is turned into a number or a date. A postcode like 00123 and a 20-digit ID look the same going out as they did coming in."
     },
     {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
+      "title": "Filter, clean up and query",
+      "text": "A filter row under the headers, clean-up tools for duplicates, spaces and case, group-by totals, and SQL queries over the table."
     }
   ],
-  "stepsTitle": "How it works: open and edit a CSV file online",
+  "stepsTitle": "How it works: from a raw export to a clean table",
   "steps": [
     {
-      "title": "Drop your file on the page",
-      "text": "Drop a .csv, .tsv or .tab file on the page, or choose it from your device. It is read in your browser and never uploaded."
+      "title": "Drop the file on the page",
+      "text": "Choose a .csv, .tsv or .tab file or drop it. Your browser reads it and shows the rows as a table."
     },
     {
       "title": "Check the columns",
-      "text": "The delimiter (comma, semicolon, tab or pipe) and the encoding are detected for you. If the columns look wrong, click the delimiter in the status bar at the bottom to pick another one, or turn \"First row is header\" on or off."
+      "text": "If the columns look wrong, click the delimiter in the status bar to pick another, change the encoding next to it, or turn \"First row is header\" on or off."
     },
     {
-      "title": "Search, filter and sort",
-      "text": "Type in the search box (press / to jump to it) to find rows in every column. Use Filter, or the menu in a column header, to keep only the rows you need, and Shift+click column headers to sort by one or more columns. Click a header to see that column's profile: blanks, distinct values, numbers and a chart."
+      "title": "Search, filter, sort and edit",
+      "text": "Press / to jump to the search box, use Filter or a column header's menu, and Shift+click headers to sort by several columns. Click a cell to edit it; Find & replace and Clean up change many cells at once, with undo and redo."
     },
     {
-      "title": "Edit and clean up",
-      "text": "Every cell can be edited: click it and type, or paste cells copied from a spreadsheet. Add or delete rows and columns, use Find & replace, or open Clean up to change case, trim spaces, fill down blanks, split or merge columns, remove duplicate rows or transpose the table. Undo and redo are always there."
-    },
-    {
-      "title": "Download your CSV",
-      "text": "Click Download to save every row with the file's own delimiter, or choose \"Download options\" in the More menu to change the delimiter, quotes or line endings, or to keep only the filtered rows. The original file on your device is never changed."
+      "title": "Download the CSV",
+      "text": "Download saves every row with the file's own delimiter. Download options in the More menu change the delimiter, quotes or line endings, or keep only the filtered rows."
     }
   ],
-  "handlesTitle": "What the CSV file reader handles: CSV, TSV and tab files",
+  "handlesTitle": "What the CSV viewer handles",
   "handles": [
-    "Files: .csv, .tsv and .tab, with the delimiter (comma, semicolon, tab or pipe) detected for you.",
-    "Encodings: UTF-8 with or without a BOM, UTF-16 (found by its byte order mark, or chosen by hand), Windows-1256 for older Arabic files and Windows-1252 for older Western European files, so Arabic text shows correctly and right to left.",
-    "Size: no row limit of its own; a 120,000-row file opens in under a second, and files over 50 MB show a warning first.",
-    "Editing: cells, rows and columns, find and replace, clean-up tools, filters, sorting and column profiles, with undo and redo.",
-    "Saving: a CSV with the file's own delimiter, or your choice of delimiter, quotes and line endings; leading zeros and long numbers stay as written.",
-    "Parquet: a .parquet file opens as a table (read only from Parquet) and can be saved as CSV or any format below.",
-    "Analysis: a filter row under the headers (text, =exact, empty, 10..50, >5, date ranges), a health check (mixed types, spaces at either end, repeated rows), group-by totals you can download, and a bar, line or pie chart of the rows shown.",
-    "SQL: run standard SQL queries (SELECT, WHERE, GROUP BY, ORDER BY, JOIN, aggregates) on the table in your browser, and download the result.",
-    "More formats: save what you see as Excel (.xlsx), a Markdown or HTML table, or SQL INSERT statements; split a large CSV into a zip of smaller files; add the rows of other CSV files with the same header."
+    "Files: .csv, .tsv and .tab, with comma, semicolon, tab or pipe as the separator.",
+    "Encodings: UTF-8 with or without a byte order mark, UTF-16, Windows-1256 for older Arabic files and Windows-1252 for older Western European ones.",
+    "Size: no row limit of its own, because only the rows on screen are drawn.",
+    "Editing: cells, rows and columns, paste from a spreadsheet, find and replace, and clean-up tools: change case, trim spaces, fill down blanks, split or merge columns, remove duplicate rows, transpose.",
+    "Analysis: a column profile (blanks, distinct values, numbers and a chart), a health check for mixed types and repeated rows, group-by totals, and a bar, line or pie chart of the rows shown.",
+    "SQL: SELECT, WHERE, GROUP BY, ORDER BY, JOIN and aggregates run over the table in your browser, and the result downloads as a file.",
+    "Other formats out: Excel (.xlsx), a Markdown or HTML table, SQL INSERT statements, or a ZIP of smaller CSV files split from a large one.",
+    "Parquet: a .parquet file opens as a read-only table and can be saved as CSV."
+  ],
+  "whatHappens": [
+    "Opening reads the file as text and splits it into rows and cells. No cell is converted to a number or a date, which is why leading zeros and long numbers survive.",
+    "Download writes a new UTF-8 CSV from the table, with the file's own delimiter unless you pick another. A byte order mark is put at the start when the file had one or when any cell holds non-English letters, so the program that opens it next does not have to guess the encoding. The file you opened is not touched."
   ],
   "screenshot": {
     "alt": "The CSV viewer showing a table with the delimiter and encoding in the status bar, a column profile and the search box",
     "caption": "A CSV file open in the viewer: the table, a column profile on the right, and the delimiter and encoding in the status bar."
   },
   "comparison": {
-    "title": "CSV viewer compared with Excel Online and Google Sheets",
+    "title": "Ways to open a CSV file, compared",
     "columns": [
       "OpenAnyDoc",
-      "Excel Online or Google Sheets (checked 25 November 2026)"
+      "Spreadsheet web apps",
+      "Google Sheets (checked 25 November 2026)",
+      "Tools that upload the file",
+      "Desktop apps"
     ],
     "rows": [
       {
-        "label": "Your file is uploaded",
+        "label": "Free",
         "cells": [
-          "No. It is read in your browser.",
-          "Yes, to Microsoft or Google servers."
+          "Yes",
+          "Varies by service",
+          "Free with a Google account; paid plans for more",
+          "Varies by service",
+          "Varies by app"
         ]
       },
       {
-        "label": "Edit and save",
+        "label": "Account needed",
         "cells": [
-          "Yes. Download keeps the file's own format.",
-          "Yes, in the cloud copy."
+          "No",
+          "Yes, to store the file",
+          "A Google account",
+          "Varies by service",
+          "Varies by app"
         ]
       },
       {
-        "label": "Works without a network once loaded",
+        "label": "Install needed",
         "cells": [
-          "Yes.",
-          "Google Sheets, only after you turn on offline access in Chrome or Edge."
+          "No",
+          "No",
+          "No",
+          "No",
+          "Yes"
         ]
       },
       {
-        "label": "Size",
+        "label": "File leaves your device",
         "cells": [
-          "Your device's memory; a warning above 50 MB. 120,000 rows open in under a second.",
-          "Set by the service."
+          "No",
+          "Yes, to the service's servers",
+          "Yes, to Google servers",
+          "Yes, to the tool's server",
+          "No"
         ]
       },
       {
-        "label": "Formulas, and several people editing at once",
+        "label": "Works offline after first load",
         "cells": [
-          "No. A CSV holds values only, and each person edits a copy on their own device.",
-          "Yes: formulas, and several people can edit the same sheet at the same time."
+          "Yes",
+          "Varies by service",
+          "Only after you turn on offline access in Chrome or Edge",
+          "No",
+          "Yes"
         ]
       },
       {
-        "label": "Cost and account",
+        "label": "Maximum file size",
         "cells": [
-          "Free, no account, no ads.",
-          "Free with a Microsoft or Google account; paid plans for more."
+          "No fixed limit; your device's memory",
+          "Set by the service",
+          "Set by the service",
+          "Set by the service",
+          "Set by the app"
+        ]
+      },
+      {
+        "label": "Edits or converts, not just views",
+        "cells": [
+          "Edits; saves CSV, Excel, Markdown, HTML or SQL",
+          "Varies by service",
+          "Yes, in the cloud copy",
+          "Varies by service",
+          "Varies by app"
         ]
       }
     ]
   },
   "limits": [
-    "Very large files depend on your device's memory; you get a warning above 50 MB.",
-    "CSV holds no formulas or cell formatting, so there are none to show; use the Excel viewer for workbooks."
+    "A CSV holds values only. There are no formulas, cell formatting or several sheets to show; for a workbook use the Excel viewer.",
+    "The whole file is held in memory, so very large files depend on your device. Files over 50 MB show a warning first and are still tried.",
+    "Edits live in the tab until you download a copy. Closing the tab discards them, and the browser asks first when there are unsaved ones.",
+    "Parquet files are read only: they open as a table and are saved as CSV or another format, not as Parquet."
   ],
-  "faqTitle": "CSV viewer online: common questions",
+  "faqTitle": "Opening CSV files: common questions",
   "faq": [
     {
       "question": "Is my file uploaded?",
@@ -123,76 +155,60 @@
       }
     },
     {
-      "question": "Can I edit and save it?",
-      "answer": "Yes. Edit cells, add or delete rows and columns, find and replace or clean up the data, then click Download to save a CSV with the file's own delimiter, or pick another delimiter, quotes or line endings in Download options."
-    },
-    {
-      "question": "Is the original changed?",
-      "answer": "No. Your edits stay in the page's memory until you download a copy, and the file on your device is never touched. Closing the tab discards the edits; if there are unsaved ones, the browser asks first."
-    },
-    {
-      "question": "Is there a file size limit?",
-      "answer": "There is no fixed limit: the limit is your browser's memory, so you can view large CSV files. A 120,000-row file opens in under a second, because only the rows on screen are drawn, and files over 50 MB show a warning but still open if memory allows. Unlike Excel, which stops at 1,048,576 rows per sheet, the CSV viewer has no row limit of its own."
-    },
-    {
-      "question": "Does it work on mobile?",
-      "answer": "Yes. The CSV page has its own phone layout, with the tools in a menu and the table scrolling sideways, so you can view and edit a CSV file in a phone browser."
-    },
-    {
-      "question": "Does it work offline?",
-      "answer": "Yes. After your first visit, the page and its CSV viewer are kept on your device, so opening and editing files need no network. You can also install OpenAnyDoc as an app with Install app at the bottom of the page (on iPhone and iPad: Share, then Add to Home Screen); on a computer, the installed app opens files straight from your file manager."
-    },
-    {
-      "question": "Can my company host its own copy?",
-      "answer": "Yes. The source code is public on GitHub. Build it and serve the folder it produces from any web server on your network, and the files people open still never leave their devices. Questions: support@openanydoc.com."
-    },
-    {
-      "question": "Why does my CSV file open in a single column?",
-      "answer": "The file probably uses a different separator from the comma, such as a semicolon, which is common in files saved by Excel in many countries. OpenAnyDoc detects comma, semicolon, tab and pipe automatically, and you can choose the delimiter yourself by clicking it in the status bar at the bottom of the page. The guide CSV opens in one column explains the Excel side and the fixes.",
-      "link": {
-        "text": "CSV opens in one column",
-        "path": "/csv-opens-in-one-column"
-      }
-    },
-    {
-      "question": "How do I open a CSV file with Arabic or other non-English text?",
-      "answer": "Just open it: UTF-8 files (with or without a BOM), and UTF-16 files that start with a byte order mark, are read directly, and a file that is not valid UTF-8 is read as Windows-1256, the old Arabic encoding, or as Windows-1252 when its letters look Western European (ä, é, ñ). Arabic cells display right-to-left. When you download, a byte order mark is added if the file has non-English text, so Excel shows it correctly. For the Excel side of the problem, read Fix broken Arabic in a CSV.",
-      "link": {
-        "text": "Fix broken Arabic in a CSV",
-        "path": "/fix-arabic-csv-in-excel"
-      }
-    },
-    {
-      "question": "How do I remove duplicate rows from a CSV file?",
-      "answer": "Open Clean up and choose \"Remove duplicate rows\", then pick the columns that must match for two rows to count as duplicates. The first copy of each row is kept. The same menu can remove empty rows, trim spaces, change the case of a column and fill empty cells down."
-    },
-    {
-      "question": "Does the CSV editor keep leading zeros and long numbers?",
-      "answer": "Yes. Every cell is read as text exactly as written, so postcodes like 00123 and long ID numbers are not changed into numbers or shortened."
-    },
-    {
-      "question": "Can I open a TSV file online and edit it?",
-      "answer": "Yes. .tsv and .tab files open tab-separated, with the header row detected, and you can edit and download them the same way as a CSV file."
-    },
-    {
-      "question": "How do I hide names, emails or IDs in a CSV before I share it?",
-      "answer": "Press Mask in the top bar. The columns that look personal are picked for you, and each can be replaced with tokens such as EMAIL-000001, partly hidden or removed; you download a masked copy. The same tool has its own page: Mask data.",
-      "link": {
-        "text": "Mask data",
-        "path": "/mask-data"
-      }
-    },
-    {
-      "question": "What program opens a .csv file?",
-      "answer": "Any spreadsheet or text program opens a .csv file: Excel or Notepad on Windows, Numbers or TextEdit on a Mac, Google Sheets or LibreOffice Calc on any computer, and the Files app on an iPhone. OpenAnyDoc opens it as a table in any web browser without uploading it, and keeps leading zeros and Arabic text as they are. See how to open a CSV without Excel.",
+      "question": "How do I open a CSV file without Excel?",
+      "answer": "Drop it on this page and it opens as a table in your browser, with nothing to install and no account. For the full walkthrough and the other free ways, see how to open a CSV without Excel.",
       "link": {
         "text": "open a CSV without Excel",
         "path": "/open-csv-without-excel"
       }
     },
     {
-      "question": "What is a .csv file?",
-      "answer": "A .csv file is a plain-text table: each line is a row, and commas, or sometimes semicolons, tabs or pipes, separate the columns. Spreadsheets, databases and online stores use it to move data, and OpenAnyDoc shows it as a sortable, searchable table in your browser."
+      "question": "Why does my CSV file open in a single column?",
+      "answer": "The file uses a separator the program did not expect, most often a semicolon where a comma was assumed. Here comma, semicolon, tab and pipe are detected, and you can pick the delimiter yourself in the status bar. The guide CSV opens in one column covers the fix in Excel.",
+      "link": {
+        "text": "CSV opens in one column",
+        "path": "/csv-opens-in-one-column"
+      }
+    },
+    {
+      "question": "Why does Arabic show as symbols in my CSV file?",
+      "answer": "The file was read with the wrong encoding. This viewer reads UTF-8 and UTF-16 directly and falls back to Windows-1256, the older Arabic encoding, when a file is not valid UTF-8; you can also choose the encoding by hand. For the same problem in Excel, read Fix broken Arabic in a CSV.",
+      "link": {
+        "text": "Fix broken Arabic in a CSV",
+        "path": "/fix-arabic-csv-in-excel"
+      }
+    },
+    {
+      "question": "Can I open a .csv file on my iPhone or Android phone?",
+      "answer": "Yes. The page has its own phone layout, with the tools in a menu and the table scrolling sideways, so you can read and edit a CSV in the phone's browser."
+    },
+    {
+      "question": "Can I edit it or only view it?",
+      "answer": "You can edit it. Change cells, add or delete rows and columns, find and replace or clean up the data, then click Download for a CSV with the file's own delimiter."
+    },
+    {
+      "question": "Does it keep leading zeros and long numbers?",
+      "answer": "Yes. Every cell is read as text exactly as written, so a postcode like 00123 and a long ID number are not turned into numbers or shortened, on screen or in the download. Why Excel drops them is explained in why Excel removes leading zeros from a CSV.",
+      "link": {
+        "text": "why Excel removes leading zeros from a CSV",
+        "path": "/csv-leading-zeros-excel"
+      }
+    },
+    {
+      "question": "Is there a file size or row limit?",
+      "answer": "There is no fixed limit; your device's memory decides. A 120,000-row file opened in about half a second in our test, because only the rows on screen are drawn. Files over 50 MB show a warning and still open if memory allows."
+    },
+    {
+      "question": "How do I remove duplicate rows from a CSV file?",
+      "answer": "Open Clean up, choose Remove duplicate rows and pick the columns that must match for two rows to count as the same. The first copy of each row is kept."
+    },
+    {
+      "question": "How do I hide names, emails or IDs in a CSV before I share it?",
+      "answer": "Press Mask in the top bar. The columns that look personal are picked for you, and each can be replaced with tokens, partly hidden or removed before you download a masked copy. The same tool has its own page: Mask data.",
+      "link": {
+        "text": "Mask data",
+        "path": "/mask-data"
+      }
     }
   ]
 }

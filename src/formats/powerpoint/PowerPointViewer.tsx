@@ -26,6 +26,13 @@ const PresenterView = lazy(() => import('./PowerPointPanels').then((module) => (
 
 type PowerPointPanelTab = 'search' | 'listen'
 
+// What each landing page of the PowerPoint viewer (src/viewers.ts, `openedFrom`) opens on: the read-aloud panel, or the presenter
+// view (drawn in this tab; its audience window and full screen still wait for the visitor's click).
+const powerPointPageModes: Record<string, 'listen' | 'presenter'> = {
+  '/read-pptx-aloud': 'listen',
+  '/pptx-presenter-view': 'presenter',
+}
+
 const MIME_TYPE_BY_EXTENSION: Record<string, string> = {
   pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
   ppsx: 'application/vnd.openxmlformats-officedocument.presentationml.slideshow',
@@ -87,6 +94,7 @@ export default function PowerPointViewer({ openedFile, onOpenAnotherFile, onClos
   const [isDark, toggleTheme] = useThemeToggle()
   const isNarrow = useIsNarrowScreen()
   const fileName = openedFile.file.name
+  const pageMode = powerPointPageModes[openedFile.openedFrom ?? '']
   const deckName = fileName.replace(/\.[^.]+$/, '')
   const [renderState, setRenderState] = useState<'loading' | 'ready' | 'failed'>('loading')
   // The stage stays hidden until the slide has been sized to it: drawn at the renderer's size and resized after, the slide moved
@@ -100,7 +108,7 @@ export default function PowerPointViewer({ openedFile, onOpenAnotherFile, onClos
   const [presentationText, setPresentationText] = useState<PresentationText | null>(null)
   const [isNotesShown, setIsNotesShown] = useState(true)
   const [isGridShown, setIsGridShown] = useState(false)
-  const [panelTab, setPanelTab] = useState<PowerPointPanelTab | null>(null)
+  const [panelTab, setPanelTab] = useState<PowerPointPanelTab | null>(pageMode === 'listen' ? 'listen' : null)
   const [searchFocusRequest, setSearchFocusRequest] = useState(0)
   const [notesSearch, setNotesSearch] = useState<{ query: string; isCaseMatched: boolean } | null>(null)
   const [isPresenterShown, setIsPresenterShown] = useState(false)
@@ -137,7 +145,7 @@ export default function PowerPointViewer({ openedFile, onOpenAnotherFile, onClos
     setCurrentSlideIndex(0)
     setPresentationText(null)
     setIsGridShown(false)
-    setIsPresenterShown(false)
+    setIsPresenterShown(pageMode === 'presenter')
 
     // The words and notes are read from the file next to the renderer, which has no notes.
     readPresentationText(openedFile.contents)
@@ -185,7 +193,7 @@ export default function PowerPointViewer({ openedFile, onOpenAnotherFile, onClos
       openedViewer?.destroy()
       viewerRef.current = null
     }
-  }, [openedFile.contents])
+  }, [openedFile.contents, pageMode])
 
   // The slide is as large as the stage allows in both directions (the renderer itself only fits the width), also in full screen.
   useEffect(() => {
@@ -626,7 +634,8 @@ export default function PowerPointViewer({ openedFile, onOpenAnotherFile, onClos
             </section>
           )}
         </main>
-        {panelTab !== null && isReady && (
+        {/* Drawn while the slides load when a landing page opens on a panel, so the slide is sized beside it once. */}
+        {panelTab !== null && renderState !== 'failed' && (
           <Sidebar
             tabs={[
               { id: 'search', label: t('powerpoint.tab.search') },

@@ -31,7 +31,8 @@ export type FormFieldKind = 'text' | 'multiline' | 'checkbox' | 'dropdown' | 'ra
 export type NewFormField = { kind: FormFieldKind; name: string; pageIndex: number; box: PageBox; isRequired: boolean; defaultValue: string; options: string[] }
 
 export type PdfTaskRequest =
-  | { type: 'warm-up' }
+  // Fetches the worker (and qpdf, for the pages that run it) ahead, so the page's task also runs offline.
+  | { type: 'warm-up'; withQpdf?: boolean }
   | { type: 'count-pages'; pdf: ArrayBuffer }
   // Stamps and shapes on the pages of one PDF; `removeFormFields` takes every form field out (a flattened form: its values are
   // among the stamps).

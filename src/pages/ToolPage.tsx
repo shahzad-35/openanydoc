@@ -71,19 +71,23 @@ export default function ToolPage({
   const hasToolComponent = toolComponents.has(tool.slug)
   const ToolComponent = toolComponents.get(tool.slug) as NonNullable<ReturnType<typeof toolComponents.get>>
   const toolViewer = findViewerByToolPath(address)
+  // The size limit for the Key facts list: the page's viewer, or the viewer of the first format the tool takes (JSON tools: 10 MB).
+  const maxFileBytes = formatDefinitions.find((definition) => definition.viewerId === (toolViewer ?? findViewerForFileName(`file${tool.inputFormats[0]}`))?.id)?.maxFileBytes
   const convertTo = toolViewer?.convertTo
   const isMaskTool = toolViewer?.tool === 'mask'
   const aiHub = hubs.find((hub) => hub.category === 'ai')
   const isAiReadyTool = tool.group === 'aiReady' || (aiHub?.sharedTools?.aiReady ?? []).includes(tool.slug)
-  // Pasted text opens as a file of the page's first format: on the JSON and CSV viewers' pages (YAML, XML, HTML or SQL on the
-  // pages that read those), and on the CSV tools (CSV to SQL, Merge CSV ...). Not on Mask data, which takes the file itself.
+  // Pasted text opens as a file of the page's first format: on the JSON, CSV and text viewers' pages (YAML, XML, HTML or SQL on the
+  // pages that read those), and on the CSV tools (CSV to SQL, Merge CSV ...). Not on Mask data, which takes the file itself, nor on
+  // the Parquet page (Parquet is not text).
   const pastedTextExtension =
-    (toolViewer?.id === 'json' || toolViewer?.id === 'csv') && !isMaskTool ? toolViewer.extensions[0] : hasToolComponent && !tool.takesText && tool.inputFormats[0] === '.csv' ? '.csv' : undefined
+    (toolViewer?.id === 'json' || toolViewer?.id === 'csv' || toolViewer?.id === 'text') && !isMaskTool && toolViewer.extensions[0] !== '.parquet' ? toolViewer.extensions[0] : hasToolComponent && !tool.takesText && tool.inputFormats[0] === '.csv' ? '.csv' : undefined
   const [pastedText, setPastedText] = useState('')
   const [chosenFiles, setChosenFiles] = useState<File[]>([])
   const [resultFile, setResultFile] = useState<File | null>(null)
   const [isDownloaded, setIsDownloaded] = useState(false)
-  const [isUrlLoaderShown, setIsUrlLoaderShown] = useState(false)
+  // On its own page the address field is there from the start.
+  const [isUrlLoaderShown, setIsUrlLoaderShown] = useState(tool.slug === 'open-json-from-url')
   // What a conversion page shows while it converts, or why it could not.
   const [isConverting, setIsConverting] = useState(false)
   const [conversionError, setConversionError] = useState<string | null>(null)
@@ -128,7 +132,7 @@ export default function ToolPage({
     onHandoffConsumed,
     allowsSeveralFiles: tool.takesSeveralFiles,
     acceptsComingSoonFormats: hasToolComponent,
-    pageMaxFileBytes: formatDefinitions.find((definition) => definition.viewerId === toolViewer?.id)?.maxFileBytes,
+    pageMaxFileBytes: toolViewer ? maxFileBytes : undefined,
   })
 
   // An editing tool's edits count as saved once their copy is downloaded; going back to edit makes them unsaved again.
@@ -196,12 +200,20 @@ export default function ToolPage({
       </header>
 
       <main id="main" className="mx-auto max-w-[1120px] px-5 pb-24">
-        <section id="hero" className="pt-4 sm:pt-10 md:pt-16">
+        <section id="hero" className="pt-1 sm:pt-10 md:pt-16">
           <PageBreadcrumb address={address} onNavigate={onNavigate} className="mx-auto flex max-w-[640px] justify-center" />
           <div className="mx-auto max-w-[640px] text-center">
             <h1 id="page-heading" className="type-display hero-in text-balance">{content.heading}</h1>
-            <p id="page-answer" className="type-lead hero-in mt-3 text-ink-soft sm:mt-5">{content.subtitle}</p>
-            <p id="page-proof" className="hero-in mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm">
+            {/* The first paragraph names OpenAnyDoc and says the tool is free and uploads nothing, so it answers on its own when quoted.
+                On phones it also carries the "How to check" link and the badge row is hidden, to keep the choose button and samples
+                on the first screen (375 x 667). */}
+            <p id="page-answer" className="type-lead hero-in mt-1 text-ink-soft sm:mt-5">
+              {t('tools.answerLead', { name: toolName })} {content.subtitle}{' '}
+              <PageLink id="page-answer-proof-link" path="/check-file-upload" onNavigate={onNavigate} className="text-base underline underline-offset-2 hover:text-ink sm:hidden">
+                {t('hero.proofLink')}
+              </PageLink>
+            </p>
+            <p id="page-proof" className="hero-in mt-3 hidden flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm sm:flex">
               <span id="tool-privacy-badge" className="control-shape inline-flex items-center gap-1.5 bg-surface px-3 py-1 text-xs font-semibold text-ink sm:text-sm">
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 text-accent" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 6 9 17l-5-5" />
@@ -212,7 +224,7 @@ export default function ToolPage({
                 {t('hero.proofLink')}
               </PageLink>
             </p>
-            <div className="hero-in mt-5 sm:mt-8">
+            <div className="hero-in mt-4 sm:mt-8">
               {!tool.needsNoFile && <DropPanel
                 intake={intake}
                 shownViewers={isMaskTool && toolViewer ? maskableViewers.map((viewer) => ({ ...viewer, extensions: viewer.extensions.filter((extension) => toolViewer.extensions.includes(extension)) })) : toolViewer ? [toolViewer] : viewers}
@@ -226,10 +238,13 @@ export default function ToolPage({
               {/* The JSON pages can also open a file from a web address the visitor types (their browser fetches it). */}
               {toolViewer?.id === 'json' && (
                 <div className="mt-4">
+                  {/* Drawn after mount: the prerender left its lazy chunk pending, and the browser then threw React error 419. */}
                   {isUrlLoaderShown ? (
-                    <Suspense fallback={null}>
-                      <JsonUrlLoader onFileLoaded={(file) => void intake.openSampleFile(file)} />
-                    </Suspense>
+                    hasMounted && (
+                      <Suspense fallback={null}>
+                        <JsonUrlLoader onFileLoaded={(file) => void intake.openSampleFile(file)} />
+                      </Suspense>
+                    )
                   ) : (
                     <button id="open-url-button" type="button" className="btn btn--quiet btn--compact press" onClick={() => setIsUrlLoaderShown(true)}>
                       {t('json.url.menu')}
@@ -372,6 +387,28 @@ export default function ToolPage({
 
         <div id="about-content" className="section-gap">
           {content.intro && <p id="page-intro" className="type-lead mx-auto mb-12 max-w-3xl text-ink-soft">{content.intro}</p>}
+          <section id="tool-facts" aria-labelledby="tool-facts-heading" className="mx-auto mb-12 max-w-3xl rounded-[22px] border-2 border-rule bg-paper-raised p-5">
+            <h2 id="tool-facts-heading" className="type-h3">{t('tools.facts.heading')}</h2>
+            <dl className="mt-3 grid gap-x-6 gap-y-2 text-[15px] sm:grid-cols-[auto_1fr]">
+              <dt className="font-semibold">{t('tools.facts.formats')}</dt>
+              <dd id="tool-facts-formats" className="text-ink-soft">
+                {tool.needsNoFile ? t('tools.facts.noFileNeeded') : `${tool.takesText ? `${t('tools.facts.pastedText')}, ` : ''}${isolateLeftToRight(tool.inputFormats.join(', '))}`}
+              </dd>
+              <dt className="font-semibold">{t('tools.facts.price')}</dt>
+              <dd id="tool-facts-price" className="text-ink-soft">{t('tools.facts.priceValue')}</dd>
+              <dt className="font-semibold">{t('tools.facts.privacy')}</dt>
+              <dd id="tool-facts-privacy" className="text-ink-soft">
+                {t('tools.facts.privacyValue')}{' '}
+                <PageLink id="tool-facts-privacy-link" path="/check-file-upload" onNavigate={onNavigate} className="underline underline-offset-2 hover:text-ink">
+                  {t('hero.proofLink')}
+                </PageLink>
+              </dd>
+              <dt className="font-semibold">{t('tools.facts.sizeLimit')}</dt>
+              <dd id="tool-facts-size" className="text-ink-soft">
+                {maxFileBytes ? t('tools.facts.sizeLimitValue', { size: isolateLeftToRight(`${maxFileBytes / (1024 * 1024)} MB`) }) : t('tools.facts.noSizeLimit')}
+              </dd>
+            </dl>
+          </section>
           <section id="tool-features" className="mx-auto mb-12 max-w-3xl">
             <h2 id="tool-features-heading" className="sr-only">{t('tools.featuresHeading', { tool: toolName })}</h2>
             <ul className={`grid gap-4 ${features.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>

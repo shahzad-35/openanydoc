@@ -22,6 +22,9 @@ export type ImageTaskRequest =
   | { type: 'decode'; file: Blob; extension: string }
   | { type: 'process'; jobs: ImageJob[]; zipName: string | null }
   | { type: 'zip'; files: { name: string; bytes: Uint8Array }[] }
+  // Fetches the worker and its JPG, PNG, WebP and resize code ahead, so a tool page also works offline. The HEIC reader (2 MB) only
+  // with `withHeic`; AVIF and TIFF still load on first use.
+  | { type: 'warm-up'; withHeic?: boolean }
 
 export type ImageTaskResponse =
   | { status: 'ok'; picture?: ImageBitmap; images?: MadeImage[]; zip?: Uint8Array }
