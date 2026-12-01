@@ -60,7 +60,7 @@
     "date": "2026-11-30"
   },
   "/en/pdf-tools-without-upload": {
-    "hash": "f54e6c2a9cff2b162a188f027b9f7bf0a06470cb",
+    "hash": "f7766396cc00d9afaa3490a037acf5174bbd43b8",
     "date": "2026-12-01"
   },
   "/en/open-txt-file": {
@@ -308,7 +308,7 @@
     "date": "2026-12-01"
   },
   "/en/compress-pdf": {
-    "hash": "75fe956f25b85d1a682558d67dc972712067eb90",
+    "hash": "a8cf1c3107e3e055dc5c89cbd26b5cc60b1df808",
     "date": "2026-12-01"
   },
   "/en/pdf-to-grayscale": {
@@ -364,7 +364,7 @@
     "date": "2026-12-01"
   },
   "/en/pdf-to-word": {
-    "hash": "640637ce5926105324c43839bceca31d8b576976",
+    "hash": "0bff057ec8b312348cde08c5e7fd1ba569011a45",
     "date": "2026-12-01"
   },
   "/en/pdf-to-excel": {
@@ -532,7 +532,7 @@
     "date": "2026-12-01"
   },
   "/en/video-converter": {
-    "hash": "ee005c16c6570459d0047f3fe7cc91f182a47135",
+    "hash": "ac2a193c8ba17778cec22a3de4bdeef3c0e65a6f",
     "date": "2026-12-01"
   },
   "/en/mov-to-mp4": {
@@ -548,7 +548,7 @@
     "date": "2026-12-01"
   },
   "/en/compress-video": {
-    "hash": "184876650ed90857cb8f64430c9d39e89aae7c3d",
+    "hash": "c8436f5b05bcbaa4d891da74e1a46aa657d8b5ce",
     "date": "2026-12-01"
   },
   "/en/resize-video": {
@@ -556,7 +556,7 @@
     "date": "2026-12-01"
   },
   "/en/trim-video": {
-    "hash": "1f274115afa018d28c3faf78038705c4289478c5",
+    "hash": "b38d3983fae1ca9a91a787807f6715f099ed3bc0",
     "date": "2026-12-01"
   },
   "/en/crop-video": {
@@ -1228,8 +1228,8 @@
     "date": "2026-11-30"
   },
   "/ar/pdf-tools-without-upload": {
-    "hash": "cbffe5ebf39e425a89d25e391dcc65e880b882c3",
-    "date": "2026-11-30"
+    "hash": "633dad72f984cab382999e980062f9af360f7329",
+    "date": "2026-12-01"
   },
   "/ar/open-txt-file": {
     "hash": "7ce128279a5f404d5a4af871c99f7a5d3bb9bdbf",
@@ -1476,7 +1476,7 @@
     "date": "2026-12-01"
   },
   "/ar/compress-pdf": {
-    "hash": "94a33bd0b2cdff181efc45c8eae45ca566dcfbe6",
+    "hash": "e62ee5b92a66039aa62af6fc415a586157f5f38a",
     "date": "2026-12-01"
   },
   "/ar/pdf-to-grayscale": {
@@ -1532,7 +1532,7 @@
     "date": "2026-12-01"
   },
   "/ar/pdf-to-word": {
-    "hash": "3c97da61a7d05f281a10230863ee7281b2340402",
+    "hash": "3a74ce67770040bbd5ca9a4da3efd776e9f88bc6",
     "date": "2026-12-01"
   },
   "/ar/pdf-to-excel": {
@@ -1700,7 +1700,7 @@
     "date": "2026-12-01"
   },
   "/ar/video-converter": {
-    "hash": "ba9cbe9841789ef7476dc1b0b2e13bf1cac52af9",
+    "hash": "765bf17c5b292323e50c2eff14f426c841aab310",
     "date": "2026-12-01"
   },
   "/ar/mov-to-mp4": {
@@ -1716,7 +1716,7 @@
     "date": "2026-12-01"
   },
   "/ar/compress-video": {
-    "hash": "282c0a5c6f746cc6ff3237d45084628ba320bc02",
+    "hash": "3972af92c31c9305501ff5131f2fd33058987c76",
     "date": "2026-12-01"
   },
   "/ar/resize-video": {
@@ -1724,7 +1724,7 @@
     "date": "2026-12-01"
   },
   "/ar/trim-video": {
-    "hash": "5a4c4454b2a8f822f1e3e607452cf31b5729eba5",
+    "hash": "3cc98a57619848cf9cdd0015fab4d44e381b0d8e",
     "date": "2026-12-01"
   },
   "/ar/crop-video": {

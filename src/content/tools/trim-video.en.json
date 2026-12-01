@@ -73,6 +73,10 @@
         "text": "Video converter",
         "path": "/video-converter"
       }
+    },
+    {
+      "question": "Does it add a watermark?",
+      "answer": "No. The video you download has no watermark or logo, whatever its length. There is no account and no paid version."
     }
   ]
 }

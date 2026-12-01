@@ -101,6 +101,10 @@
     {
       "question": "Is there a page limit?",
       "answer": "There is no fixed limit. Pages are read one by one and the document is built in memory, so a long PDF with many pictures takes longer and needs more free memory."
+    },
+    {
+      "question": "Does it add a watermark?",
+      "answer": "No. Nothing is added to your pages: no watermark, logo or footer line. There is no account and no paid version."
     }
   ]
 }

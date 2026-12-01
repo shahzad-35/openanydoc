@@ -761,11 +761,11 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
     },
     '/pdf-tools-without-upload': {
       published: '2026-11-17',
-      updated: '2026-11-30',
+      updated: '2026-12-01',
       sections: [
         {
           heading: 'The short answer',
-          paragraphs: ['The three popular PDF sites below, iLovePDF, the PDF24 website and Sejda, upload your file to their servers, process it there and delete it later, according to their own pages. That is fine for many documents. If a file must not leave your device, use a tool that processes it locally: OpenAnyDoc or BentoPDF in the browser, or a desktop app that works offline, such as PDF24 Creator on Windows. The facts below come from each service\'s own pages, checked on 25 November 2026.'],
+          paragraphs: ['The three popular PDF sites below, iLovePDF, the PDF24 website and Sejda, upload your file to their servers, process it there and delete it later, according to their own pages. That is fine for many documents. If a file must not leave your device, use a tool that processes it locally: OpenAnyDoc or BentoPDF in the browser, or a desktop app that works offline, such as PDF24 Creator or the Icecream Apps programs on Windows. The facts below come from each service\'s own pages, checked on 25 November 2026.'],
         },
         {
           heading: 'How popular PDF sites handle your file (checked 25 November 2026)',
@@ -790,6 +790,15 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           links: [{ text: 'BentoPDF', path: 'https://bentopdf.com/' }],
         },
         {
+          heading: 'PDFLE and Icecream Apps (checked 1 December 2026)',
+          paragraphs: ['Two more services people compare with OpenAnyDoc, in their own words:'],
+          list: [
+            'PDFLE: its viewers and its Edit PDF tool run in the browser ("Your file is never uploaded"). Its convert, merge, split, compress, protect and watermark tools "accept files up to 2MB and process them on our servers", and its privacy page says uploaded files are "Deleted immediately after processing (typically within 1-2 hours)". No account is needed.',
+            'Icecream Apps: desktop programs you download and install, for Windows and some for Mac and Android. Its PDF Converter page says "All files are stored and processed on your PC only." Its PDF Editor PRO costs US$59.95 a year or US$99 once, and "Remove default watermark" is on the PRO list.',
+          ],
+          links: [{ text: 'PDFLE help page', path: 'https://www.pdfle.com/Home/Help' }, { text: 'PDFLE privacy page', path: 'https://www.pdfle.com/Home/Privacy' }, { text: 'Icecream PDF Converter', path: 'https://icecreamapps.com/PDF-Converter/' }, { text: 'Icecream PDF Editor PRO', path: 'https://icecreamapps.com/PDF-Editor/upgrade.html' }],
+        },
+        {
           heading: 'Where those services do more',
           paragraphs: ['To be fair about the choice, these services offer things OpenAnyDoc does not, according to their own pages linked above:'],
           list: [
@@ -797,6 +806,8 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
             'PDF24 has no usage limits on its free online tools, and PDF24 Creator brings them to a Windows PC and works offline.',
             'Sejda has a desktop app as well as its website.',
             'BentoPDF lists more than 100 PDF tools, more than OpenAnyDoc has, and offers a commercial licence for companies that build on its code.',
+            'PDFLE opens file types OpenAnyDoc does not: e-books (EPUB, MOBI, AZW3), Visio drawings, Photoshop files and 3D models, and it has a Windows app in the Microsoft Store.',
+            'Icecream Apps installs on your computer and works without a connection, and besides PDF it has a video editor, a screen recorder with a schedule, an e-book reader and a slideshow maker. Its site is in Arabic too.',
             'Server tools don\'t depend on the memory of your own device, so very large batches can be easier there.',
             'OpenAnyDoc\'s Compress PDF keeps picture resolution, so a tool that lowers resolution can shrink a scanned PDF further.',
           ],
@@ -5008,11 +5019,11 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
     },
     '/pdf-tools-without-upload': {
       published: '2026-11-17',
-      updated: '2026-11-30',
+      updated: '2026-12-01',
       sections: [
         {
           heading: 'الإجابة المختصرة',
-          paragraphs: ['مواقع PDF الشائعة الثلاثة أدناه، iLovePDF وموقع PDF24 وSejda، ترفع ملفك إلى خوادمها وتعالجه هناك ثم تحذفه لاحقًا، بحسب صفحاتها نفسها. وهذا مقبول لكثير من المستندات. أما إن كان الملف لا يجوز أن يغادر جهازك، فاستخدم أداة تعالجه محليًا: OpenAnyDoc أو BentoPDF في المتصفح، أو تطبيق سطح مكتب يعمل دون اتصال مثل PDF24 Creator على Windows. والمعلومات أدناه من صفحات كل خدمة نفسها، وقد رُوجعت في 25 نوفمبر 2026.'],
+          paragraphs: ['مواقع PDF الشائعة الثلاثة أدناه، iLovePDF وموقع PDF24 وSejda، ترفع ملفك إلى خوادمها وتعالجه هناك ثم تحذفه لاحقًا، بحسب صفحاتها نفسها. وهذا مقبول لكثير من المستندات. أما إن كان الملف لا يجوز أن يغادر جهازك، فاستخدم أداة تعالجه محليًا: OpenAnyDoc أو BentoPDF في المتصفح، أو تطبيق سطح مكتب يعمل دون اتصال مثل PDF24 Creator أو برامج Icecream Apps على Windows. والمعلومات أدناه من صفحات كل خدمة نفسها، وقد رُوجعت في 25 نوفمبر 2026.'],
         },
         {
           heading: 'كيف تتعامل مواقع PDF الشائعة مع ملفك (رُوجع في 25 نوفمبر 2026)',
@@ -5037,6 +5048,15 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           links: [{ text: 'BentoPDF', path: 'https://bentopdf.com/' }],
         },
         {
+          heading: 'PDFLE وIcecream Apps (رُوجعتا في 1 ديسمبر 2026)',
+          paragraphs: ['خدمتان أخريان يقارنهما الناس بـ OpenAnyDoc، بحسب ما تقولانه:'],
+          list: [
+            'PDFLE: تعمل أدوات العرض وأداة تعديل PDF فيها داخل المتصفح، وتقول إن الملف لا يُرفع. أما أدوات التحويل والدمج والتقسيم والضغط والحماية والعلامة المائية فتقبل ملفات حتى 2 ميغابايت وتعالجها على خوادمها، وتقول صفحة الخصوصية إن الملفات المرفوعة تُحذف فور المعالجة (عادةً خلال ساعة إلى ساعتين). ولا تحتاج إلى حساب.',
+            'Icecream Apps: برامج سطح مكتب تُنزَّل وتُثبَّت على Windows، وبعضها على Mac وAndroid. تقول صفحة PDF Converter إن كل الملفات تُخزَّن وتُعالَج على حاسوبك فقط. ويكلّف PDF Editor PRO ‏59.95 دولارًا أمريكيًا في السنة أو 99 دولارًا مرة واحدة، و«إزالة العلامة المائية الافتراضية» من ميزات PRO.',
+          ],
+          links: [{ text: 'صفحة مساعدة PDFLE', path: 'https://www.pdfle.com/Home/Help' }, { text: 'صفحة خصوصية PDFLE', path: 'https://www.pdfle.com/Home/Privacy' }, { text: 'Icecream PDF Converter', path: 'https://icecreamapps.com/PDF-Converter/' }, { text: 'Icecream PDF Editor PRO', path: 'https://icecreamapps.com/PDF-Editor/upgrade.html' }],
+        },
+        {
           heading: 'أين تقدّم تلك الخدمات أكثر',
           paragraphs: ['إنصافًا في المقارنة، تقدّم هذه الخدمات أمورًا لا يقدّمها OpenAnyDoc، بحسب صفحاتها المرتبطة أعلاه:'],
           list: [
@@ -5044,6 +5064,8 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
             'لا حدود لاستخدام أدوات PDF24 المجانية على الإنترنت، ويجلب PDF24 Creator هذه الأدوات إلى حاسوب Windows ويعمل دون اتصال.',
             'لدى Sejda تطبيق سطح مكتب إلى جانب موقعها.',
             'تذكر BentoPDF أكثر من 100 أداة PDF، أي أكثر مما في OpenAnyDoc، وتقدّم ترخيصًا تجاريًا للشركات التي تبني على الكود الخاص بها.',
+            'تفتح PDFLE أنواع ملفات لا يفتحها OpenAnyDoc: الكتب الإلكترونية (EPUB وMOBI وAZW3) ورسومات Visio وملفات Photoshop والنماذج ثلاثية الأبعاد، ولها تطبيق Windows في متجر Microsoft.',
+            'تُثبَّت Icecream Apps على حاسوبك وتعمل دون اتصال، وإلى جانب PDF لديها محرر فيديو ومسجّل شاشة بجدولة وقارئ كتب إلكترونية وصانع عروض صور. وموقعها متاح بالعربية أيضًا.',
             'أدوات الخادم لا تعتمد على ذاكرة جهازك، فقد تكون الدفعات الكبيرة جدًا أسهل فيها.',
             'تحافظ أداة ضغط PDF في OpenAnyDoc على دقة الصور، لذلك قد تصغّر أداةٌ تخفّض الدقة ملفَّ PDF الممسوح ضوئيًا أكثر.',
           ],

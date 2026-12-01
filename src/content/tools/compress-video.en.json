@@ -138,6 +138,10 @@
     {
       "question": "Does it work on a phone?",
       "answer": "It runs in a phone's browser the same way, as long as the browser has the video encoders it needs. Recent Chrome and Edge read and make the most formats. If your browser can't read or make a codec, the page names it, and a long video may need more memory than a phone has free."
+    },
+    {
+      "question": "Does it add a watermark?",
+      "answer": "No. The video you download has no watermark or logo, whatever its length. There is no account and no paid version."
     }
   ]
 }

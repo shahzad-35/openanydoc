@@ -160,6 +160,10 @@
         "text": "Merge PDF",
         "path": "/merge-pdf"
       }
+    },
+    {
+      "question": "Does it add a watermark?",
+      "answer": "No. Nothing is added to your pages: no watermark, logo or footer line. There is no account and no paid version."
     }
   ]
 }
