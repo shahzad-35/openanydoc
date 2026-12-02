@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import type { DragEvent, KeyboardEvent, ReactNode } from 'react'
+import type { DragEvent, KeyboardEvent, PointerEvent, ReactNode } from 'react'
 import { useT } from '../../i18n'
 import { KitIcon, MiniFormatIcon } from '../KitIcon'
 import { NOTES_LINES, PRODUCTS_JSON, SALES_COLUMNS, SALES_ROWS, sampleFiles } from './sampleFiles'
@@ -115,6 +115,8 @@ export default function DemoStage() {
   const [announcement, setAnnouncement] = useState('')
   const chipRefs = useRef(new Map<SampleFile['id'], HTMLButtonElement>())
   const targetRef = useRef<HTMLDivElement>(null)
+  // A finger drag just ended: the click a browser may send after it must not also pick the file up or put it back.
+  const isClickAfterTouchDragRef = useRef(false)
 
   const summaryFor = (sample: SampleFile) => (sample.id === 'txt' ? t('demo.summary.txt', { words: NOTES_WORD_COUNT }) : t(`demo.summary.${sample.id}`))
 
@@ -189,6 +191,52 @@ export default function DemoStage() {
     }
   }
 
+  // Phones don't start drag and drop from a finger, so on touch the chip is moved by hand: once the finger has moved a few
+  // pixels the chip follows it, the box lights up while the finger is over it, and letting go there opens the file (over the open
+  // viewer, it opens in its place). Letting go anywhere else puts it back. A short tap stays a tap (pick up, then tap the box).
+  function handleChipPointerDown(event: PointerEvent<HTMLButtonElement>, sample: SampleFile) {
+    if (event.pointerType !== 'touch') return
+    const chip = event.currentTarget
+    const startX = event.clientX
+    const startY = event.clientY
+    let isDragging = false
+    const findDropZone = (x: number, y: number) => document.elementFromPoint(x, y)?.closest('#demo-target, #demo-viewer') ?? null
+
+    function moveChip(moveEvent: globalThis.PointerEvent) {
+      const dx = moveEvent.clientX - startX
+      const dy = moveEvent.clientY - startY
+      if (!isDragging) {
+        if (Math.hypot(dx, dy) < 8) return
+        isDragging = true
+        chip.classList.add('is-touch-dragging')
+        if (!openedSample) liftSample(sample)
+      }
+      chip.style.transform = `translate(${dx}px, ${dy}px)`
+      setIsOverTarget(findDropZone(moveEvent.clientX, moveEvent.clientY) !== null)
+    }
+
+    function endDrag(endEvent: globalThis.PointerEvent) {
+      window.removeEventListener('pointermove', moveChip)
+      window.removeEventListener('pointerup', endDrag)
+      window.removeEventListener('pointercancel', endDrag)
+      if (!isDragging) return
+      chip.style.transform = ''
+      chip.classList.remove('is-touch-dragging')
+      isClickAfterTouchDragRef.current = true
+      window.setTimeout(() => (isClickAfterTouchDragRef.current = false), 400)
+      if (endEvent.type === 'pointerup' && findDropZone(endEvent.clientX, endEvent.clientY)) {
+        openSample(sample)
+      } else {
+        setLiftedSample(null)
+        setIsOverTarget(false)
+      }
+    }
+
+    window.addEventListener('pointermove', moveChip)
+    window.addEventListener('pointerup', endDrag)
+    window.addEventListener('pointercancel', endDrag)
+  }
+
   const isSampleDrag = (event: DragEvent) => event.dataTransfer.types.includes(SAMPLE_DRAG_TYPE)
 
   function handleTargetDragOver(event: DragEvent<HTMLDivElement>) {
@@ -233,7 +281,13 @@ export default function DemoStage() {
                   aria-describedby="demo-chip-hint"
                   className="demo-chip press"
                   // With a sample already open there is no box to drop on, so a click opens this file in its place.
-                  onClick={() => (openedSample ? openSample(sample) : liftedSample?.id === sample.id ? putBack() : liftSample(sample))}
+                  onClick={() => {
+                    if (isClickAfterTouchDragRef.current) return
+                    if (openedSample) openSample(sample)
+                    else if (liftedSample?.id === sample.id) putBack()
+                    else liftSample(sample)
+                  }}
+                  onPointerDown={(event) => handleChipPointerDown(event, sample)}
                   onKeyDown={(event) => handleChipKeyDown(event, sample)}
                   onDragStart={(event) => {
                     event.dataTransfer.setData(SAMPLE_DRAG_TYPE, sample.id)
@@ -254,7 +308,7 @@ export default function DemoStage() {
           <p id="demo-chip-hint" className="mt-4 max-w-[260px] text-sm text-ink-soft">{t('demo.chipHint')}</p>
         </div>
 
-        <div className="min-w-0">
+        <div className="demo-pane min-w-0">
           {openedSample ? (
             <div id="demo-viewer" className="demo-viewer" onDragOver={handleTargetDragOver} onDragLeave={handleTargetDragLeave} onDrop={handleTargetDrop}>
               <div className="demo-viewer-head">

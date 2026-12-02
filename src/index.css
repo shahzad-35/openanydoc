@@ -753,7 +753,16 @@ html[lang="ar"] .type-h2 {
   font: 500 15px/1 var(--font-mono, ui-monospace, Menlo, monospace);
   box-shadow: 0 var(--lift) 0 var(--base);
   cursor: grab;
-  touch-action: manipulation;
+  /* A finger on a chip drags it (DemoStage.tsx moves it by hand), instead of scrolling the page. */
+  touch-action: none;
+}
+
+/* While a finger drags it, the chip follows the finger above the rest of the stage and lets the box under it be found. */
+.demo-chip.is-touch-dragging {
+  position: relative;
+  z-index: 20;
+  pointer-events: none;
+  transition: none;
 }
 
 .demo-chip:active {
@@ -822,6 +831,35 @@ html[lang="ar"] .type-h2 {
   max-height: 248px;
   overflow: auto;
   overscroll-behavior: contain;
+}
+
+/* The drop box and an opened sample take the same fixed space, so opening, switching or resetting a sample never moves the page
+   below. A viewer whose header wraps gives the difference to its scrolling body. Heights: the tallest sample viewer measured in
+   both languages (one column on phones, two from 768 px). */
+.demo-pane {
+  height: 420px;
+}
+
+@media (min-width: 768px) {
+  .demo-pane {
+    height: 316px;
+  }
+}
+
+.demo-pane > .demo-target,
+.demo-pane > .demo-viewer {
+  height: 100%;
+}
+
+.demo-pane > .demo-viewer {
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-pane .demo-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
 }
 
 .demo-table {
