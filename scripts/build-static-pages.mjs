@@ -75,7 +75,7 @@ function renderChangelogFooter(locale) {
       `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="${SOCIAL_ICON_PATHS[profile.id]}"></path></svg></a></li>`,
   ).join('')
   // The wordmark with the brand mark, as src/components/KitIcon.tsx draws it.
-  const wordmark = '<span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="" width="34" height="34" class="wordmark-mark">open<span class="text-accent">any</span>doc</span>'
+  const wordmark = '<span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="OpenAnyDoc" width="34" height="34" class="wordmark-mark"><span aria-hidden="true">open<span class="text-accent">any</span>doc</span></span>'
   const column = (id, headingKey, items, className) => `<nav id="${id}" aria-label="${t(headingKey)}"${className ? ` class="${className}"` : ''}><h2 class="${f.heading}">${t(headingKey)}</h2><ul class="${f.list}">${items}</ul></nav>`
   return (
     `<footer id="site-footer" class="${f.footer}"><div class="${f.inner}"><div class="${f.columns}">` +
@@ -116,7 +116,7 @@ function renderChangelogBody(locale) {
   const other = otherLocale(locale)
   return (
     `<div id="${changelogIds.page}" class="${c.page}">` +
-    `<header id="${changelogIds.header}" class="${c.header}"><p><a id="${changelogIds.brandLink}" href="/${locale}" class="${c.brandLink}"><span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="" width="34" height="34" class="wordmark-mark">open<span class="text-accent">any</span>doc</span></a></p><span aria-hidden="true" class="${headerRowBreak}"></span>${renderChangelogNav(locale)}` +
+    `<header id="${changelogIds.header}" class="${c.header}"><p><a id="${changelogIds.brandLink}" href="/${locale}" class="${c.brandLink}"><span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="OpenAnyDoc" width="34" height="34" class="wordmark-mark"><span aria-hidden="true">open<span class="text-accent">any</span>doc</span></span></a></p><span aria-hidden="true" class="${headerRowBreak}"></span>${renderChangelogNav(locale)}` +
     `<p><a id="${changelogIds.languageLink}" href="/${other}/changelog" hreflang="${other}" lang="${other}" class="${c.languageLink}">${t('changelog.otherLanguage')}</a></p></header>` +
     `<main id="${changelogIds.main}" class="${c.main}"><div class="${c.intro}">` +
     `<nav id="breadcrumb" aria-label="${t('breadcrumb.label')}" class="${breadcrumbClasses.nav}"><ol class="${breadcrumbClasses.list}"><li class="${breadcrumbClasses.item}"><a id="breadcrumb-link-home" href="/${locale}" class="${breadcrumbClasses.link}">${t('breadcrumb.home')}</a><svg aria-hidden="true" viewBox="0 0 24 24" class="${breadcrumbClasses.separator}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${BREADCRUMB_CHEVRON_PATH}"></path></svg></li><li class="${breadcrumbClasses.item}"><span aria-current="page" class="${breadcrumbClasses.current}">${t('breadcrumb.changelog')}</span></li></ol></nav>` +
@@ -132,6 +132,8 @@ function checkSearchSnippet(label, title, description, toolPageAnswer) {
   const isToolPage = toolPageAnswer !== undefined
   const [maxTitle, minDescription, maxDescription] = isToolPage ? [60, 120, 155] : [65, 150, 160]
   if (title.length > maxTitle) throw new Error(`${label}: the title is ${title.length} characters (keep it at ${maxTitle} or fewer).`)
+  // Every tool page names the brand, so a search for the brand finds its pages.
+  if (isToolPage && !title.endsWith(` | ${SITE_NAME}`)) throw new Error(`${label}: a tool page title must end with " | ${SITE_NAME}".`)
   if (description.length < minDescription || description.length > maxDescription) throw new Error(`${label}: the description is ${description.length} characters (it must be ${minDescription} to ${maxDescription}).`)
   if (isToolPage && !toolPageAnswer) throw new Error(`${label}: a tool page needs its answer sentence (answer in src/seo.ts).`)
 }
@@ -202,7 +204,7 @@ fs.writeFileSync(
     locales.map((locale) => `\n/${locale}\n${earlyHintHeader(locale)}\n\n/${locale}/*\n${earlyHintHeader(locale)}\n`).join(''),
 )
 
-// dist/index.html in a language. Only "/" needs /locale-redirect.js (it picks /en or /ar); a page with a language skips that
+// dist/index.html in a language. Only "/" needs /locale-redirect.js (it goes to /en on the development server); a page with a language skips that
 // render-blocking request.
 function pageShell(locale, { keepLocaleRedirect = false } = {}) {
   const page = indexHtml
@@ -265,7 +267,7 @@ function renderNotFoundPage(locale) {
     .join('')
   const body =
     `<div id="not-found-page" class="${c.page}">` +
-    `<header id="${changelogIds.header}" class="${c.header}"><p><a id="${changelogIds.brandLink}" href="/${locale}" class="${c.brandLink}"><span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="" width="34" height="34" class="wordmark-mark">open<span class="text-accent">any</span>doc</span></a></p><span aria-hidden="true" class="${headerRowBreak}"></span>${renderChangelogNav(locale)}` +
+    `<header id="${changelogIds.header}" class="${c.header}"><p><a id="${changelogIds.brandLink}" href="/${locale}" class="${c.brandLink}"><span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="OpenAnyDoc" width="34" height="34" class="wordmark-mark"><span aria-hidden="true">open<span class="text-accent">any</span>doc</span></span></a></p><span aria-hidden="true" class="${headerRowBreak}"></span>${renderChangelogNav(locale)}` +
     `<p><a id="${changelogIds.languageLink}" href="/${other}" hreflang="${other}" lang="${other}" class="${c.languageLink}">${t('changelog.otherLanguage')}</a></p></header>` +
     `<main id="main" class="${c.main}"><div class="${c.intro}"><h1 id="page-heading" class="${c.heading}">${t('notFound.heading')}</h1><p id="page-intro" class="${c.introText}">${t('notFound.text')}</p></div>` +
     `<ul id="not-found-links" class="mt-8 flex flex-wrap gap-3">${viewerLinks}</ul><a id="not-found-home-link" href="/${locale}" class="${c.backLink}">${t('changelog.home')}</a></main>${renderChangelogFooter(locale)}</div>`
@@ -337,7 +339,7 @@ function renderSeoPage(locale, address, rootMarkup, shellOptions) {
   const structuredData = []
   if (address === '/') {
     structuredData.push(
-      { '@context': 'https://schema.org', '@type': 'WebSite', '@id': websiteId, name: SITE_NAME, alternateName: ['Open Any Doc', 'OpenAnyDoc.com'], url: pageUrl, inLanguage: locale, description: SITE_DESCRIPTION[locale], publisher: { '@id': organizationId } },
+      { '@context': 'https://schema.org', '@type': 'WebSite', '@id': websiteId, name: SITE_NAME, alternateName: ['Open Any Doc', 'OpenAnyDoc.com', 'openanydoc.com'], url: `${SITE_ORIGIN}/`, inLanguage: locale, description: SITE_DESCRIPTION[locale], publisher: { '@id': organizationId } },
       {
         '@context': 'https://schema.org',
         '@type': 'Organization',
@@ -531,7 +533,8 @@ for (const locale of locales) {
     fs.writeFileSync(path.join(pageFolder, 'index.html'), renderSeoPage(locale, address, rootMarkup))
   }
 }
-// "/" has no language of its own: /locale-redirect.js sends the visitor to /en or /ar. Its HTML is the English home page's head
+// "/" has no language of its own: the Worker answers it with a 301 to /en (/locale-redirect.js does the same on the development
+// server). Its HTML is the English home page's head
 // pointing at /en (indexHtml was read before any page was written). Its root stays empty because the host also serves this file
 // for unknown addresses, which the browser draws by itself.
 fs.writeFileSync(path.join(distFolder, 'index.html'), renderSeoPage('en', '/', '', { keepLocaleRedirect: true }))

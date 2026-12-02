@@ -1,5 +1,5 @@
 {
-  "title": "Column Profile for CSV – Blanks, Distinct, Min and Max",
+  "title": "Column Profile for CSV – Blanks, Min and Max | OpenAnyDoc",
   "description": "Profile the columns of a CSV or Excel file in your browser: filled and blank cells, distinct values, min, max, mean and top values. No upload.",
   "heading": "Column Profile: See What Each Column Holds",
   "subtitle": "Drop a CSV or Excel file to see how full each column is, then click a column for its counts and chart; nothing is uploaded.",

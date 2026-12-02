@@ -44,10 +44,10 @@ export type PageSeo = { title: string; description: string; heading: string; int
 export const pageSeo: Record<Locale, Record<string, PageSeo>> = {
   en: {
     '/': {
-      title: 'Free Online File Viewer and Editor, No Upload – OpenAnyDoc',
-      description: 'Free online file viewer and editor: open CSV, Excel, JSON, Word, PowerPoint, PDF, image and video files in your browser and edit them. No upload, no sign-up.',
-      heading: 'Free online file viewer and editor: open any file, upload nothing',
-      intro: 'Drop a CSV, Excel, JSON or text file to edit it, view Word, PowerPoint and PDF files, or edit, sign and merge PDFs, right here in your browser. A free online file viewer and editor, with no upload and no sign-up.',
+      title: 'OpenAnyDoc – Open Any File Online, Free, Nothing Uploaded',
+      description: 'OpenAnyDoc is a free online file viewer and editor: open CSV, Excel, JSON, Word, PowerPoint, PDF, image and video files in your browser. Nothing is uploaded.',
+      heading: 'OpenAnyDoc: free online file viewer and editor, upload nothing',
+      intro: 'OpenAnyDoc (Open Any Doc) is a free online file viewer and editor. Drop a CSV, Excel, JSON or text file to edit it, view Word, PowerPoint and PDF files, or edit, sign and merge PDFs, right here in your browser, with no upload and no sign-up.',
     },
     '/about': {
       title: 'About OpenAnyDoc – Private Online File Viewer',
@@ -547,10 +547,10 @@ export const pageSeo: Record<Locale, Record<string, PageSeo>> = {
   },
   ar: {
     '/': {
-      title: 'عارض ملفات اون لاين مجاني – فتح الملفات بدون برامج',
-      description: 'عارض ملفات اون لاين مجاني: افتح ملفات CSV واكسل وJSON ووورد وبوربوينت وPDF والصور والفيديو في متصفحك وعدّلها، بلا برامج ولا تسجيل، ولا تُرفع ملفاتك أبدًا.',
-      heading: 'عارض ومحرر ملفات اون لاين مجاني: افتح أي ملف بدون رفع',
-      intro: 'أفلِت ملف CSV أو Excel أو JSON أو ملفًا نصيًا لتعدّله، أو اعرض ملفات Word وPowerPoint وPDF، أو عدّل ملفات PDF ووقّعها وادمجها، هنا في متصفحك مباشرة. عارض ملفات اون لاين مجاني ومحرر للملفات، بدون رفع وبدون تسجيل.',
+      title: 'OpenAnyDoc – عارض ملفات اون لاين مجاني بدون رفع',
+      description: 'OpenAnyDoc عارض ملفات اون لاين مجاني: افتح ملفات CSV واكسل وJSON ووورد وبوربوينت وPDF والصور والفيديو في متصفحك وعدّلها، بلا برامج ولا تسجيل، ولا تُرفع ملفاتك.',
+      heading: 'OpenAnyDoc: عارض ومحرر ملفات اون لاين مجاني بدون رفع',
+      intro: 'OpenAnyDoc عارض ومحرر ملفات اون لاين مجاني. أفلِت ملف CSV أو Excel أو JSON أو ملفًا نصيًا لتعدّله، أو اعرض ملفات Word وPowerPoint وPDF، أو عدّل ملفات PDF ووقّعها وادمجها، هنا في متصفحك مباشرة، بدون رفع وبدون تسجيل.',
     },
     '/about': {
       title: 'عن OpenAnyDoc – عارض ملفات خاص اون لاين',

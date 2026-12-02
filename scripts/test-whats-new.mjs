@@ -654,8 +654,8 @@ await test('every JSON-LD block is valid data with the fields search engines nee
         const problem = (message) => `${address} ${type}: ${message}`
         expect(block['@context'] === 'https://schema.org', problem('@context is not https://schema.org'))
         if (type === 'WebSite') {
-          expect(block.name === 'OpenAnyDoc' && block.url === canonical && block.inLanguage === locale, problem('name, url or inLanguage is wrong'))
-          expect(JSON.stringify(block.alternateName) === JSON.stringify(['Open Any Doc', 'OpenAnyDoc.com']), problem('alternateName is wrong'))
+          expect(block.name === 'OpenAnyDoc' && block.url === 'https://www.openanydoc.com/' && block.inLanguage === locale, problem('name, url or inLanguage is wrong'))
+          expect(JSON.stringify(block.alternateName) === JSON.stringify(['Open Any Doc', 'OpenAnyDoc.com', 'openanydoc.com']), problem('alternateName is wrong'))
         } else if (type === 'Organization') {
           expect(block.name === 'OpenAnyDoc' && block.url === 'https://www.openanydoc.com', problem('name or url is wrong'))
           // The site is presented as the brand only: no person is named anywhere in its data.

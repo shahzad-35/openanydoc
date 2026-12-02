@@ -199,8 +199,11 @@ export function MiniFormatIcon({ format, size = 24, className }: { format: MiniF
 export function Wordmark({ className = '', withMark = false }: { className?: string; withMark?: boolean }) {
   return (
     <span dir="ltr" className={`wordmark ${className}`}>
-      {withMark && <img src="/favicon.svg" alt="" width="34" height="34" className="wordmark-mark" />}
-      open<span className="text-accent">any</span>doc
+      {withMark && <img src="/favicon.svg" alt="OpenAnyDoc" width="34" height="34" className="wordmark-mark" />}
+      {/* With the mark, the picture carries the name (alt), so the lowercase letters are not read a second time. */}
+      <span aria-hidden={withMark || undefined}>
+        open<span className="text-accent">any</span>doc
+      </span>
     </span>
   )
 }

@@ -1,5 +1,5 @@
 {
-  "title": "GeoJSON Viewer Online – Features, Properties and Bounds",
+  "title": "GeoJSON Viewer Online – Features and Bounds | OpenAnyDoc",
   "description": "GeoJSON viewer online: open a .geojson file and see its feature count, geometry types, bounding box and a table of every property. No upload.",
   "heading": "GeoJSON Viewer: Features and Properties",
   "subtitle": "Open a .geojson file to see its features, geometry types, bounds and properties; nothing is uploaded.",
