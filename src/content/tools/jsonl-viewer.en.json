@@ -16,6 +16,19 @@
     { "title": "Edit if you need to", "text": "Change a value in the tree, the table or the text. Undo takes any change back." },
     { "title": "Download", "text": "Download saves JSON Lines again. The Convert menu turns the list into CSV, Excel, YAML or XML instead." }
   ],
+  "example": {
+    "title": "Example: a log file, one event per line",
+    "scenario": "A service writes its log as JSON Lines. Someone needs to read the events as one list, search them and see each field, without a script.",
+    "beforeLabel": "events.jsonl (first 3 lines)",
+    "before": "{\"time\":\"2026-05-04T08:15:02Z\",\"level\":\"info\",\"service\":\"checkout\",\"message\":\"Order placed\",\"orderId\":1001}\n{\"time\":\"2026-05-04T08:15:09Z\",\"level\":\"warn\",\"service\":\"payments\",\"message\":\"Retrying card check\",\"orderId\":1001,\"attempt\":2}\n{\"time\":\"2026-05-04T08:15:11Z\",\"level\":\"info\",\"service\":\"payments\",\"message\":\"Payment accepted\",\"orderId\":1001}",
+    "afterLabel": "How it opens: one list item per line",
+    "after": "[\n  {\"time\":\"2026-05-04T08:15:02Z\",\"level\":\"info\",\"service\":\"checkout\",\"message\":\"Order placed\",\"orderId\":1001},\n  {\"time\":\"2026-05-04T08:15:09Z\",\"level\":\"warn\",\"service\":\"payments\",\"message\":\"Retrying card check\",\"orderId\":1001,\"attempt\":2},\n  {\"time\":\"2026-05-04T08:15:11Z\",\"level\":\"info\",\"service\":\"payments\",\"message\":\"Payment accepted\",\"orderId\":1001}\n]"
+  },
+  "screenshot": {
+    "alt": "The JSON viewer with a JSON Lines log shown as a list on the left and the first events expanded in the tree on the right",
+    "caption": "Each line of the .jsonl file becomes one item of a list; Download saves JSON Lines again.",
+    "image": "jsonl-viewer"
+  },
   "handlesTitle": "What the JSONL viewer handles",
   "handles": [
     "Files ending in .jsonl or .ndjson, and pasted lines, up to 10 MB.",

@@ -37,6 +37,19 @@
       "text": "Save the result as CSV, or as Excel, Markdown, HTML or SQL."
     }
   ],
+  "example": {
+    "title": "Example: a report with grouped blanks",
+    "scenario": "A report exported from another system writes each region once and leaves the rows below it blank. To filter or sort, every row needs its region.",
+    "beforeLabel": "report-with-blanks.csv",
+    "before": "region,product,quantity\nNorth,Laptop,2\n,Phone,5\n,Tablet,3\nSouth,Laptop,1\n,Phone,4\nEast,Tablet,6\n,Laptop,2",
+    "afterLabel": "After Fill down blanks on region",
+    "after": "region,product,quantity\nNorth,Laptop,2\nNorth,Phone,5\nNorth,Tablet,3\nSouth,Laptop,1\nSouth,Phone,4\nEast,Tablet,6\nEast,Laptop,2"
+  },
+  "screenshot": {
+    "alt": "The CSV viewer after Fill down: every row of the region column filled with the value above it, the filled cells marked",
+    "caption": "Each blank cell takes the value above it; the change is one undo step.",
+    "image": "fill-down"
+  },
   "handlesTitle": "What fill down handles",
   "handles": [
     "Input: CSV and TSV files, and Excel .xlsx and .xls files (the first sheet).",

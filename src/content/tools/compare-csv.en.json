@@ -37,6 +37,19 @@
       "text": "Download a CSV of the differences, with a change column that says added, removed or changed for every row."
     }
   ],
+  "example": {
+    "title": "Example: what changed in the new price list",
+    "scenario": "A shop gets a new price list every month and needs to know exactly which prices and stock levels changed, and which items came or went.",
+    "beforeLabel": "Two versions of a price list",
+    "before": "prices-old.csv\nsku,name,price,stock\nA-100,Desk lamp,25.00,40\nA-101,Office chair,149.00,12\nA-102,Monitor stand,39.00,25\nA-103,Keyboard,59.00,30\n\nprices-new.csv\nsku,name,price,stock\nA-100,Desk lamp,27.50,40\nA-101,Office chair,149.00,8\nA-103,Keyboard,59.00,30\nA-104,Webcam,79.00,15",
+    "afterLabel": "Download the differences (CSV), matched by sku",
+    "after": "change,sku,name,price,stock\nAdded,A-104,Webcam,79.00,15\nRemoved,A-102,Monitor stand,39.00,25\nChanged,A-100,Desk lamp,25.00 → 27.50,40\nChanged,A-101,Office chair,149.00,12 → 8"
+  },
+  "screenshot": {
+    "alt": "Compare CSV with the key column sku: 1 added, 1 removed and 2 changed rows, with the old and new value of each changed cell",
+    "caption": "Rows are matched by a key column, so a moved row is not reported as a change.",
+    "image": "compare-csv"
+  },
   "handlesTitle": "What Compare CSV handles",
   "handles": [
     "Files: two .csv files, old and new, with comma, semicolon, tab or pipe delimiters.",

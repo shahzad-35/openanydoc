@@ -37,6 +37,19 @@
       "text": "Select a result to jump to its node in the tree; Copy value in the inspector copies that value."
     }
   ],
+  "example": {
+    "title": "Example: pick out the unpaid orders",
+    "scenario": "Someone has an API response with a list of orders and wants only the customers whose order is not paid, without scrolling through the whole file.",
+    "beforeLabel": "The query, and the orders in the sample file (shortened)",
+    "before": "$.orders[?(@.paid == false)].customer\n\n\"orders\": [\n  { \"id\": 1001, \"customer\": \"Customer A\", \"paid\": true, … },\n  { \"id\": 1002, \"customer\": \"Customer B\", \"paid\": false, … },\n  { \"id\": 1003, \"customer\": \"Customer C\", \"paid\": true, … }\n]",
+    "afterLabel": "What the results list shows",
+    "after": "1 result\n$.orders[1].customer   \"Customer B\""
+  },
+  "screenshot": {
+    "alt": "The JSON viewer with the query $.orders[*].total typed in the status bar and a list of three matching paths and values",
+    "caption": "A JSONPath query and its matches, each with its full path, next to the file and its tree.",
+    "image": "jsonpath"
+  },
   "handlesTitle": "What the JSONPath tester handles",
   "handles": [
     "Standard JSONPath syntax: $ for the root, . and [] for children, .. for any depth, * for every item, slices such as [0:3].",

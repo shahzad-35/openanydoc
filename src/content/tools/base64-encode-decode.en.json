@@ -33,6 +33,19 @@
       "text": "Copy the result to your clipboard. If decoded data is not text, such as a picture, download it as a file instead."
     }
   ],
+  "example": {
+    "title": "Example: text with Arabic and an emoji in Base64",
+    "scenario": "A developer needs to put a short message into a header or a data field that only accepts plain ASCII characters.",
+    "beforeLabel": "Text to encode",
+    "before": "Hello from OpenAnyDoc! مرحبا بكم 👋",
+    "afterLabel": "Base64",
+    "after": "SGVsbG8gZnJvbSBPcGVuQW55RG9jISDZhdix2K3YqNinINio2YPZhSDwn5GLCg=="
+  },
+  "screenshot": {
+    "alt": "The Base64 tool with a greeting in English and Arabic in the text box and its Base64 encoding below",
+    "caption": "Text is read as UTF-8, so Arabic letters and emoji survive the round trip.",
+    "image": "base64-encode-decode"
+  },
   "handlesTitle": "What the Base64 tool handles",
   "handles": [
     "Text: read and written as UTF-8, so Arabic, accented letters and emoji round-trip exactly.",

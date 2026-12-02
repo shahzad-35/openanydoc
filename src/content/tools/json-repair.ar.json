@@ -16,6 +16,19 @@
     { "title": "طبّق أو ألغِ", "text": "«تطبيق الإصلاح» يستبدل النص في خطوة واحدة يعيدها التراجع. و«إلغاء» يغلق المعاينة ولا يغيّر شيئًا." },
     { "title": "انسخ أو نزّل", "text": "حين يصير JSON صالحًا انسخه أو نزّله ملف ‎.json. و«تنسيق» يرتّب الإزاحة إن أردت." }
   ],
+  "example": {
+    "title": "مثال: JSON منسوخ من شيفرة برمجية",
+    "scenario": "نسخ شخص كائن إعدادات من برنامج نصي: فيه تعليق وعلامات اقتباس مفردة وTrue وNone وفواصل زائدة، فترفضه كل أدوات JSON.",
+    "beforeLabel": "copied-from-code.json",
+    "before": "{\n  // copied from a script's output\n  'title': 'Weekly report',\n  'published': True,\n  'reviewer': None,\n  pages: 12\n  \"tags\": [\"sales\", \"q2\",],\n}",
+    "afterLabel": "بعد الإصلاح",
+    "after": "{\n  \n  \"title\": \"Weekly report\",\n  \"published\": true,\n  \"reviewer\": null,\n  \"pages\": 12,\n  \"tags\": [\"sales\", \"q2\"]\n}"
+  },
+  "screenshot": {
+    "alt": "معاينة الإصلاح تعرض كل سطر سيتغير، والأسطر القديمة مشطوبة والأسطر المُصلحة تحتها، مع ملخص للإصلاحات",
+    "caption": "يعرض الإصلاح كل تغيير سطرًا سطرًا قبل أن تطبّقه.",
+    "image": "json-repair"
+  },
   "handlesTitle": "ما يصلحه إصلاح JSON",
   "handles": [
     "الفواصل الزائدة قبل قوس الإغلاق.",

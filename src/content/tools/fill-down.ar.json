@@ -37,6 +37,19 @@
       "text": "احفظ النتيجة بصيغة CSV، أو Excel أو Markdown أو HTML أو SQL."
     }
   ],
+  "example": {
+    "title": "مثال: تقرير فيه فراغات مجمّعة",
+    "scenario": "تقرير مُصدَّر من نظام آخر يكتب كل منطقة مرة واحدة ويترك الصفوف التي تحتها فارغة. للتصفية أو الترتيب يحتاج كل صف إلى منطقته.",
+    "beforeLabel": "report-with-blanks.csv",
+    "before": "region,product,quantity\nNorth,Laptop,2\n,Phone,5\n,Tablet,3\nSouth,Laptop,1\n,Phone,4\nEast,Tablet,6\n,Laptop,2",
+    "afterLabel": "بعد ملء الفراغات للأسفل في region",
+    "after": "region,product,quantity\nNorth,Laptop,2\nNorth,Phone,5\nNorth,Tablet,3\nSouth,Laptop,1\nSouth,Phone,4\nEast,Tablet,6\nEast,Laptop,2"
+  },
+  "screenshot": {
+    "alt": "عارض CSV بعد الملء للأسفل: كل صفوف عمود المنطقة ممتلئة بالقيمة التي فوقها، والخلايا المملوءة معلَّمة",
+    "caption": "تأخذ كل خلية فارغة القيمة التي فوقها؛ ويُتراجع عن التغيير بخطوة واحدة.",
+    "image": "fill-down"
+  },
   "handlesTitle": "ما يدعمه الملء للأسفل",
   "handles": [
     "المدخلات: ملفات CSV وTSV، وملفات Excel بصيغة .xlsx و.xls (الورقة الأولى).",

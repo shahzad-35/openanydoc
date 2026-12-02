@@ -15,6 +15,19 @@
     { "title": "Generate a schema", "text": "On the Schema tab, press Generate a schema to get a draft 2020-12 schema of the document. Copy it or download it as a .json file." },
     { "title": "Or validate against your schema", "text": "Paste a schema into the Schema tab instead. The document is checked against it, and each error links to its node in the tree." }
   ],
+  "example": {
+    "title": "Example: a schema written from one response",
+    "scenario": "A developer has one sample response from an API and needs a JSON Schema to check the next responses against, without writing it by hand.",
+    "beforeLabel": "user.json",
+    "before": "{\n  \"id\": 4102,\n  \"email\": \"sara@example.com\",\n  \"createdAt\": \"2026-03-14T09:30:00Z\",\n  \"roles\": [\"editor\", \"reviewer\"],\n  \"address\": { \"city\": \"Riyadh\" },\n  \"manager\": null\n}",
+    "afterLabel": "The generated schema (first lines)",
+    "after": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"id\": {\n      \"type\": \"integer\"\n    },\n    \"email\": {\n      \"type\": \"string\",\n      \"format\": \"email\"\n    },\n    \"createdAt\": {\n      \"type\": \"string\",\n      \"format\": \"date-time\"\n    },\n    \"roles\": {\n    …"
+  },
+  "screenshot": {
+    "alt": "The JSON viewer with a user record on the left and, on the Schema tab, a schema generated from it with the note that the document matches",
+    "caption": "A schema generated from the open JSON, which is then checked against it as you edit.",
+    "image": "json-schema"
+  },
   "handlesTitle": "What the JSON Schema tool handles",
   "handles": [
     "Schema generation in JSON Schema draft 2020-12, from the types and keys in your document.",

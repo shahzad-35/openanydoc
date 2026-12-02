@@ -15,6 +15,19 @@
     { "title": "Read the interfaces", "text": "The TypeScript code is shown at once: the top-level interface first, then one for each nested object." },
     { "title": "Copy or download", "text": "Copy the code into your editor or download it as a .ts file. The JSON stays open in the viewer if you want to adjust the sample." }
   ],
+  "example": {
+    "title": "Example: types for an API response",
+    "scenario": "A front-end developer gets a new API response and wants TypeScript interfaces for it instead of typing them field by field.",
+    "beforeLabel": "user.json",
+    "before": "{\n  \"id\": 4102,\n  \"email\": \"sara@example.com\",\n  \"createdAt\": \"2026-03-14T09:30:00Z\",\n  \"roles\": [\"editor\", \"reviewer\"],\n  \"address\": { \"city\": \"Riyadh\" },\n  \"manager\": null\n}",
+    "afterLabel": "TypeScript",
+    "after": "export interface Root {\n    id:        number;\n    email:     string;\n    createdAt: string;\n    roles:     string[];\n    address:   Address;\n    manager:   null;\n}\n\nexport interface Address {\n    city: string;\n}"
+  },
+  "screenshot": {
+    "alt": "A dialog titled TypeScript types listing the interfaces Root, Address and Project written from a JSON user record",
+    "caption": "Interfaces written from the open JSON: nested objects get their own interface, optional fields get a question mark.",
+    "image": "json-to-typescript"
+  },
   "handlesTitle": "What the JSON to TypeScript generator handles",
   "handles": [
     "Nested objects: each becomes its own exported interface, named after its key.",

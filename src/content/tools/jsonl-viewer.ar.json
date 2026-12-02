@@ -16,6 +16,19 @@
     { "title": "عدّل إن احتجت", "text": "غيّر قيمة في الشجرة أو الجدول أو النص. والتراجع يعيد أي تغيير." },
     { "title": "نزّل", "text": "يحفظ التنزيل JSON Lines من جديد. وقائمة «تحويل» تحوّل القائمة إلى CSV أو Excel أو YAML أو XML." }
   ],
+  "example": {
+    "title": "مثال: ملف سجلّ فيه حدث في كل سطر",
+    "scenario": "تكتب خدمة سجلّها بصيغة JSON Lines. يحتاج شخص إلى قراءة الأحداث كقائمة واحدة والبحث فيها ورؤية كل حقل، دون كتابة برنامج.",
+    "beforeLabel": "events.jsonl (أول 3 أسطر)",
+    "before": "{\"time\":\"2026-05-04T08:15:02Z\",\"level\":\"info\",\"service\":\"checkout\",\"message\":\"Order placed\",\"orderId\":1001}\n{\"time\":\"2026-05-04T08:15:09Z\",\"level\":\"warn\",\"service\":\"payments\",\"message\":\"Retrying card check\",\"orderId\":1001,\"attempt\":2}\n{\"time\":\"2026-05-04T08:15:11Z\",\"level\":\"info\",\"service\":\"payments\",\"message\":\"Payment accepted\",\"orderId\":1001}",
+    "afterLabel": "كيف يُفتح: عنصر في القائمة لكل سطر",
+    "after": "[\n  {\"time\":\"2026-05-04T08:15:02Z\",\"level\":\"info\",\"service\":\"checkout\",\"message\":\"Order placed\",\"orderId\":1001},\n  {\"time\":\"2026-05-04T08:15:09Z\",\"level\":\"warn\",\"service\":\"payments\",\"message\":\"Retrying card check\",\"orderId\":1001,\"attempt\":2},\n  {\"time\":\"2026-05-04T08:15:11Z\",\"level\":\"info\",\"service\":\"payments\",\"message\":\"Payment accepted\",\"orderId\":1001}\n]"
+  },
+  "screenshot": {
+    "alt": "عارض JSON وفيه سجلّ بصيغة JSON Lines معروض كقائمة على جانب، وأولى الأحداث مفتوحة في الشجرة على الجانب الآخر",
+    "caption": "يصبح كل سطر في ملف ‎.jsonl عنصرًا في قائمة؛ ويحفظ التنزيل الملف بصيغة JSON Lines من جديد.",
+    "image": "jsonl-viewer"
+  },
   "handlesTitle": "ما يتعامل معه عارض JSONL",
   "handles": [
     "الملفات المنتهية بـ ‎.jsonl أو ‎.ndjson والأسطر الملصوقة، حتى 10 ميغابايت.",

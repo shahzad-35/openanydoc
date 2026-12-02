@@ -37,6 +37,19 @@
       "text": "Save the result as a CSV or Excel file."
     }
   ],
+  "example": {
+    "title": "Example: sales per region in one query",
+    "scenario": "An analyst has an orders export and wants the total per region, sorted, without building a pivot table by hand.",
+    "beforeLabel": "The query, on orders.csv (first rows)",
+    "before": "SELECT region, SUM(amount) AS total\nFROM data GROUP BY region ORDER BY total DESC\n\norder_id,region,product,month,quantity,amount\n1001,North,Laptop,2026-01,2,2400\n1002,South,Phone,2026-01,5,3250\n1003,East,Laptop,2026-01,1,1200\n1004,North,Tablet,2026-02,3,1350",
+    "afterLabel": "The result (4 rows)",
+    "after": "region | total\nNorth  | 6250\nWest   | 6200\nSouth  | 6100\nEast   | 5850"
+  },
+  "screenshot": {
+    "alt": "The CSV viewer with an orders table on the left and, in the SQL panel, a GROUP BY query and its four result rows",
+    "caption": "The file is a table named data; the result can be downloaded as CSV or Excel.",
+    "image": "sql-on-csv"
+  },
   "handlesTitle": "What SQL on CSV handles",
   "handles": [
     "Input: CSV files, and Excel .xlsx and .xls files (the first sheet).",

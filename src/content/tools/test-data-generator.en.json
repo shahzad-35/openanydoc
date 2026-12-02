@@ -37,6 +37,19 @@
       "text": "Open the result in the matching viewer to look through it, or download it."
     }
   ],
+  "example": {
+    "title": "Example: a made-up customer table for a demo",
+    "scenario": "A developer needs realistic-looking rows to test an import or fill a demo, and must not use real customer data.",
+    "beforeLabel": "The choices",
+    "before": "Columns: ID, Full name (English), Full name (Arabic),\n         Email, Date, Whole number, Decimal number\nNumber of rows: 100\nFile type: CSV",
+    "afterLabel": "The first rows of one run (values change on every run)",
+    "after": "id,name,name_ar,email,date,quantity,amount\n1,Samuel Smith,ريم الفيفي,laura.thomas612@example.com,2025-01-16,43,4974.11\n2,Grace Green,فهد السبيعي,emma.taylor489@example.com,2020-06-21,40,3835.54\n3,Daniel Wilson,أحمد السبيعي,hannah.baker294@example.com,2021-06-09,66,2730.41"
+  },
+  "screenshot": {
+    "alt": "The test data generator with its column checkboxes and settings above a preview of the first rows of made-up names, emails, dates and numbers",
+    "caption": "Pick the columns and ranges; the preview shows the first rows before you download.",
+    "image": "test-data-generator"
+  },
   "handlesTitle": "What the test data generator makes",
   "handles": [
     "Rows: from 1 to 100,000 per file.",

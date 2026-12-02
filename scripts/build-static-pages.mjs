@@ -10,13 +10,14 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { gzipSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import { faqItems } from '../src/content.ts'
 import { guidePages } from '../src/guides.ts'
 import { CONTACT_EMAIL, infoPages } from '../src/legalContent.ts'
 import { BREADCRUMB_CHEVRON_PATH, CHECK_ICON_PATH, SEARCH_ICON_PATH, SOCIAL_ICON_PATHS, breadcrumbClasses, headerRowBreak, changelogClasses, changelogIds, footerClasses, legalFooterLinks, navClasses, searchBoxFormats } from '../src/pages/changelogMarkup.ts'
 import { ALL_PROFILE_URLS, AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SOCIAL_PROFILES, X_HANDLE, SITE_ORIGIN, getShareImage, guideAddresses, setToolPageWords, openGraphLocales, pageSeo } from '../src/seo.ts'
-import { findBreadcrumbParent, findViewerByToolPath, landingPages, mimeTypeByExtension, viewers } from '../src/viewers.ts'
+import { findBreadcrumbParent, findViewerByToolPath, landingPages, mimeTypeByExtension, screenshotAddress, viewers } from '../src/viewers.ts'
 import { ALL_TOOLS_PATH, findLiveHub, findLiveToolPage, hubs, liveHubs, liveTools, toolContent, toolPath } from '../src/tools/registry.ts'
 const projectRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distFolder = path.join(projectRoot, 'dist')
@@ -434,11 +435,29 @@ function renderSeoPage(locale, address, rootMarkup, shellOptions) {
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       featureList: viewerFeatures ?? content.handles ?? content.features.map((feature) => feature.title),
-      ...(content.screenshot && { screenshot: `${SITE_ORIGIN}/screenshots/${locale}-${content.screenshot.image ?? viewer.id}.webp` }),
+      ...(content.screenshot && { screenshot: `${SITE_ORIGIN}${screenshotAddress(content.screenshot.image ?? viewer.id, locale)}` }),
       dateModified: PAGE_DATE_MARK,
       isPartOf: { '@id': websiteId },
       publisher: { '@id': organizationId },
     })
+    // The page's screen video (FormatGuide draws it under the tool), served from this site.
+    if (content.video) {
+      const videoAddress = `${SITE_ORIGIN}/videos/${content.video.file}`
+      structuredData.push({
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: content.video.title,
+        description: content.video.description,
+        thumbnailUrl: `${videoAddress}.webp`,
+        uploadDate: content.video.uploadDate,
+        duration: content.video.duration,
+        contentUrl: `${videoAddress}.mp4`,
+        inLanguage: locale,
+        transcript: content.video.transcript.join(' '),
+        publisher: { '@id': organizationId },
+        ...(content.video.youtubeUrl && { sameAs: content.video.youtubeUrl }),
+      })
+    }
   }
   // A hub page lists its live tools (/all-tools lists every live tool), in the order the page shows them.
   const hub = findLiveHub(address)
@@ -606,13 +625,33 @@ const pdfjsFolder = path.join(projectRoot, 'node_modules', 'pdfjs-dist')
 for (const [from, to] of [['cmaps', 'cmaps'], ['standard_fonts', 'standard_fonts'], ['iccs', 'iccs'], ['wasm', 'wasm'], [path.join('web', 'images'), path.join('web', 'images')]]) {
   fs.cpSync(path.join(pdfjsFolder, from), path.join(distFolder, 'pdfjs', to), { recursive: true, filter: (source) => !/quickjs/i.test(path.basename(source)) })
 }
-// OCR PDF's tesseract.js worker and its WebAssembly cores (the browser picks one by its SIMD support), read from the site itself
-// on first use; the language data and the image models are in public/models/ (DECISIONS.md, Batch 6).
-const tesseractFolder = path.join(distFolder, 'models', 'tesseract')
-fs.mkdirSync(tesseractFolder, { recursive: true })
-fs.copyFileSync(path.join(projectRoot, 'node_modules', 'tesseract.js', 'dist', 'worker.min.js'), path.join(tesseractFolder, 'worker.min.js'))
+// OCR PDF's tesseract.js worker and its WebAssembly cores (the browser gets one by its SIMD support), and the image tools'
+// onnxruntime WebAssembly (gzipped), read from the site itself on first use; the language data and the models are in
+// public/models/ (DECISIONS.md, Batch 6 and 2026-12-02). /models/* is cached for good, so each folder is named by its package's
+// version, and the tools must ask for that folder.
+const packageVersion = (packageName) => JSON.parse(fs.readFileSync(path.join(projectRoot, 'node_modules', packageName, 'package.json'), 'utf8')).version
+const modelsFolder = path.join(distFolder, 'models')
+const requireModelFolderInSource = (sourcePath, folderName) => {
+  if (!fs.readFileSync(path.join(projectRoot, sourcePath), 'utf8').includes(`/models/${folderName}/`)) throw new Error(`${sourcePath} must read /models/${folderName}/ (a package was upgraded).`)
+}
+const tesseractFolder = `tesseract.js-${packageVersion('tesseract.js')}`
+const tesseractCoreFolder = `tesseract.js-core-${packageVersion('tesseract.js-core')}`
+const onnxRuntimeFolder = `onnxruntime-web-${packageVersion('onnxruntime-web')}`
+for (const folderName of [tesseractFolder, tesseractCoreFolder]) requireModelFolderInSource('src/tools/pdf/OcrPdf.tsx', folderName)
+requireModelFolderInSource('src/tools/image/ImageAiTools.tsx', onnxRuntimeFolder)
+for (const folderName of [tesseractFolder, tesseractCoreFolder, onnxRuntimeFolder]) fs.mkdirSync(path.join(modelsFolder, folderName), { recursive: true })
+fs.copyFileSync(path.join(projectRoot, 'node_modules', 'tesseract.js', 'dist', 'worker.min.js'), path.join(modelsFolder, tesseractFolder, 'worker.min.js'))
 for (const coreName of fs.readdirSync(path.join(projectRoot, 'node_modules', 'tesseract.js-core')).filter((name) => name.endsWith('lstm.wasm.js'))) {
-  fs.copyFileSync(path.join(projectRoot, 'node_modules', 'tesseract.js-core', coreName), path.join(tesseractFolder, coreName))
+  fs.copyFileSync(path.join(projectRoot, 'node_modules', 'tesseract.js-core', coreName), path.join(modelsFolder, tesseractCoreFolder, coreName))
+}
+const onnxRuntimeWasm = fs.readFileSync(path.join(projectRoot, 'node_modules', 'onnxruntime-web', 'dist', 'ort-wasm-simd-threaded.wasm'))
+fs.writeFileSync(path.join(modelsFolder, onnxRuntimeFolder, 'ort-wasm-simd-threaded.wasm.gz'), gzipSync(onnxRuntimeWasm, { level: 9 }))
+// A model named with a hash (name.<8 hex>.ext) must still have that content: a changed model needs a new name.
+for (const modelPath of fs.readdirSync(path.join(projectRoot, 'public', 'models'), { recursive: true })) {
+  const nameHash = /\.([0-9a-f]{8})\./.exec(path.basename(modelPath))?.[1]
+  if (!nameHash) continue
+  const contentHash = createHash('sha256').update(fs.readFileSync(path.join(projectRoot, 'public', 'models', modelPath))).digest('hex').slice(0, 8)
+  if (contentHash !== nameHash) throw new Error(`public/models/${modelPath} changed: rename it to the hash of its content (${contentHash}) and update the tool that reads it.`)
 }
 fs.rmSync(serverBuildFolder, { recursive: true, force: true })
 console.log(`Wrote ${seoAddresses.length * locales.length} prerendered pages, ${locales.length} changelog pages, sitemap.xml (lastmod from src/data/pageDates.json) and robots.txt into dist/`)

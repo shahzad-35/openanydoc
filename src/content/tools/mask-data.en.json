@@ -37,6 +37,19 @@
       "text": "Save the masked copy as CSV, Excel or JSON (a text file stays .txt). If you ticked the key option, also save the private key and keep it apart from the file."
     }
   ],
+  "example": {
+    "title": "Example: share a customer list without the customers",
+    "scenario": "A team needs to send a customer file to a supplier or paste it into an AI chat, but names and contact details must not leave. The same person keeps the same token in every row.",
+    "beforeLabel": "people.csv (three of its columns)",
+    "before": "full_name,email,city\nSara Example,sara@example.com,Riyadh\nOmar Sample,omar@example.org,Jeddah",
+    "afterLabel": "Masked with tokens",
+    "after": "full_name,email,city\nNAME-000001,EMAIL-000001,Riyadh\nNAME-000002,EMAIL-000002,Jeddah"
+  },
+  "screenshot": {
+    "alt": "The Mask data preview: every personal column replaced by tokens such as NAME-000001 and EMAIL-000001, the city column left as it is",
+    "caption": "The preview step: found columns replaced with tokens before anything is downloaded.",
+    "image": "mask-data"
+  },
   "handlesTitle": "What the data masking tool handles",
   "handles": [
     "Files: CSV and TSV, Excel workbooks with every sheet (.xlsx, .xls, .xlsm, .ods), JSON with nested objects and lists, and plain text (.txt).",
@@ -46,6 +59,18 @@
     "Restore: a masked file and its private key put the tokens back, including inside free text.",
     "In the viewers: a Mask button in the CSV, Excel and JSON viewers masks the open file, edits included, without leaving it."
   ],
+  "video": {
+    "file": "mask-personal-data-before-sharing",
+    "title": "Mask personal data in a spreadsheet before you share it",
+    "description": "A CSV of names, emails, ID numbers and IBANs is scanned in the browser, the sensitive columns are ticked, every value becomes a token, and the result is saved as CSV, Excel or JSON. Nothing is uploaded.",
+    "uploadDate": "2026-12-01",
+    "duration": "PT20S",
+    "transcript": [
+      "Share the spreadsheet, not the people in it. This file is full of names, emails, ID numbers and IBANs.",
+      "OpenAnyDoc scans it in your browser and ticks the sensitive columns. Every value becomes a token, even inside the notes.",
+      "Save it as CSV, Excel or JSON. Nothing is uploaded."
+    ]
+  },
   "limits": [
     "It finds common kinds of personal data from column names and values; check the chosen fields before you share the file.",
     "Tokens can be turned back into the original values only with the key file you save."

@@ -37,6 +37,19 @@
       "text": "Save the result as CSV, or as Excel, Markdown, HTML or SQL."
     }
   ],
+  "example": {
+    "title": "Example: quarters as rows instead of columns",
+    "scenario": "A summary sheet has the quarters across the top, but the chart or import tool wants one row per quarter.",
+    "beforeLabel": "quarterly.csv",
+    "before": "metric,Q1,Q2,Q3,Q4\nRevenue,120,135,128,160\nCosts,80,82,85,90\nCustomers,410,455,470,520",
+    "afterLabel": "After Transpose",
+    "after": "metric,Revenue,Costs,Customers\nQ1,120,80,410\nQ2,135,82,455\nQ3,128,85,470\nQ4,160,90,520"
+  },
+  "screenshot": {
+    "alt": "The CSV viewer after Transpose: the quarters Q1 to Q4 are now rows and Revenue, Costs and Customers are columns",
+    "caption": "Rows become columns and the header row becomes the first column; one undo step.",
+    "image": "transpose"
+  },
   "handlesTitle": "What the transpose tool handles",
   "handles": [
     "Input: CSV files, and Excel .xlsx and .xls files (the first sheet).",

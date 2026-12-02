@@ -37,6 +37,19 @@
       "text": "يحفظ «تنزيل» ملف .csv، ويمكن للعارض أيضًا حفظه بصيغة Excel أو Markdown أو HTML أو SQL."
     }
   ],
+  "example": {
+    "title": "مثال: ملف كتالوج كجدول",
+    "scenario": "يتلقى شخص ملف منتجات بصيغة XML، ويحتاجه في جدول بيانات، صف لكل عنصر، مع السمات أعمدةً أيضًا.",
+    "beforeLabel": "catalog.xml",
+    "before": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<catalog updated=\"2026-11-01\">\n  <book id=\"b1\" lang=\"en\">\n    <title>Learning Data Formats</title>\n    <author>Example Author</author>\n    <price currency=\"SAR\">89.00</price>\n  </book>\n  <book id=\"b2\" lang=\"ar\">\n    <title>مقدمة في البيانات</title>\n    <author>مؤلف تجريبي</author>\n    <price currency=\"SAR\">65.50</price>\n  </book>\n</catalog>",
+    "afterLabel": "الجدول الذي يُفتح (CSV)",
+    "after": "@id,@lang,title,author,price.@currency,price.#text\nb1,en,Learning Data Formats,Example Author,SAR,89.00\nb2,ar,مقدمة في البيانات,مؤلف تجريبي,SAR,65.50"
+  },
+  "screenshot": {
+    "alt": "عارض CSV وفيه كتابان من كتالوج XML كصفين، وسماتهما وعناصرهما كأعمدة",
+    "caption": "يصبح كل عنصر متكرر صفًا، وتأخذ السمات علامة @ في اسم عمودها.",
+    "image": "xml-to-csv"
+  },
   "handlesTitle": "ما يدعمه محوّل XML إلى CSV",
   "handles": [
     "المدخلات: ملف .xml أو نص XML ملصوق.",

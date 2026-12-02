@@ -15,6 +15,19 @@
     { "title": "احصل على tabular", "text": "تُكتب بيئة tabular فورًا، بعمود l لكل عمود في CSV وخطوط ‎\\hline حول صف العناوين." },
     { "title": "الصقها في مستندك", "text": "انسخ الشيفرة إلى ملف ‎.tex، داخل بيئة table إن أردت عنوانًا للجدول، أو نزّلها ملف ‎.tex." }
   ],
+  "example": {
+    "title": "مثال: جدول لورقة بحثية",
+    "scenario": "لدى طالب نتائج في ملف CSV، ويحتاجها جدولًا في ورقة مكتوبة بـ LaTeX، دون كتابة كل & و\\\\ بيده.",
+    "beforeLabel": "customers.csv (أول 3 صفوف)",
+    "before": "id,name,email,city,orders,total,joined\n1,Chloé Martin,chloe.martin@example.com,Lyon,4,182.50,2025-02-11\n2,Jonas Weber,jonas.weber@example.com,Graz,1,39.90,2025-03-02\n3,Inês Costa,ines.costa@example.com,Porto,7,410.00,2025-03-19",
+    "afterLabel": "customers.tex",
+    "after": "\\begin{tabular}{lllllll}\n\\hline\nid & name & email & city & orders & total & joined \\\\\n\\hline\n1 & Chloé Martin & chloe.martin@example.com & Lyon & 4 & 182.50 & 2025-02-11 \\\\\n2 & Jonas Weber & jonas.weber@example.com & Graz & 1 & 39.90 & 2025-03-02 \\\\\n3 & Inês Costa & ines.costa@example.com & Porto & 7 & 410.00 & 2025-03-19 \\\\\n\\hline\n\\end{tabular}"
+  },
+  "screenshot": {
+    "alt": "أداة CSV إلى LaTeX تعرض بيئة tabular فيها عمود لكل عمود في CSV وخطوط ‎\\hline",
+    "caption": "جدول tabular بخطوط ‎\\hline، صف العناوين أولًا ثم سطر لكل صف.",
+    "image": "csv-to-latex"
+  },
   "handlesTitle": "ما يدعمه محوّل CSV إلى LaTeX",
   "handles": [
     "الملفات: ‎.csv و‎.tsv، أو نص CSV تلصقه، بفواصل من فاصلة أو فاصلة منقوطة أو علامة جدولة أو خط عمودي.",

@@ -15,6 +15,19 @@
     { "title": "سمِّ الجدول", "text": "يبدأ اسم الجدول من اسم الملف؛ اكتب اسمًا آخر فتتحدّث جمل SQL." },
     { "title": "انسخ أو نزّل", "text": "انسخ النص كاملًا إلى الحافظة أو نزّله ملف ‎.sql، ثم شغّله في قاعدة بياناتك." }
   ],
+  "example": {
+    "title": "مثال: إدخال ملف CSV مُصدَّر إلى قاعدة بيانات",
+    "scenario": "لدى شخص ملف عملاء مُصدَّر بصيغة CSV، ويحتاج إلى إدخال صفوفه في جدول قاعدة بيانات دون كتابة جمل INSERT بيده.",
+    "beforeLabel": "customers.csv (أول 3 صفوف)",
+    "before": "id,name,email,city,orders,total,joined\n1,Chloé Martin,chloe.martin@example.com,Lyon,4,182.50,2025-02-11\n2,Jonas Weber,jonas.weber@example.com,Graz,1,39.90,2025-03-02\n3,Inês Costa,ines.costa@example.com,Porto,7,410.00,2025-03-19",
+    "afterLabel": "customers.sql",
+    "after": "CREATE TABLE \"customers\" (\"id\" REAL, \"name\" TEXT, \"email\" TEXT, \"city\" TEXT, \"orders\" REAL, \"total\" REAL, \"joined\" TEXT);\nINSERT INTO \"customers\" (\"id\", \"name\", \"email\", \"city\", \"orders\", \"total\", \"joined\") VALUES (1, 'Chloé Martin', 'chloe.martin@example.com', 'Lyon', 4, 182.50, '2025-02-11');\nINSERT INTO \"customers\" (\"id\", \"name\", \"email\", \"city\", \"orders\", \"total\", \"joined\") VALUES (2, 'Jonas Weber', 'jonas.weber@example.com', 'Graz', 1, 39.90, '2025-03-02');\nINSERT INTO \"customers\" (\"id\", \"name\", \"email\", \"city\", \"orders\", \"total\", \"joined\") VALUES (3, 'Inês Costa', 'ines.costa@example.com', 'Porto', 7, 410.00, '2025-03-19');"
+  },
+  "screenshot": {
+    "alt": "أداة CSV إلى SQL باسم الجدول customers، وفيها جملة CREATE TABLE تليها جملة INSERT لكل صف",
+    "caption": "جملة CREATE TABLE واحدة، ثم INSERT لكل صف؛ يُؤخذ اسم الجدول من اسم الملف ويمكن تغييره.",
+    "image": "csv-to-sql"
+  },
   "handlesTitle": "ما يدعمه محوّل CSV إلى SQL",
   "handles": [
     "الملفات: ‎.csv و‎.tsv، أو نص CSV تلصقه، بفواصل من فاصلة أو فاصلة منقوطة أو علامة جدولة أو خط عمودي.",

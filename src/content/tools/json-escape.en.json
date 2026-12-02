@@ -16,6 +16,19 @@
     { "title": "Undo if needed", "text": "Escape and Unescape are one step each, so Undo takes either back. Unescape again if the string was escaped twice." },
     { "title": "Copy or download", "text": "Copy the result from the text pane or download it as a .json file. The site keeps nothing, so download what you want to keep." }
   ],
+  "example": {
+    "title": "Example: read JSON that was saved as a string",
+    "scenario": "A log or a message queue stored a payload as one escaped string full of backslashes. Someone needs to read it as normal JSON.",
+    "beforeLabel": "payload.json (one escaped string)",
+    "before": "\"{\\\"event\\\":\\\"order.created\\\",\\\"orderId\\\":90210,\\\"note\\\":\\\"Ring twice and say \\\\\\\"hi\\\\\\\"\\\"}\"",
+    "afterLabel": "After Unescape",
+    "after": "{\n  \"event\": \"order.created\",\n  \"orderId\": 90210,\n  \"note\": \"Ring twice and say \\\"hi\\\"\"\n}"
+  },
+  "screenshot": {
+    "alt": "The JSON viewer after Unescape: the order payload shown as formatted JSON with a note that the JSON inside the string is now the document",
+    "caption": "An escaped string turned back into the JSON inside it, ready to read, edit or escape again.",
+    "image": "json-escape"
+  },
   "handlesTitle": "What the JSON escape, unescape and stringify tool handles",
   "handles": [
     "Escape: the whole document becomes one JSON string, with quotes, backslashes, tabs and line breaks escaped and non-ASCII text kept as it is.",

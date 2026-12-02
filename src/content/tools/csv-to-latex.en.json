@@ -15,6 +15,19 @@
     { "title": "Get the tabular", "text": "The tabular environment is written at once, with an l column per CSV column and \\hline around the header." },
     { "title": "Paste it into your document", "text": "Copy the code into your .tex file, inside a table environment if you want a caption, or download it as a .tex file." }
   ],
+  "example": {
+    "title": "Example: a table for a paper",
+    "scenario": "A student has results in a CSV file and needs them as a table in a LaTeX paper, without typing every & and \\\\ by hand.",
+    "beforeLabel": "customers.csv (first 3 rows)",
+    "before": "id,name,email,city,orders,total,joined\n1,Chloé Martin,chloe.martin@example.com,Lyon,4,182.50,2025-02-11\n2,Jonas Weber,jonas.weber@example.com,Graz,1,39.90,2025-03-02\n3,Inês Costa,ines.costa@example.com,Porto,7,410.00,2025-03-19",
+    "afterLabel": "customers.tex",
+    "after": "\\begin{tabular}{lllllll}\n\\hline\nid & name & email & city & orders & total & joined \\\\\n\\hline\n1 & Chloé Martin & chloe.martin@example.com & Lyon & 4 & 182.50 & 2025-02-11 \\\\\n2 & Jonas Weber & jonas.weber@example.com & Graz & 1 & 39.90 & 2025-03-02 \\\\\n3 & Inês Costa & ines.costa@example.com & Porto & 7 & 410.00 & 2025-03-19 \\\\\n\\hline\n\\end{tabular}"
+  },
+  "screenshot": {
+    "alt": "The CSV to LaTeX tool showing a tabular environment with one column per CSV column and \\hline rules",
+    "caption": "A tabular with \\hline rules, the header row first, then one line per row.",
+    "image": "csv-to-latex"
+  },
   "handlesTitle": "What the CSV to LaTeX converter handles",
   "handles": [
     "Files: .csv and .tsv, or CSV text you paste; comma, semicolon, tab and pipe delimiters.",
