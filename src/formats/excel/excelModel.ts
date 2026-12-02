@@ -69,7 +69,7 @@ export type SheetView = {
 
 export type ExcelExportSource = { parsed: ParsedWorkbook }
 
-export type ExcelPanelTab = 'profile' | 'formulas' | 'search' | 'compare'
+export type ExcelPanelTab = 'profile' | 'formulas' | 'search' | 'compare' | 'group'
 export type ExcelWorkbookDialog = 'info' | 'print' | 'files'
 
 // What the toolbar menus need to know about the selection.
@@ -599,8 +599,10 @@ export function withTransformedText(edits: ExcelEdits, parsed: ParsedWorkbook, s
   for (const position of positions) {
     const cell = readCell(sheet, position.rowId, position.columnId)
     if (cell?.t !== 's' || cell.f || typeof cell.v !== 'string') continue
+    const newText = transform(cell.v)
+    if (newText === cell.v) continue
     const { w: _formattedText, r: _richText, h: _html, ...plainCell } = cell
-    changedCells.push([position, { ...plainCell, v: transform(cell.v) }])
+    changedCells.push([position, { ...plainCell, v: newText }])
   }
   return withCells(edits, parsed, sheet.id, changedCells)
 }

@@ -11,6 +11,12 @@ import type { CSSProperties, Key, KeyboardEvent, MouseEvent, ReactNode, RefObjec
 
 export type CellPosition = { rowId: number; columnId: number }
 export type SortState = { columnId: number; direction: 'asc' | 'desc' } | null
+// One sort, or sort levels (the first decides, the next breaks ties), as the Excel viewer's Sort popover sets them.
+type SortSetting = SortState | readonly NonNullable<SortState>[]
+
+function toSortLevels(sort: SortSetting) {
+  return sort === null ? [] : 'columnId' in sort ? [sort] : sort
+}
 
 const CELL_LINE_HEIGHT_PX = 20
 // Rows are at least 28px for a mouse so more data fits on screen, and 36px on touch screens where cells are tapped.
@@ -101,7 +107,7 @@ type VisibleRowIdsOptions = {
   rowIds: number[]
   columnIds: number[]
   searchText: string
-  sort: SortState
+  sort: SortSetting
   // The text a cell shows. Called only when the search or sort changes, so pass a reader of the edits as they are then.
   readText: (rowId: number, columnId: number) => string
   // Rows that stay in view while searching (rows the visitor just added), so a new row never disappears as it is created.
@@ -114,10 +120,16 @@ type VisibleRowIdsOptions = {
 // sort last changed, so a row does not jump away from under the cursor while it is being edited.
 export function useVisibleRowIds({ rowIds, columnIds, searchText, sort, readText, isAlwaysShown, dataKey }: VisibleRowIdsOptions) {
   const sortRowIds = useMemo(() => {
-    if (!sort) return (ids: number[]) => ids
-    const directionFactor = sort.direction === 'asc' ? 1 : -1
+    const sortLevels = toSortLevels(sort)
+    if (sortLevels.length === 0) return (ids: number[]) => ids
     return (ids: number[]) =>
-      ids.sort((firstRowId, secondRowId) => directionFactor * compareCells(readText(firstRowId, sort.columnId), readText(secondRowId, sort.columnId)))
+      ids.sort((firstRowId, secondRowId) => {
+        for (const level of sortLevels) {
+          const order = compareCells(readText(firstRowId, level.columnId), readText(secondRowId, level.columnId))
+          if (order !== 0) return level.direction === 'asc' ? order : -order
+        }
+        return 0
+      })
     // `readText` is a new function on every render; the lists are rebuilt only when the sort or the data changes.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [sort, dataKey])
@@ -153,23 +165,6 @@ export function SortChevron({ direction }: { direction: 'asc' | 'desc' | null })
           <path d="M3 7 6 9.5 9 7" />
         </>
       )}
-    </svg>
-  )
-}
-
-export function SearchIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-ink-soft"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    >
-      <circle cx="7" cy="7" r="4.5" />
-      <path d="m10.5 10.5 3 3" />
     </svg>
   )
 }
@@ -271,7 +266,7 @@ type DataTableProps = {
   // The text of a row's number cell; by default the row id plus one (or "new" for an inserted row).
   getRowLabel?: (rowId: number) => string
   selectedCell: CellPosition | null
-  sort: SortState
+  sort: SortSetting
   onCycleSort: (columnId: number) => void
   isEditable: boolean
   showColumnLetters?: boolean
@@ -598,7 +593,7 @@ export default function DataTable({
             </div>
             {columnIds.map((columnId, columnPosition) => {
               const columnName = columnNames[columnPosition]
-              const columnDirection = sort?.columnId === columnId ? sort.direction : null
+              const columnDirection = toSortLevels(sort).find((level) => level.columnId === columnId)?.direction ?? null
               const isSelectedColumn = selectedCell?.columnId === columnId
               const isFrozenColumn = columnPosition < frozenColumnCount
               return (
