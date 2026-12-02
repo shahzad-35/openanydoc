@@ -1,21 +1,27 @@
 // The image tools that run a small neural network on the device: Blur face (UltraFace, MIT), Remove background (U²-Net-p for any
 // subject and MODNet for people, Apache-2.0) and Upscale image (Swin2SR, Apache-2.0). They run with onnxruntime-web (MIT). The
-// runtime and the model files are on this site (/models/), read on first use and then kept by the browser; the picture never
-// leaves the device (DECISIONS.md, Batch 6).
+// runtime and the model files are on this site (/models/), read when a picture is chosen and then kept by the browser; the picture
+// never leaves the device (DECISIONS.md, Batch 6).
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import type { InferenceSession, Tensor } from 'onnxruntime-web'
 import { useT } from '../../i18n'
 import { Notice } from '../../components/Messages'
 import type { ToolProps } from '../registry'
-import { ProgressBar } from '../pdf/PdfToolParts'
+import { readModelFiles, useModelRead } from '../modelFiles'
+import type { ModelDownload, ModelFile } from '../modelFiles'
+import { ModelDownloadBar, ProgressBar } from '../pdf/PdfToolParts'
 import { BeforeAfterSlider, ImageFileGrid, fieldClass, keptFormatOf, outputNameOf, useBatch, useReadImages } from './ImageToolParts'
 import { runImageTask } from './imageTasks'
 
 type Box = { x: number; y: number; width: number; height: number }
 
-// onnxruntime's WebAssembly is emitted by Vite as a hashed file of this site (the bundle names it by its own address), so it is read
-// from the site like any other file. One thread: the site is not cross-origin isolated, so worker threads can't share memory.
+// onnxruntime's WebAssembly is read with the model and handed over, so both show in one download bar: from node_modules while
+// developing, gzipped into /models/ by the build (build-static-pages.mjs; Vite's own copy in /assets/ is never read). One thread:
+// the site is not cross-origin isolated, so worker threads can't share memory.
+const ONNX_RUNTIME: ModelFile = import.meta.env.DEV
+  ? { url: '/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm', bytes: 14_848_852 }
+  : { url: '/models/onnxruntime-web-1.31.1/ort-wasm-simd-threaded.wasm.gz', bytes: 3_792_479 }
 const sessionsByModel = new Map<string, Promise<InferenceSession>>()
 
 async function loadOnnx() {
@@ -26,13 +32,19 @@ async function loadOnnx() {
   return ort
 }
 
-// A model loaded once per page visit.
-function loadModel(modelFile: string) {
-  let session = sessionsByModel.get(modelFile)
+// A model loaded once per page visit; the runtime's bytes are read with the first one.
+function loadModel(model: ModelFile, onDownload: (download: ModelDownload) => void = () => {}) {
+  let session = sessionsByModel.get(model.url)
   if (!session) {
-    session = loadOnnx().then((ort) => ort.InferenceSession.create(`/models/${modelFile}`, { executionProviders: ['wasm'], logSeverityLevel: 3 }))
-    session.catch(() => sessionsByModel.delete(modelFile))
-    sessionsByModel.set(modelFile, session)
+    session = (async () => {
+      const ort = await loadOnnx()
+      const isRuntimeNeeded = !ort.env.wasm.wasmBinary
+      const [modelBytes, runtimeBytes] = await readModelFiles(isRuntimeNeeded ? [model, ONNX_RUNTIME] : [model], onDownload)
+      if (runtimeBytes) ort.env.wasm.wasmBinary = runtimeBytes
+      return ort.InferenceSession.create(modelBytes, { executionProviders: ['wasm'], logSeverityLevel: 3 })
+    })()
+    session.catch(() => sessionsByModel.delete(model.url))
+    sessionsByModel.set(model.url, session)
   }
   return session
 }
@@ -71,7 +83,7 @@ async function canvasToFile(canvas: HTMLCanvasElement | OffscreenCanvas, name: s
 
 // ---------------------------------------------------------------- Blur face
 
-const FACE_MODEL = 'ultraface-rfb-320.onnx'
+const FACE_MODEL: ModelFile = { url: '/models/ultraface-rfb-320.9c12a7c0.onnx.gz', bytes: 1_065_608 }
 const FACE_INPUT = { width: 320, height: 240 }
 const FACE_SCORE = 0.7
 const OVERLAP_LIMIT = 0.3
@@ -86,8 +98,8 @@ const overlapOf = (first: Box, second: Box) => {
 
 // Faces in a picture, in its pixels. UltraFace looks at a 320 × 240 copy, which misses small faces in a large photo, so a large
 // photo is also looked at in four overlapping quarters; the same face found twice is kept once.
-async function findFaces(picture: ImageBitmap) {
-  const session = await loadModel(FACE_MODEL)
+async function findFaces(picture: ImageBitmap, onDownload: (download: ModelDownload) => void) {
+  const session = await loadModel(FACE_MODEL, onDownload)
   const regions: Box[] = [{ x: 0, y: 0, width: picture.width, height: picture.height }]
   if (Math.max(picture.width, picture.height) > 900) {
     const [quarterWidth, quarterHeight] = [picture.width * 0.55, picture.height * 0.55]
@@ -151,6 +163,7 @@ export function BlurFace({ files, onFilesChange, onResult }: ToolProps) {
   const picture = read && 'picture' in read ? read.picture : null
   const [areas, setAreas] = useState<(Box & { isHidden: boolean; isAdded: boolean })[]>([])
   const [findState, setFindState] = useState<'idle' | 'finding' | 'found' | 'failed'>('idle')
+  const [download, setDownload] = useState<ModelDownload | null>(null)
   const [style, setStyle] = useState<BlurStyle>('blur')
   const [strength, setStrength] = useState(6)
   const [drawing, setDrawing] = useState<{ startX: number; startY: number; box: Box } | null>(null)
@@ -163,13 +176,17 @@ export function BlurFace({ files, onFilesChange, onResult }: ToolProps) {
     let isCurrent = true
     setAreas([])
     setFindState('finding')
-    findFaces(picture).then(
+    findFaces(picture, setDownload).then(
       (faces) => {
+        setDownload(null)
         if (!isCurrent) return
         setAreas(faces.map((face) => ({ ...face, isHidden: true, isAdded: false })))
         setFindState('found')
       },
-      () => isCurrent && setFindState('failed'),
+      () => {
+        setDownload(null)
+        if (isCurrent) setFindState('failed')
+      },
     )
     return () => {
       isCurrent = false
@@ -199,12 +216,14 @@ export function BlurFace({ files, onFilesChange, onResult }: ToolProps) {
   }
 
   const hiddenCount = areas.filter((area) => area.isHidden).length
+  const activeDownload = findState === 'finding' ? download : null
   return (
     <div id="blur-face-tool" className="space-y-4 text-start">
       <p className="text-center text-sm text-ink-soft">{t('tools.blurFace.hint')}</p>
       <p id="blur-face-status" aria-live="polite" className="text-center text-sm font-medium">
-        {findState === 'finding' ? t('tools.ai.loadingModel') : findState === 'failed' ? t('tools.ai.modelFailed') : findState === 'found' ? tp('tools.blurFace.found', areas.filter((area) => !area.isAdded).length) : ''}
+        {findState === 'finding' && !activeDownload ? t('tools.ai.preparing') : findState === 'failed' ? t('tools.ai.modelFailed') : findState === 'found' ? tp('tools.blurFace.found', areas.filter((area) => !area.isAdded).length) : ''}
       </p>
+      {activeDownload && <ModelDownloadBar download={activeDownload} />}
       {picture && (
         <div className="flex flex-col items-center gap-2">
           {/* The picture stays left to right on an Arabic page. */}
@@ -272,21 +291,21 @@ export function BlurFace({ files, onFilesChange, onResult }: ToolProps) {
 
 type Subject = 'person' | 'object'
 type Backdrop = 'transparent' | 'white'
-const OBJECT_MODEL = { file: 'u2netp.onnx', size: 320 }
-const PERSON_MODEL = { file: 'modnet-quantized.onnx', shortSide: 512 }
+const OBJECT_MODEL = { file: { url: '/models/u2netp.309c8469.onnx', bytes: 4_574_861 }, size: 320 }
+const PERSON_MODEL = { file: { url: '/models/modnet-quantized.d46a1370.onnx.gz', bytes: 5_228_333 }, shortSide: 512 }
 const IMAGENET_MEAN = [0.485, 0.456, 0.406]
 const IMAGENET_SPREAD = [0.229, 0.224, 0.225]
 
 // How opaque each pixel of the picture is, from 0 (background) to 1 (subject), as a canvas the picture's size whose red channel is
 // the opacity. U²-Net-p looks at a 320 × 320 copy (any subject); MODNet at a copy about 512 on its short side, a multiple of 32
 // each way (people).
-async function findSubjectMask(picture: ImageBitmap, subject: Subject) {
+async function findSubjectMask(picture: ImageBitmap, subject: Subject, onDownload: (download: ModelDownload) => void) {
   const whole = { x: 0, y: 0, width: picture.width, height: picture.height }
   let maskWidth: number
   let maskHeight: number
   let opacity: Float32Array
   if (subject === 'object') {
-    const session = await loadModel(OBJECT_MODEL.file)
+    const session = await loadModel(OBJECT_MODEL.file, onDownload)
     const input = await pictureToTensor(picture, whole, OBJECT_MODEL.size, OBJECT_MODEL.size, (value, channel) => (value / 255 - IMAGENET_MEAN[channel]) / IMAGENET_SPREAD[channel])
     const output = await session.run({ [session.inputNames[0]]: input })
     opacity = output[session.outputNames[0]].data as Float32Array
@@ -296,7 +315,7 @@ async function findSubjectMask(picture: ImageBitmap, subject: Subject) {
     for (const value of opacity) [lowest, highest] = [Math.min(lowest, value), Math.max(highest, value)]
     opacity = opacity.map((value) => (value - lowest) / (highest - lowest || 1))
   } else {
-    const session = await loadModel(PERSON_MODEL.file)
+    const session = await loadModel(PERSON_MODEL.file, onDownload)
     const scale = PERSON_MODEL.shortSide / Math.min(picture.width, picture.height)
     ;[maskWidth, maskHeight] = [Math.max(32, Math.round((picture.width * scale) / 32) * 32), Math.max(32, Math.round((picture.height * scale) / 32) * 32)]
     const input = await pictureToTensor(picture, whole, maskWidth, maskHeight, (value) => value / 127.5 - 1)
@@ -344,6 +363,7 @@ export function RemoveBackground({ files, onFilesChange, onResult }: ToolProps) 
   const [backdrop, setBackdrop] = useState<Backdrop>('transparent')
   const [mask, setMask] = useState<{ picture: ImageBitmap; subject: Subject; mask: OffscreenCanvas } | null>(null)
   const [maskState, setMaskState] = useState<'idle' | 'working' | 'failed'>('idle')
+  const [download, setDownload] = useState<ModelDownload | null>(null)
   const [previewUrl, setPreviewUrl] = useState('')
   const batch = useBatch(onResult)
   const currentMask = mask && mask.picture === picture && mask.subject === subject ? mask.mask : null
@@ -352,13 +372,17 @@ export function RemoveBackground({ files, onFilesChange, onResult }: ToolProps) 
     if (!picture) return
     let isCurrent = true
     setMaskState('working')
-    findSubjectMask(picture, subject).then(
+    findSubjectMask(picture, subject, setDownload).then(
       (found) => {
+        setDownload(null)
         if (!isCurrent) return
         setMask({ picture, subject, mask: found })
         setMaskState('idle')
       },
-      () => isCurrent && setMaskState('failed'),
+      () => {
+        setDownload(null)
+        if (isCurrent) setMaskState('failed')
+      },
     )
     return () => {
       isCurrent = false
@@ -387,6 +411,7 @@ export function RemoveBackground({ files, onFilesChange, onResult }: ToolProps) 
     void batch.run(async () => canvasToFile(cutOut(picture, currentMask, backdrop), outputNameOf(files[0].name, 'no-background', extensionOfType(type)), type))
   }
 
+  const activeDownload = maskState === 'working' ? download : null
   return (
     <div id="remove-background-tool" className="space-y-4 text-start">
       <p className="text-center text-sm text-ink-soft">{t('tools.removeBackground.hint')}</p>
@@ -400,8 +425,9 @@ export function RemoveBackground({ files, onFilesChange, onResult }: ToolProps) 
         ))}
       </fieldset>
       <p id="remove-background-status" aria-live="polite" className="text-center text-sm font-medium">
-        {maskState === 'working' ? t('tools.ai.loadingModel') : maskState === 'failed' ? t('tools.ai.modelFailed') : ''}
+        {maskState === 'working' && !activeDownload ? t('tools.ai.preparing') : maskState === 'failed' ? t('tools.ai.modelFailed') : ''}
       </p>
+      {activeDownload && <ModelDownloadBar download={activeDownload} />}
       {read && 'picture' in read && previewUrl && currentMask && <BeforeAfterSlider id="remove-background-compare" beforeUrl={read.previewUrl} afterUrl={previewUrl} beforeLabel={t('tools.image.before')} afterLabel={t('tools.image.after')} />}
       <div className="flex flex-wrap items-end justify-center gap-4">
         <label className="flex flex-col gap-1 text-sm font-medium">
@@ -424,7 +450,7 @@ export function RemoveBackground({ files, onFilesChange, onResult }: ToolProps) 
 
 // ---------------------------------------------------------------- Upscale image
 
-const UPSCALE_MODEL = 'swin2sr-lightweight-x2-quantized.onnx'
+const UPSCALE_MODEL: ModelFile = { url: '/models/swin2sr-lightweight-x2-quantized.9dec4739.onnx.gz', bytes: 1_417_028 }
 // Swin2SR doubles the size of what it is given; the picture goes through in tiles, each read with a margin of the picture around
 // it (so tiles meet without seams) and sized to a multiple of 8, as the model's windows need.
 const UPSCALE_TILE = 128
@@ -479,6 +505,8 @@ export function UpscaleImage({ files, onFilesChange, onResult }: ToolProps) {
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null)
   const [error, setError] = useState('')
   const isTooLarge = !!picture && Math.max(picture.width, picture.height) * (factor / 2) > LONGEST_UPSCALE_INPUT
+  // The model is downloaded as soon as a picture is chosen, while the person picks the size.
+  const modelRead = useModelRead(picture ? 'upscale' : null, (onDownload) => loadModel(UPSCALE_MODEL, onDownload))
 
   async function upscale() {
     if (!picture || !files[0]) return
@@ -486,12 +514,14 @@ export function UpscaleImage({ files, onFilesChange, onResult }: ToolProps) {
     const tilesAcross = (size: number) => Math.ceil(size / UPSCALE_TILE)
     const total = tilesAcross(picture.width) * tilesAcross(picture.height) + (factor === 4 ? tilesAcross(picture.width * 2) * tilesAcross(picture.height * 2) : 0)
     let done = 0
-    setProgress({ done, total })
+    setProgress({ done, total: 0 })
     const onTileDone = async () => {
       setProgress({ done: ++done, total })
       await nextFrame()
     }
     try {
+      await modelRead.whenRead()
+      setProgress({ done, total })
       let result: OffscreenCanvas = await doublePicture(picture, onTileDone)
       if (factor === 4) result = await doublePicture(result, onTileDone)
       const type = outputTypeOf(files[0].name)
@@ -538,7 +568,8 @@ export function UpscaleImage({ files, onFilesChange, onResult }: ToolProps) {
           {progress ? t('tools.working') : t('tools.upscale.button')}
         </button>
       </div>
-      {progress && <ProgressBar id="tool-progress" done={progress.done} total={progress.total} label={progress.total > 0 ? t('tools.upscale.progress', { done: progress.done, total: progress.total }) : t('tools.ai.loadingModel')} />}
+      {modelRead.download && <ModelDownloadBar download={modelRead.download} />}
+      {progress && !modelRead.download && <ProgressBar id="tool-progress" done={progress.done} total={progress.total} label={progress.total > 0 ? t('tools.upscale.progress', { done: progress.done, total: progress.total }) : t('tools.ai.preparing')} />}
       <Notice id="tool-error" kind="error" role="alert" className="text-center font-medium text-danger" message={error} />
       <ImageFileGrid id="upscale-image-grid" files={files} readByFile={readByFile} onFilesChange={onFilesChange} />
     </div>

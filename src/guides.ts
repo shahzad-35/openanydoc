@@ -1736,7 +1736,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
     },
     '/remove-background-without-upload': {
       published: '2026-11-20',
-      updated: '2026-11-20',
+      updated: '2026-12-02',
       sections: [
         {
           heading: 'The short answer',
@@ -1750,7 +1750,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         },
         {
           heading: 'What happens the first time',
-          paragraphs: ['The first time you use it, the model and the runtime that runs it are loaded from OpenAnyDoc\'s own site: the model is 5 to 7 MB and the runtime 15 MB, up to about 22 MB in all. Your browser keeps them, so later uses start at once and work offline. The download goes one way only: the model comes to you, and your photo goes nowhere.'],
+          paragraphs: ['The first time you use it, the model and the runtime that runs it are loaded from OpenAnyDoc\'s own site: the model is 4 to 5 MB and the runtime about 4 MB, up to about 9 MB in all. Your browser keeps them, so later uses start at once and work offline. The download goes one way only: the model comes to you, and your photo goes nowhere.'],
         },
         {
           heading: 'How to do it',
@@ -2661,7 +2661,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
     },
     '/make-scanned-pdf-searchable': {
       published: '2026-11-20',
-      updated: '2026-11-20',
+      updated: '2026-12-02',
       sections: [
         {
           heading: 'The short answer',
@@ -2688,7 +2688,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'Does OCR need to upload your file?',
           paragraphs: [
             'Many online OCR services, and cloud apps that turn a PDF into a document, read the file on their own servers, so the scan has to be uploaded. That is a real concern for scanned contracts, bank letters or medical forms.',
-            'OCR PDF reads the text on your own device. The first time you use it, it loads the text reader and the English and Arabic language data, about 10 MB, from this site itself, not from another company. Your browser keeps them, so later uses start at once and work offline. You can check it in your browser\'s network panel: the reader loads the first time, and the PDF is never sent anywhere.',
+            'OCR PDF reads the text on your own device. The first time you use it, it loads the text reader and the English and Arabic language data, about 7 MB, from this site itself, not from another company. Your browser keeps them, so later uses start at once and work offline. You can check it in your browser\'s network panel: the reader loads the first time, and the PDF is never sent anywhere.',
           ],
           links: [{ text: 'check it in your browser\'s network panel', path: '/check-file-upload' }],
         },
@@ -5993,7 +5993,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
     },
     '/remove-background-without-upload': {
       published: '2026-11-20',
-      updated: '2026-11-20',
+      updated: '2026-12-02',
       sections: [
         {
           heading: 'الإجابة المختصرة',
@@ -6007,7 +6007,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         },
         {
           heading: 'ماذا يحدث في المرة الأولى',
-          paragraphs: ['في أول استخدام يُحمَّل النموذج والبرنامج الذي يشغّله من موقع OpenAnyDoc نفسه: النموذج من 5 إلى 7 ميغابايت والبرنامج المشغّل 15 ميغابايت، أي نحو 22 ميغابايت في المجموع على الأكثر. يحتفظ بهما متصفحك، فتبدأ الاستخدامات التالية فورًا وتعمل دون اتصال. والتحميل في اتجاه واحد: النموذج يأتي إليك، وصورتك لا تذهب إلى أي مكان.'],
+          paragraphs: ['في أول استخدام يُحمَّل النموذج والبرنامج الذي يشغّله من موقع OpenAnyDoc نفسه: النموذج من 4 إلى 5 ميغابايت والبرنامج المشغّل نحو 4 ميغابايت، أي نحو 9 ميغابايت في المجموع على الأكثر. يحتفظ بهما متصفحك، فتبدأ الاستخدامات التالية فورًا وتعمل دون اتصال. والتحميل في اتجاه واحد: النموذج يأتي إليك، وصورتك لا تذهب إلى أي مكان.'],
         },
         {
           heading: 'كيف تفعل ذلك',
@@ -6916,7 +6916,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
     },
     '/make-scanned-pdf-searchable': {
       published: '2026-11-20',
-      updated: '2026-11-20',
+      updated: '2026-12-02',
       sections: [
         {
           heading: 'الإجابة المختصرة',
@@ -6943,7 +6943,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'هل يحتاج التعرّف الضوئي إلى رفع ملفك؟',
           paragraphs: [
             'كثير من خدمات التعرّف الضوئي على الإنترنت، والتطبيقات السحابية التي تحوّل ملف PDF إلى مستند، تقرأ الملف على خوادمها، فلا بد من رفع المسح. وهذا مصدر قلق حقيقي مع العقود الممسوحة وخطابات البنوك والنماذج الطبية.',
-            'أما هذه الأداة فتقرأ النص على جهازك أنت. وفي أول استخدام تحمّل قارئ النصوص وبيانات اللغتين العربية والإنجليزية، نحو 10 ميغابايت، من هذا الموقع نفسه لا من شركة أخرى. ويحتفظ بها متصفحك، فتبدأ المرات التالية فورًا وتعمل دون اتصال. ويمكنك التحقق من ذلك في لوحة الشبكة في متصفحك: يُحمَّل القارئ أول مرة، ولا يُرسل الملف إلى أي مكان.',
+            'أما هذه الأداة فتقرأ النص على جهازك أنت. وفي أول استخدام تحمّل قارئ النصوص وبيانات اللغتين العربية والإنجليزية، نحو 7 ميغابايت، من هذا الموقع نفسه لا من شركة أخرى. ويحتفظ بها متصفحك، فتبدأ المرات التالية فورًا وتعمل دون اتصال. ويمكنك التحقق من ذلك في لوحة الشبكة في متصفحك: يُحمَّل القارئ أول مرة، ولا يُرسل الملف إلى أي مكان.',
           ],
           links: [{ text: 'التحقق من ذلك في لوحة الشبكة في متصفحك', path: '/check-file-upload' }],
         },

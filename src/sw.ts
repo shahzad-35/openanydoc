@@ -42,12 +42,15 @@ registerRoute(
   new CacheFirst({ cacheName: 'tool-libraries', plugins: [new ExpirationPlugin({ maxEntries: 600, maxAgeSeconds: daysInSeconds(60) })] }),
 )
 
-// The AI tools' runtimes and models, and pdf.js's font and decoder data, after their first use. No hash in their names, so they
-// are kept 30 days, as public/_headers tells the browser's own cache.
+// The AI tools' runtimes and models after their first use. A model's name changes with its content (src/tools/modelFiles.ts), so
+// they are kept a year, as public/_headers tells the browser's own cache; files of an old name drop out past 30 entries. The
+// cache of the earlier, unversioned names is deleted.
 registerRoute(
   ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/models/'),
-  new CacheFirst({ cacheName: 'ai-models', plugins: [new ExpirationPlugin({ maxAgeSeconds: daysInSeconds(30) })] }),
+  new CacheFirst({ cacheName: 'on-device-models', plugins: [new ExpirationPlugin({ maxEntries: 30, maxAgeSeconds: daysInSeconds(365) })] }),
 )
+self.addEventListener('activate', (event) => event.waitUntil(caches.delete('ai-models')))
+// pdf.js's font and decoder data. No hash in their names, so they are kept 30 days.
 registerRoute(
   ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/pdfjs/'),
   new CacheFirst({ cacheName: 'pdfjs-data', plugins: [new ExpirationPlugin({ maxAgeSeconds: daysInSeconds(30) })] }),

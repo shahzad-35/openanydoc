@@ -9,6 +9,7 @@ import type { MessageKey } from '../../i18n'
 import { formatFileSize } from '../../useFileIntake'
 import { PdfPasswordError, openPdfForReading } from '../../formats/pdf/pdfLibrary'
 import type { LayerWord, PageBox, PagePicture, PdfTaskProblem } from './pdfTasks'
+import type { ModelDownload } from '../modelFiles'
 
 const THUMBNAIL_WIDTH = 132
 const DRAG_THRESHOLD_PX = 6
@@ -286,6 +287,15 @@ export function ProgressBar({ id, done, total, label }: { id: string; done: numb
       <p id={`${id}-time-left`} ref={timeLeftRef} className="min-h-5 text-xs text-ink-soft" />
     </div>
   )
+}
+
+// An AI tool's first download of its model (src/tools/modelFiles.ts), as "12 of 22 MB" (one decimal below 10 MB), then full while
+// the model is made ready.
+export function ModelDownloadBar({ download }: { download: ModelDownload }) {
+  const { t } = useT()
+  const megabytes = (bytes: number) => (download.totalBytes < 10 * 1024 * 1024 ? (bytes / (1024 * 1024)).toFixed(1) : String(Math.round(bytes / (1024 * 1024))))
+  const label = download.bytesRead < download.totalBytes ? t('tools.ai.downloading', { done: megabytes(download.bytesRead), total: megabytes(download.totalBytes) }) : t('tools.ai.preparing')
+  return <ProgressBar id="tool-progress" done={download.bytesRead} total={download.totalBytes} label={label} />
 }
 
 // ---------------------------------------------------------------- the list of chosen PDFs (Add page numbers)
