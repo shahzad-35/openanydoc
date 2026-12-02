@@ -9,9 +9,9 @@ import { findReleasedFormat, getFormatCapabilities, getReleasedFormats } from '.
 
 // The file chooser lists each extension's media types as well: iOS Safari and Android Chrome match files by type, and leave
 // some greyed out when given only an extension they cannot map (.tsv, .json on older iOS). Android labels CSV either way.
-// Word, Excel, PowerPoint and OpenDocument files are ZIP packages. A small one can unpack to gigabytes (a "zip bomb") and run the
+// Word, Excel, PowerPoint, OpenDocument and ePub files are ZIP packages. A small one can unpack to gigabytes (a "zip bomb") and run the
 // tab out of memory, so the sizes its file list declares are added up first; nothing is unpacked for this.
-const OFFICE_PACKAGE_EXTENSION = /\.(docx|dotx|docm|xlsx|xlsm|pptx|ppsx|potx|pptm|odt|ods)$/i
+const OFFICE_PACKAGE_EXTENSION = /\.(docx|dotx|docm|xlsx|xlsm|pptx|ppsx|potx|pptm|odt|ods|epub)$/i
 const MAX_UNPACKED_OFFICE_BYTES = 1024 ** 3
 async function unpackedSizeOf(fileContents: ArrayBuffer) {
   const { unzipSync } = await import('fflate')
@@ -67,6 +67,7 @@ const PICKER_MIME_TYPES: Record<string, string[]> = {
   '.pptx': ['application/vnd.openxmlformats-officedocument.presentationml.presentation'],
   '.ppt': ['application/vnd.ms-powerpoint'],
   '.pdf': ['application/pdf'],
+  '.epub': ['application/epub+zip'],
   '.parquet': ['application/vnd.apache.parquet'],
 }
 

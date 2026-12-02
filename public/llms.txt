@@ -6,7 +6,7 @@
 
 - [All tools](https://www.openanydoc.com/en/all-tools): every tool in one list
 - [PDF tools](https://www.openanydoc.com/en/pdf-tools): compress, edit, sign, merge and split PDFs, convert to and from Word, Excel and JPG, OCR and protect them
-- [Office tools](https://www.openanydoc.com/en/office-tools): open, convert, merge, split, compare and clean Word, Excel and PowerPoint files without Office
+- [Office tools](https://www.openanydoc.com/en/office-tools): open, convert, merge, split, compare and clean Word, Excel and PowerPoint files without Office; read ePub books, convert them to PDF, Markdown or text, and edit their details
 - [Data tools](https://www.openanydoc.com/en/data-tools): view large CSV and Excel tables, convert between formats, format and validate JSON, mask personal data
 - [Image tools](https://www.openanydoc.com/en/image-tools): compress, resize, crop, rotate and watermark pictures, convert HEIC to JPG, remove GPS data
 - [Video tools](https://www.openanydoc.com/en/video-tools): convert MOV, WebM and MKV to MP4, compress, trim, crop and merge videos, record the screen

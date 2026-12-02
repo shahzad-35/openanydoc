@@ -1,0 +1,76 @@
+{
+  "title": "ePub to Markdown – Convert EPUB to .md Free, No Upload",
+  "description": "Convert an EPUB book to Markdown in your browser: headings, emphasis, lists, links and tables, ready to paste into an AI chat or notes. Free, no upload.",
+  "heading": "ePub to Markdown",
+  "subtitle": "Turn an .epub book into clean Markdown you can paste into an AI chat or your notes; nothing is uploaded.",
+  "intro": "Convert an ePub book to Markdown when you want to quote it in your notes, keep its text in a wiki, or paste a chapter into ChatGPT, Claude or Gemini without the clutter of copied formatting. The chapters come out in reading order: headings become #, ## and ###, bold and italic keep their marks, lists stay lists, links keep their address and tables become Markdown tables. The result appears in a text box with its token count, so you can see how much of a chat it will fill. The book is read by your browser and never uploaded, and nothing is sent to any AI service.",
+  "features": [
+    {
+      "title": "Private",
+      "text": "The book is converted by your own browser and never sent to a server or to an AI service."
+    },
+    {
+      "title": "Ready to paste",
+      "text": "Copy the Markdown in one click or download it as a .md file, with its token count beside it."
+    },
+    {
+      "title": "Works offline",
+      "text": "After your first file, the tool keeps working without an internet connection."
+    }
+  ],
+  "stepsTitle": "How it works: convert ePub to Markdown",
+  "steps": [
+    {
+      "title": "Open the book",
+      "text": "Choose or drop an .epub file, or try a sample book."
+    },
+    {
+      "title": "Read the Markdown",
+      "text": "Every chapter appears in a text box as Markdown, with its token count."
+    },
+    {
+      "title": "Copy or download",
+      "text": "Click Copy to paste it into an AI chat or a note, or download the .md file."
+    }
+  ],
+  "handlesTitle": "What ePub to Markdown handles",
+  "handles": [
+    "Files: EPUB 2 and EPUB 3 books (.epub) without DRM.",
+    "Headings, bold and italic text, bulleted and numbered lists, links and tables.",
+    "Chapters in the book's reading order.",
+    "Arabic and other right-to-left text, kept in its reading order."
+  ],
+  "limits": [
+    "Pictures are left out; only the text is converted.",
+    "Footnotes come out as paragraphs where they sit in the book, not as Markdown footnotes.",
+    "Books with DRM from a store do not open.",
+    "A long book makes a long text: an AI chat may not take it all at once, so check the token count."
+  ],
+  "faqTitle": "ePub to Markdown: questions",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. The book is read and converted by your own browser, on your device, and is never sent anywhere. Nothing is sent to any AI service either: you choose where to paste the result."
+    },
+    {
+      "question": "Why convert an ePub to Markdown?",
+      "answer": "Markdown keeps the book's structure (headings, lists, tables) as plain text, so notes apps, wikis and AI chats can follow it, and it uses fewer tokens than text full of hidden formatting."
+    },
+    {
+      "question": "Will a whole book fit into an AI chat?",
+      "answer": "Often not. A novel runs to tens of thousands of words, more than many chats take at once. The token count under the result shows the size, so you can copy one chapter at a time.",
+      "link": {
+        "text": "token count",
+        "path": "/token-counter"
+      }
+    },
+    {
+      "question": "Are the pictures kept?",
+      "answer": "No, only the text. To take the pictures out, open the book in the ePub reader and use Export as, All images."
+    },
+    {
+      "question": "Can I convert a book I bought from a store?",
+      "answer": "Only if it has no DRM. A locked book is refused with a message saying so."
+    }
+  ]
+}

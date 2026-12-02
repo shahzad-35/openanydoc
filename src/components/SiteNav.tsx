@@ -16,7 +16,7 @@ type SearchEntry = { path: string; name: string; note: string; icon: string; gro
 // A file people look for that the site cannot open: shown with its advice, never opened.
 type UnsupportedEntry = { id: string; icon: string; nameKey: MessageKey; noteKey: MessageKey }
 
-const viewerIcons: Record<Viewer['id'], string> = { csv: 'csv', text: 'txt', json: 'json', excel: 'xlsx', word: 'docx', pdf: 'pdf', powerpoint: 'pptx', image: 'image' }
+const viewerIcons: Record<Viewer['id'], string> = { csv: 'csv', text: 'txt', json: 'json', excel: 'xlsx', word: 'docx', pdf: 'pdf', powerpoint: 'pptx', image: 'image', epub: 'epub' }
 const searchGroups: SearchGroup[] = ['pdf', 'image', 'video', 'viewers', 'tools', 'convert', 'guides']
 const unsupportedEntries: UnsupportedEntry[] = [
   { id: 'ppt', icon: 'pptx', nameKey: 'search.unsupported.ppt', noteKey: 'search.unsupported.pptNote' },

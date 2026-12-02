@@ -52,6 +52,7 @@ const formatGroups: FormatGroup[] = [
   { id: 'text', format: 'txt', titleKey: 'formats.group.text', viewerIds: ['text'], noteKey: 'formats.note.text' },
   { id: 'word', format: 'docx', titleKey: 'formats.group.word', viewerIds: ['word'], noteKey: 'formats.note.word' },
   { id: 'powerpoint', format: 'pptx', titleKey: 'formats.group.powerpoint', viewerIds: ['powerpoint'], noteKey: 'formats.note.powerpoint' },
+  { id: 'epub', format: 'epub', titleKey: 'formats.group.epub', viewerIds: ['epub'], noteKey: 'formats.note.epub' },
   { id: 'pdf', format: 'pdf', titleKey: 'formats.group.pdf', viewerIds: ['pdf'], noteKey: 'formats.note.pdf' },
   { id: 'image', format: 'image', titleKey: 'formats.group.image', viewerIds: ['image'], noteKey: 'formats.note.image' },
 ]

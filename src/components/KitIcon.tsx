@@ -148,7 +148,7 @@ export function KitIcon({ name, size = 24, label, className }: { name: UiIconNam
 }
 
 // The kit's 24px format blocks: a face on a base, with the format's glyph.
-export type MiniFormat = 'csv' | 'xlsx' | 'json' | 'txt' | 'docx' | 'pptx' | 'pdf' | 'image' | 'unsupported'
+export type MiniFormat = 'csv' | 'xlsx' | 'json' | 'txt' | 'docx' | 'pptx' | 'pdf' | 'image' | 'epub' | 'unsupported'
 
 const miniGlyphs: Record<MiniFormat, ReactNode> = {
   csv: <path d="M7 9h10M7 12.5h10M7 16h10M12 7.5v10" />,
@@ -164,6 +164,7 @@ const miniGlyphs: Record<MiniFormat, ReactNode> = {
   pptx: <path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5" />,
   pdf: <path d="M8 16.5V7.5h3a2.5 2.5 0 0 1 0 5H8M14.5 16.5v-9H17M14.5 12H16.5" />,
   image: <path d="M6.5 16.5l3.5-4.5 2.5 3 2-2.5 3 4M14.5 9.5h.01" />,
+  epub: <path d="M12 9c-1.5-1.3-3.3-1.8-5.5-1.5v8c2.2-.3 4 .2 5.5 1.5 1.5-1.3 3.3-1.8 5.5-1.5v-8c-2.2-.3-4 .2-5.5 1.5zM12 9v8" />,
   unsupported: <path d="M10 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.5M12 15.5h.01" />,
 }
 
@@ -176,6 +177,7 @@ const miniColors: Record<MiniFormat, { face: string; base: string; ink: string }
   pptx: { face: 'var(--pptx)', base: 'var(--pptx-base)', ink: 'var(--pptx-ink)' },
   pdf: { face: 'var(--pdf)', base: 'var(--pdf-base)', ink: 'var(--pdf-ink)' },
   image: { face: 'var(--image)', base: 'var(--image-base)', ink: 'var(--image-ink)' },
+  epub: { face: 'var(--epub)', base: 'var(--epub-base)', ink: 'var(--epub-ink)' },
   unsupported: { face: 'var(--warn)', base: 'var(--warn-base)', ink: 'var(--warn-ink)' },
 }
 

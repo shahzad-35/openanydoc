@@ -16,6 +16,7 @@ import type { ToolProps } from '../registry'
 import { runPdfTask } from './pdfTasks'
 import type { LayerWord, PagePicture } from './pdfTasks'
 import { ProgressBar, baseNameOf, pdfResultFile, zipResultFile } from './PdfToolParts'
+import '../office/textDocument.css'
 
 type Region = { x: number; y: number; width: number; height: number }
 export type PageSizeName = 'a4' | 'letter'
@@ -192,7 +193,7 @@ function usePictureConversion({ files, onResult }: Pick<ToolProps, 'files' | 'on
 }
 
 // The layout every converter shares: a hint, the file's name, its options, the button, progress and errors.
-function ConverterLayout({ toolId, hintKey, output, conversion, canRun = true, onRun, children }: { toolId: string; hintKey: MessageKey; output: PictureOutput; conversion: ReturnType<typeof usePictureConversion>; canRun?: boolean; onRun: () => void; children?: ReactNode }) {
+function ConverterLayout({ toolId, hintKey, output, conversion, canRun = true, onRun, progressKey = 'tools.progress.pages', children }: { toolId: string; hintKey: MessageKey; output: PictureOutput; conversion: ReturnType<typeof usePictureConversion>; canRun?: boolean; onRun: () => void; progressKey?: MessageKey; children?: ReactNode }) {
   const { t } = useT()
   const { progress } = conversion
   return (
@@ -207,7 +208,7 @@ function ConverterLayout({ toolId, hintKey, output, conversion, canRun = true, o
           {conversion.isWorking ? t('tools.working') : t(output === 'pdf' ? 'tools.officePdf.button' : 'tools.officePdf.jpgButton')}
         </button>
       </div>
-      {progress && <ProgressBar id="tool-progress" done={progress.done} total={progress.total} label={progress.total > 0 ? t('tools.progress.pages', { done: progress.done, total: progress.total }) : t('tools.progress.working')} />}
+      {progress && <ProgressBar id="tool-progress" done={progress.done} total={progress.total} label={progress.total > 0 ? t(progressKey, { done: progress.done, total: progress.total }) : t('tools.progress.working')} />}
       <Notice id="tool-error" kind="error" role="alert" className="text-center font-medium text-danger" message={conversion.errorKey ? t(conversion.errorKey) : ''} />
     </div>
   )
@@ -330,6 +331,42 @@ function WordConverter({ files, onResult, output }: ToolProps & { output: Pictur
 
 export const WordToPdf = (props: ToolProps) => <WordConverter {...props} output="pdf" />
 export const WordToJpg = (props: ToolProps) => <WordConverter {...props} output="jpg" />
+
+// ---------------------------------------------------------------- ePub to PDF
+
+// Each chapter of the book's reading order starts a new page and flows onto A4 or Letter pages like a document made from HTML
+// (textDocument.css): an e-book sizes its text for a screen, so its own styling is left out.
+async function epubPagePictures(file: File, pageSize: PageSizeName, onProgress: (done: number, total: number) => void) {
+  const [{ closeEpubBook, readEpubBook }, { insertDocumentHtml }] = await Promise.all([import('../../formats/epub/epubBook'), import('../../formats/word/wordDocument')])
+  const book = readEpubBook(new Uint8Array(await file.arrayBuffer()))
+  try {
+    const chapters = book.chapters.filter((chapter) => chapter.isLinear)
+    const pictures: PagePicture[] = []
+    for (const [position, chapter] of chapters.entries()) {
+      onProgress(position, chapters.length)
+      const documentElement = document.createElement('div')
+      documentElement.className = 'text-document'
+      documentElement.dir = book.direction
+      insertDocumentHtml(documentElement, chapter.html)
+      if (!documentElement.textContent?.trim() && !documentElement.querySelector('img, svg')) continue
+      const chapterPictures = await flowingPagePictures(documentElement, pageSize, () => {})
+      pictures.push(...chapterPictures.map((picture) => ({ ...picture, pageIndex: pictures.length + picture.pageIndex })))
+    }
+    return pictures
+  } finally {
+    closeEpubBook(book)
+  }
+}
+
+export function EpubToPdf({ files, onResult }: ToolProps) {
+  const [pageSize, setPageSize] = useState<PageSizeName>('a4')
+  const conversion = usePictureConversion({ files, onResult }, 'pdf', 'page')
+  return (
+    <ConverterLayout toolId="epub-to-pdf" hintKey="tools.officePdf.epubHint" output="pdf" conversion={conversion} progressKey="tools.progress.chapters" onRun={() => void conversion.run((onProgress) => epubPagePictures(conversion.file, pageSize, onProgress))}>
+      <PageSizeSelect id="epub-to-pdf-page-size-select" value={pageSize} onChange={setPageSize} />
+    </ConverterLayout>
+  )
+}
 
 // ---------------------------------------------------------------- Tables on pages (Excel and CSV)
 

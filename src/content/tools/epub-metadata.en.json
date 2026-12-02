@@ -1,0 +1,75 @@
+{
+  "title": "Edit ePub Metadata – Title, Author, Cover, Free Online",
+  "description": "Change an EPUB book's title, author, language, publisher, description and cover in your browser and save a new .epub. Free, and nothing is uploaded.",
+  "heading": "Edit ePub Metadata",
+  "subtitle": "Change an .epub book's title, author, language and cover, then save a new copy; the book stays on your device.",
+  "intro": "A book shows up in your library as \"Unknown\", with a missing cover or the wrong author. Open the .epub here to see the details saved in the book, change the title, author, language, publisher and description, add or replace the cover picture, and save a new .epub. Everything else in the book, its chapters, styles and pictures, is kept byte for byte. The editing happens in your browser, so the book is never uploaded.",
+  "features": [
+    {
+      "title": "The details that libraries show",
+      "text": "Title, author, language, publisher and description, plus the cover picture e-book apps use as the thumbnail."
+    },
+    {
+      "title": "Nothing else changes",
+      "text": "Chapters, styles, fonts and pictures are copied as they are; only the package's details are rewritten."
+    },
+    {
+      "title": "Private",
+      "text": "The book is edited by your own browser and never sent to a server."
+    }
+  ],
+  "stepsTitle": "How it works: edit ePub details",
+  "steps": [
+    {
+      "title": "Open the book",
+      "text": "Choose or drop an .epub file, or try a sample book. Its current details and cover appear."
+    },
+    {
+      "title": "Change the details",
+      "text": "Edit the fields, and choose a JPG or PNG picture to add or replace the cover."
+    },
+    {
+      "title": "Save the new ePub",
+      "text": "Press Save the new ePub and download the copy, or open it in the ePub reader."
+    }
+  ],
+  "handlesTitle": "What the ePub metadata editor handles",
+  "handles": [
+    "Files: EPUB 2 and EPUB 3 books (.epub) without DRM.",
+    "Fields: title, author, language, publisher and description.",
+    "Cover: add or replace it with a JPG or PNG picture; EPUB 2 and EPUB 3 cover markers are both written.",
+    "The saved book keeps the order the standard asks for, so e-book apps accept it."
+  ],
+  "limits": [
+    "Several authors are saved as one author entry, written as you type them.",
+    "Series, ISBN and other extra fields are not edited here; they are kept as they are.",
+    "Books with DRM from a store do not open."
+  ],
+  "faqTitle": "Editing ePub metadata: questions",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. The book is unpacked, changed and packed again by your own browser, on your device. Nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
+      "link": {
+        "text": "how to check that a website does not upload your file",
+        "path": "/check-file-upload"
+      }
+    },
+    {
+      "question": "Will my e-book app see the new title and cover?",
+      "answer": "Yes, once you add the new copy to it. Some apps keep the old details of a book they already have, so remove the old copy first."
+    },
+    {
+      "question": "What should I type as the language?",
+      "answer": "A short language code, such as en for English, ar for Arabic or fr for French. Apps use it to pick the dictionary and the reading direction."
+    },
+    {
+      "question": "Does it change the chapters or the pictures?",
+      "answer": "No. Only the book's details and, if you choose one, the cover picture change; every other file in the book is copied as it is."
+    },
+    {
+      "question": "Can I edit a book bought from a store?",
+      "answer": "Only if it has no DRM. A locked book is refused with a message saying so."
+    }
+  ]
+}

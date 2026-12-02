@@ -1,0 +1,121 @@
+/* The ePub reader: the book on the docs canvas (sheetChrome.css), scrolling or in columns page by page, its page colours, the
+   reader's font, spacing and margin choices, highlights, the status line, the dialogs and printing. The side panels use the Word
+   viewer's classes (wordViewer.css). The book's own CSS arrives as an adopted sheet scoped to .epub-chapter. */
+#docs-workbench{
+  & .epub-canvas{font-size:18px}
+  & .epub-canvas.is-paged{overflow:hidden}
+  & #epub-book{
+    --epub-margin:48px;
+    box-sizing:border-box;max-width:calc(36em + 2 * var(--epub-margin));margin:0 auto;border-radius:6px;
+    box-shadow:0 1px 3px rgba(16,24,40,.12),0 8px 24px -10px rgba(16,24,40,.25);
+    font-family:Georgia,"Times New Roman","IBM Plex Sans Arabic",serif;line-height:1.6;overflow-wrap:anywhere;
+    /* A book's CSS can ask for position:fixed; containment keeps it inside the book. */
+    contain:layout
+  }
+  & #epub-book.is-sizing{visibility:hidden}
+  & #epub-book.margins-narrow{--epub-margin:16px}
+  & #epub-book.margins-wide{--epub-margin:96px}
+  & #epub-book .epub-chapter{padding:40px var(--epub-margin)}
+  & #epub-book:not(.is-paged) .epub-chapter + .epub-chapter{border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+  & #epub-book img,& #epub-book svg{max-width:100%;height:auto}
+  & #epub-book img{cursor:zoom-in}
+  & #epub-book a[data-book-link]{cursor:pointer}
+  /* A jump (contents, search, a bookmark) leaves a little room above what it shows. */
+  & #epub-book:not(.is-paged) :where(p,h1,h2,h3,h4,h5,h6,li,td,th,section,aside,figure){scroll-margin-top:24px}
+
+  /* Page by page: columns as tall as the reading area, scrolled one screen at a time (EpubViewer.tsx sets the height and count). */
+  & #epub-book.is-paged{max-width:none;margin:0;padding-block:24px;border-radius:4px;overflow:hidden;column-fill:auto}
+  & #epub-book.is-paged .epub-chapter{padding-block:0;break-before:column}
+  & #epub-book.is-paged img,& #epub-book.is-paged svg{max-height:calc(var(--epub-page-height,80vh) - 64px);break-inside:avoid}
+
+  /* Page colours. In sepia and dark, the book's own text and background colours give way, or its text could vanish. */
+  & #epub-book.reading-theme-light{background:#fff;color:#1f2328}
+  & #epub-book.reading-theme-sepia{background:#f4ecd8;color:#3b2f1e}
+  & #epub-book.reading-theme-dark{background:#1d1e21;color:#e4e4e4}
+  & #epub-book.reading-theme-sepia .epub-chapter :where(*),& #epub-book.reading-theme-dark .epub-chapter :where(*){color:inherit!important;background-color:transparent!important}
+  & #epub-book.reading-theme-dark a{color:#8ab4f8!important}
+
+  /* The reader's choices win over the book's. */
+  & #epub-book.font-serif .epub-chapter,& #epub-book.font-serif .epub-chapter :where(*){font-family:Georgia,"Times New Roman","IBM Plex Sans Arabic",serif!important}
+  & #epub-book.font-sans .epub-chapter,& #epub-book.font-sans .epub-chapter :where(*){font-family:"Nunito Sans","IBM Plex Sans Arabic",system-ui,sans-serif!important}
+  & #epub-book.spacing-normal .epub-chapter :where(p,li,div,blockquote,dd){line-height:1.5!important}
+  & #epub-book.spacing-relaxed .epub-chapter :where(p,li,div,blockquote,dd){line-height:1.8!important}
+  & #epub-book.spacing-loose .epub-chapter :where(p,li,div,blockquote,dd){line-height:2.1!important}
+
+  & #epub-status-bar{display:flex;align-items:center;height:28px;padding-inline:4px;background:var(--panel-2);border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden}
+  & #epub-status-bar .spacer{flex:1}
+  & .epub-status-chapter{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+  /* Side panels. */
+  & .epub-note-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  & .epub-note-row{display:flex;align-items:start;gap:6px}
+  & .epub-note-quote{flex:1;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font-size:12.5px;line-height:1.45;text-align:start;cursor:pointer}
+  & .epub-note-quote:hover{border-color:var(--accent-line)}
+  & .epub-highlight-card{display:grid;gap:6px;padding:8px;border:1px solid var(--line);border-inline-start:4px solid #f5c400;border-radius:6px}
+  & .epub-highlight-card.color-green{border-inline-start-color:#3fb950}
+  & .epub-highlight-card.color-blue{border-inline-start-color:#4c8dff}
+  & .epub-highlight-card.color-pink{border-inline-start-color:#f06aa8}
+  & .epub-highlight-card .epub-note-quote{border:0;padding:0;background:transparent}
+  & .epub-highlight-card textarea{width:100%;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);color:var(--text);font-size:12.5px;resize:vertical}
+  & .epub-highlight-actions{display:flex;align-items:center;gap:8px}
+  & .epub-highlight-actions .field{flex:1}
+  & .epub-cover img{display:block;max-width:160px;max-height:240px;margin-inline:auto;border-radius:4px;box-shadow:0 2px 8px rgba(16,24,40,.2)}
+  & .epub-description{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  & .word-search-results{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+  & .word-search-results button{display:block;width:100%;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:var(--text);font-size:12.5px;line-height:1.45;text-align:start}
+  & .word-search-results button:hover{background:var(--hover)}
+  & .word-search-results button[aria-current]{background:var(--accent-soft)}
+  & .word-search-results mark{background:#ffe066;color:#111;border-radius:2px}
+
+  /* Dialogs. */
+  & .epub-image-body{place-items:center}
+  & .epub-image-body img{max-width:100%;max-height:calc(100dvh - 140px);object-fit:contain}
+  & .epub-footnote-body{contain:layout;max-height:60dvh;overflow:auto;font:15px/1.6 Georgia,"IBM Plex Sans Arabic",serif;border-radius:0 0 10px 10px}
+  & .epub-footnote-body.reading-theme-sepia{background:#f4ecd8;color:#3b2f1e}
+  & .epub-footnote-body.reading-theme-dark{background:#1d1e21;color:#e4e4e4}
+}
+
+/* What a book usually expects from a browser's default styles, which the site's reset takes away. :where keeps these weaker than
+   the book's own rules. */
+:where(#epub-book) :where(h1,h2,h3,h4,h5,h6){font-weight:700;line-height:1.3;margin:1.2em 0 .5em}
+:where(#epub-book) h1{font-size:1.75em}
+:where(#epub-book) h2{font-size:1.4em}
+:where(#epub-book) h3{font-size:1.2em}
+:where(#epub-book) p{margin:0 0 .8em}
+:where(#epub-book) :where(ul,ol){margin:0 0 .8em;padding-inline-start:1.6em}
+:where(#epub-book) ul{list-style:disc}
+:where(#epub-book) ol{list-style:decimal}
+:where(#epub-book) blockquote{margin:0 0 .8em;padding-inline-start:1em;border-inline-start:3px solid color-mix(in srgb,currentColor 25%,transparent)}
+:where(#epub-book) table{border-collapse:collapse;margin:1em 0}
+:where(#epub-book) :where(td,th){border:1px solid color-mix(in srgb,currentColor 25%,transparent);padding:4px 8px}
+:where(#epub-book) a{color:#1a56c4;text-decoration:underline}
+:where(#epub-book) a:has(> sup){text-decoration:none}
+:where(#epub-book) :where(em,i){font-style:italic}
+:where(#epub-book) :where(strong,b){font-weight:700}
+:where(#epub-book) sup{font-size:.75em;vertical-align:super;line-height:0}
+/* The site's reset makes pictures blocks; in a book they sit in the text, so a centred line centres them. */
+:where(#epub-book) :where(img,svg){display:inline-block;vertical-align:baseline}
+:where(#epub-book) aside{margin-top:1.5em;padding-top:.5em;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);font-size:.9em}
+
+::highlight(epub-highlight-yellow){background-color:rgba(255,214,0,.45)}
+::highlight(epub-highlight-green){background-color:rgba(63,185,80,.35)}
+::highlight(epub-highlight-blue){background-color:rgba(76,141,255,.35)}
+::highlight(epub-highlight-pink){background-color:rgba(240,106,168,.35)}
+
+@media (pointer:coarse){
+  #docs-workbench .epub-highlight-card textarea{min-height:44px}
+  #docs-workbench #epub-status-bar .sb{min-height:44px}
+}
+@media (max-width:760px){
+  #docs-workbench #epub-book{--epub-margin:18px;border-radius:0}
+  #docs-workbench #epub-book.margins-narrow{--epub-margin:8px}
+  #docs-workbench #epub-book.margins-wide{--epub-margin:32px}
+  #docs-workbench #epub-book .epub-chapter{padding-block:24px}
+}
+
+/* Printing: wordViewer.css hides the chrome and everything on the canvas but the Word views; the book is shown again here (the
+   repeated id outweighs that rule), flowing, without the page-by-page columns. */
+@media print{
+  #docs-workbench .docs-canvas > #epub-book#epub-book#epub-book{display:block!important;height:auto!important;columns:auto!important;overflow:visible!important;max-width:none;box-shadow:none;background:#fff;color:#000}
+  #docs-workbench #epub-book .epub-chapter{break-before:page;padding:0}
+}

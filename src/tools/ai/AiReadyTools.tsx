@@ -1,3 +1,4 @@
+/* oxlint-disable react/only-export-components */
 import { useEffect, useState } from 'react'
 import { translate, useT } from '../../i18n'
 import { downloadTextFile } from '../../formats/registry'
@@ -6,7 +7,7 @@ import type { ToolProps } from '../registry'
 import TextResultPanel from './TextResultPanel'
 import { countCharacters, countTokens, countWords } from './textStats'
 
-// The "AI-ready files" pages: Word and PowerPoint to Markdown (the Word viewer's reading-view HTML and the PowerPoint outline
+// The "AI-ready files" pages: Word, ePub and PowerPoint to Markdown (and ePub to text) (the Word viewer's reading-view HTML and the PowerPoint outline
 // export), the token counter and JSON ↔ TOON. Everything is read and counted in this tab; no text is sent to any AI service.
 
 const baseNameOf = (fileName: string) => fileName.replace(/\.[^.]+$/, '')
@@ -60,22 +61,47 @@ function listMarkdown(list: Element, depth: number): string[] {
   })
 }
 
-// Word to Markdown: the document is read as HTML (headings, emphasis, lists, links, tables) and written as Markdown here, so a
-// table becomes a Markdown table with its first row as the header. Pictures are left out.
+// HTML as Markdown: headings, emphasis, lists, links and tables (a table becomes a Markdown table with its first row as the
+// header). Pictures are left out; sections and other containers (an ePub chapter) are read through.
+export async function htmlToMarkdown(html: string) {
+  const { buildMarkdownTable } = await import('../../formats/csv/csvExport')
+  const blocksOf = (parent: Element): string[] =>
+    [...parent.children].flatMap((element) => {
+      const tag = element.tagName.toLowerCase()
+      const heading = /^h([1-6])$/.exec(tag)
+      if (heading) return [`${'#'.repeat(Number(heading[1]))} ${inlineMarkdown(element).trim()}`]
+      if (tag === 'ul' || tag === 'ol') return [listMarkdown(element, 0).join('\n')]
+      if (tag === 'table') {
+        const rows = [...element.querySelectorAll('tr')].map((row) => [...row.children].map((cell) => [...cell.children].map((part) => inlineMarkdown(part).trim()).filter(Boolean).join('\n') || inlineMarkdown(cell).trim()))
+        return [rows.length > 0 ? buildMarkdownTable(rows).trim() : '']
+      }
+      if (/^(section|div|article|main|header|footer|aside|nav|figure|body)$/.test(tag) && element.querySelector('p, h1, h2, h3, h4, h5, h6, ul, ol, table, div')) return blocksOf(element)
+      return [escapeLineStart(inlineMarkdown(element).trim())]
+    })
+  return blocksOf(new DOMParser().parseFromString(html, 'text/html').body).filter(Boolean).join('\n\n') + '\n'
+}
+
+// Word to Markdown: the document is read as HTML (the Word viewer's reading view) and written as Markdown.
 async function readWordAsMarkdown(file: File) {
-  const [{ readFlowingHtml }, { buildMarkdownTable }] = await Promise.all([import('../../formats/word/wordDocument'), import('../../formats/csv/csvExport')])
-  const body = new DOMParser().parseFromString(await readFlowingHtml(file.name, await file.arrayBuffer()), 'text/html').body
-  const blocks = [...body.children].map((element) => {
-    const tag = element.tagName.toLowerCase()
-    const heading = /^h([1-6])$/.exec(tag)
-    if (heading) return `${'#'.repeat(Number(heading[1]))} ${inlineMarkdown(element).trim()}`
-    if (tag === 'ul' || tag === 'ol') return listMarkdown(element, 0).join('\n')
-    if (tag === 'table') {
-      const rows = [...element.querySelectorAll('tr')].map((row) => [...row.children].map((cell) => [...cell.children].map((part) => inlineMarkdown(part).trim()).filter(Boolean).join('\n') || inlineMarkdown(cell).trim()))
-      return rows.length > 0 ? buildMarkdownTable(rows).trim() : ''
-    }
-    return escapeLineStart(inlineMarkdown(element).trim())
-  })
+  const { readFlowingHtml } = await import('../../formats/word/wordDocument')
+  return htmlToMarkdown(await readFlowingHtml(file.name, await file.arrayBuffer()))
+}
+
+// An ePub as Markdown, one chapter after another; or as plain text, paragraph by paragraph.
+async function readEpubChapters(file: File) {
+  const { closeEpubBook, readEpubBook } = await import('../../formats/epub/epubBook')
+  const book = readEpubBook(new Uint8Array(await file.arrayBuffer()))
+  closeEpubBook(book)
+  return book.chapters.map((chapter) => chapter.html)
+}
+
+export async function readEpubAsMarkdown(file: File) {
+  const chapters = await Promise.all((await readEpubChapters(file)).map(htmlToMarkdown))
+  return chapters.map((chapter) => chapter.trim()).filter(Boolean).join('\n\n') + '\n'
+}
+
+export async function readEpubAsText(file: File) {
+  const blocks = (await readEpubChapters(file)).flatMap((html) => Array.from(new DOMParser().parseFromString(html, 'text/html').body.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li, td, th, pre, blockquote'), (block) => (block.querySelector('p, li, td, th') ? '' : (block.textContent ?? '').replace(/\s+/g, ' ').trim())))
   return blocks.filter(Boolean).join('\n\n') + '\n'
 }
 
@@ -85,18 +111,27 @@ async function readPresentationOutline(file: File, labels: { slide: string; note
   return format === 'markdown' ? outlineAsMarkdown(slides, baseNameOf(file.name), labels) : outlineAsText(slides, baseNameOf(file.name), labels)
 }
 
-function MarkdownConverter({ files, readMarkdown }: ToolProps & { readMarkdown: (file: File) => Promise<string> }) {
+// `output` 'text' (ePub to text) gives a .txt file instead of Markdown.
+function MarkdownConverter({ files, readMarkdown, output = 'markdown' }: ToolProps & { readMarkdown: (file: File) => Promise<string>; output?: 'markdown' | 'text' }) {
   const { t } = useT()
   const result = useFileText(files, readMarkdown)
   if (!result) return null
   if ('failed' in result) return <p id="ai-ready-error" role="alert" className="text-center font-medium text-danger">{t('aiReady.unreadable')}</p>
   if (result.text.trim() === '' || /^#[^\n]*\n*$/.test(result.text.trim())) return <p id="ai-ready-empty" role="status" className="text-center font-medium">{t('aiReady.noText')}</p>
-  const fileName = `${baseNameOf(result.file.name)}.md`
-  return <TextResultPanel id="ai-ready-result" label={t('aiReady.markdownResult')} text={result.text} downloads={[{ id: 'md', label: '.md', fileName, text: result.text, mimeType: 'text/markdown;charset=utf-8' }]} />
+  const download = output === 'text' ? { id: 'txt', label: '.txt', fileName: `${baseNameOf(result.file.name)}.txt`, text: result.text, mimeType: 'text/plain;charset=utf-8' } : { id: 'md', label: '.md', fileName: `${baseNameOf(result.file.name)}.md`, text: result.text, mimeType: 'text/markdown;charset=utf-8' }
+  return <TextResultPanel id="ai-ready-result" label={t(output === 'text' ? 'aiReady.textResult' : 'aiReady.markdownResult')} text={result.text} downloads={[download]} />
 }
 
 export function WordToMarkdown(props: ToolProps) {
   return <MarkdownConverter {...props} readMarkdown={readWordAsMarkdown} />
+}
+
+export function EpubToMarkdown(props: ToolProps) {
+  return <MarkdownConverter {...props} readMarkdown={readEpubAsMarkdown} />
+}
+
+export function EpubToText(props: ToolProps) {
+  return <MarkdownConverter {...props} readMarkdown={readEpubAsText} output="text" />
 }
 
 export function PptxToMarkdown(props: ToolProps) {
@@ -114,6 +149,7 @@ export async function readFileAsText(file: File, labels: { slide: string; notes:
   if (viewerId === 'pdf') return (await import('../pdf/PdfExtractTools')).readPdfAsMarkdown(await file.arrayBuffer())
   if (viewerId === 'word') return (await (await import('mammoth')).extractRawText({ arrayBuffer: await file.arrayBuffer() })).value
   if (viewerId === 'powerpoint') return readPresentationOutline(file, labels, 'text')
+  if (viewerId === 'epub') return readEpubAsText(file)
   if (viewerId === 'excel' || (viewerId === 'csv' && !file.name.toLowerCase().endsWith('.parquet'))) {
     const [{ readInputTables }, { buildMarkdownTable }] = await Promise.all([import('../../formats/conversion'), import('../../formats/csv/csvExport')])
     const result = await readInputTables(file, await file.arrayBuffer(), viewerId, 'csv', locale)

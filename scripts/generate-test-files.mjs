@@ -1,4 +1,4 @@
-// Generates synthetic CSV, Word, PowerPoint, PDF and photo test files into test-files/, and the binary sample files the tool pages bundle
+// Generates synthetic CSV, Word, PowerPoint, PDF, ePub and photo test files into test-files/, and the binary sample files the tool pages bundle
 // ("Try a sample file") into src/samples/ (commit those). Run: node scripts/generate-test-files.mjs
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
@@ -793,6 +793,162 @@ writeTestFile('powerpoint-animated.pptx', await buildPptx(animatedSlides, smartA
 const sampleDirectory = new URL('../src/samples/', import.meta.url)
 mkdirSync(sampleDirectory, { recursive: true })
 const writeSampleFile = (fileName, contents) => writeFileSync(new URL(fileName, sampleDirectory), contents)
+
+// ---- ePub samples: an English book and an Arabic right-to-left book (EPUB 3 with a nav document and an EPUB 2 toc.ncx, CSS, a
+// picture, a footnote and a link between chapters), and a DRM-marked copy in test-files/ that the reader must refuse. ----
+const EPUB_DATE = new Date('2026-12-01T00:00:00Z')
+async function buildEpub(book, { drmMarked = false } = {}) {
+  const zip = new JSZip()
+  // `mimetype` is the first file and stored, as the standard asks.
+  zip.file('mimetype', 'application/epub+zip', { compression: 'STORE', date: EPUB_DATE })
+  const add = (path, contents) => zip.file(path, contents, { date: EPUB_DATE, createFolders: false })
+  add('META-INF/container.xml', `${xmlDeclaration}<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>`)
+  if (drmMarked) {
+    add('META-INF/encryption.xml', `${xmlDeclaration}<encryption xmlns="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:enc="http://www.w3.org/2001/04/xmlenc#"><enc:EncryptedData><enc:EncryptionMethod Algorithm="http://www.w3.org/2001/04/xmlenc#aes128-cbc"/><enc:CipherData><enc:CipherReference URI="OEBPS/chapter-1.xhtml"/></enc:CipherData></enc:EncryptedData></encryption>`)
+  }
+  const page = (title, body) =>
+    `${xmlDeclaration}<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="${book.language}" lang="${book.language}" dir="${book.direction}"><head><meta charset="utf-8"/><title>${escapeXml(title)}</title><link rel="stylesheet" type="text/css" href="styles/book.css"/></head><body>${body}</body></html>`
+  add('OEBPS/styles/book.css', `body { font-family: ${book.direction === 'rtl' ? '"Noto Naskh Arabic", serif' : 'Georgia, serif'}; }\nh1 { text-align: center; margin-bottom: 1.5em; }\nh2 { color: #7d4a17; }\n${book.direction === 'ltr' ? 'p.first::first-letter { font-size: 1.6em; font-weight: bold; }\n' : ''}figure { text-align: center; margin: 1.5em 0; }\nfigcaption { font-size: 0.85em; font-style: italic; }\naside.footnote { font-size: 0.85em; }\n.cover { text-align: center; }\n`)
+  add('OEBPS/images/lighthouse.png', readFileSync(new URL('../public/logo.png', import.meta.url)))
+  add('OEBPS/cover.xhtml', page(book.title, `<section class="cover" epub:type="cover"><h1>${escapeXml(book.title)}</h1><p>${escapeXml(book.author)}</p><img src="images/lighthouse.png" alt="${escapeXml(book.coverAlt)}"/></section>`))
+  book.chapters.forEach((chapter, index) => add(`OEBPS/chapter-${index + 1}.xhtml`, page(chapter.title, chapter.body)))
+  const navItems = book.chapters.map((chapter, index) => `<li><a href="chapter-${index + 1}.xhtml">${escapeXml(chapter.title)}</a>${chapter.sections ? `<ol>${chapter.sections.map(([id, title]) => `<li><a href="chapter-${index + 1}.xhtml#${id}">${escapeXml(title)}</a></li>`).join('')}</ol>` : ''}</li>`).join('')
+  add('OEBPS/nav.xhtml', page(book.contentsTitle, `<nav epub:type="toc" id="toc"><h1>${escapeXml(book.contentsTitle)}</h1><ol>${navItems}</ol></nav>`))
+  const navPoints = book.chapters.map((chapter, index) => `<navPoint id="nav-${index + 1}" playOrder="${index + 1}"><navLabel><text>${escapeXml(chapter.title)}</text></navLabel><content src="chapter-${index + 1}.xhtml"/></navPoint>`).join('')
+  add('OEBPS/toc.ncx', `${xmlDeclaration}<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="${book.identifier}"/></head><docTitle><text>${escapeXml(book.title)}</text></docTitle><navMap>${navPoints}</navMap></ncx>`)
+  const chapterItems = book.chapters.map((_, index) => `<item id="chapter-${index + 1}" href="chapter-${index + 1}.xhtml" media-type="application/xhtml+xml"/>`).join('')
+  const spineItems = book.chapters.map((_, index) => `<itemref idref="chapter-${index + 1}"/>`).join('')
+  add(
+    'OEBPS/content.opf',
+    `${xmlDeclaration}<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="book-id" xml:lang="${book.language}"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/">` +
+      `<dc:identifier id="book-id">${book.identifier}</dc:identifier><dc:title>${escapeXml(book.title)}</dc:title><dc:creator>${escapeXml(book.author)}</dc:creator><dc:language>${book.language}</dc:language>` +
+      `<dc:publisher>${escapeXml(book.publisher)}</dc:publisher><dc:date>2026-12-01</dc:date><dc:subject>${escapeXml(book.subject)}</dc:subject><dc:description>${escapeXml(book.description)}</dc:description>` +
+      `<meta property="dcterms:modified">2026-12-01T00:00:00Z</meta><meta name="cover" content="cover-image"/></metadata>` +
+      `<manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>` +
+      `<item id="css" href="styles/book.css" media-type="text/css"/><item id="cover-image" href="images/lighthouse.png" media-type="image/png" properties="cover-image"/>` +
+      `<item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>${chapterItems}</manifest>` +
+      `<spine toc="ncx"${book.direction === 'rtl' ? ' page-progression-direction="rtl"' : ''}><itemref idref="cover"/>${spineItems}</spine></package>`,
+  )
+  return zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', mimeType: 'application/epub+zip' })
+}
+
+const paragraphs = (texts) => texts.map((text, index) => `<p${index === 0 ? ' class="first"' : ''}>${text}</p>`).join('')
+const englishBook = {
+  title: 'The Lighthouse Notebook',
+  author: 'Mara Ellison',
+  publisher: 'OpenAnyDoc Samples',
+  subject: 'Fiction (synthetic sample)',
+  description: 'A short made-up book for trying the ePub reader: three chapters, a picture, a footnote and a link between chapters.',
+  identifier: 'urn:uuid:6f0c2a5e-1d2b-4c7a-9e11-2026120100e1',
+  language: 'en',
+  direction: 'ltr',
+  coverAlt: 'A yellow block with a page, drawn as the cover',
+  contentsTitle: 'Contents',
+  chapters: [
+    {
+      title: 'Chapter 1: The Keeper',
+      sections: [['arrival', 'Arrival'], ['the-log', 'The log']],
+      body:
+        '<h1>Chapter 1: The Keeper</h1><h2 id="arrival">Arrival</h2>' +
+        paragraphs([
+          'The boat left Ines on the rocks at noon, with two crates of tinned food, a box of candles and a notebook with a blue cover. The lighthouse stood above her, white and patient, the way it had stood for a hundred and twenty years.',
+          'Inside, the stairs turned to the left as they climbed, ninety-eight steps in all. She counted them twice on the first day, once going up and once coming down, because the old keeper had written the number on the first page of the notebook and she wanted to know whether he had been a careful man.',
+          'He had been. Every page held the date, the wind, the state of the sea and the hours the lamp had burned. Some pages held more: a line about a ship, a bird that had come to rest on the gallery, a storm that had shaken the glass.<a epub:type="noteref" href="#note-1" id="note-ref-1"><sup>1</sup></a>',
+        ]) +
+        '<figure><img src="images/lighthouse.png" alt="The lighthouse drawn as a small yellow block"/><figcaption>The lighthouse, as the first keeper drew it in the margin.</figcaption></figure>' +
+        '<h2 id="the-log">The log</h2>' +
+        paragraphs([
+          'Ines decided to keep the log the same way. On the first evening she wrote the date, then "wind from the west, sea calm, lamp lit at six." It looked small on the page, so she added a sentence about the light on the water, which turned from silver to copper as the sun went down.',
+          'The tides came twice a day, a little later each day, and she learned to read them from the marks on the landing stone. The notebook said the highest tides of the year came in the spring; <a href="chapter-2.xhtml#spring-tides">the second chapter of this book</a> tells what happened when they did.',
+          'By the end of the first week she knew the sound of every door and the weight of every step. She slept in the small room under the lamp, and when she woke at night she could tell from the light on the ceiling that the lamp was turning as it should.',
+        ]) +
+        '<aside epub:type="footnote" id="note-1" class="footnote"><p>The storm of 12 March is the only one the old keeper underlined twice. A made-up detail for this sample.</p></aside>',
+    },
+    {
+      title: 'Chapter 2: Spring Tides',
+      sections: [['spring-tides', 'Spring tides']],
+      body:
+        '<h1>Chapter 2: Spring Tides</h1><h2 id="spring-tides">Spring tides</h2>' +
+        paragraphs([
+          'In April the sea rose higher than Ines had seen it. Water covered the landing stone, then the first three steps of the path, then the iron ring where the boat tied up. She moved the crates to the second floor and wrote the height of the water in the log every hour.',
+          'At the top of the tide the island was a ring of foam around a white tower. Gulls sat on the gallery rail and faced the wind. Ines brewed tea, opened the notebook at the page where the old keeper had written about the same tide, and found that he had moved the crates to the second floor as well.',
+          'She laughed out loud in the empty room. Then she copied his last line under her own: "The sea gives back what it takes, if you wait." By evening the landing stone was dry again, shining in the low sun.',
+          'There is a table of the year\'s tides at the back of the notebook. Ines added her own numbers beside his, a column of small figures in pencil, and was pleased to see how close they were.',
+        ]) +
+        '<table><thead><tr><th>Month</th><th>Highest tide</th><th>Noted by</th></tr></thead><tbody><tr><td>March</td><td>4.1 m</td><td>The old keeper</td></tr><tr><td>April</td><td>4.6 m</td><td>Ines</td></tr></tbody></table>',
+    },
+    {
+      title: 'Chapter 3: The Last Page',
+      body:
+        '<h1>Chapter 3: The Last Page</h1>' +
+        paragraphs([
+          'When the boat came back in autumn, Ines had filled the blue notebook to its last page. She wrote the date, the wind and the state of the sea one final time, and under them a single sentence for whoever came next.',
+          'She did not tell anyone what she wrote. But the next keeper, opening the notebook on the first evening, read it twice and then went to the window to watch the light turn on the water.',
+          'This book is a synthetic sample made for trying an ePub reader. Its people, places and dates are made up.',
+        ]),
+    },
+  ],
+}
+const arabicBook = {
+  title: 'دفتر المنارة',
+  author: 'سلمى الحربي',
+  publisher: 'نماذج OpenAnyDoc',
+  subject: 'قصة (نموذج مصطنع)',
+  description: 'كتاب قصير مصطنع لتجربة قارئ ePub: ثلاثة فصول وصورة وحاشية ورابط بين الفصول.',
+  identifier: 'urn:uuid:6f0c2a5e-1d2b-4c7a-9e11-2026120100a1',
+  language: 'ar',
+  direction: 'rtl',
+  coverAlt: 'مكعب أصفر فيه صفحة، مرسوم غلافًا',
+  contentsTitle: 'الفهرس',
+  chapters: [
+    {
+      title: 'الفصل الأول: الحارسة',
+      sections: [['arrival', 'الوصول'], ['the-log', 'السجل']],
+      body:
+        '<h1>الفصل الأول: الحارسة</h1><h2 id="arrival">الوصول</h2>' +
+        paragraphs([
+          'تركها القارب على الصخور عند الظهر، ومعها صندوقان من المعلبات وعلبة شموع ودفتر بغلاف أزرق. كانت المنارة تقف فوقها بيضاء صبورة، كما وقفت منذ مئة وعشرين عامًا.',
+          'في الداخل كان الدرج يلتف إلى اليسار وهو يصعد، ثمانٍ وتسعون درجة في المجموع. عدّتها مرتين في اليوم الأول، مرة صاعدة ومرة نازلة، لأن الحارس القديم كتب العدد في الصفحة الأولى من الدفتر، وأرادت أن تعرف هل كان رجلًا دقيقًا.',
+          'وكان دقيقًا. في كل صفحة التاريخ والريح وحال البحر وعدد الساعات التي أضاء فيها المصباح. وفي بعض الصفحات أكثر من ذلك: سطر عن سفينة، أو طائر حطّ على الشرفة، أو عاصفة هزّت الزجاج.<a epub:type="noteref" href="#note-1" id="note-ref-1"><sup>1</sup></a>',
+        ]) +
+        '<figure><img src="images/lighthouse.png" alt="المنارة مرسومة مكعبًا أصفر صغيرًا"/><figcaption>المنارة كما رسمها الحارس الأول في الهامش.</figcaption></figure>' +
+        '<h2 id="the-log">السجل</h2>' +
+        paragraphs([
+          'قررت أن تكتب السجل بالطريقة نفسها. في المساء الأول كتبت التاريخ ثم: «الريح غربية، البحر هادئ، أُضيء المصباح في السادسة». بدا السطر صغيرًا على الصفحة، فأضافت جملة عن الضوء على الماء، وقد تحوّل من الفضي إلى النحاسي مع الغروب.',
+          'كان المد يأتي مرتين في اليوم، ويتأخر قليلًا كل يوم، فتعلّمت قراءته من العلامات على حجر المرسى. وقال الدفتر إن أعلى مدّ في السنة يأتي في الربيع، و<a href="chapter-2.xhtml#spring-tides">الفصل الثاني من هذا الكتاب</a> يروي ما حدث حين جاء.',
+          'مع نهاية الأسبوع الأول كانت تعرف صوت كل باب وثقل كل درجة. نامت في الغرفة الصغيرة تحت المصباح، وإذا استيقظت ليلًا عرفت من الضوء على السقف أن المصباح يدور كما ينبغي.',
+        ]) +
+        '<aside epub:type="footnote" id="note-1" class="footnote"><p>عاصفة الثاني عشر من مارس هي الوحيدة التي وضع الحارس القديم تحتها خطين. تفصيل مصطنع لهذا النموذج.</p></aside>',
+    },
+    {
+      title: 'الفصل الثاني: مدّ الربيع',
+      sections: [['spring-tides', 'مدّ الربيع']],
+      body:
+        '<h1>الفصل الثاني: مدّ الربيع</h1><h2 id="spring-tides">مدّ الربيع</h2>' +
+        paragraphs([
+          'في أبريل ارتفع البحر أعلى مما رأته من قبل. غمر الماء حجر المرسى، ثم الدرجات الثلاث الأولى من الممر، ثم الحلقة الحديدية التي يُربط إليها القارب. نقلت الصناديق إلى الطابق الثاني، وكتبت ارتفاع الماء في السجل كل ساعة.',
+          'في ذروة المد صارت الجزيرة حلقة من الزبد حول برج أبيض. وقفت النوارس على درابزين الشرفة ووجوهها إلى الريح. أعدّت الشاي، وفتحت الدفتر على الصفحة التي كتب فيها الحارس القديم عن المد نفسه، فوجدت أنه هو أيضًا نقل الصناديق إلى الطابق الثاني.',
+          'ضحكت بصوت عالٍ في الغرفة الخالية، ثم نسخت سطره الأخير تحت سطرها: «البحر يعيد ما يأخذ، إن صبرت». وفي المساء عاد حجر المرسى جافًا يلمع في شمس الغروب.',
+          'في آخر الدفتر جدول بمدّ السنة. أضافت أرقامها بجانب أرقامه، عمودًا من الأرقام الصغيرة بقلم الرصاص، وسرّها أن ترى كم كانت قريبة منها.',
+        ]) +
+        '<table dir="rtl"><thead><tr><th>الشهر</th><th>أعلى مدّ</th><th>سجّله</th></tr></thead><tbody><tr><td>مارس</td><td>4.1 م</td><td>الحارس القديم</td></tr><tr><td>أبريل</td><td>4.6 م</td><td>الحارسة</td></tr></tbody></table>',
+    },
+    {
+      title: 'الفصل الثالث: الصفحة الأخيرة',
+      body:
+        '<h1>الفصل الثالث: الصفحة الأخيرة</h1>' +
+        paragraphs([
+          'حين عاد القارب في الخريف كانت قد ملأت الدفتر الأزرق حتى صفحته الأخيرة. كتبت التاريخ والريح وحال البحر مرة أخيرة، وتحتها جملة واحدة لمن يأتي بعدها.',
+          'لم تخبر أحدًا بما كتبت. لكن الحارس التالي، حين فتح الدفتر في مسائه الأول، قرأها مرتين ثم ذهب إلى النافذة ليرى الضوء يدور على الماء.',
+          'هذا الكتاب نموذج مصطنع لتجربة قارئ ePub، وأشخاصه وأماكنه وتواريخه من الخيال.',
+        ]),
+    },
+  ],
+}
+writeSampleFile('lighthouse-notebook.epub', await buildEpub(englishBook))
+writeSampleFile('arabic-lighthouse-notebook.epub', await buildEpub(arabicBook))
+writeTestFile('epub-drm-test.epub', await buildEpub(englishBook, { drmMarked: true }))
+// ---- end of ePub samples ----
 
 function buildWorkbookBuffer(sheets, { rightToLeft = false, bookType = 'xlsx' } = {}) {
   const workbook = XLSX.utils.book_new()

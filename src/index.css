@@ -50,6 +50,7 @@
   --pptx: #f0643a; --pptx-base: #b03d16; --pptx-ink: #ffffff;
   --pdf: #e5484d; --pdf-base: #a1242a; --pdf-ink: #ffffff;
   --image: #d6409f; --image-base: #932a6c; --image-ink: #ffffff;
+  --epub: #b8732f; --epub-base: #7d4a17; --epub-ink: #ffffff;
   --yellow: #ffd84d; --yellow-base: #d9a900; --yellow-glow: rgba(217, 169, 0, 0.55); --yellow-ink: #2a2100;
   --warn: #ffb020; --warn-base: #c27c00; --warn-ink: #2a1d00; --warn-bg: #fff8ec;
   --ok: #2ead60; --ok-base: #19733d;
@@ -65,6 +66,7 @@
   --type-pdf: #b0214f;
   --type-powerpoint: #c2441a;
   --type-image: #a8287a;
+  --type-epub: #8a5214;
 
   /* Ten hues for the extension pills in the "Choose a file" box. Pill N is painted with --ext-pill-N, which public/theme-init.js
      points at one of the hues in the order shuffled for this browser session, before the first paint. */
@@ -135,6 +137,7 @@ html[lang="ar"] {
   --type-pdf: #ff7a9f;
   --type-powerpoint: #ff8f66;
   --type-image: #f28ad0;
+  --type-epub: #f0b36b;
 
   --ext-1: #ff8f66;
   --ext-2: #f2b04c;
@@ -179,6 +182,10 @@ html[lang="ar"] {
 
 [data-file-type="image"] {
   --file-color: var(--type-image);
+}
+
+[data-file-type="epub"] {
+  --file-color: var(--type-epub);
 }
 
 @theme inline {
@@ -612,6 +619,7 @@ html[lang="ar"] .type-h2 {
 .nav-icon-guide { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23c3cad8%22/%3E%3Crect x=%222%22 y=%221.5%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23e7ebf3%22/%3E%3Cg fill=%22none%22 stroke=%22%231f2433%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate%280 -1%29%22%3E%3Cpath d=%22M8 7.5h5.5a2.5 2.5 0 0 1 2.5 2.5v6.5H10.5A2.5 2.5 0 0 1 8 14z%22/%3E%3C/g%3E%3C/svg%3E"); }
 .nav-icon-pdf { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23b42323%22/%3E%3Crect x=%222%22 y=%221.5%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23ff5c5c%22/%3E%3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate%280 -1%29%22%3E%3Cpath d=%22M8 16.5V7.5h3a2.5 2.5 0 0 1 0 5H8M14.5 16.5v-9H17M14.5 12H16.5%22/%3E%3C/g%3E%3C/svg%3E"); }
 .nav-icon-image { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23932a6c%22/%3E%3Crect x=%222%22 y=%221.5%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23d6409f%22/%3E%3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate%280 -1%29%22%3E%3Cpath d=%22M6.5 16.5l3.5-4.5 2.5 3 2-2.5 3 4M14.5 9.5h.01%22/%3E%3C/g%3E%3C/svg%3E"); }
+.nav-icon-epub { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%237d4a17%22/%3E%3Crect x=%222%22 y=%221.5%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23b8732f%22/%3E%3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate%280 -1%29%22%3E%3Cpath d=%22M12 9c-1.5-1.3-3.3-1.8-5.5-1.5v8c2.2-.3 4 .2 5.5 1.5 1.5-1.3 3.3-1.8 5.5-1.5v-8c-2.2-.3-4 .2-5.5 1.5zM12 9v8%22/%3E%3C/g%3E%3C/svg%3E"); }
 .nav-icon-video { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%230b5a86%22/%3E%3Crect x=%222%22 y=%221.5%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%231e93d6%22/%3E%3Cg fill=%22%23ffffff%22 stroke=%22%23ffffff%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate%280 -1%29%22%3E%3Cpath d=%22M10 8.5v7l5.5-3.5z%22/%3E%3C/g%3E%3C/svg%3E"); }
 .nav-icon-mask { background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23c3cad8%22/%3E%3Crect x=%222%22 y=%221.5%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23e7ebf3%22/%3E%3Cg fill=%22none%22 stroke=%22%231f2433%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate%280 -1%29%22%3E%3Cpath d=%22M5.5 10c2-2 11-2 13 0 .6 2.6-.7 5-3 5-1.6 0-2-1.5-3.5-1.5S10.1 15 8.5 15c-2.3 0-3.6-2.4-3-5z%22/%3E%3C/g%3E%3C/svg%3E"); }
 
