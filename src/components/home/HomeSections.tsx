@@ -4,7 +4,7 @@ import { isolateLeftToRight, useT } from '../../i18n'
 import type { MessageKey } from '../../i18n'
 import { pageSeo } from '../../seo'
 import { LARGE_FILE_WARNING_BYTES } from '../../useFileIntake'
-import { ALL_TOOLS_PATH, findLiveTool, findToolIcon, liveTools } from '../../tools/registry'
+import { ALL_TOOLS_PATH, findLiveTool, findToolIcon, liveTools, toolPath } from '../../tools/registry'
 import { viewers } from '../../viewers'
 import type { Viewer } from '../../viewers'
 import { getReleasedFormats } from '../../whatsNew'
@@ -15,6 +15,41 @@ import { KitIcon, MiniFormatIcon } from '../KitIcon'
 import type { MiniFormat } from '../KitIcon'
 
 const MEGABYTE = 1024 * 1024
+
+// "What do you want to do?": common goals in the visitor's words, each sending them to the tool that does it.
+const goalCards: { slug: string; goalKey: MessageKey }[] = [
+  { slug: 'compress-pdf', goalKey: 'home.goals.compressPdf' },
+  { slug: 'merge-pdf', goalKey: 'home.goals.mergePdf' },
+  { slug: 'mask-data', goalKey: 'home.goals.maskData' },
+  { slug: 'excel-viewer', goalKey: 'home.goals.excelViewer' },
+  { slug: 'json-repair', goalKey: 'home.goals.jsonRepair' },
+  { slug: 'pdf-to-word', goalKey: 'home.goals.pdfToWord' },
+  { slug: 'sign-pdf', goalKey: 'home.goals.signPdf' },
+  { slug: 'csv-viewer', goalKey: 'home.goals.csvViewer' },
+]
+
+export function GoalCards({ onNavigate }: { onNavigate: (path: string) => void }) {
+  const { t } = useT()
+  return (
+    <section id="goal-cards" aria-labelledby="goal-cards-heading" className="section-gap">
+      <h2 id="goal-cards-heading" className="type-h2 text-center">{t('home.goals.heading')}</h2>
+      <ul id="goal-cards-list" className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {goalCards.flatMap(({ slug, goalKey }) => {
+          const tool = findLiveTool(slug)
+          if (!tool) return []
+          return [
+            <li key={slug}>
+              <PageLink id={`goal-card-link-${slug}`} path={toolPath(tool)} onNavigate={onNavigate} className="flex h-full min-h-11 items-center gap-3 rounded-[18px] border-2 border-rule bg-paper-raised p-4 font-semibold text-ink transition-colors duration-200 hover:border-accent">
+                <span aria-hidden="true" className={`nav-icon nav-icon-${findToolIcon(tool)} shrink-0`} />
+                {t(goalKey)}
+              </PageLink>
+            </li>,
+          ]
+        })}
+      </ul>
+    </section>
+  )
+}
 
 // Four numbers, all read from the code: live tools, live formats, their extensions, and the bytes that leave the device.
 export function StatsRow() {
