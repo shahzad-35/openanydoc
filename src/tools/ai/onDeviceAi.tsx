@@ -188,8 +188,10 @@ export function ViewerAiButtons({ file, idPrefix, isReady }: { file: File; idPre
   const summarizerSupport = useOnDeviceAiSupport('summarizer')
   const translatorSupport = useOnDeviceAiSupport('translator')
   const [openMode, setOpenMode] = useState<'summarizer' | 'translator' | null>(null)
-  const canSummarize = summarizerSupport !== null && summarizerSupport !== 'unavailable'
-  const canTranslate = translatorSupport !== null && translatorSupport !== 'unavailable'
+  // Both buttons appear together, once both checks have answered, so Translate doesn't shift when Summarise arrives.
+  const areBothKnown = summarizerSupport !== null && translatorSupport !== null
+  const canSummarize = areBothKnown && summarizerSupport !== 'unavailable'
+  const canTranslate = areBothKnown && translatorSupport !== 'unavailable'
   return (
     <>
       {(canSummarize || canTranslate) && <span className="vsep" />}

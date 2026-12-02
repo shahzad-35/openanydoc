@@ -607,6 +607,12 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
     textBox.focus()
     textBox.setSelectionRange(errorOffset, errorOffset + 1)
     textBox.scrollTop = Math.max(0, (validationError.line - 1) * LINE_HEIGHT_PX - textBox.clientHeight / 3)
+    // The box doesn't wrap and setSelectionRange doesn't scroll sideways, so a long (minified) line is scrolled to the error by
+    // the width of one character of the box's monospace font.
+    const measuring = document.createElement('canvas').getContext('2d')
+    if (!measuring) return
+    measuring.font = getComputedStyle(textBox).font
+    textBox.scrollLeft = Math.max(0, ((validationError.column ?? 1) - 1) * measuring.measureText('0').width - textBox.clientWidth / 2)
   }
 
   // The cursor moved in the text box: show where it is, and select the node under it in the tree.

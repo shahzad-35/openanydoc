@@ -18,6 +18,7 @@ import {
   findMatchingCells,
   getCellEditText,
   getCellText,
+  getNumberFormatColor,
   getColumnIds,
   getMerges,
   getOriginalCellText,
@@ -952,7 +953,7 @@ export default function ExcelViewer({
   const isSheetEmpty = allRowIds.length === 0 || columnIds.length === 0
   const largeFileWarning = getLargeFileWarning(openedFile.file, locale)
   const isMacroFile = openedFile.file.name.toLowerCase().endsWith('.xlsm')
-  const saveNote = [t('excel.view.saveNoteBase'), canStyle ? t('excel.view.saveNoteStyles') : t('excel.view.saveNoteNoStyles'), isMacroFile && t('excel.view.saveNoteMacros')].filter(Boolean).join(' ')
+  const saveNote = [t('excel.view.saveNoteBase'), canStyle ? t('excel.view.saveNoteStyles') : stylesUnavailable !== 'loading' && t('excel.view.saveNoteNoStyles'), isMacroFile && t('excel.view.saveNoteMacros')].filter(Boolean).join(' ')
   const selectedCellLabel = selectedCell
     ? `${columnLabel(columnPositionById.get(selectedCell.columnId) as number)}${(allRowPositionById.get(selectedCell.rowId) ?? 0) + 1}`
     : '–'
@@ -1285,7 +1286,10 @@ export default function ExcelViewer({
               isCellEdited={(rowId, columnId) => rowId < 0 || columnId < 0 || (sheet.edits?.cells.has(cellKey(rowId, columnId)) ?? false)}
               getCellSpan={(rowId, columnId) => mergeSpanByAnchorKey.get(cellKey(rowId, columnId)) ?? null}
               getCellStyle={(rowId, columnId) => {
-                const css = cssForStyle(readStyle(sheet, rowId, columnId))
+                const styleCss = cssForStyle(readStyle(sheet, rowId, columnId))
+                // A number format's [Red] (and other colours) wins over the font colour, as in Excel.
+                const formatColor = getNumberFormatColor(sheet, rowId, columnId)
+                const css = formatColor ? { ...styleCss, color: formatColor } : styleCss
                 // A cell with a link looks like a link unless it was given its own colour; a cell that differs in Compare is tinted.
                 const linkedCss = readCell(sheet, rowId, columnId)?.l?.Target ? { color: LINK_COLOR_CSS, textDecoration: 'underline', ...css } : css
                 return comparedCellKeys.has(cellKey(rowId, columnId)) ? { ...linkedCss, backgroundColor: 'color-mix(in srgb, #f5a623 32%, var(--paper-raised))' } : linkedCss
@@ -1509,7 +1513,8 @@ export default function ExcelViewer({
           </label>
           {isEditable && (
             <span title={saveNote} className="hidden cursor-help text-ink-soft lg:inline">
-              {canStyle ? t('excel.status.recalcStyles') : t('excel.status.recalcNoStyles')}
+              {/* While styles are still being read, nothing is said yet about what is kept. */}
+              {canStyle ? t('excel.status.recalcStyles') : stylesUnavailable === 'loading' ? t('excel.status.recalc') : t('excel.status.recalcNoStyles')}
             </span>
           )}
           <span className="ms-auto hidden text-ink-soft md:inline">{isEditable ? t('excel.status.editHint') : t('excel.status.searchHint')}</span>

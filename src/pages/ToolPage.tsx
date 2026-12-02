@@ -80,8 +80,11 @@ export default function ToolPage({
   // Pasted text opens as a file of the page's first format: on the JSON, CSV and text viewers' pages (YAML, XML, HTML or SQL on the
   // pages that read those), and on the CSV tools (CSV to SQL, Merge CSV ...). Not on Mask data, which takes the file itself, nor on
   // the Parquet page (Parquet is not text).
-  const pastedTextExtension =
-    (toolViewer?.id === 'json' || toolViewer?.id === 'csv' || toolViewer?.id === 'text') && !isMaskTool && toolViewer.extensions[0] !== '.parquet' ? toolViewer.extensions[0] : hasToolComponent && !tool.takesText && tool.inputFormats[0] === '.csv' ? '.csv' : undefined
+  // Change CSV encoding works on the file's bytes, and pasted text has none of its own, so that page takes files only.
+  const takesPastedText = tool.slug !== 'change-csv-encoding'
+  const pastedTextExtension = !takesPastedText
+    ? undefined
+    : (toolViewer?.id === 'json' || toolViewer?.id === 'csv' || toolViewer?.id === 'text') && !isMaskTool && toolViewer.extensions[0] !== '.parquet' ? toolViewer.extensions[0] : hasToolComponent && !tool.takesText && tool.inputFormats[0] === '.csv' ? '.csv' : undefined
   const [pastedText, setPastedText] = useState('')
   const [chosenFiles, setChosenFiles] = useState<File[]>([])
   const [resultFile, setResultFile] = useState<File | null>(null)
@@ -133,6 +136,7 @@ export default function ToolPage({
     allowsSeveralFiles: tool.takesSeveralFiles,
     acceptsComingSoonFormats: hasToolComponent,
     pageMaxFileBytes: toolViewer ? maxFileBytes : undefined,
+    allowPaste: takesPastedText,
   })
 
   // An editing tool's edits count as saved once their copy is downloaded; going back to edit makes them unsaved again.
@@ -234,6 +238,7 @@ export default function ToolPage({
                 showExtensions={Boolean(toolViewer)}
                 showOtherFormats={Boolean(toolViewer) && !convertTo}
                 samples={samplesByPage[address]}
+                pasteHint={!toolViewer && !tool.inputFormats.includes('.json') ? t('drop.pasteHintCsv') : undefined}
               />}
               {/* The JSON pages can also open a file from a web address the visitor types (their browser fetches it). */}
               {toolViewer?.id === 'json' && (

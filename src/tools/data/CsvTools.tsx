@@ -63,10 +63,11 @@ function PreviewLines({ id, label, text }: { id: string; label: string; text: st
     <div>
       <p className={labelClasses}>{label}</p>
       <pre id={id} dir="ltr" className="mt-1 max-h-60 overflow-auto rounded-[14px] bg-surface p-3 font-mono text-sm">
+        {/* Each field is isolated: in one bidi run, numbers after an Arabic field take its direction and the fields swap places. */}
         {text.split(/\r?\n/).slice(0, 8).map((line, position) => (
-          <bdi key={position} dir="auto" className="block whitespace-pre">
-            {line || ' '}
-          </bdi>
+          <span key={position} className="block whitespace-pre">
+            {line ? line.split(/([,;\t|])/).map((part, partPosition) => (partPosition % 2 ? part : <bdi key={partPosition}>{part}</bdi>)) : ' '}
+          </span>
         ))}
       </pre>
     </div>
@@ -325,7 +326,9 @@ export function ChangeCsvEncoding({ files }: ToolProps) {
   if (!chosenFile || !contents) return null
   const { text, encodingLabel } = decodeTextBytes(contents, inputEncoding)
   const { bytes, unencodableCount } = encodeText(text.replace(/^﻿/, ''), outputEncoding)
-  const outputName = `${baseNameOf(chosenFile.name)}-${outputEncoding}.csv`
+  // A copy made here and opened again keeps one suffix (report-utf-8-bom.csv, not report-utf-8-bom-utf-8-bom.csv).
+  const nameWithoutEncoding = OUTPUT_ENCODINGS.reduce((name, encoding) => name.replace(new RegExp(`-${encoding}$`), ''), baseNameOf(chosenFile.name))
+  const outputName = `${nameWithoutEncoding}-${outputEncoding}.csv`
 
   return (
     <div id="csv-encoding-tool" className={boxClasses}>
