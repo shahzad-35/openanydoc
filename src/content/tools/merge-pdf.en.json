@@ -19,6 +19,24 @@
     }
   ],
   "stepsTitle": "How to merge PDF files",
+  "useWhen": [
+    "You have several PDFs and need to send them as one file.",
+    "Scans, invoices or chapters have to go together in a set order."
+  ],
+  "useInstead": [
+    {
+      "text": "You want only some pages of each file, or to mix pages from different files",
+      "path": "/organize-pdf"
+    },
+    {
+      "text": "You want to take a few pages out of one PDF",
+      "path": "/extract-pdf-pages"
+    },
+    {
+      "text": "Your files are photos, not PDFs",
+      "path": "/jpg-to-pdf"
+    }
+  ],
   "steps": [
     {
       "title": "Choose your PDFs",

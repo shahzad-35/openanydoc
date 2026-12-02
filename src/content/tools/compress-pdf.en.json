@@ -19,6 +19,24 @@
     }
   ],
   "stepsTitle": "How to compress a PDF",
+  "useWhen": [
+    "A PDF is too big to email or to upload to a form.",
+    "The PDF holds pictures or scans, and its text has to stay sharp."
+  ],
+  "useInstead": [
+    {
+      "text": "Colour doesn't matter and you want the file smaller still",
+      "path": "/pdf-to-grayscale"
+    },
+    {
+      "text": "Some pages aren't needed at all",
+      "path": "/remove-pdf-pages"
+    },
+    {
+      "text": "It's a photo, not a PDF",
+      "path": "/compress-image"
+    }
+  ],
   "steps": [
     {
       "title": "Choose your PDF",

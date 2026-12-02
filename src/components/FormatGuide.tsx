@@ -31,6 +31,34 @@ export default function FormatGuide({ content, toolName, fileType, relatedPages,
   const { locale, t } = useT()
   return (
     <div id="format-guide" data-file-type={fileType} className="mx-auto max-w-3xl space-y-12">
+      {(content.useWhen || content.useInstead) && (
+        <section id="use-when-section">
+          <h2 id="use-when-heading" className="type-h3">{t('tools.useWhenHeading', { tool: toolName })}</h2>
+          {content.useWhen && (
+            <ul id="use-when-list" className="mt-4 list-disc space-y-2 ps-6">
+              {content.useWhen.map((situation, position) => (
+                <li key={situation} id={`use-when-item-${position + 1}`}>{situation}</li>
+              ))}
+            </ul>
+          )}
+          {content.useInstead && (
+            <>
+              <h3 id="use-instead-heading" className="mt-6 font-semibold">{t('tools.useInsteadHeading')}</h3>
+              <ul id="use-instead-list" className="mt-2 list-disc space-y-2 ps-6">
+                {/* A page not built yet (a tool that is not live) has no words, so its line is left out. */}
+                {content.useInstead.filter((item) => pageSeo[locale][item.path]).map((item) => (
+                  <li key={item.path} id={`use-instead-item-${item.path.slice(1)}`}>
+                    {item.text}:{' '}
+                    <PageLink id={`use-instead-link-${item.path.slice(1)}`} path={item.path} onNavigate={onNavigate} className="font-medium underline underline-offset-2 hover:text-accent">
+                      {pageSeo[locale][item.path].linkText ?? pageSeo[locale][item.path].heading}
+                    </PageLink>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
       <section id="how-to-section">
         <h2 id="how-to-heading" className="type-h3">{content.stepsTitle ?? t('tools.howToHeading', { tool: content.heading })}</h2>
         <ol id="how-to-steps" className="mt-4 space-y-5">

@@ -19,6 +19,24 @@
     }
   ],
   "stepsTitle": "How to edit a PDF",
+  "useWhen": [
+    "You need to add a note, a highlight, a drawing or a picture to a PDF.",
+    "You want to cover a word or a number and write over it, then save a copy."
+  ],
+  "useInstead": [
+    {
+      "text": "The PDF has form fields to fill in",
+      "path": "/fill-pdf"
+    },
+    {
+      "text": "You only need to sign it",
+      "path": "/sign-pdf"
+    },
+    {
+      "text": "You need to rewrite the text that is already in the PDF",
+      "path": "/pdf-to-word"
+    }
+  ],
   "steps": [
     {
       "title": "Choose your PDF",

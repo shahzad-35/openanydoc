@@ -74,6 +74,10 @@ export type ToolContent = {
   handles?: string[]
   // What really happens to the file, in plain technical words (what is copied, what is re-made, what comes out).
   whatHappens?: string[]
+  // "When to use it", drawn above the steps: situations this tool is for, and situations where another tool fits better (each
+  // `path` is a tool page, linked by its short name).
+  useWhen?: string[]
+  useInstead?: { text: string; path: string }[]
   // A worked example drawn after the steps of a tool whose name alone doesn't say what comes out: who needs it, then a short excerpt
   // of the input and the output the tool really gives for it (from its own sample).
   example?: { title: string; scenario: string; beforeLabel: string; before: string; afterLabel: string; after: string }

@@ -19,6 +19,25 @@
     }
   ],
   "stepsTitle": "How it works: from a raw export to a clean table",
+  "useWhen": [
+    "You got a .csv export and don't have Excel, or Excel shows it garbled.",
+    "You need to check, search or fix a few values before you send the file on.",
+    "Arabic text and leading zeros must stay exactly as they are in the file."
+  ],
+  "useInstead": [
+    {
+      "text": "The file has more rows than Excel can open",
+      "path": "/large-csv-viewer"
+    },
+    {
+      "text": "It's an Excel workbook with several sheets or formulas",
+      "path": "/excel-viewer"
+    },
+    {
+      "text": "You want to hide names, emails or ID numbers before sharing it",
+      "path": "/mask-data"
+    }
+  ],
   "steps": [
     {
       "title": "Drop the file on the page",

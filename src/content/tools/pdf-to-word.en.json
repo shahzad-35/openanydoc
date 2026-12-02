@@ -19,6 +19,24 @@
     }
   ],
   "stepsTitle": "How to convert PDF to Word",
+  "useWhen": [
+    "You need to change the text of a PDF and have no PDF editor.",
+    "You want to reuse its paragraphs, headings and lists in a Word document."
+  ],
+  "useInstead": [
+    {
+      "text": "The PDF is mostly tables",
+      "path": "/pdf-to-excel"
+    },
+    {
+      "text": "It's a scan, and you can't select its text",
+      "path": "/ocr-pdf"
+    },
+    {
+      "text": "You only need the plain text",
+      "path": "/pdf-to-text"
+    }
+  ],
   "steps": [
     {
       "title": "Choose your PDF",

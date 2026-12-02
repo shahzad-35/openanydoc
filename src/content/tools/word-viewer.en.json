@@ -19,6 +19,24 @@
     }
   ],
   "stepsTitle": "How it works: from attachment to readable pages",
+  "useWhen": [
+    "You got a .docx and don't have Word, for example on a phone or a shared computer.",
+    "You need to read, search or print a document without changing it."
+  ],
+  "useInstead": [
+    {
+      "text": "You need to change a word or phrase throughout the document",
+      "path": "/word-find-replace"
+    },
+    {
+      "text": "You need a PDF of it",
+      "path": "/word-to-pdf"
+    },
+    {
+      "text": "You want to combine several documents into one",
+      "path": "/merge-word"
+    }
+  ],
   "steps": [
     {
       "title": "Drop the .docx on the page",

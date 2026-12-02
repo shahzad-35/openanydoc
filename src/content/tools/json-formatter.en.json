@@ -19,6 +19,24 @@
     }
   ],
   "stepsTitle": "How it works: format JSON in a few steps",
+  "useWhen": [
+    "You have minified JSON on one long line and need to read it.",
+    "The JSON holds keys or tokens, so you don't want to paste it into a site that uploads it."
+  ],
+  "useInstead": [
+    {
+      "text": "The JSON won't format and you need to know where the error is",
+      "path": "/json-validator"
+    },
+    {
+      "text": "You need it as small as possible",
+      "path": "/json-minify"
+    },
+    {
+      "text": "You want to explore a large file as a tree",
+      "path": "/json-viewer"
+    }
+  ],
   "steps": [
     {
       "title": "Paste or open your JSON",

@@ -1899,6 +1899,8 @@
   "tools.pasteText.open": "Open",
   "tools.working": "Working…",
   "tools.featuresHeading": "Why use {tool}",
+  "tools.useWhenHeading": "When to use {tool}",
+  "tools.useInsteadHeading": "When another tool fits better",
   "tools.howToHeading": "How to use {tool}",
   "tools.limitsHeading": "{tool}: what it can't do",
   "tools.whatHappensHeading": "What happens to your file",

@@ -2287,6 +2287,8 @@
   "tools.pasteText.open": "فتح",
   "tools.working": "جارٍ العمل…",
   "tools.featuresHeading": "لماذا تستخدم {tool}",
+  "tools.useWhenHeading": "متى تستخدم {tool}",
+  "tools.useInsteadHeading": "متى تناسبك أداة أخرى",
   "tools.howToHeading": "طريقة استخدام {tool}",
   "tools.limitsHeading": "حدود {tool}",
   "tools.whatHappensHeading": "ماذا يحدث لملفك",

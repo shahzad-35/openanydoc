@@ -19,6 +19,20 @@
     }
   ],
   "stepsTitle": "How it works: mask sensitive data",
+  "useWhen": [
+    "You need to share a CSV, Excel, JSON or text file that holds names, emails or ID numbers.",
+    "You want to paste data into a chatbot without the personal details in it."
+  ],
+  "useInstead": [
+    {
+      "text": "You need realistic fake data to start from",
+      "path": "/test-data-generator"
+    },
+    {
+      "text": "The personal data is in a PDF",
+      "path": "/redact-pdf"
+    }
+  ],
   "steps": [
     {
       "title": "Choose your file",
