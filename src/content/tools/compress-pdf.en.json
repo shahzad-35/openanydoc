@@ -116,6 +116,11 @@
       }
     ]
   },
+  "screenshot": {
+    "image": "compress-pdf",
+    "alt": "Compress PDF result showing the file size going from 39.1 KB to 27.6 KB, 29% smaller, with page previews and a Download button",
+    "caption": "The compressed copy of a 2-page PDF with photos: the size before and after, and a preview of each page."
+  },
   "limits": [
     "There is no target size: you choose a level, not a number of KB or MB.",
     "Pictures already stored as JPEG are left as they are, so a PDF built from phone photos may barely shrink.",

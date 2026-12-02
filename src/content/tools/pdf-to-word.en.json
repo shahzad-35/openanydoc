@@ -63,6 +63,11 @@
     "Your browser reads each page's text with its position, size and font, and the pictures with the place they are drawn in. Text on the same baseline forms a line, and neighbouring lines of the same size and left edge form a paragraph. A new .docx is then written from those blocks, with the page size of the PDF's first page.",
     "Nothing of the PDF's own drawing is carried over. The text is written in one standard font at its original size, without its colours, and shapes, lines, backgrounds and text turned at an angle are left out. A table is not rebuilt as a Word table: each row becomes a line whose cells are separated by tab stops at their old positions."
   ],
+  "screenshot": {
+    "image": "pdf-to-word",
+    "alt": "PDF to Word result card saying the file report-3-pages.docx is ready, with Download and Start over buttons",
+    "caption": "A 3-page PDF report converted: the .docx is ready to download and open in Word or another word processor."
+  },
   "limits": [
     "The layout is close, not exact: drawn shapes, colours, backgrounds and the PDF's own fonts are not kept.",
     "Tables come out as lines with tab stops, not Word tables; PDF to Excel reads tables into cells.",

@@ -268,7 +268,7 @@
     "date": "2026-12-02"
   },
   "/en/merge-pdf": {
-    "hash": "bfc06b2e00a8baf8a309241ade1c6b413e317525",
+    "hash": "dd59d913e5e9871358bea8d484807694b688d1a6",
     "date": "2026-12-02"
   },
   "/en/split-pdf": {
@@ -308,7 +308,7 @@
     "date": "2026-12-02"
   },
   "/en/compress-pdf": {
-    "hash": "0ee168c16a17537ac72e28885e60dd6d2ae18067",
+    "hash": "30635de312388a77705edd88ea10ca4f7d22f1cd",
     "date": "2026-12-02"
   },
   "/en/pdf-to-grayscale": {
@@ -368,7 +368,7 @@
     "date": "2026-12-02"
   },
   "/en/pdf-to-word": {
-    "hash": "2d3cd4514af59ae1d33bee763995824c828bce3d",
+    "hash": "fc4a0362b4a5d701bcd525c7166cc38d1c215704",
     "date": "2026-12-02"
   },
   "/en/pdf-to-excel": {
@@ -392,7 +392,7 @@
     "date": "2026-12-01"
   },
   "/en/edit-pdf": {
-    "hash": "fc81e5b73ccbe4419f254350aec6e10b5a34888c",
+    "hash": "9ec6517f667bb3968cf9fbe33fb82f0431ba33e1",
     "date": "2026-12-02"
   },
   "/en/fill-pdf": {
@@ -416,7 +416,7 @@
     "date": "2026-12-01"
   },
   "/en/sign-pdf": {
-    "hash": "1da52aaee96fd87772367eeaf791818a2f170f20",
+    "hash": "30659079d65198afc7eb2e248933a3e05bca3f74",
     "date": "2026-12-02"
   },
   "/en/redact-pdf": {
@@ -648,7 +648,7 @@
     "date": "2026-12-02"
   },
   "/en/json-formatter": {
-    "hash": "e60b04d1c6ff03d2a03f5c2d773227314110258c",
+    "hash": "b96d037916b85b708d9c3678b5ae0fd5b090f739",
     "date": "2026-12-02"
   },
   "/en/json-validator": {
@@ -1456,7 +1456,7 @@
     "date": "2026-12-02"
   },
   "/ar/merge-pdf": {
-    "hash": "a024a0b99d76c3ea51b13d705554faed0c786dbe",
+    "hash": "92f29b0660c34e4a30d181550984ba493bda57f7",
     "date": "2026-12-02"
   },
   "/ar/split-pdf": {
@@ -1496,7 +1496,7 @@
     "date": "2026-12-02"
   },
   "/ar/compress-pdf": {
-    "hash": "6040c2db61e8b1af6a878164b0ee9452ca4037d6",
+    "hash": "d091cd6da74a1a5d4f61c705617c513a531d9626",
     "date": "2026-12-02"
   },
   "/ar/pdf-to-grayscale": {
@@ -1556,7 +1556,7 @@
     "date": "2026-12-02"
   },
   "/ar/pdf-to-word": {
-    "hash": "484b4612e0bdca7d789212f42387b2e405d98424",
+    "hash": "e59c47a7cd275f4c956bbd440c3b5b83a3a4d3ef",
     "date": "2026-12-02"
   },
   "/ar/pdf-to-excel": {
@@ -1580,7 +1580,7 @@
     "date": "2026-12-01"
   },
   "/ar/edit-pdf": {
-    "hash": "e06f3ef1965965b020ff2f64ce1e586f454b5c61",
+    "hash": "280e0bf8cd29a72916d4df00acbc476bb405fa35",
     "date": "2026-12-02"
   },
   "/ar/fill-pdf": {
@@ -1604,7 +1604,7 @@
     "date": "2026-12-01"
   },
   "/ar/sign-pdf": {
-    "hash": "c74634a147bcfee7ad3f4a5b29a3e2716b616a53",
+    "hash": "a710ec754f58ac9ceb0165ec10fe99a447028fd3",
     "date": "2026-12-02"
   },
   "/ar/redact-pdf": {
@@ -1836,7 +1836,7 @@
     "date": "2026-12-02"
   },
   "/ar/json-formatter": {
-    "hash": "752b781569ee07550c750030418e608194d9db6b",
+    "hash": "49e2ed3ac1d869f65e95c144b365b66fb59aa916",
     "date": "2026-12-02"
   },
   "/ar/json-validator": {

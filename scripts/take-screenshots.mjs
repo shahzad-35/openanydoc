@@ -87,6 +87,25 @@ const toolShots = {
   'fill-down': { action: `document.querySelector('#fill-down-column-button').click()`, ready: `document.querySelector('#data-table [id^="cell-"]')` },
   'split-column': { action: `document.querySelector('dialog[open] .dlg-foot .primary').click()`, ready: `!document.querySelector('dialog[open]') && document.querySelector('#data-table [id^="cell-"]')` },
   transpose: { action: `document.querySelector('dialog[open] .dlg-foot .primary').click()`, ready: `!document.querySelector('dialog[open]') && document.querySelector('#data-table [id^="cell-"]')` },
+  'merge-pdf': { files: [['report-3-pages.pdf', fs.readFileSync(path.join(projectRoot, 'src/samples/report-3-pages.pdf'))], ['letter-2-pages.pdf', fs.readFileSync(path.join(projectRoot, 'src/samples/letter-2-pages.pdf'))]], ready: `!document.querySelector('#merge-pdf-button').disabled` },
+  'compress-pdf': { action: `document.querySelector('#compress-pdf-button').click()`, ready: `document.querySelector('#tool-result')?.offsetHeight` },
+  // Edit PDF shows a text box really added: pdf.js's editor takes only real pointer input, so it is clicked and typed into over CDP.
+  'edit-pdf': {
+    action: `document.querySelector('#edit-mode-text-button').click()`,
+    input: async (locale) => {
+      const point = await evaluate(`(() => { const page = document.querySelector('#edit-pdf-tool canvas').getBoundingClientRect(); return { x: Math.round(page.left + page.width * 0.3), y: Math.round(page.top + page.height * 0.45) } })()`)
+      for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: point.x, y: point.y, button: 'left', clickCount: 1 })
+      await sleep(500)
+      await send('Input.insertText', { text: locale === 'ar' ? 'تمت الموافقة: انظر الأرقام في الصفحة 2' : 'Approved: see the figures on page 2' })
+    },
+    ready: `document.querySelector('#edit-pdf-tool canvas')`,
+  },
+  'pdf-to-word': { action: `document.querySelector('#pdf-to-word-button').click()`, ready: `document.querySelector('#tool-result')?.offsetHeight` },
+  'json-formatter': { action: `document.querySelector('#format-button').click()`, ready: `document.querySelector('#json-text-input')?.value.includes('\\n  ')` },
+  'sign-pdf': {
+    action: `document.querySelector('#sign-open-dialog-button').click(); setTimeout(() => document.querySelector('#sign-tab-type').click(), 300); setTimeout(() => ${setValue('dialog[open] input[type="text"]', `'Alex Morgan'`)}, 700)`,
+    ready: `document.querySelector('dialog[open] input[type="text"]')?.value === 'Alex Morgan'`,
+  },
   'word-mail-merge': { files: [['letter-template.docx', fs.readFileSync(path.join(projectRoot, 'src/samples/letter-template.docx'))], ['customers.csv', sampleText('CUSTOMERS_CSV')]], action: `document.querySelector('#word-mail-merge-button').click()`, ready: `document.querySelector('#tool-result')?.offsetHeight` },
 }
 // `node scripts/take-screenshots.mjs jsonpath csv-viewer` draws only those pictures (viewer ids or tool slugs).
@@ -194,6 +213,10 @@ for (const locale of ['en', 'ar']) {
     if (shot.action) {
       await sleep(2500)
       await evaluate(shot.action)
+    }
+    if (shot.input) {
+      await sleep(800)
+      await shot.input(locale)
     }
     await waitFor(shot.ready, `${locale}/${slug} to show its result`)
     // A tool drawn on the page (not in a full-screen viewer) is scrolled to the top of the picture.

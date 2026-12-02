@@ -67,6 +67,11 @@
     "A new, empty PDF is made and every page of each file is copied into it in the order of the cards. A page brings its text, fonts, pictures, web links and form fields with it and keeps its own size and rotation. Nothing on a page is drawn again or compressed again.",
     "What belongs to the whole document and not to a page is not copied: bookmarks, the title and author details, and links that jump to another page. A form field whose name an earlier file already uses is renamed with _2 at the end."
   ],
+  "screenshot": {
+    "image": "merge-pdf",
+    "alt": "Merge PDF with two files in the list, each shown by its first page and page count, ready to merge in this order",
+    "caption": "Two PDFs added and set in order: a 3-page report first, then a 2-page letter."
+  },
   "limits": [
     "A PDF that needs a password to open can't be merged; take the password off first with Unlock PDF.",
     "Bookmarks and links that jump from one page to another are not kept in the merged file.",

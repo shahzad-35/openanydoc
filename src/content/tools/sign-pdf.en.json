@@ -58,6 +58,11 @@
     "Upload: a PNG, JPG or WebP picture, with an option to make a white background see-through.",
     "Placement: drag, resize, and copy to all pages or the pages you list."
   ],
+  "screenshot": {
+    "image": "sign-pdf",
+    "alt": "Sign PDF's Create your signature dialog on the Type tab, with the name Alex Morgan shown in a handwriting-style font and a Use this signature button",
+    "caption": "Creating a signature by typing a name; it can also be drawn or uploaded as a picture, then placed on the page."
+  },
   "limits": [
     "This is a visual signature, a picture of your signature; it is not a certificate-based digital signature and does not prove who signed.",
     "Your signature is kept only while this page is open; it is never saved or sent anywhere.",

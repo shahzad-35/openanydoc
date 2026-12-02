@@ -54,6 +54,12 @@ export const screenshotNames: Record<string, string> = {
   'split-column': 'split-column-preview',
   transpose: 'transposed-table',
   'word-mail-merge': 'mail-merge-one-document-per-row',
+  'merge-pdf': 'merge-pdf-two-files-in-order',
+  'compress-pdf': 'compress-pdf-size-before-and-after',
+  'edit-pdf': 'edit-pdf-page-with-editing-tools',
+  'pdf-to-word': 'pdf-to-word-converted-document',
+  'json-formatter': 'json-formatter-formatted-json',
+  'sign-pdf': 'sign-pdf-signature-options',
 }
 
 export function screenshotAddress(image: string, locale: string) {

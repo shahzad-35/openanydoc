@@ -63,6 +63,11 @@
     "Long numbers: integers beyond 2^53 are written back exactly as they were, not rounded.",
     "Input: pasted JSON or a .json file up to 10 MB."
   ],
+  "screenshot": {
+    "image": "json-formatter",
+    "alt": "JSON formatter showing a formatted JSON file with 2-space indents and line numbers on the left, the tree view on the right, and the status bar saying Valid JSON",
+    "caption": "A one-line JSON file after Format: indented text on the left, the same data as a tree on the right."
+  },
   "limits": [
     "Files up to 10 MB.",
     "Invalid JSON must be fixed before it can be formatted; the validator shows where the error is."

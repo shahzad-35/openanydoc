@@ -62,6 +62,11 @@
     "History: one undo and redo for every change, in order.",
     "Saving: a new PDF; text boxes, highlights and drawings stay editable in other PDF apps."
   ],
+  "screenshot": {
+    "image": "edit-pdf",
+    "alt": "Edit PDF with a red text box added on a report page, and the toolbar for text boxes, highlights, drawing, shapes and pictures",
+    "caption": "A text box added to page 1 of a report; the toolbar above holds the other ways to mark up the page."
+  },
   "limits": [
     "Text already in the PDF can't be rewritten; cover it with a plain white picture (Picture tool) and add a text box on top.",
     "PDFs that need a password to open can't be edited; remove the password first.",
