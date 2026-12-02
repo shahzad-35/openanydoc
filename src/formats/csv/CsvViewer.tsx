@@ -3199,6 +3199,9 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
         </button>
       </nav>
 
+      {/* Dims the rest of the screen while a popover is open, so only the popover stands out; a click on it closes the popover
+          (the outside-click handler above). */}
+      {popover && <div className="pop-backdrop" id="popover-backdrop" aria-hidden="true" />}
       {popover && (
         <div className="pop" id="popover" ref={popoverRef} role="dialog" aria-modal="false" style={{ width: popover.kind === 'column' ? 320 : popover.kind === 'sort' || popover.kind === 'find' ? 340 : popover.kind === 'columns' ? 360 : popover.kind === 'reading' || popover.kind === 'file' ? 300 : 260 }}>
           {renderPopoverContent()}

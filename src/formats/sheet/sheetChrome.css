@@ -233,6 +233,16 @@
 .dark #excel-workbench{--accent:#4fd18a; --chrome-accent:#2ead60; --on-accent:#06110a; --chrome-on-accent:#06110a}
 .dark #csv-workbench,.dark #excel-workbench,.dark #docs-workbench{--ok:#6fdc9a;--warn:#f3bb69;--warn-soft:rgba(243,187,105,.12);--shadow:0 18px 44px -12px rgba(0,0,0,.75),0 2px 8px rgba(0,0,0,.45);color-scheme:dark}
 #file-page[data-dragging="true"] #drop-overlay{display:grid}
+/* The header's buttons keep their size at every width; on tablets and small laptops the long labels (page title, privacy pill,
+   the words next to Convert and Mask) give way instead, so Download and the theme switch are never squeezed or pushed off. */
+#csv-workbench,#excel-workbench,#docs-workbench{
+  & #top-bar > .btn{flex:none}
+}
+@media (max-width:1100px){
+#csv-workbench,#excel-workbench,#docs-workbench{
+  & #top-bar .privacy-pill,& #top-bar .page-title,& #top-bar .slash,& #convert-button .desk-only,& #mask-button .desk-only{display:none!important}
+}
+}
 @media (max-width:760px){
 #csv-workbench,#excel-workbench,#docs-workbench{
   & #top-bar{height:48px;gap:6px;padding-inline:8px}

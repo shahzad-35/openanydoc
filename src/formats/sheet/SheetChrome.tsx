@@ -183,7 +183,9 @@ export function TopBar({ format, fileName, fileSize, isModified, canUndo, canRed
           aria-expanded={convertMenuPosition !== null}
           onClick={(event) => {
             const buttonBox = event.currentTarget.getBoundingClientRect()
-            setConvertMenuPosition({ left: document.documentElement.dir === 'rtl' ? buttonBox.right - 224 : buttonBox.left, top: buttonBox.bottom + 4 })
+            // The 224 px menu lines up with the button's start edge, kept 8 px inside the screen on narrow phones.
+            const startLeft = document.documentElement.dir === 'rtl' ? buttonBox.right - 224 : buttonBox.left
+            setConvertMenuPosition({ left: Math.min(Math.max(8, startLeft), window.innerWidth - 224 - 8), top: buttonBox.bottom + 4 })
           }}
         >
           <Icon name="convert" />

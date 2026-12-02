@@ -97,7 +97,7 @@ function readLargestHtmlTable(htmlText: string): string[][] | null {
       columnPosition += Math.max(1, cell.colSpan)
     }
   })
-  const columnCount = Math.max(0, ...grid.map((row) => row.length))
+  const columnCount = grid.reduce((widest, row) => Math.max(widest, row.length), 0)
   return grid.filter((row) => row.length > 0).map((row) => Array.from({ length: columnCount }, (_, position) => row[position] ?? ''))
 }
 
@@ -190,7 +190,7 @@ function buildRecordKeys(headerRow: CellValue[], columnCount: number) {
 }
 
 export function buildRecords(rows: CellValue[][]) {
-  const columnCount = Math.max(0, ...rows.map((row) => row.length))
+  const columnCount = rows.reduce((widest, row) => Math.max(widest, row.length), 0)
   const recordKeys = buildRecordKeys(rows[0] ?? [], columnCount)
   return rows.slice(1).map((row) => Object.fromEntries(recordKeys.map((key, columnPosition) => [key, row[columnPosition] ?? null])))
 }
@@ -208,9 +208,10 @@ export async function buildXlsxBlob(tables: InputTable[]) {
     const worksheet = workbook.addWorksheet(sheetName.replace(/[[\]:*?/\\]/g, '').slice(0, 31) || 'Sheet1')
     worksheet.addRows(rows)
     worksheet.getRow(1).font = { bold: true }
-    const columnCount = Math.max(0, ...rows.map((row) => row.length))
+    const columnCount = rows.reduce((widest, row) => Math.max(widest, row.length), 0)
     for (let columnPosition = 0; columnPosition < columnCount; columnPosition++) {
-      const longestTextLength = Math.max(...rows.map((row) => getCellText(row[columnPosition] ?? null).length))
+      // A loop, not Math.max(...rows): spreading 100,000+ rows into one call overflows the call stack.
+      const longestTextLength = rows.reduce((longest, row) => Math.max(longest, getCellText(row[columnPosition] ?? null).length), 0)
       worksheet.getColumn(columnPosition + 1).width = Math.min(60, Math.max(8, longestTextLength + 2))
     }
   }
@@ -257,10 +258,16 @@ export async function convertForViewer(file: File, inputViewerId: Viewer['id'], 
       return { error: translate(locale, 'convert.xmlNotWellFormed', { reason: error instanceof Error ? error.message : '' }) }
     }
   }
-  const readResult = await readInputTables(file, await file.arrayBuffer(), inputViewerId, convertTo, locale)
-  if (readResult.status === 'error') return { error: readResult.message }
-  const { tables } = readResult
-  const table = tables.find((sheet) => sheet.sheetName === sheetName) ?? tables[0]
-  const fileName = buildConvertedFileName(file.name, table.sheetName, tables.length > 1, OUTPUT_FORMATS[convertTo].extension)
-  return { file: await buildConvertedFile(table, convertTo, fileName) }
+  // A failure anywhere below (a damaged table, a file too big for the device's memory) comes back as a message the page shows,
+  // never as a silent error.
+  try {
+    const readResult = await readInputTables(file, await file.arrayBuffer(), inputViewerId, convertTo, locale)
+    if (readResult.status === 'error') return { error: readResult.message }
+    const { tables } = readResult
+    const table = tables.find((sheet) => sheet.sheetName === sheetName) ?? tables[0]
+    const fileName = buildConvertedFileName(file.name, table.sheetName, tables.length > 1, OUTPUT_FORMATS[convertTo].extension)
+    return { file: await buildConvertedFile(table, convertTo, fileName) }
+  } catch (error) {
+    return { error: translate(locale, 'convert.failed', { reason: error instanceof Error ? error.message : '' }) }
+  }
 }

@@ -213,6 +213,8 @@
 #csv-workbench .sb.accent{color:var(--accent-text)}
 #csv-workbench .sb.quiet .ico{color:var(--warn)}
 #csv-workbench #mobile-status{display:none}
+#csv-workbench .pop-backdrop{position:fixed;inset:0;z-index:49;background:rgba(10,14,22,.28)}
+.dark #csv-workbench .pop-backdrop{background:rgba(0,0,0,.5)}
 #csv-workbench .pop{position:fixed;z-index:50;min-width:200px;max-width:min(360px,calc(100vw - 16px));background:var(--raised);border:1px solid var(--line-strong);border-radius:10px;box-shadow:var(--shadow);padding:4px}
 #csv-workbench .pop[hidden]{display:none}
 #csv-workbench .pop-head{display:flex;align-items:center;gap:8px;padding:8px 10px 6px}
@@ -272,6 +274,11 @@
 #file-page[data-dragging="true"] #csv-workbench #drop-overlay{display:grid}
 #csv-workbench #action-bar{display:none}
 #csv-workbench .phone-only{display:none}
+/* Tablets: the command row scrolls sideways (as Excel's does) instead of cutting off Find & replace, More and Panel. */
+@media (min-width:761px) and (max-width:1100px){
+#csv-workbench #command-bar{overflow-x:auto;scrollbar-width:none}
+#csv-workbench #command-bar>*{flex:none}
+}
 @media (max-width:760px){
 #csv-workbench #top-bar{height:50px;gap:6px;padding-inline:10px}
 #csv-workbench .page-title,#csv-workbench .slash,#csv-workbench .privacy-pill,#csv-workbench #undo-button,#csv-workbench #redo-button,#csv-workbench #panel-toggle-button,#csv-workbench .desk-only{display:none!important}
@@ -311,6 +318,7 @@
 #csv-workbench #dock:not(.open) .dock-head{display:none}
 #csv-workbench #dock.open .sheet-sum{display:none}
 #csv-workbench #grid-scroll{padding-bottom:92px}
+#csv-workbench .pop-backdrop{z-index:59}
 #csv-workbench .pop{left:8px!important;right:8px!important;top:auto!important;bottom:calc(64px + env(safe-area-inset-bottom))!important;max-width:none;width:auto!important;max-height:72dvh;overflow:auto;border-radius:14px;z-index:60}
 #csv-workbench #csv-toast-region{inset-block-end:110px}
 #csv-workbench #data-table td.ar{font-size:13.5px}

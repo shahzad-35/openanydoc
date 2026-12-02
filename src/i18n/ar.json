@@ -1930,6 +1930,7 @@
   "convert.toExcel": "تحويل إلى Excel ‏(.xlsx)",
   "convert.toJson": "تحويل إلى JSON",
   "convert.readFailed": "تعذّرت قراءة هذا الملف. تأكد من أنه غير تالف، ثم اختره مرة أخرى.",
+  "convert.failed": "تعذّر تحويل هذا الملف. {reason}",
   "convert.notATable": "يمكن تحويل قائمة من الكائنات، أو كائن واحد، إلى جدول فقط. يحتوي ملف JSON هذا على شيء آخر.",
   "excel.menu.numberFormat": "تنسيق الأرقام",
   "excel.menu.stylesXlsxOnly": "يمكن تغيير الخطوط والألوان والحدود والمحاذاة في ملفات .xlsx فقط.",

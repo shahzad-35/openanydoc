@@ -1566,6 +1566,7 @@
   "convert.toExcel": "Convert to Excel (.xlsx)",
   "convert.toJson": "Convert to JSON",
   "convert.readFailed": "This file could not be read. Check that it is not damaged, then choose it again.",
+  "convert.failed": "This file could not be converted. {reason}",
   "convert.notATable": "Only a list of objects, or a single object, can become a table. This JSON holds something else.",
   "excel.menu.numberFormat": "Number format",
   "excel.menu.stylesXlsxOnly": "Fonts, colours, borders and alignment can be changed in .xlsx files only.",

@@ -709,7 +709,7 @@ export default function ExcelViewer({
       for (let rowPosition = rangeBounds.firstRow; rowPosition <= rangeBounds.lastRow; rowPosition++) {
         for (let columnPosition = rangeBounds.firstColumn; columnPosition <= rangeBounds.lastColumn; columnPosition++) addPastedCell(rowPosition, columnPosition, pastedRows[0][0])
       }
-    } else if (pastedRows.length * Math.max(...pastedRows.map((pastedRow) => pastedRow.length)) <= MAX_CLIPBOARD_CELLS) {
+    } else if (pastedRows.length * pastedRows.reduce((widest, pastedRow) => Math.max(widest, pastedRow.length), 0) <= MAX_CLIPBOARD_CELLS) {
       pastedRows.forEach((pastedRow, rowOffset) =>
         pastedRow.forEach((text, columnOffset) => addPastedCell(rangeBounds.firstRow + rowOffset, rangeBounds.firstColumn + columnOffset, text)),
       )

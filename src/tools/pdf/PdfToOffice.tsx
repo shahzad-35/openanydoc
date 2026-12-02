@@ -252,7 +252,7 @@ async function writeWordDocument(pages: PageLayout[], translation?: Translation)
   const { Document, ImageRun, Packer, Paragraph, TabStopType, TextRun } = await import('docx')
   const blocksByPage = translation?.blocksByPage ?? groupIntoBlocks(pages)
   const firstPage = pages[0]
-  const leftMargin = Math.min(Math.max(Math.min(...pages.flatMap((page) => page.lines.map((line) => line.x)), POINTS_PER_INCH), 36), POINTS_PER_INCH)
+  const leftMargin = Math.min(Math.max(Math.min(pages.reduce((smallest, page) => page.lines.reduce((pageSmallest, line) => Math.min(pageSmallest, line.x), smallest), Infinity), POINTS_PER_INCH), 36), POINTS_PER_INCH)
   const rightMargin = leftMargin
   const textRun = (text: string, line: LayoutLine, isRightToLeft: boolean) => new TextRun({ text, size: Math.round(line.fontSize * 2), bold: line.isBold, italics: line.isItalic, rightToLeft: isRightToLeft, font: 'Arial' })
   const children = blocksByPage.flatMap((blocks, pageIndex) => {
