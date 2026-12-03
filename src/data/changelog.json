@@ -1,7 +1,23 @@
 [
   {
+    "date": "2026-12-03",
+    "version": "1.19.0",
+    "formats": [
+      "excel"
+    ],
+    "tools": [],
+    "items": [
+      "changelog.v1_19.excel",
+      "changelog.v1_19.recent",
+      "changelog.v1_19.search",
+      "changelog.v1_19.models",
+      "changelog.v1_19.pages"
+    ],
+    "title": "changelog.v1_19.title"
+  },
+  {
     "date": "2026-12-01",
-    "version": "1.14.0",
+    "version": "1.18.0",
     "formats": [
       "epub"
     ],
@@ -15,13 +31,34 @@
       "highlights.epub.read",
       "highlights.epub.notes",
       "highlights.epub.rtl",
-      "changelog.v1_14.tools"
+      "changelog.v1_18.tools"
     ],
-    "title": "changelog.v1_14.title"
+    "title": "changelog.v1_18.title"
+  },
+  {
+    "date": "2026-11-29",
+    "version": "1.17.0",
+    "formats": [
+      "json"
+    ],
+    "tools": [
+      "parquet-viewer",
+      "geojson-viewer",
+      "excel-formula-list",
+      "read-word-aloud",
+      "pptx-presenter-view"
+    ],
+    "items": [
+      "changelog.v1_17.formats",
+      "changelog.v1_17.tables",
+      "changelog.v1_17.office",
+      "changelog.v1_17.more"
+    ],
+    "title": "changelog.v1_17.title"
   },
   {
     "date": "2026-11-24",
-    "version": "1.13.0",
+    "version": "1.16.0",
     "formats": [],
     "tools": [
       "video-player",
@@ -31,16 +68,37 @@
       "screen-recorder"
     ],
     "items": [
-      "changelog.v1_13.play",
-      "changelog.v1_13.edit",
-      "changelog.v1_13.convert",
-      "changelog.v1_13.record"
+      "changelog.v1_16.play",
+      "changelog.v1_16.edit",
+      "changelog.v1_16.convert",
+      "changelog.v1_16.record"
     ],
-    "title": "changelog.v1_13.title"
+    "title": "changelog.v1_16.title"
   },
   {
     "date": "2026-11-23",
-    "version": "1.12.0",
+    "version": "1.15.0",
+    "formats": [
+      "word"
+    ],
+    "tools": [
+      "merge-word",
+      "word-mail-merge",
+      "merge-excel",
+      "unprotect-excel",
+      "split-pptx"
+    ],
+    "items": [
+      "changelog.v1_15.word",
+      "changelog.v1_15.excel",
+      "changelog.v1_15.pptx",
+      "changelog.v1_15.convert"
+    ],
+    "title": "changelog.v1_15.title"
+  },
+  {
+    "date": "2026-11-23",
+    "version": "1.14.0",
     "formats": [],
     "tools": [
       "ai-summarizer",
@@ -50,16 +108,37 @@
       "image-to-text"
     ],
     "items": [
-      "changelog.v1_12.chrome",
-      "changelog.v1_12.markdown",
-      "changelog.v1_12.imageText",
-      "changelog.v1_12.private"
+      "changelog.v1_14.chrome",
+      "changelog.v1_14.markdown",
+      "changelog.v1_14.imageText",
+      "changelog.v1_14.private"
     ],
-    "title": "changelog.v1_12.title"
+    "title": "changelog.v1_14.title"
+  },
+  {
+    "date": "2026-11-20",
+    "version": "1.13.0",
+    "formats": [
+      "csv"
+    ],
+    "tools": [
+      "sql-on-csv",
+      "pivot-table",
+      "chart-maker",
+      "json-to-typescript",
+      "jwt-decoder"
+    ],
+    "items": [
+      "changelog.v1_13.analyze",
+      "changelog.v1_13.convert",
+      "changelog.v1_13.clean",
+      "changelog.v1_13.developer"
+    ],
+    "title": "changelog.v1_13.title"
   },
   {
     "date": "2026-11-19",
-    "version": "1.11.0",
+    "version": "1.12.0",
     "formats": [
       "image"
     ],
@@ -69,16 +148,16 @@
       "upscale-image"
     ],
     "items": [
-      "changelog.v1_11.background",
-      "changelog.v1_11.faces",
-      "changelog.v1_11.upscale",
-      "changelog.v1_11.private"
+      "changelog.v1_12.background",
+      "changelog.v1_12.faces",
+      "changelog.v1_12.upscale",
+      "changelog.v1_12.private"
     ],
-    "title": "changelog.v1_11.title"
+    "title": "changelog.v1_12.title"
   },
   {
     "date": "2026-11-19",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "formats": [
       "pdf"
     ],
@@ -90,16 +169,16 @@
       "translate-pdf"
     ],
     "items": [
-      "changelog.v1_10.convert",
-      "changelog.v1_10.secure",
-      "changelog.v1_10.pages",
-      "changelog.v1_10.ai"
+      "changelog.v1_11.convert",
+      "changelog.v1_11.secure",
+      "changelog.v1_11.pages",
+      "changelog.v1_11.ai"
     ],
-    "title": "changelog.v1_10.title"
+    "title": "changelog.v1_11.title"
   },
   {
     "date": "2026-11-18",
-    "version": "1.9.0",
+    "version": "1.10.0",
     "formats": [
       "image"
     ],
@@ -112,15 +191,15 @@
       "highlights.image.view",
       "highlights.image.metadata",
       "highlights.image.formats",
-      "changelog.v1_9.edit",
-      "changelog.v1_9.convert",
-      "changelog.v1_9.more"
+      "changelog.v1_10.edit",
+      "changelog.v1_10.convert",
+      "changelog.v1_10.more"
     ],
-    "title": "changelog.v1_9.title"
+    "title": "changelog.v1_10.title"
   },
   {
     "date": "2026-11-16",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "formats": [
       "pdf"
     ],
@@ -134,9 +213,24 @@
       "highlights.pdf.view",
       "highlights.pdf.search",
       "highlights.pdf.rtl",
-      "changelog.v1_8.pages",
-      "changelog.v1_8.edit",
-      "changelog.v1_8.convert"
+      "changelog.v1_9.pages",
+      "changelog.v1_9.edit",
+      "changelog.v1_9.convert"
+    ],
+    "title": "changelog.v1_9.title"
+  },
+  {
+    "date": "2026-11-12",
+    "version": "1.8.0",
+    "formats": [],
+    "tools": [
+      "mask-data"
+    ],
+    "items": [
+      "changelog.v1_8.find",
+      "changelog.v1_8.choose",
+      "changelog.v1_8.key",
+      "changelog.v1_8.private"
     ],
     "title": "changelog.v1_8.title"
   },
