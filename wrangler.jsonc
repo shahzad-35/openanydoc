@@ -1,10 +1,14 @@
 // Cloudflare Worker with static assets: dist/ (with its _headers and _redirects) is served as files, and src/worker.ts runs only for page
-// addresses ("/" and the /en and /ar pages), where it redirects "/" by language and records page-request events.
+// addresses ("/" and the /en and /ar pages), where it redirects "/" to /en (301) and records page-request events.
 // Having this file stops `wrangler deploy` from auto-configuring the project, which added @cloudflare/vite-plugin and broke the prerender build.
 {
   "name": "openanydoc",
   "compatibility_date": "2026-10-12",
   "main": "src/worker.ts",
+  // The site is served only at www.openanydoc.com (custom domain, attached in the dashboard): no workers.dev or preview copies that search
+  // engines could index as duplicates. With no routes here, deploys leave the dashboard domain as it is.
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
