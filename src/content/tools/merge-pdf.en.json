@@ -1,5 +1,5 @@
 {
-  "title": "Merge PDF Free – Combine PDF Files in Your Order, No Upload",
+  "title": "Merge PDF Free – Combine PDF Files, No Upload | OpenAnyDoc",
   "description": "Merge PDF files into one for free: set the order, pages are copied as they are and forms stay fillable. No upload, no sign-up and no watermark.",
   "heading": "Merge PDF",
   "subtitle": "Combine PDF files into one, in the order you choose, with no sign-in; the files stay on your device.",
@@ -19,6 +19,24 @@
     }
   ],
   "stepsTitle": "How to merge PDF files",
+  "useWhen": [
+    "You have several PDFs and need to send them as one file.",
+    "Scans, invoices or chapters have to go together in a set order."
+  ],
+  "useInstead": [
+    {
+      "text": "You want only some pages of each file, or to mix pages from different files",
+      "path": "/organize-pdf"
+    },
+    {
+      "text": "You want to take a few pages out of one PDF",
+      "path": "/extract-pdf-pages"
+    },
+    {
+      "text": "Your files are photos, not PDFs",
+      "path": "/jpg-to-pdf"
+    }
+  ],
   "steps": [
     {
       "title": "Choose your PDFs",
@@ -49,6 +67,11 @@
     "A new, empty PDF is made and every page of each file is copied into it in the order of the cards. A page brings its text, fonts, pictures, web links and form fields with it and keeps its own size and rotation. Nothing on a page is drawn again or compressed again.",
     "What belongs to the whole document and not to a page is not copied: bookmarks, the title and author details, and links that jump to another page. A form field whose name an earlier file already uses is renamed with _2 at the end."
   ],
+  "screenshot": {
+    "image": "merge-pdf",
+    "alt": "Merge PDF with two files in the list, each shown by its first page and page count, ready to merge in this order",
+    "caption": "Two PDFs added and set in order: a 3-page report first, then a 2-page letter."
+  },
   "limits": [
     "A PDF that needs a password to open can't be merged; take the password off first with Unlock PDF.",
     "Bookmarks and links that jump from one page to another are not kept in the merged file.",

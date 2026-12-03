@@ -80,8 +80,11 @@ export default function ToolPage({
   // Pasted text opens as a file of the page's first format: on the JSON, CSV and text viewers' pages (YAML, XML, HTML or SQL on the
   // pages that read those), and on the CSV tools (CSV to SQL, Merge CSV ...). Not on Mask data, which takes the file itself, nor on
   // the Parquet page (Parquet is not text).
-  const pastedTextExtension =
-    (toolViewer?.id === 'json' || toolViewer?.id === 'csv' || toolViewer?.id === 'text') && !isMaskTool && toolViewer.extensions[0] !== '.parquet' ? toolViewer.extensions[0] : hasToolComponent && !tool.takesText && tool.inputFormats[0] === '.csv' ? '.csv' : undefined
+  // Change CSV encoding works on the file's bytes, and pasted text has none of its own, so that page takes files only.
+  const takesPastedText = tool.slug !== 'change-csv-encoding'
+  const pastedTextExtension = !takesPastedText
+    ? undefined
+    : (toolViewer?.id === 'json' || toolViewer?.id === 'csv' || toolViewer?.id === 'text') && !isMaskTool && toolViewer.extensions[0] !== '.parquet' ? toolViewer.extensions[0] : hasToolComponent && !tool.takesText && tool.inputFormats[0] === '.csv' ? '.csv' : undefined
   const [pastedText, setPastedText] = useState('')
   const [chosenFiles, setChosenFiles] = useState<File[]>([])
   const [resultFile, setResultFile] = useState<File | null>(null)
@@ -133,6 +136,7 @@ export default function ToolPage({
     allowsSeveralFiles: tool.takesSeveralFiles,
     acceptsComingSoonFormats: hasToolComponent,
     pageMaxFileBytes: toolViewer ? maxFileBytes : undefined,
+    allowPaste: takesPastedText,
   })
 
   // An editing tool's edits count as saved once their copy is downloaded; going back to edit makes them unsaved again.
@@ -147,6 +151,26 @@ export default function ToolPage({
     return () => window.removeEventListener('beforeunload', warnBeforeLeaving)
   }, [hasUnsavedEdits, onUnsavedEditsChange])
   useEffect(() => () => onUnsavedEditsChange(false), [onUnsavedEditsChange])
+  // Once a file is chosen, focus moves from the pressed sample or choose button to the tool. The button is either gone or was
+  // switched off while the file was read (which drops focus to the page), depending on timing: both end in the tool.
+  useEffect(() => {
+    const focusedElement = document.activeElement
+    const isFocusOnPageOrDropPanel = focusedElement === document.body || Boolean(focusedElement?.closest('#drop-panel'))
+    if (chosenFiles.length > 0 && isFocusOnPageOrDropPanel) document.getElementById('tool-workspace')?.focus({ preventScroll: true })
+  }, [chosenFiles.length])
+  // "Open from a URL…" is replaced by the address field (a lazy chunk): focus goes to the field once it is drawn.
+  useEffect(() => {
+    if (!isUrlLoaderShown || tool.slug === 'open-json-from-url') return
+    let framesLeft = 120
+    let frameId = 0
+    const focusAddressField = () => {
+      const addressField = document.getElementById('url-input')
+      if (addressField) addressField.focus()
+      else if (framesLeft-- > 0) frameId = requestAnimationFrame(focusAddressField)
+    }
+    focusAddressField()
+    return () => cancelAnimationFrame(frameId)
+  }, [isUrlLoaderShown, tool.slug])
 
   async function startOver() {
     if (hasUnsavedEdits && !(await confirmDiscardEdits())) return
@@ -220,7 +244,7 @@ export default function ToolPage({
                 </svg>
                 {t('tools.badge')}
               </span>
-              <PageLink id="page-proof-link" path="/check-file-upload" onNavigate={onNavigate} className="text-ink-soft underline underline-offset-2 hover:text-ink">
+              <PageLink id="page-proof-link" path="/check-file-upload" onNavigate={onNavigate} className="py-0.5 text-ink-soft underline underline-offset-2 hover:text-ink">
                 {t('hero.proofLink')}
               </PageLink>
             </p>
@@ -306,7 +330,7 @@ export default function ToolPage({
           {/* Kept while the result shows (hidden), so an editing tool's edits are still there after "Back to the tool". */}
           {/* A text tool (Base64, JWT, XML viewer) is drawn at once; the others once a file is chosen. */}
           {hasToolComponent && (chosenFiles.length > 0 || ((tool.takesText || tool.needsNoFile) && hasMounted)) && (
-            <div id="tool-workspace" hidden={resultFile !== null} className={`mx-auto mt-8 ${tool.isEditor ? 'max-w-[1100px]' : 'max-w-[760px]'}`}>
+            <div id="tool-workspace" tabIndex={-1} hidden={resultFile !== null} className={`mx-auto mt-8 ${tool.isEditor ? 'max-w-[1100px]' : 'max-w-[760px]'}`}>
               <Suspense fallback={null}>
                 <ToolComponent
                   key={toolSessionKey}

@@ -37,6 +37,19 @@
       "text": "انقر «نسخ» لتلصقه في محادثة ذكاء اصطناعي، أو نزّله ملف ‎.toon أو ‎.json."
     }
   ],
+  "example": {
+    "title": "مثال: السجلات نفسها برموز أقل",
+    "scenario": "يريد شخص لصق قائمة سجلات عملاء في محادثة ذكاء اصطناعي مع إبقاء الطلب قصيرًا. لهذه السجلات الثلاثة تَعُدّ الصفحة 127 رمزًا بصيغة JSON و64 رمزًا بصيغة TOON.",
+    "beforeLabel": "customers.json",
+    "before": "[\n  { \"id\": 1, \"name\": \"Chloé Martin\", \"city\": \"Lyon\", \"orders\": 4, \"total\": 182.5, \"active\": true },\n  { \"id\": 2, \"name\": \"Jonas Weber\", \"city\": \"Graz\", \"orders\": 1, \"total\": 39.9, \"active\": false },\n  { \"id\": 3, \"name\": \"Inês Costa\", \"city\": \"Porto\", \"orders\": 7, \"total\": 410, \"active\": true }\n]",
+    "afterLabel": "TOON",
+    "after": "[3]{id,name,city,orders,total,active}:\n  1,Chloé Martin,Lyon,4,182.5,true\n  2,Jonas Weber,Graz,1,39.9,false\n  3,Inês Costa,Porto,7,410,true"
+  },
+  "screenshot": {
+    "alt": "أداة تحويل JSON إلى TOON وفيها خمسة سجلات عملاء بصيغة JSON في جانب، والسجلات نفسها بصيغة TOON في الجانب الآخر، مع عدد رموز كل منهما",
+    "caption": "يدخل JSON ويخرج TOON: سطر رأس واحد بأسماء الحقول، ثم صف لكل سجل، والتوفير في الرموز أسفلهما.",
+    "image": "json-to-toon"
+  },
   "handlesTitle": "ما يدعمه تحويل JSON إلى TOON",
   "handles": [
     "المدخلات: JSON أو TOON ملصق، أو ملف ‎.json.",

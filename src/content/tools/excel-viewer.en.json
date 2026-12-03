@@ -1,5 +1,5 @@
 {
-  "title": "Excel Viewer Online – Edit Cells, Formulas Recalculate",
+  "title": "Excel Viewer Online – Edit Cells and Formulas | OpenAnyDoc",
   "description": "Excel viewer online: .xlsx, .xls and .ods with every sheet, editable cells and live formulas. Charts are not kept on save; the file stays on your device.",
   "heading": "Excel Viewer Online",
   "subtitle": "Drop a workbook to see every sheet, edit cells and save it in the same format; the file stays on your device.",
@@ -19,6 +19,25 @@
     }
   ],
   "stepsTitle": "How it works: open, check, edit and save a workbook",
+  "useWhen": [
+    "Someone sent you an .xlsx and you don't have Excel or Office.",
+    "You need to fix a few cells and send the workbook back in the same format.",
+    "You want to look through every sheet, formulas included, before sharing it."
+  ],
+  "useInstead": [
+    {
+      "text": "The file is a plain .csv export",
+      "path": "/csv-viewer"
+    },
+    {
+      "text": "You need the data as CSV",
+      "path": "/excel-to-csv"
+    },
+    {
+      "text": "A sheet is locked against editing",
+      "path": "/unprotect-excel"
+    }
+  ],
   "steps": [
     {
       "title": "Drop the workbook on the page",

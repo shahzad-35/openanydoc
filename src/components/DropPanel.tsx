@@ -19,6 +19,7 @@ const LOOKS_LIKE_MESSAGES: Record<Viewer['id'], MessageKey> = {
   pdf: 'redirect.looksLike.pdf',
   powerpoint: 'redirect.looksLike.powerpoint',
   image: 'redirect.looksLike.image',
+  epub: 'redirect.looksLike.epub',
 }
 
 // One class per pill position (written out in full so Tailwind finds them). Each --ext-pill-N is pointed at a hue in the session's
@@ -121,7 +122,7 @@ export default function DropPanel({ intake, shownViewers = viewers, currentViewe
             ))}
           </div>
         )}
-        {intake.acceptsPastedText && <p id="paste-hint" className="mt-4 text-sm text-ink-soft">{pasteHint ?? t(currentViewerId === 'json' ? 'drop.pasteHintJson' : 'drop.pasteHint')}</p>}
+        {intake.acceptsPastedText && <p id="paste-hint" className="mt-4 text-sm text-ink-soft">{pasteHint ?? (intake.pastedTextFormats.length === 2 ? t('drop.pasteHint') : t('drop.pasteHintFormat', { format: intake.pastedTextFormats[0] }))}</p>}
         {showExtensions && <p id="privacy-note" className="mt-1 text-sm text-ink-soft">{t('drop.privacyNote')}</p>}
         {showExtensions && <ExtensionList id="supported-extensions" shownViewers={shownViewers} className={`mx-auto mt-6 grid gap-x-8 gap-y-3 text-start ${shownViewers.length > 1 ? 'max-w-2xl md:grid-cols-2' : 'w-fit max-w-full'}`} />}
 

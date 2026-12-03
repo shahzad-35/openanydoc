@@ -15,6 +15,19 @@
     { "title": "اختر الفراغ", "text": "اختر مسافة واحدة أو 2 أو 3 أو 4 مسافات بين الأعمدة؛ فيُعاد صف النص فورًا." },
     { "title": "انسخ أو نزّل", "text": "انسخ النص إلى الحافظة أو نزّله ملف ‎.txt باسم ملف CSV." }
   ],
+  "example": {
+    "title": "مثال: أعمدة مصطفّة في نص عادي",
+    "scenario": "يحتاج شخص إلى لصق جدول صغير في بريد إلكتروني أو تذكرة دعم أو نظام يطلب سجلات بعرض ثابت، حيث تصعب قراءة الفواصل.",
+    "beforeLabel": "customers.csv (أول 3 صفوف)",
+    "before": "id,name,email,city,orders,total,joined\n1,Chloé Martin,chloe.martin@example.com,Lyon,4,182.50,2025-02-11\n2,Jonas Weber,jonas.weber@example.com,Graz,1,39.90,2025-03-02\n3,Inês Costa,ines.costa@example.com,Porto,7,410.00,2025-03-19",
+    "afterLabel": "customers.txt",
+    "after": "id  name          email                     city   orders  total   joined\n--  ------------  ------------------------  -----  ------  ------  ----------\n1   Chloé Martin  chloe.martin@example.com  Lyon   4       182.50  2025-02-11\n2   Jonas Weber   jonas.weber@example.com   Graz   1       39.90   2025-03-02\n3   Inês Costa    ines.costa@example.com    Porto  7       410.00  2025-03-19"
+  },
+  "screenshot": {
+    "alt": "أداة CSV إلى نص بعرض ثابت تعرض صفوف العملاء نصًا عاديًا، وكل عمود ممدود بمسافات، والعناوين مسطّرة بشرطات",
+    "caption": "كل عمود ممدود حتى أعرض خلية فيه، والعناوين مسطّرة بشرطات.",
+    "image": "csv-to-fixed-width"
+  },
   "handlesTitle": "ما يدعمه محوّل CSV إلى نص بعرض ثابت",
   "handles": [
     "الملفات: ‎.csv و‎.tsv، أو نص CSV تلصقه، بفواصل من فاصلة أو فاصلة منقوطة أو علامة جدولة أو خط عمودي.",

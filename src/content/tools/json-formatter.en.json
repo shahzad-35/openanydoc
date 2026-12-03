@@ -1,5 +1,5 @@
 {
-  "title": "JSON Formatter Online – Beautify and Pretty Print JSON",
+  "title": "JSON Formatter Online – Beautify, Pretty Print | OpenAnyDoc",
   "description": "JSON formatter online: pretty print JSON with 2 or 4 spaces or a tab, minify it to one line or sort its keys, keeping long numbers exact. Free, no upload.",
   "heading": "JSON Formatter Online: Beautify and Minify JSON",
   "subtitle": "Paste or drop JSON and press Format to make it readable; nothing is uploaded.",
@@ -19,6 +19,24 @@
     }
   ],
   "stepsTitle": "How it works: format JSON in a few steps",
+  "useWhen": [
+    "You have minified JSON on one long line and need to read it.",
+    "The JSON holds keys or tokens, so you don't want to paste it into a site that uploads it."
+  ],
+  "useInstead": [
+    {
+      "text": "The JSON won't format and you need to know where the error is",
+      "path": "/json-validator"
+    },
+    {
+      "text": "You need it as small as possible",
+      "path": "/json-minify"
+    },
+    {
+      "text": "You want to explore a large file as a tree",
+      "path": "/json-viewer"
+    }
+  ],
   "steps": [
     {
       "title": "Paste or open your JSON",
@@ -45,6 +63,11 @@
     "Long numbers: integers beyond 2^53 are written back exactly as they were, not rounded.",
     "Input: pasted JSON or a .json file up to 10 MB."
   ],
+  "screenshot": {
+    "image": "json-formatter",
+    "alt": "JSON formatter showing a formatted JSON file with 2-space indents and line numbers on the left, the tree view on the right, and the status bar saying Valid JSON",
+    "caption": "A one-line JSON file after Format: indented text on the left, the same data as a tree on the right."
+  },
   "limits": [
     "Files up to 10 MB.",
     "Invalid JSON must be fixed before it can be formatted; the validator shows where the error is."

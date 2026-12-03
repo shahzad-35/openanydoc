@@ -15,6 +15,19 @@
     { "title": "اقرأ الواجهات", "text": "يظهر كود TypeScript فورًا: الواجهة العليا أولًا، ثم واجهة لكل كائن متداخل." },
     { "title": "انسخ أو نزّل", "text": "انسخ الكود إلى محررك أو نزّله ملف ‎.ts. ويبقى JSON مفتوحًا في العارض إن أردت تعديل العيّنة." }
   ],
+  "example": {
+    "title": "مثال: أنواع لاستجابة واجهة برمجية",
+    "scenario": "يتلقى مطوّر واجهات استجابة جديدة من واجهة برمجية، ويريد واجهات TypeScript لها بدل كتابتها حقلًا حقلًا.",
+    "beforeLabel": "user.json",
+    "before": "{\n  \"id\": 4102,\n  \"email\": \"sara@example.com\",\n  \"createdAt\": \"2026-03-14T09:30:00Z\",\n  \"roles\": [\"editor\", \"reviewer\"],\n  \"address\": { \"city\": \"Riyadh\" },\n  \"manager\": null\n}",
+    "afterLabel": "TypeScript",
+    "after": "export interface Root {\n    id:        number;\n    email:     string;\n    createdAt: string;\n    roles:     string[];\n    address:   Address;\n    manager:   null;\n}\n\nexport interface Address {\n    city: string;\n}"
+  },
+  "screenshot": {
+    "alt": "نافذة بعنوان أنواع TypeScript تعرض الواجهات Root وAddress وProject المكتوبة من سجل مستخدم بصيغة JSON",
+    "caption": "واجهات مكتوبة من ملف JSON المفتوح: لكل كائن متداخل واجهته، وللحقول الاختيارية علامة استفهام.",
+    "image": "json-to-typescript"
+  },
   "handlesTitle": "ما يدعمه مولّد TypeScript من JSON",
   "handles": [
     "الكائنات المتداخلة: يصبح كل منها واجهة مُصدَّرة مستقلة باسم مفتاحها.",

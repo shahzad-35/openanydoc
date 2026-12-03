@@ -1,9 +1,9 @@
 {
-  "title": "Blur Faces in a Photo Online – Free, Private, No Upload",
+  "title": "Blur Faces in a Photo – Free, No Upload | OpenAnyDoc",
   "description": "Blur or pixelate faces in a photo in your browser: faces are found automatically, and you can add or skip any area. Free, nothing is uploaded.",
   "heading": "Blur faces",
   "subtitle": "Hide the faces in a photo with blur or large squares, found automatically on your device; nothing is uploaded.",
-  "intro": "Blur faces in a photo before you share it: a small face detector runs in your browser and marks every face it finds. Click a face to leave it clear, drag over anything it missed (a face in the crowd, a name badge, a number plate), choose blur or pixelate and the strength, then save. The first time, the detector (about 16 MB with its runtime) is loaded from this site and kept by your browser.",
+  "intro": "Blur faces in a photo before you share it: a small face detector runs in your browser and marks every face it finds. Click a face to leave it clear, drag over anything it missed (a face in the crowd, a name badge, a number plate), choose blur or pixelate and the strength, then save. The first time, the detector (about 5 MB with its runtime) is loaded from this site and kept by your browser.",
   "features": [
     {
       "title": "Private",
@@ -46,7 +46,7 @@
   ],
   "limits": [
     "Face detection misses some faces (side views, masks, very small or dark faces); check the photo and add areas by hand.",
-    "The first use loads the detector (about 16 MB) from this site; after that it works offline.",
+    "The first use loads the detector (about 5 MB) from this site; after that it works offline.",
     "Blurring hides a face from people, but a strong blur is safer than a light one."
   ],
   "faqTitle": "Blur faces: questions",
@@ -73,7 +73,7 @@
     },
     {
       "question": "What does the first use download?",
-      "answer": "The face detector and the runtime that runs it, about 16 MB, from this site itself. Your browser keeps them, so later uses start at once and work offline."
+      "answer": "The face detector and the runtime that runs it, about 5 MB, from this site itself. Your browser keeps them, so later uses start at once and work offline."
     },
     {
       "question": "Is it really free?",

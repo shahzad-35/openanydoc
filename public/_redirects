@@ -1,5 +1,5 @@
 # Addresses from before the Arabic version had no language: send them to the English page (301) so old links keep working.
-# The home page (/) is redirected to /en or /ar by the browser's language in src/worker.ts (and /locale-redirect.js on the development server).
+# The home page (/) is a 301 to /en in src/worker.ts (and /locale-redirect.js on the development server).
 /csv-viewer /en/csv-viewer 301
 /excel-viewer /en/excel-viewer 301
 /json-viewer /en/json-viewer 301
@@ -56,3 +56,21 @@
 /pdf-to-pptx /en/pdf-to-powerpoint 301
 /en/pdf-to-pptx /en/pdf-to-powerpoint 301
 /ar/pdf-to-pptx /ar/pdf-to-powerpoint 301
+
+# Screenshots renamed to say what they show (2026-12-01, Step 17K): image search keeps the old addresses.
+/screenshots/en-csv.webp /screenshots/csv-viewer-table-with-column-profile-en.webp 301
+/screenshots/ar-csv.webp /screenshots/csv-viewer-table-with-column-profile-ar.webp 301
+/screenshots/en-large-csv.webp /screenshots/large-csv-file-open-in-browser-en.webp 301
+/screenshots/ar-large-csv.webp /screenshots/large-csv-file-open-in-browser-ar.webp 301
+/screenshots/en-excel.webp /screenshots/excel-viewer-workbook-with-sheet-tabs-en.webp 301
+/screenshots/ar-excel.webp /screenshots/excel-viewer-workbook-with-sheet-tabs-ar.webp 301
+/screenshots/en-json.webp /screenshots/json-viewer-text-and-tree-view-en.webp 301
+/screenshots/ar-json.webp /screenshots/json-viewer-text-and-tree-view-ar.webp 301
+/screenshots/en-pdf.webp /screenshots/pdf-viewer-page-with-thumbnails-en.webp 301
+/screenshots/ar-pdf.webp /screenshots/pdf-viewer-page-with-thumbnails-ar.webp 301
+/screenshots/en-powerpoint.webp /screenshots/powerpoint-viewer-slide-with-thumbnails-en.webp 301
+/screenshots/ar-powerpoint.webp /screenshots/powerpoint-viewer-slide-with-thumbnails-ar.webp 301
+/screenshots/en-text.webp /screenshots/text-editor-with-line-numbers-en.webp 301
+/screenshots/ar-text.webp /screenshots/text-editor-with-line-numbers-ar.webp 301
+/screenshots/en-word.webp /screenshots/word-viewer-document-page-en.webp 301
+/screenshots/ar-word.webp /screenshots/word-viewer-document-page-ar.webp 301

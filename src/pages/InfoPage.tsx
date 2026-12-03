@@ -41,7 +41,7 @@ function withInlineLinks(text: string, links: InfoSection['links'] = [], onNavig
     if (!link) return part
     if (link.path.startsWith('https://')) {
       return (
-        <a key={position} id={uniqueId(`info-link-${new URL(link.path).hostname.replace(/^www\./, '').split('.')[0]}`)} href={link.path} target="_blank" rel="noopener" className={inlineLinkClassName}>
+        <a key={position} id={uniqueId(`info-link-${new URL(link.path).hostname.replace(/^www\./, '').split('.')[0]}`)} href={link.path} target="_blank" rel="noopener" className={`${inlineLinkClassName} py-0.5`}>
           {part}
         </a>
       )

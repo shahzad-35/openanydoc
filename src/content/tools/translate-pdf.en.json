@@ -1,5 +1,5 @@
 {
-  "title": "Translate PDF – English to Arabic and Back, Free, No Upload",
+  "title": "Translate PDF – English to Arabic, No Upload | OpenAnyDoc",
   "description": "Translate a PDF between English and Arabic in your browser and get an editable Word document, headings and pictures kept. Free, nothing is uploaded.",
   "heading": "Translate PDF",
   "subtitle": "Translate a PDF from English to Arabic or Arabic to English into an editable Word document; nothing is uploaded.",
@@ -46,7 +46,7 @@
   ],
   "limits": [
     "Machine translation makes mistakes, more so with names, terms and short fragments; check what matters before you share it.",
-    "The first translation loads the language model (about 25 MB) from this site; after that it works offline.",
+    "The first translation loads the language model (about 30 MB for each direction) from this site; after that it works offline.",
     "The layout is close, not exact: drawn shapes, colours and backgrounds are left out, and tables come out as lines with tab stops.",
     "Scanned PDFs hold pictures of pages, so make them searchable with OCR PDF first.",
     "English and Arabic only."

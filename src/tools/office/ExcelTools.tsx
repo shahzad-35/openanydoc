@@ -343,7 +343,7 @@ async function sheetToWordDocument(file: File, sheetName: string) {
   const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true })
   const rows = XLSX.utils.sheet_to_json<string[]>(workbook.Sheets[sheetName], { header: 1, raw: false, defval: '', blankrows: false })
   if (rows.length === 0) throw new OfficeToolProblem('office.excelToWord.empty')
-  const columnCount = Math.max(...rows.map((row) => row.length))
+  const columnCount = rows.reduce((widest, row) => Math.max(widest, row.length), 0)
   const cells = rows.flat()
   const isRightToLeft = cells.filter((text) => RIGHT_TO_LEFT_LETTER.test(text)).length > cells.filter((text) => /[A-Za-z]/.test(text)).length
   const { Document, Packer, PageOrientation, Paragraph, Table, TableCell, TableRow, TextRun, WidthType } = await import('docx')

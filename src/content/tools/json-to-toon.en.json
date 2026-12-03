@@ -37,6 +37,19 @@
       "text": "Click Copy to paste it into an AI chat, or download it as a .toon or .json file."
     }
   ],
+  "example": {
+    "title": "Example: the same records in fewer tokens",
+    "scenario": "Someone wants to paste a list of customer records into an AI chat and keep the prompt short. For these three records the page counts 127 tokens as JSON and 64 as TOON.",
+    "beforeLabel": "customers.json",
+    "before": "[\n  { \"id\": 1, \"name\": \"Chloé Martin\", \"city\": \"Lyon\", \"orders\": 4, \"total\": 182.5, \"active\": true },\n  { \"id\": 2, \"name\": \"Jonas Weber\", \"city\": \"Graz\", \"orders\": 1, \"total\": 39.9, \"active\": false },\n  { \"id\": 3, \"name\": \"Inês Costa\", \"city\": \"Porto\", \"orders\": 7, \"total\": 410, \"active\": true }\n]",
+    "afterLabel": "TOON",
+    "after": "[3]{id,name,city,orders,total,active}:\n  1,Chloé Martin,Lyon,4,182.5,true\n  2,Jonas Weber,Graz,1,39.9,false\n  3,Inês Costa,Porto,7,410,true"
+  },
+  "screenshot": {
+    "alt": "The JSON to TOON tool with five customer records as JSON on one side, the same records as TOON on the other, and the token count of each",
+    "caption": "JSON in, TOON out: one header line with the field names, then one row per record, and the token saving below.",
+    "image": "json-to-toon"
+  },
   "handlesTitle": "What JSON to TOON handles",
   "handles": [
     "Input: pasted JSON or TOON, or a .json file.",

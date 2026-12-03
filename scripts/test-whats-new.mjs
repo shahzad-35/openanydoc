@@ -3,7 +3,8 @@
 // It serves dist/ with the site's Content-Security-Policy and drives headless Chrome over the DevTools protocol, with no
 // dependency. While it runs, every page records any write to cookies, localStorage, sessionStorage, IndexedDB, the Cache API
 // or a service worker, and any network call (fetch, XHR, beacon, WebSocket, EventSource, or any request to another origin).
-// The only storage the site writes is the two keys that existed before this feature (the theme and the file-type colours), the
+// The only storage the site writes is the two keys that existed before this feature (the theme and the file-type colours), the ePub
+// reader's own keys (openanydoc-epub-*: its settings and each book's place, bookmarks and highlights), the
 // installable app's own service worker (/sw.js, whose caches hold the site's code) and its shared-files cache (a file shared to the
 // app on Android, read once and deleted); anything else fails the test, and so does a Content-Security-Policy violation. Set CHROME_PATH if Chrome is not in its usual macOS place.
 
@@ -170,7 +171,8 @@ const recorderScript = `(() => {
   const storageName = (storage) => (storage === window.localStorage ? 'localStorage' : 'sessionStorage')
   const originalSetItem = Storage.prototype.setItem
   Storage.prototype.setItem = function (key, value) {
-    if (!allowedKeys[storageName(this)].includes(key)) violations.push(storageName(this) + '.setItem(' + key + ')')
+    // The ePub reader keeps its settings and each book's place, bookmarks and highlights (openanydoc-epub-*).
+    if (!allowedKeys[storageName(this)].includes(key) && !(storageName(this) === 'localStorage' && key.startsWith('openanydoc-epub-'))) violations.push(storageName(this) + '.setItem(' + key + ')')
     return originalSetItem.call(this, key, value)
   }
   const originalRemoveItem = Storage.prototype.removeItem
@@ -217,7 +219,7 @@ async function openPage(pathname) {
 
 // ---------------------------------------------------------------- the tests
 
-const formatPages = ['/csv-viewer', '/excel-viewer', '/json-viewer', '/txt-viewer', '/word-viewer', '/powerpoint-viewer', '/pdf-viewer', '/image-viewer']
+const formatPages = ['/csv-viewer', '/excel-viewer', '/json-viewer', '/txt-viewer', '/word-viewer', '/powerpoint-viewer', '/pdf-viewer', '/image-viewer', '/epub-viewer']
 const conversionPages = ['/excel-to-csv', '/csv-to-excel', '/excel-to-json', '/csv-to-json', '/json-to-csv', '/json-to-excel']
 // Tools for several formats: last in the header's Convert menu, under Home only in the breadcrumb.
 const toolPages = ['/mask-data']
@@ -233,7 +235,7 @@ const landingPages = [...officeLandingPages, ...jsonLandingPages, ...csvLandingP
 // The CSV and Excel to SQL, XML, YAML, Markdown, HTML, LaTeX and fixed-width pages (src/tools/data/TableToText.tsx).
 const tableTextPages = ['csv', 'excel'].flatMap((source) => ['sql', 'xml', 'yaml', 'markdown', 'html', 'latex', 'fixed-width'].map((format) => `/${source}-to-${format}`))
 // Pages of the tool engine (src/tools/registry.ts): tools drawn by ToolPage, and the hubs.
-const registryToolPages = ['/video-player', '/video-converter', '/mov-to-mp4', '/webm-to-mp4', '/mkv-to-mp4', '/compress-video', '/resize-video', '/trim-video', '/crop-video', '/rotate-video', '/flip-video', '/merge-videos', '/loop-video', '/change-video-speed', '/mute-video', '/add-audio-to-video', '/add-text-to-video', '/blur-video-area', '/video-to-mp3', '/video-to-gif', '/extract-video-frames', '/screen-recorder', '/webcam-recorder', '/merge-pdf', '/add-page-numbers', '/split-pdf', '/remove-pdf-pages', '/extract-pdf-pages', '/organize-pdf', '/add-blank-page-pdf', '/rotate-pdf', '/jpg-to-pdf', '/pdf-to-jpg', '/pdf-to-png', '/pdf-to-text', '/extract-pdf-images', '/edit-pdf', '/sign-pdf', '/fill-pdf', '/watermark-pdf', '/header-footer-pdf', '/crop-pdf', '/redact-pdf', '/compare-pdf', '/pdf-to-markdown', '/repair-pdf', '/scan-to-pdf', '/pdf-forms', '/protect-pdf', '/unlock-pdf', '/pdf-to-word', '/pdf-to-excel', '/pdf-to-powerpoint', '/word-to-pdf', '/excel-to-pdf', '/compress-pdf', '/pdf-to-grayscale', '/remove-pdf-metadata', '/flatten-pdf', '/pptx-to-pdf', '/markdown-to-pdf', '/text-to-pdf', '/csv-to-pdf', '/html-to-pdf', '/pptx-to-jpg', '/word-to-jpg', '/excel-to-jpg', '/markdown-to-word', '/html-to-word', '/text-to-word', '/images-to-pptx', '/merge-word', '/split-word', '/compare-word', '/word-counter', '/word-find-replace', '/remove-word-comments', '/word-metadata', '/extract-word-images', '/watermark-word', '/word-mail-merge', '/merge-excel', '/split-excel', '/compare-excel', '/unprotect-excel', '/repair-excel', '/excel-metadata', '/excel-to-word', '/merge-pptx', '/split-pptx', '/extract-pptx-media', '/search-pptx', '/pptx-metadata', '/pptm-to-pptx', '/watermark-pptx', '/ocr-pdf', '/translate-pdf', '/blur-face', '/remove-background', '/upscale-image', '/image-to-text', '/compress-image', '/resize-image', '/crop-image', '/rotate-image', '/flip-image', '/watermark-image', '/remove-image-metadata', '/photo-editor', '/convert-image', '/heic-to-jpg', '/webp-to-jpg', '/png-to-jpg', '/jpg-to-png', '/svg-to-png', '/image-to-webp', '/meme-generator', '/pptx-to-video', '/images-to-video', '/xml-viewer', '/yaml-formatter', '/base64-encode-decode', '/url-encode-decode', '/jwt-decoder', ...tableTextPages, '/merge-csv', '/compare-csv', '/change-csv-encoding', '/change-csv-delimiter', '/test-data-generator', '/word-to-markdown', '/pptx-to-markdown', '/token-counter', '/json-to-toon', '/ai-summarizer', '/translate-document', '/chat-with-pdf']
+const registryToolPages = ['/video-player', '/video-converter', '/mov-to-mp4', '/webm-to-mp4', '/mkv-to-mp4', '/compress-video', '/resize-video', '/trim-video', '/crop-video', '/rotate-video', '/flip-video', '/merge-videos', '/loop-video', '/change-video-speed', '/mute-video', '/add-audio-to-video', '/add-text-to-video', '/blur-video-area', '/video-to-mp3', '/video-to-gif', '/extract-video-frames', '/screen-recorder', '/webcam-recorder', '/merge-pdf', '/add-page-numbers', '/split-pdf', '/remove-pdf-pages', '/extract-pdf-pages', '/organize-pdf', '/add-blank-page-pdf', '/rotate-pdf', '/jpg-to-pdf', '/pdf-to-jpg', '/pdf-to-png', '/pdf-to-text', '/extract-pdf-images', '/edit-pdf', '/sign-pdf', '/fill-pdf', '/watermark-pdf', '/header-footer-pdf', '/crop-pdf', '/redact-pdf', '/compare-pdf', '/pdf-to-markdown', '/repair-pdf', '/scan-to-pdf', '/pdf-forms', '/protect-pdf', '/unlock-pdf', '/pdf-to-word', '/pdf-to-excel', '/pdf-to-powerpoint', '/word-to-pdf', '/epub-to-pdf', '/epub-to-markdown', '/epub-to-text', '/epub-metadata', '/excel-to-pdf', '/compress-pdf', '/pdf-to-grayscale', '/remove-pdf-metadata', '/flatten-pdf', '/pptx-to-pdf', '/markdown-to-pdf', '/text-to-pdf', '/csv-to-pdf', '/html-to-pdf', '/pptx-to-jpg', '/word-to-jpg', '/excel-to-jpg', '/markdown-to-word', '/html-to-word', '/text-to-word', '/images-to-pptx', '/merge-word', '/split-word', '/compare-word', '/word-counter', '/word-find-replace', '/remove-word-comments', '/word-metadata', '/extract-word-images', '/watermark-word', '/word-mail-merge', '/merge-excel', '/split-excel', '/compare-excel', '/unprotect-excel', '/repair-excel', '/excel-metadata', '/excel-to-word', '/merge-pptx', '/split-pptx', '/extract-pptx-media', '/search-pptx', '/pptx-metadata', '/pptm-to-pptx', '/watermark-pptx', '/ocr-pdf', '/translate-pdf', '/blur-face', '/remove-background', '/upscale-image', '/image-to-text', '/compress-image', '/resize-image', '/crop-image', '/rotate-image', '/flip-image', '/watermark-image', '/remove-image-metadata', '/photo-editor', '/convert-image', '/heic-to-jpg', '/webp-to-jpg', '/png-to-jpg', '/jpg-to-png', '/svg-to-png', '/image-to-webp', '/meme-generator', '/pptx-to-video', '/images-to-video', '/xml-viewer', '/yaml-formatter', '/base64-encode-decode', '/url-encode-decode', '/jwt-decoder', ...tableTextPages, '/merge-csv', '/compare-csv', '/change-csv-encoding', '/change-csv-delimiter', '/test-data-generator', '/word-to-markdown', '/pptx-to-markdown', '/epub-to-markdown', '/epub-to-text', '/epub-to-pdf', '/epub-metadata', '/epub-viewer', '/token-counter', '/json-to-toon', '/ai-summarizer', '/translate-document', '/chat-with-pdf']
 const hubPages = ['/pdf-tools', '/image-tools', '/video-tools', '/data-tools', '/office-tools', '/ai-tools', '/all-tools']
 
 const sampleJson = path.join(scratchFolder, 'sample.json')
@@ -472,6 +474,8 @@ const sampleLegacyWorkbook = path.join(scratchFolder, 'legacy.xls')
 fs.writeFileSync(sampleLegacyWorkbook, XLSX.write(workbook, { type: 'buffer', bookType: 'biff8' }))
 // The smallest real .docx: one paragraph and one table.
 const sampleDocument = path.join(scratchFolder, 'sample.docx')
+const sampleEpub = path.join(projectRoot, 'src/samples/lighthouse-notebook.epub')
+const drmEpub = path.join(projectRoot, 'test-files/epub-drm-test.epub')
 const documentZip = new JSZip()
 documentZip.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')
 documentZip.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
@@ -502,6 +506,7 @@ for (const [name, address, file, readyElement] of [
   ['Excel', '/en/excel-viewer', sampleWorkbook, '#data-table'],
   ['Word', '/en/word-viewer', sampleDocument, '#word-document section.docx'],
   ['PowerPoint', '/en/powerpoint-viewer', samplePresentation, '#slide-thumbnail-1'],
+  ['ePub', '/en/epub-viewer', sampleEpub, '#epub-book .epub-chapter'],
 ]) {
   for (const locale of ['en', 'ar']) await test(`${name} (${locale}): every field has an id and no id repeats (page, view mode, edit mode if editable, an open menu)`, async () => {
     await openPage(address.replace('/en/', `/${locale}/`))
@@ -510,7 +515,7 @@ for (const [name, address, file, readyElement] of [
     await waitFor(`document.querySelector('${readyElement}')`, `the ${name} file to show`)
     await expectCleanIds(`${name} view mode`)
     // Every editable format opens ready to edit, with its own menus; the view-only formats (Word, PowerPoint) have the Help menu.
-    const isViewOnly = name === 'Word' || name === 'PowerPoint'
+    const isViewOnly = name === 'Word' || name === 'PowerPoint' || name === 'ePub'
     const menuButton = isViewOnly ? '#menu-bar #menu-help' : name === 'JSON' ? '#indent-button:not(:disabled)' : name === 'CSV' ? '#more-menu-button:not(:disabled)' : name === 'TXT' ? '#ribbon-sort-menu-button' : '#menu-bar #menu-format'
     if (name === 'TXT') await evaluate(`document.querySelector('#ribbon-tab-lines').click()`)
     await waitFor(`document.querySelector('${menuButton}')`, isViewOnly ? 'the menu bar' : 'the editing tools')
@@ -619,7 +624,7 @@ await test('the home page has 600 to 1350 words in its server HTML, eight questi
     const wordCount = prerenderedText(html).split(/\s+/).filter(Boolean).length
     expect(wordCount >= 600 && wordCount <= 1350, `/${locale}: ${wordCount} words`)
     expect((html.match(/id="faq-item-\d+"/g) ?? []).length === 8, `/${locale}: the FAQ does not have eight questions`)
-    for (const page of ['csv-viewer', 'excel-viewer', 'json-viewer', 'txt-viewer', 'word-viewer', 'powerpoint-viewer']) {
+    for (const page of ['csv-viewer', 'excel-viewer', 'json-viewer', 'txt-viewer', 'word-viewer', 'powerpoint-viewer', 'epub-viewer']) {
       expect(new RegExp(`id="tool-card-link-${page}" href="/${locale}/${page}"`).test(html), `/${locale}: no card links to /${locale}/${page}`)
     }
   }
@@ -649,8 +654,8 @@ await test('every JSON-LD block is valid data with the fields search engines nee
         const problem = (message) => `${address} ${type}: ${message}`
         expect(block['@context'] === 'https://schema.org', problem('@context is not https://schema.org'))
         if (type === 'WebSite') {
-          expect(block.name === 'OpenAnyDoc' && block.url === canonical && block.inLanguage === locale, problem('name, url or inLanguage is wrong'))
-          expect(JSON.stringify(block.alternateName) === JSON.stringify(['Open Any Doc', 'OpenAnyDoc.com']), problem('alternateName is wrong'))
+          expect(block.name === 'OpenAnyDoc' && block.url === 'https://www.openanydoc.com/' && block.inLanguage === locale, problem('name, url or inLanguage is wrong'))
+          expect(JSON.stringify(block.alternateName) === JSON.stringify(['Open Any Doc', 'OpenAnyDoc.com', 'openanydoc.com']), problem('alternateName is wrong'))
         } else if (type === 'Organization') {
           expect(block.name === 'OpenAnyDoc' && block.url === 'https://www.openanydoc.com', problem('name or url is wrong'))
           // The site is presented as the brand only: no person is named anywhere in its data.
@@ -693,6 +698,12 @@ await test('every JSON-LD block is valid data with the fields search engines nee
             expect(block.url === canonical && block.mainEntity?.['@type'] === 'ItemList' && items.length > 0, problem('url is wrong or the hub lists no tools'))
             items.forEach((item, index) => expect(item.position === index + 1 && item.name?.length > 0 && item.url?.startsWith(`https://www.openanydoc.com/${locale}/`), problem(`item ${index + 1} needs position, name and a page address`)))
           }
+        } else if (type === 'VideoObject') {
+          // A tool page's own screen video (Step 17K): every field Google needs, and the files it names are built.
+          expect(block.name?.length > 0 && block.description?.length > 0 && /^\d{4}-\d{2}-\d{2}$/.test(block.uploadDate) && /^PT(\d+M)?\d+S$/.test(block.duration), problem('name, description, uploadDate or duration is wrong'))
+          for (const fileUrl of [block.contentUrl, block.thumbnailUrl]) expect(isAbsoluteUrl(fileUrl) && fs.existsSync(path.join(distFolder, new URL(fileUrl).pathname)), problem(`${fileUrl} is not a built file`))
+          expect(block.transcript?.length > 0 && block.inLanguage === locale, problem('transcript or inLanguage is wrong'))
+          expect(html.includes('id="tool-video-player"') && html.includes('preload="none"'), problem('the page does not draw the video, or loads it before Play'))
         } else if (type === 'AboutPage') {
           expect(block.mainEntity?.['@id'] === entityIds[0] && block.url === canonical, problem('mainEntity or url is wrong'))
         } else if (type === 'BreadcrumbList') {
@@ -776,14 +787,38 @@ await test('About, Privacy, Terms and guide pages: one h1, their own title and d
 
 await test('format pages show a real screenshot and a comparison table in both languages', async () => {
   for (const locale of ['en', 'ar']) {
-    for (const [page, viewerId] of [['/csv-viewer', 'csv'], ['/excel-viewer', 'excel'], ['/json-viewer', 'json'], ['/txt-viewer', 'text'], ['/word-viewer', 'word'], ['/powerpoint-viewer', 'powerpoint']]) {
+    for (const page of ['/csv-viewer', '/excel-viewer', '/json-viewer', '/txt-viewer', '/word-viewer', '/powerpoint-viewer', '/epub-viewer']) {
       const html = await (await fetch(`${siteOrigin}/${locale}${page}`)).text()
       const image = /<img src="(\/screenshots\/[\w-]+\.webp)" width="1200" height="750" loading="lazy" decoding="async" alt="([^"]+)"/.exec(html)
-      expect(image !== null && image[1] === `/screenshots/${locale}-${viewerId}.webp` && image[2].length > 20, `/${locale}${page}: the screenshot is missing its size, lazy loading or alt text`)
+      expect(image !== null && image[1].endsWith(`-${locale}.webp`) && image[2].length > 20, `/${locale}${page}: the screenshot is missing its size, lazy loading or alt text`)
       expect(fs.existsSync(path.join(distFolder, image[1])), `/${locale}${page}: ${image[1]} is not a built file`)
       expect((html.match(/<th scope="row"/g) ?? []).length >= 6 && html.includes('id="comparison-table"'), `/${locale}${page}: the comparison table is missing or has the wrong rows`)
     }
   }
+})
+
+// Tools whose name doesn't say what comes out carry a worked example (`example` in their content JSON) after the steps, then a
+// screenshot of the tool with its own sample (scripts/take-screenshots.mjs).
+const toolsWithExample = ['jwt-decoder', 'jsonpath', 'json-to-toon', 'json-schema', 'json-to-typescript', 'json-escape', 'base64-encode-decode', 'url-encode-decode', 'jsonl-viewer', 'json-repair', 'csv-to-sql', 'csv-to-latex', 'csv-to-fixed-width', 'xml-to-csv', 'sql-on-csv', 'pivot-table', 'mask-data', 'test-data-generator', 'compare-csv', 'csv-validator', 'fill-down', 'split-column', 'transpose', 'word-mail-merge']
+await test('unclear tools show a worked example after the steps and a screenshot of the tool, in both languages', async () => {
+  for (const locale of ['en', 'ar']) {
+    for (const slug of [...toolsWithExample, 'json-graph']) {
+      const html = await (await fetch(`${siteOrigin}/${locale}/${slug}`)).text()
+      const image = /<img src="(\/screenshots\/[\w-]+\.webp)" width="1200" height="750" loading="lazy" decoding="async" alt="([^"]+)"/.exec(html)
+      expect(image !== null && image[1].endsWith(`-${locale}.webp`) && image[2].length > 20 && fs.existsSync(path.join(distFolder, image[1])), `/${locale}/${slug}: the tool screenshot is missing, unbuilt or without alt text`)
+      if (slug === 'json-graph') continue
+      const [steps, example] = ['id="how-to-section"', 'id="tool-example"'].map((marker) => html.indexOf(marker))
+      expect(steps !== -1 && example > steps, `/${locale}/${slug}: the worked example is missing or comes before the steps`)
+      expect(/<pre dir="ltr"[^>]*>[^<]+<\/pre>/.test(html.slice(html.indexOf('id="tool-example-before"'))) && html.includes('id="tool-example-after"'), `/${locale}/${slug}: the example panes are missing or not left-to-right`)
+    }
+  }
+  await onPhone(async () => {
+    for (const locale of ['en', 'ar']) {
+      await openPage(`/${locale}/csv-to-sql`)
+      expect(await evaluate(`document.documentElement.scrollWidth <= document.documentElement.clientWidth`), `/${locale}/csv-to-sql on a phone: the worked example makes the page scroll sideways`)
+      await expectCleanIds(`/${locale}/csv-to-sql`)
+    }
+  })
 })
 
 await test('the Arabic CSV guide links to built pages, and the CSV page, its FAQ and the footer link to the guide', async () => {
@@ -840,6 +875,7 @@ for (const [name, address, file, readyElement, menuButton] of [
   ['Excel', '/en/excel-viewer', sampleWorkbook, '#data-table', '#menu-help'],
   ['Word', '/en/word-viewer', sampleDocument, '#word-document section.docx', '#menu-help'],
   ['PowerPoint', '/en/powerpoint-viewer', samplePresentation, '#slide-thumbnail-1', '#menu-help'],
+  ['ePub', '/en/epub-viewer', sampleEpub, '#epub-book .epub-chapter', '#menu-help'],
 ]) {
   for (const locale of ['en', 'ar']) await test(`${name} (${locale}): Privacy, Terms and the disclaimer in the menu, and the status bar links, open in a new tab`, async () => {
     await openPage(address.replace('/en/', `/${locale}/`))
@@ -847,7 +883,7 @@ for (const [name, address, file, readyElement, menuButton] of [
     await waitFor(`document.querySelector('${readyElement}') && document.querySelector('${menuButton}')`, `the ${name} file to show`)
     await evaluate(`document.querySelector('${menuButton}').click()`)
     await waitFor(`document.querySelector('#menu-link-privacy')?.checkVisibility()`, 'the menu with the legal links')
-    const links = ['Excel', 'Word', 'PowerPoint'].includes(name) ? ['menu-link-privacy', 'menu-link-terms'] : ['menu-link-privacy', 'menu-link-terms', 'status-link-privacy', 'status-link-terms']
+    const links = ['Excel', 'Word', 'PowerPoint', 'ePub'].includes(name) ? ['menu-link-privacy', 'menu-link-terms'] : ['menu-link-privacy', 'menu-link-terms', 'status-link-privacy', 'status-link-terms']
     for (const id of links) {
       const link = await evaluate(`(() => { const link = document.querySelector('#${id}'); return link && { href: link.getAttribute('href'), target: link.target, rel: link.rel } })()`)
       expect(link?.href === `/${locale}/${id.endsWith('privacy') ? 'privacy' : 'terms'}` && link.target === '_blank' && link.rel.includes('noopener'), `#${id} is ${JSON.stringify(link)}`)
@@ -867,7 +903,7 @@ await test('the format list is read from the registry: View and edit, or View', 
     for (const id of ['csv', 'text', 'json', 'excel']) {
       expect((await evaluate(`document.querySelector('#extension-row-${id} #extension-capabilities-${id}')?.innerText`)) === words.edit, `${locale}: ${id} does not say "${words.edit}"`)
     }
-    for (const id of ['word', 'powerpoint', 'pdf']) {
+    for (const id of ['word', 'powerpoint', 'pdf', 'epub']) {
       expect((await evaluate(`document.querySelector('#extension-row-${id} #extension-capabilities-${id}')?.innerText`)) === words.view, `${locale}: ${id} does not say "${words.view}"`)
     }
   }
@@ -914,6 +950,14 @@ await test('/ goes to /ar for an Arabic browser and to /en otherwise; old addres
   for (const page of ['csv-viewer', 'excel-viewer', 'json-viewer', 'txt-viewer', 'word-viewer', 'powerpoint-viewer']) {
     await openPage(`/${page}`)
     expect((await evaluate('location.pathname')) === `/en/${page}`, `/${page} landed on ${await evaluate('location.pathname')}`)
+  }
+})
+
+await test('an ePub with DRM is refused with the protected-book message, in both languages', async () => {
+  for (const locale of ['en', 'ar']) {
+    await openPage(`/${locale}/epub-viewer`)
+    await chooseFile(drmEpub)
+    await waitFor(`document.querySelector('#epub-book')?.hidden && document.body.innerText.includes('DRM')`, `${locale}: the DRM message`)
   }
 })
 
@@ -1955,6 +1999,7 @@ await test('a sample file opens with no network once its page is idle, with the 
     ['/en/txt-viewer', 'release-notes-txt', `document.querySelector('#txt-workbench #file-name')`, 'find,sort-lines,remove-duplicates'],
     ['/en/excel-viewer', 'sales-xlsx', `document.querySelector('#excel-workbench #data-table') && document.querySelectorAll('#sheet-tabs [role="tab"], [id^="sheet-tab-"]').length >= 3`, 'to-csv,to-json,mask'],
     ['/en/word-viewer', 'quarterly-docx', `document.querySelector('#word-document section, #word-document .docx')`, 'print,export-text,reading-mode'],
+    ['/en/epub-viewer', 'lighthouse-epub', `document.querySelector('#epub-book .epub-chapter')`, 'contents,to-pdf,export-text'],
     ['/en/powerpoint-viewer', 'review-pptx', `document.querySelector('#slide-stage svg, #slide-stage div')`, 'presenter-view,save-png,export-outline'],
     ['/en/mask-data', 'people-xlsx', `document.querySelectorAll('#mask-chosen-fields .mw-row[data-category]').length > 0`, null],
   ]

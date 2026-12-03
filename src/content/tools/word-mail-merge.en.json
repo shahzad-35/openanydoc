@@ -1,5 +1,5 @@
 {
-  "title": "Word Mail Merge from Excel or CSV – Free, No Upload",
+  "title": "Word Mail Merge from Excel or CSV – Free | OpenAnyDoc",
   "description": "Fill a Word template with each row of a CSV or Excel file and get one .docx per row in a ZIP: letters, certificates, contracts. Free, no upload.",
   "heading": "Word mail merge",
   "subtitle": "Fill a Word template from a CSV or Excel list and get one document per row; nothing is uploaded.",
@@ -37,6 +37,19 @@
       "text": "Click Make documents and download the ZIP of documents."
     }
   ],
+  "example": {
+    "title": "Example: one letter per customer",
+    "scenario": "A small business wants to send each customer a personal thank-you letter with their own name, order count and total, from one Word template and a customer list.",
+    "beforeLabel": "letter-template.docx (body), and the first row of customers.csv",
+    "before": "Dear {{name}},\nThank you for your {{orders}} orders since {{joined}}. Your total so far is {{total}}.\nWe will send the next catalogue to our {{city}} shop.\n\ncustomers.csv\nid,name,email,city,orders,total,joined\n1,Chloé Martin,chloe.martin@example.com,Lyon,4,182.50,2025-02-11",
+    "afterLabel": "What you get: a ZIP with one .docx per row",
+    "after": "document-001.docx\nDear Chloé Martin,\nThank you for your 4 orders since 2025-02-11. Your total so far is 182.50.\nWe will send the next catalogue to our Lyon shop.\n\n…then document-002.docx to document-010.docx, one per row, in one ZIP."
+  },
+  "screenshot": {
+    "alt": "The result of Mail merge: letter-template-merged-documents.zip with ten Word documents, document-001.docx to document-010.docx",
+    "caption": "Ten rows in the list, ten documents in the ZIP; each can be named from a column instead of a number.",
+    "image": "word-mail-merge"
+  },
   "handlesTitle": "What Mail merge handles",
   "handles": [
     "Template: a .docx with {{Column}} fields.",

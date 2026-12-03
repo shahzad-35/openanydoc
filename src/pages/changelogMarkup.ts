@@ -21,8 +21,10 @@ export const changelogClasses = {
   page: 'toy-page min-h-dvh text-[17px] leading-normal text-ink',
   header: 'mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-5',
   brandLink: 'rounded-full',
-  // On a phone the link's padding is pulled out, so its text ends where the nav card below does.
-  languageLink: 'pill-link -me-4 text-[15px] xl:me-0 xl:px-3',
+  // The language link and the theme button, as on the other pages' headers; on a phone the button's padding is pulled out, so it
+  // ends where the nav card below does.
+  headerControls: '-me-3 flex items-center gap-1 sm:gap-2 xl:me-0',
+  languageLink: 'pill-link text-[15px] xl:px-3',
   main: 'mx-auto max-w-3xl px-5 pb-24',
   intro: 'py-8 md:py-12',
   heading: 'type-h1 text-balance',
@@ -40,7 +42,7 @@ export const changelogClasses = {
   tryIt: 'mt-5 flex flex-wrap items-center gap-2 text-sm',
   tryItLabel: 'text-ink-soft',
   formatLink: 'control-shape solid-box inline-flex items-center border-rule px-3 py-1 font-medium transition-colors duration-200 hover:bg-paper',
-  backLink: 'mt-12 inline-block text-sm underline underline-offset-2 hover:text-accent pointer-coarse:py-3',
+  backLink: 'mt-12 inline-block py-0.5 text-sm underline underline-offset-2 hover:text-accent pointer-coarse:py-3',
 } as const
 
 // The breadcrumb above the heading of every page but home (PageBreadcrumb in src/components/SiteFooter.tsx; the build script writes
@@ -55,6 +57,18 @@ export const breadcrumbClasses = {
   current: 'text-ink',
   separator: 'size-3 shrink-0 rtl:-scale-x-100',
 } as const
+
+// The theme button (src/components/ThemeToggle.tsx), a round icon in the header's quiet pill style. The static 404 pages, which load
+// no app code, draw both icons and show the one for the current theme (`sun` while dark); public/theme-toggle.js switches the theme.
+export const themeToggleClasses = {
+  button: 'pill-link size-12 cursor-pointer justify-center px-0',
+  icon: 'size-6 overflow-visible',
+  moonIcon: 'size-6 dark:hidden',
+  sunIcon: 'hidden size-6 dark:block',
+} as const
+
+// The theme button's moon, drawn inside a 24 x 24 box.
+export const MOON_ICON_PATH = 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'
 
 // A check mark, drawn inside a 24 x 24 box.
 export const CHECK_ICON_PATH = 'm5 13 4 4L19 7'
@@ -75,7 +89,7 @@ export const headerRowBreak = 'order-last h-0 basis-full xl:hidden'
 
 export const navClasses = {
   nav: 'relative order-last min-w-0 flex-1 xl:order-none xl:mx-auto xl:flex-none',
-  searchButton: 'flex h-12 w-full cursor-text items-center gap-2.5 rounded-full border-2 border-line bg-paper-raised ps-4 pe-2 text-[15px] font-semibold text-ink-soft transition-colors hover:border-accent xl:w-[440px]',
+  searchButton: 'flex h-12 w-full cursor-text items-center gap-2.5 rounded-full border-2 border-ink-3/90 bg-paper-raised ps-4 pe-2 text-[15px] font-semibold text-ink-soft transition-colors hover:border-accent xl:w-[440px]',
   searchIcon: 'size-[18px] flex-none',
   searchLabel: 'truncate',
   // The format blocks inside the box: what the site opens, at a glance.

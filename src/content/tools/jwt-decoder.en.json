@@ -33,6 +33,19 @@
       "text": "exp, iat and nbf are shown as dates and times in your time zone, with \"expired\" or how long the token is still valid."
     }
   ],
+  "example": {
+    "title": "Example: whose token is this, and is it still valid?",
+    "scenario": "A developer is looking into a failed sign-in and has copied the token the app sent. They need to see which user and role it carries and when it expires, without sending it to a website.",
+    "beforeLabel": "The token, as copied",
+    "before": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MTAyIiwibmFtZSI6IlNhcmEgSy4iLCJyb2xlIjoiZWRpdG9yIiwiaWF0IjoxNzY3MjI1NjAwLCJleHAiOjE3NjcyMjkyMDB9.c2FtcGxlLXNpZ25hdHVyZS1ub3QtcmVhbA",
+    "afterLabel": "Its payload (exp and iat are also shown as dates)",
+    "after": "{\n  \"sub\": \"4102\",\n  \"name\": \"Sara K.\",\n  \"role\": \"editor\",\n  \"iat\": 1767225600,\n  \"exp\": 1767229200\n}"
+  },
+  "screenshot": {
+    "alt": "The JWT decoder showing a pasted token, the note that it expired, its expiry and issue dates, and its header as formatted JSON",
+    "caption": "A sample token decoded: the expiry in plain words, the dates, then the header and payload.",
+    "image": "jwt-decoder"
+  },
   "handlesTitle": "What the JWT decoder handles",
   "handles": [
     "Tokens: signed JWTs (JWS) with three parts, with or without a signature.",

@@ -6,7 +6,7 @@ import SiteFooter, { PageLink } from '../components/SiteFooter'
 import SiteNav from '../components/SiteNav'
 import WhatsNewBanner from '../components/WhatsNewBanner'
 import DemoStage from '../components/home/DemoStage'
-import { ClosingCta, DemoNote, FaqSection, FormatGrid, PrivacyContrast, StatsRow } from '../components/home/HomeSections'
+import { ClosingCta, DemoNote, FaqSection, FormatGrid, GoalCards, PrivacyContrast, StatsRow } from '../components/home/HomeSections'
 import { Wordmark } from '../components/KitIcon'
 import ShortcutTabs, { useIsMacKeyboard } from '../components/home/ShortcutTabs'
 import { LOCALES, localizePath, useT } from '../i18n'
@@ -144,6 +144,8 @@ export default function HomePage({
             <DemoStage />
           </div>
         </section>
+
+        <GoalCards onNavigate={onNavigate} />
 
         <section id="popular-tools" className="section-gap">
           <h2 id="popular-tools-heading" className="type-h2 text-center">{t('home.popularTools')}</h2>

@@ -22,7 +22,7 @@ export function listTextBlocks(viewElement: HTMLElement) {
 
 // A block's text as one string, with where each text node starts in it. Deleted text is left out when the markup is hidden, and
 // always for counting; comment marks and popovers never count.
-function readBlockText(block: HTMLElement, isDeletedTextSkipped: boolean) {
+export function readBlockText(block: HTMLElement, isDeletedTextSkipped: boolean) {
   const pieces: { node: Text; start: number }[] = []
   let text = ''
   const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, {
@@ -68,7 +68,11 @@ function escapeForPattern(text: string) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-export function SearchPanel({ viewElement, viewVersion, isDeletedTextHidden, focusRequest }: { viewElement: HTMLElement | null; viewVersion: number; isDeletedTextHidden: boolean; focusRequest: number }) {
+const MAX_LISTED_RESULTS = 200
+const RESULT_CONTEXT_CHARACTERS = 40
+
+// `isResultListShown` (the ePub viewer): every match is also listed with the words around it, and a click goes to it.
+export function SearchPanel({ viewElement, viewVersion, isDeletedTextHidden, focusRequest, isResultListShown = false }: { viewElement: HTMLElement | null; viewVersion: number; isDeletedTextHidden: boolean; focusRequest: number; isResultListShown?: boolean }) {
   const { t } = useT()
   const [query, setQuery] = useState('')
   const [isCaseMatched, setIsCaseMatched] = useState(false)
@@ -186,6 +190,33 @@ export function SearchPanel({ viewElement, viewVersion, isDeletedTextHidden, foc
         {t('word.search.wholeWord')}
       </label>
       <p className="word-panel-note">{t('word.search.hint')}</p>
+      {isResultListShown && matches.length > 0 && (
+        <ol id="word-search-results" className="word-search-results">
+          {matches.slice(0, MAX_LISTED_RESULTS).map((range, position) => {
+            // The words before and after the match, read from its paragraph.
+            const block = range.startContainer.parentElement?.closest(BLOCK_SELECTOR) ?? range.startContainer
+            const beforeRange = new Range()
+            beforeRange.setStart(block, 0)
+            beforeRange.setEnd(range.startContainer, range.startOffset)
+            const afterRange = new Range()
+            afterRange.setStart(range.endContainer, range.endOffset)
+            afterRange.setEndAfter(block)
+            const before = beforeRange.toString().slice(-RESULT_CONTEXT_CHARACTERS)
+            const after = afterRange.toString().slice(0, RESULT_CONTEXT_CHARACTERS)
+            return (
+              <li key={position}>
+                <button id={`word-search-result-${position}`} type="button" dir="auto" aria-current={position === currentPosition ? 'true' : undefined} onClick={() => setCurrentPosition(position)}>
+                  {before.length === RESULT_CONTEXT_CHARACTERS ? '…' : ''}
+                  {before}
+                  <mark>{range.toString()}</mark>
+                  {after}
+                  {after.length === RESULT_CONTEXT_CHARACTERS ? '…' : ''}
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+      )}
     </div>
   )
 }

@@ -13,7 +13,9 @@ import { loadExcelJs } from '../../formats/excel/excelStyles'
 import type { ToolProps } from '../registry'
 import { canvasToBytes, decodedImageToCanvas } from './PdfExtractTools'
 import type { DecodedImage } from './PdfExtractTools'
-import { PdfThumbnailGrid, ProgressBar, baseNameOf, problemMessageKey, useOpenedPdfs } from './PdfToolParts'
+import { readModelFiles, useModelRead } from '../modelFiles'
+import type { ModelDownload, ModelFile } from '../modelFiles'
+import { ModelDownloadBar, PdfThumbnailGrid, ProgressBar, baseNameOf, problemMessageKey, useOpenedPdfs } from './PdfToolParts'
 import type { GridCard } from './PdfToolParts'
 
 // A run of a line's text with no wide gap in it (a cell of a table row); points from the page's top-left corner.
@@ -188,7 +190,7 @@ function useOfficeConversion(files: File[], onResult: ToolProps['onResult']) {
   }
 
   // Reads every page's text and pictures (readPageLayout) and writes the file from them.
-  function convert(writeFile: (pages: PageLayout[], showProgress: (done: number, total: number) => void) => Promise<WrittenFile>, failedKey: MessageKey = 'tools.office.failed') {
+  function convert(writeFile: (pages: PageLayout[], showProgress: (done: number, total: number, labelKey?: MessageKey) => void) => Promise<WrittenFile>, failedKey: MessageKey = 'tools.office.failed') {
     return writeResult(async (pdfDocument) => {
       const pages: PageLayout[] = []
       for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber++) {
@@ -203,7 +205,7 @@ function useOfficeConversion(files: File[], onResult: ToolProps['onResult']) {
         return null
       }
       showPageProgress(pdfDocument.numPages, pdfDocument.numPages)
-      return writeFile(pages, (done, total) => setProgress({ done, total, labelKey: 'tools.translate.progress' }))
+      return writeFile(pages, (done, total, labelKey = 'tools.translate.progress') => setProgress({ done, total, labelKey }))
     }, failedKey)
   }
 
@@ -250,7 +252,7 @@ async function writeWordDocument(pages: PageLayout[], translation?: Translation)
   const { Document, ImageRun, Packer, Paragraph, TabStopType, TextRun } = await import('docx')
   const blocksByPage = translation?.blocksByPage ?? groupIntoBlocks(pages)
   const firstPage = pages[0]
-  const leftMargin = Math.min(Math.max(Math.min(...pages.flatMap((page) => page.lines.map((line) => line.x)), POINTS_PER_INCH), 36), POINTS_PER_INCH)
+  const leftMargin = Math.min(Math.max(Math.min(pages.reduce((smallest, page) => page.lines.reduce((pageSmallest, line) => Math.min(pageSmallest, line.x), smallest), Infinity), POINTS_PER_INCH), 36), POINTS_PER_INCH)
   const rightMargin = leftMargin
   const textRun = (text: string, line: LayoutLine, isRightToLeft: boolean) => new TextRun({ text, size: Math.round(line.fontSize * 2), bold: line.isBold, italics: line.isItalic, rightToLeft: isRightToLeft, font: 'Arial' })
   const children = blocksByPage.flatMap((blocks, pageIndex) => {
@@ -313,29 +315,54 @@ type TranslationDirection = 'en-ar' | 'ar-en'
 // Text with no letter of the language translated from (numbers, codes, text already in the other language) is kept as it is.
 const SOURCE_LETTER: Record<string, RegExp> = { en: /[A-Za-z]/, ar: /[؀-ۿ]/ }
 
-// Mozilla's English–Arabic models (MPL-2.0, Firefox's "base-memory") run in bergamot-translator's WebAssembly worker (MPL-2.0).
-// The models, the worker and the runtime are files of this site (public/models/translate/), read on first use; the models are
-// kept gzipped and unpacked here, so the runtime's own download (which would check the gzipped bytes' hash) is replaced.
-async function translateBlocks(pages: PageLayout[], direction: TranslationDirection, showProgress: (done: number, total: number) => void): Promise<Translation> {
+// Mozilla's English–Arabic models (MPL-2.0, Firefox's "base-memory"): model, lexical shortlist and vocabulary, kept gzipped with a
+// hash of each file in its name. bergamot's worker fetches its runtime .wasm itself, so that file is downloaded with the models
+// only to show in the bar; the worker then finds it in the cache.
+const TRANSLATION_RUNTIME: ModelFile = { url: '/models/translate/runtime-0.4.9/bergamot-translator-worker.wasm', bytes: 5_174_294 }
+const TRANSLATION_MODELS: Record<TranslationDirection, Record<'model' | 'lex' | 'vocab', ModelFile>> = {
+  'en-ar': {
+    model: { url: '/models/translate/enar/model.enar.intgemm.alphas.88e85e33.bin.gz', bytes: 22_857_819 },
+    lex: { url: '/models/translate/enar/lex.50.50.enar.s2t.b7466406.bin.gz', bytes: 1_639_219 },
+    vocab: { url: '/models/translate/enar/vocab.enar.3a4b9e81.spm.gz', bytes: 418_930 },
+  },
+  'ar-en': {
+    model: { url: '/models/translate/aren/model.aren.intgemm.alphas.31e032a4.bin.gz', bytes: 23_224_456 },
+    lex: { url: '/models/translate/aren/lex.50.50.aren.s2t.59335a02.bin.gz', bytes: 2_259_861 },
+    vocab: { url: '/models/translate/aren/vocab.aren.c379c528.spm.gz', bytes: 416_700 },
+  },
+}
+
+// A direction's model files, unpacked, by address.
+async function readTranslationModels(direction: TranslationDirection, onDownload: (download: ModelDownload) => void) {
+  const modelFiles = Object.values(TRANSLATION_MODELS[direction])
+  const readFiles = await readModelFiles([...modelFiles, TRANSLATION_RUNTIME], onDownload)
+  return new Map(modelFiles.map((file, index) => [file.url, readFiles[index]]))
+}
+
+// The texts run through bergamot-translator's WebAssembly worker (MPL-2.0), started from public/models/translate/runtime-0.4.9/.
+// Its backing is given the registry and the already read files, so the runtime's own download (which would check the gzipped
+// bytes' hash) is never used.
+async function translateBlocks(pages: PageLayout[], direction: TranslationDirection, modelBytesByUrl: Map<string, Uint8Array>, showProgress: (done: number, total: number, labelKey?: MessageKey) => void): Promise<Translation> {
   const { BatchTranslator, TranslatorBacking } = await import('@browsermt/bergamot-translator/translator.js')
+  const [from, to] = direction.split('-')
   class SiteModelBacking extends TranslatorBacking {
+    async loadModelRegistery() {
+      const { model, lex, vocab } = TRANSLATION_MODELS[direction]
+      return [{ from, to, files: { model: { name: model.url }, lex: { name: lex.url }, vocab: { name: vocab.url } } }]
+    }
     async fetch(url: string) {
-      const response = await fetch(url)
-      if (!response.ok) throw new Error(`Could not read ${url}`)
-      const bytes = await response.arrayBuffer()
-      // A server may send the .gz file with Content-Encoding: gzip (Vite's dev server does), and the browser has then unpacked it.
-      const [firstByte, secondByte] = new Uint8Array(bytes, 0, 2)
-      const isGzipped = firstByte === 0x1f && secondByte === 0x8b
-      return isGzipped ? new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : bytes
+      const bytes = modelBytesByUrl.get(url)
+      if (!bytes) throw new Error(`${url} was not read`)
+      return bytes.buffer as ArrayBuffer
     }
   }
-  const options = { registryUrl: '/models/translate/registry.json', pivotLanguage: null, workers: 1, downloadTimeout: 0 }
+  const options = { pivotLanguage: null, workers: 1, downloadTimeout: 0 }
   const translator = new BatchTranslator(options, new SiteModelBacking(options))
-  const [from, to] = direction.split('-')
   const blocksByPage = groupIntoBlocks(pages)
   const blocks = blocksByPage.flat()
   let done = 0
-  showProgress(0, blocks.length)
+  // The model is loaded into the worker with the first passage.
+  showProgress(0, 0, 'tools.ai.preparing')
   try {
     const translatedBlocks = await Promise.all(
       blocks.map(async (block) => {
@@ -365,13 +392,15 @@ export function TranslatePdf({ files, onResult }: ToolProps) {
   const { pdfDocument } = conversion
   const [direction, setDirection] = useState<{ pdfDocument: typeof pdfDocument; value: TranslationDirection } | null>(null)
   const chosenDirection = direction?.pdfDocument === pdfDocument ? direction.value : 'en-ar'
+  // The model of the direction is downloaded once the direction is guessed (or chosen), while the person checks it.
+  const modelRead = useModelRead(pdfDocument && direction?.pdfDocument === pdfDocument ? chosenDirection : null, (onDownload) => readTranslationModels(chosenDirection, onDownload))
 
   useEffect(() => {
     if (!pdfDocument) return
     let isCurrent = true
     guessTranslationDirection(pdfDocument)
+      .catch((): TranslationDirection => 'en-ar')
       .then((value) => isCurrent && setDirection((current) => (current?.pdfDocument === pdfDocument ? current : { pdfDocument, value })))
-      .catch(() => {})
     return () => {
       isCurrent = false
     }
@@ -388,8 +417,17 @@ export function TranslatePdf({ files, onResult }: ToolProps) {
       </label>
     </div>
   )
-  const run = () => void conversion.convert(async (pages, showProgress) => writeWordDocument(pages, await translateBlocks(pages, chosenDirection, showProgress)), 'tools.translate.failed')
-  return <OfficeToolPage idPrefix="translate-pdf" hintKey="tools.translate.hint" buttonKey="tools.translate.button" conversion={{ ...conversion, run }} options={options} />
+  // The read files are let go after the translation; another one reads them again from the cache.
+  const run = () =>
+    void conversion.convert(async (pages, showProgress) => {
+      try {
+        return await writeWordDocument(pages, await translateBlocks(pages, chosenDirection, await modelRead.whenRead(), showProgress))
+      } finally {
+        modelRead.forget()
+      }
+    }, 'tools.translate.failed')
+  const status = modelRead.download ? <ModelDownloadBar download={modelRead.download} /> : conversion.status
+  return <OfficeToolPage idPrefix="translate-pdf" hintKey="tools.translate.hint" buttonKey="tools.translate.button" conversion={{ ...conversion, run, status }} options={options} />
 }
 
 // ---------------------------------------------------------------- PDF to Excel

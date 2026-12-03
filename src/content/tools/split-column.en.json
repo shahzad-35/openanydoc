@@ -1,5 +1,5 @@
 {
-  "title": "Split Column in CSV – Text to Columns Online, Free",
+  "title": "Split Column in CSV – Text to Columns, Free | OpenAnyDoc",
   "description": "Split one column of a CSV or Excel file into several columns by a separator such as a space or a comma, with a preview, in your browser. No upload.",
   "heading": "Split a Column into Several Columns",
   "subtitle": "Drop a CSV or Excel file and split one column at a separator, such as a full name into first and last name; nothing is uploaded.",
@@ -37,6 +37,19 @@
       "text": "Save the result as CSV, or as Excel, Markdown, HTML or SQL."
     }
   ],
+  "example": {
+    "title": "Example: first and last names from one column",
+    "scenario": "A sign-up list keeps the full name in one column, but the mailing tool wants first name and last name apart.",
+    "beforeLabel": "full-names.csv",
+    "before": "full_name,location,joined\nChloé Martin,\"Lyon, France\",2025-02-11\nJonas Weber,\"Graz, Austria\",2025-03-02\nInês Costa,\"Porto, Portugal\",2025-03-19\nHugo Bernard,\"Bilbao, Spain\",2025-04-07",
+    "afterLabel": "After splitting full_name at the space",
+    "after": "full_name,full_name_1,full_name_2,location,joined\nChloé Martin,Chloé,Martin,\"Lyon, France\",2025-02-11\nJonas Weber,Jonas,Weber,\"Graz, Austria\",2025-03-02\nInês Costa,Inês,Costa,\"Porto, Portugal\",2025-03-19\nHugo Bernard,Hugo,Bernard,\"Bilbao, Spain\",2025-04-07"
+  },
+  "screenshot": {
+    "alt": "The CSV viewer after Split column: full_name kept and two new columns full_name_1 and full_name_2 holding the first and last names",
+    "caption": "The new columns are added after the original one, which you can keep or drop.",
+    "image": "split-column"
+  },
   "handlesTitle": "What the column splitter handles",
   "handles": [
     "Input: CSV and TSV files, and Excel .xlsx and .xls files (the first sheet).",

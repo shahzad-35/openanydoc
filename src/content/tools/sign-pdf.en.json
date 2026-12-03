@@ -1,5 +1,5 @@
 {
-  "title": "Sign PDF – Draw, Type or Upload a Signature, No Upload",
+  "title": "Sign PDF – Draw or Type a Signature, No Upload | OpenAnyDoc",
   "description": "Sign a PDF in your browser: draw, type or upload your signature, place and resize it on one or many pages, then save a copy. Free, nothing uploaded.",
   "heading": "Sign PDF",
   "subtitle": "Draw, type or upload your signature and place it on the pages of a PDF; nothing is uploaded.",
@@ -19,6 +19,20 @@
     }
   ],
   "stepsTitle": "How to sign a PDF",
+  "useWhen": [
+    "A form or a contract needs your signature and you have no printer or scanner.",
+    "You want to put a drawn, typed or uploaded signature on one or more pages."
+  ],
+  "useInstead": [
+    {
+      "text": "The PDF also has form fields to fill in",
+      "path": "/fill-pdf"
+    },
+    {
+      "text": "You need to add text or a date elsewhere on the page",
+      "path": "/edit-pdf"
+    }
+  ],
   "steps": [
     {
       "title": "Choose your PDF",
@@ -44,6 +58,11 @@
     "Upload: a PNG, JPG or WebP picture, with an option to make a white background see-through.",
     "Placement: drag, resize, and copy to all pages or the pages you list."
   ],
+  "screenshot": {
+    "image": "sign-pdf",
+    "alt": "Sign PDF's Create your signature dialog on the Type tab, with the name Alex Morgan shown in a handwriting-style font and a Use this signature button",
+    "caption": "Creating a signature by typing a name; it can also be drawn or uploaded as a picture, then placed on the page."
+  },
   "limits": [
     "This is a visual signature, a picture of your signature; it is not a certificate-based digital signature and does not prove who signed.",
     "Your signature is kept only while this page is open; it is never saved or sent anywhere.",

@@ -16,6 +16,11 @@
     { "title": "Narrow it down if it is big", "text": "Select a node in the tree and choose Graph from the selected node to draw only that branch." },
     { "title": "Export the picture", "text": "Download the graph as PNG or SVG to drop into a ticket, a slide or your docs." }
   ],
+  "screenshot": {
+    "alt": "The JSON viewer on the Graph tab: the store file drawn as connected boxes, one per object and array, with zoom controls and a minimap",
+    "caption": "Every object and array is a box joined to its parent; zoom, pan, or export the graph as SVG or PNG.",
+    "image": "json-graph"
+  },
   "handlesTitle": "What the JSON graph handles",
   "handles": [
     "Objects and arrays drawn as boxes, with their keys and values, linked to their parents.",

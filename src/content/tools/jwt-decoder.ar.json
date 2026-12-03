@@ -33,6 +33,19 @@
       "text": "تظهر exp وiat وnbf تواريخَ وأوقاتًا بتوقيتك المحلي، مع «منتهي الصلاحية» أو المدة الباقية من صلاحية الرمز."
     }
   ],
+  "example": {
+    "title": "مثال: لمن هذا الرمز، وهل ما زال صالحًا؟",
+    "scenario": "مطوّر يتتبّع تسجيل دخول فشل، ونسخ الرمز الذي أرسله التطبيق. يريد أن يعرف المستخدم والدور اللذين يحملهما الرمز وموعد انتهائه، دون إرساله إلى أي موقع.",
+    "beforeLabel": "الرمز كما نُسخ",
+    "before": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MTAyIiwibmFtZSI6IlNhcmEgSy4iLCJyb2xlIjoiZWRpdG9yIiwiaWF0IjoxNzY3MjI1NjAwLCJleHAiOjE3NjcyMjkyMDB9.c2FtcGxlLXNpZ25hdHVyZS1ub3QtcmVhbA",
+    "afterLabel": "الحمولة (ويُعرض exp وiat تاريخين أيضًا)",
+    "after": "{\n  \"sub\": \"4102\",\n  \"name\": \"Sara K.\",\n  \"role\": \"editor\",\n  \"iat\": 1767225600,\n  \"exp\": 1767229200\n}"
+  },
+  "screenshot": {
+    "alt": "أداة فك ترميز JWT تعرض رمزًا ملصقًا، وملاحظة انتهاء صلاحيته، وتاريخي الانتهاء والإصدار، والترويسة بصيغة JSON منسّقة",
+    "caption": "رمز تجريبي بعد فك ترميزه: انتهاء الصلاحية بكلمات واضحة، ثم التواريخ، ثم الترويسة والحمولة.",
+    "image": "jwt-decoder"
+  },
   "handlesTitle": "ما تدعمه أداة فك ترميز JWT",
   "handles": [
     "الرموز: رموز JWT الموقّعة (JWS) ذات الأجزاء الثلاثة، بتوقيع أو دونه.",

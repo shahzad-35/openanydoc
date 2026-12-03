@@ -1,9 +1,12 @@
-// The Excel side panels that read the whole workbook: every formula, search across all sheets, and compare two sheets. Fetched when
-// one of them is first opened.
+// The Excel side panels: every formula, search across all sheets, compare two sheets, and group the active sheet's rows. Fetched
+// when one of them is first opened.
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useT } from '../../i18n'
 import type { MessageKey } from '../../i18n'
 import { columnLabel } from '../DataTable'
+import { formatNumber } from '../ColumnProfile'
+import { detectColumnInfo, groupRows, parseNumber } from '../csv/csvAnalysis'
+import type { GroupAggregate } from '../csv/csvAnalysis'
 import { downloadTextFile } from '../registry'
 import { cellKey, compareSheetCells, getCellText, getColumnIds, getRowIds, getSheetView, readCell, textMatches } from './excelModel'
 import type { ExcelEdits, FormulaCalculator, ParseResult, ParsedWorkbook, SheetRecord } from './excelModel'
@@ -12,6 +15,7 @@ import { createEmptyExcelEdits } from './excelEdits'
 const MAX_LISTED_FORMULAS = 2000
 const MAX_SEARCH_RESULTS = 1000
 const MAX_LISTED_DIFFERENCES = 1000
+const MAX_LISTED_GROUPS = 200
 
 type WorkbookProps = {
   parsed: ParsedWorkbook
@@ -349,6 +353,110 @@ export function SheetComparePanel({
           </ul>
         </>
       )}
+    </div>
+  )
+}
+
+type GroupByPanelProps = {
+  // The shown columns of the active sheet and the data rows on screen (filters and search applied, frozen title rows left out).
+  columnIds: readonly number[]
+  columnNames: readonly string[]
+  rowIds: readonly number[]
+  // The text a cell shows (the group's name) and its plain value (numbers without their format), for the totals. Both change only
+  // when the sheet does, so the totals are worked out again only then.
+  readShownText: (rowId: number, columnId: number) => string
+  readValueText: (rowId: number, columnId: number) => string
+}
+
+// Group by: one line per value of a column, with its count of rows, or the sum or average of a number column.
+export function GroupByPanel({ columnIds, columnNames, rowIds, readShownText, readValueText }: GroupByPanelProps) {
+  const { t, tp } = useT()
+  const [pickedByColumnId, setPickedByColumnId] = useState<number | null>(null)
+  const [pickedOfColumnId, setPickedOfColumnId] = useState<number | null>(null)
+  const [pickedAggregate, setPickedAggregate] = useState<GroupAggregate>('sum')
+  const columnTypeById = useMemo(() => new Map(columnIds.map((columnId) => [columnId, detectColumnInfo((rowId) => readValueText(rowId, columnId), rowIds).type])), [columnIds, rowIds, readValueText])
+  const nameOf = (columnId: number) => columnNames[columnIds.indexOf(columnId)] ?? ''
+  const numberColumnIds = useMemo(() => columnIds.filter((columnId) => columnTypeById.get(columnId) === 'number'), [columnIds, columnTypeById])
+  const byColumnId = pickedByColumnId !== null && columnIds.includes(pickedByColumnId) ? pickedByColumnId : (columnIds.find((columnId) => columnTypeById.get(columnId) !== 'number') ?? columnIds[0] ?? null)
+  const ofColumnId = pickedOfColumnId !== null && numberColumnIds.includes(pickedOfColumnId) ? pickedOfColumnId : (numberColumnIds[0] ?? null)
+  const aggregate: GroupAggregate = ofColumnId === null ? 'count' : pickedAggregate
+  const blankGroupName = t('csv.wb.blankGroup')
+  const groupTotals = useMemo(
+    () =>
+      byColumnId === null
+        ? []
+        : groupRows(
+            rowIds,
+            (rowId) => readShownText(rowId, byColumnId) || blankGroupName,
+            (rowId) => (ofColumnId === null ? null : parseNumber(readValueText(rowId, ofColumnId))),
+            aggregate,
+          ),
+    [byColumnId, ofColumnId, aggregate, rowIds, readShownText, readValueText, blankGroupName],
+  )
+
+  if (byColumnId === null) return <p className="excel-panel-summary">{t('csv.wb.nothingToGroup')}</p>
+  const decimals = groupTotals.every((group) => Number.isInteger(group.value)) ? 0 : 2
+  const largestValue = Math.max(1, ...groupTotals.map((group) => Math.abs(group.value)))
+  const total = groupTotals.reduce((sum, group) => sum + group.value, 0)
+  const ofName = ofColumnId === null ? '' : nameOf(ofColumnId)
+  return (
+    <div className="excel-panel" id="group-by-panel">
+      <div className="excel-panel-controls">
+        <label className="excel-panel-field">
+          {t('csv.wb.groupByLabel')}
+          <select id="group-by-select" value={byColumnId} onChange={(event) => setPickedByColumnId(Number(event.target.value))}>
+            {columnIds.map((columnId) => (
+              <option key={columnId} value={columnId}>
+                {nameOf(columnId)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="excel-panel-field">
+          {t('csv.wb.show')}
+          <select id="group-aggregate-select" value={aggregate} onChange={(event) => setPickedAggregate(event.target.value as GroupAggregate)}>
+            <option value="count">{t('csv.wb.countOfRows')}</option>
+            <option value="sum" disabled={ofColumnId === null}>
+              {t('csv.wb.sumOf')}
+            </option>
+            <option value="avg" disabled={ofColumnId === null}>
+              {t('csv.wb.averageOf')}
+            </option>
+          </select>
+        </label>
+        {aggregate !== 'count' && ofColumnId !== null && (
+          <label className="excel-panel-field">
+            {t('csv.wb.column')}
+            <select id="group-of-select" value={ofColumnId} onChange={(event) => setPickedOfColumnId(Number(event.target.value))}>
+              {numberColumnIds.map((columnId) => (
+                <option key={columnId} value={columnId}>
+                  {nameOf(columnId)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </div>
+      <h3 className="excel-group-title" id="group-by-title">
+        {aggregate === 'count' ? t('csv.wb.rowsBy', { by: nameOf(byColumnId) }) : aggregate === 'sum' ? t('csv.wb.sumBy', { of: ofName, by: nameOf(byColumnId) }) : t('csv.wb.averageBy', { of: ofName, by: nameOf(byColumnId) })}
+      </h3>
+      <ul className="excel-group-list" id="group-by-list">
+        {groupTotals.slice(0, MAX_LISTED_GROUPS).map((group, position) => (
+          <li key={group.group} id={`group-by-item-${position}`}>
+            <span className="excel-group-bar">
+              <span className="excel-group-fill" style={{ width: `${(Math.abs(group.value) / largestValue) * 100}%` }} />
+              <span className="excel-group-name" dir="auto">
+                {group.group}
+              </span>
+            </span>
+            <span className="excel-group-value">{formatNumber(group.value, decimals)}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="excel-panel-note" id="group-by-note" role="status">
+        {aggregate === 'avg' ? tp('csv.wb.groupsNoteAverage', groupTotals.length, { rows: rowIds.length }) : tp('csv.wb.groupsNote', groupTotals.length, { total: formatNumber(total, decimals), rows: rowIds.length })}
+        {groupTotals.length > MAX_LISTED_GROUPS && ` ${t('excel.panel.firstShown', { count: MAX_LISTED_GROUPS })}`}
+      </p>
     </div>
   )
 }

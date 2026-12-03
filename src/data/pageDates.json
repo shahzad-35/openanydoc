@@ -1,14 +1,14 @@
 {
   "/en": {
-    "hash": "041d5a581f32086386926f46276171412fc0f01c",
-    "date": "2026-12-01"
+    "hash": "8afb527d7b89e16d905a2afccdbe21de7c658c5f",
+    "date": "2026-12-03"
   },
   "/en/about": {
-    "hash": "f434e9055671e9906a80cfb65ba813ebd1e0949b",
-    "date": "2026-11-30"
+    "hash": "be686b7f97a9d022c73fb126e21541a2f1aa0ba8",
+    "date": "2026-12-01"
   },
   "/en/privacy": {
-    "hash": "88b3929ebce885d47ed324b6b1ceae9cb41d8142",
+    "hash": "247ce74c58f276821f864f5c27eb41611199d5af",
     "date": "2026-12-01"
   },
   "/en/terms": {
@@ -60,7 +60,7 @@
     "date": "2026-11-30"
   },
   "/en/pdf-tools-without-upload": {
-    "hash": "f54e6c2a9cff2b162a188f027b9f7bf0a06470cb",
+    "hash": "f7766396cc00d9afaa3490a037acf5174bbd43b8",
     "date": "2026-12-01"
   },
   "/en/open-txt-file": {
@@ -112,8 +112,8 @@
     "date": "2026-11-30"
   },
   "/en/remove-background-without-upload": {
-    "hash": "9d27a10b013bd7b5c3cb51bc7be363afaaf9842a",
-    "date": "2026-12-01"
+    "hash": "85b77b9defb30c49b60851779ba6c67af6acfc3c",
+    "date": "2026-12-02"
   },
   "/en/spreadsheet-to-ai-chat": {
     "hash": "98dddbd05681becfc6f068ed4efa47ab1a2fdfa7",
@@ -228,539 +228,543 @@
     "date": "2026-11-30"
   },
   "/en/make-scanned-pdf-searchable": {
-    "hash": "e9544899a18d7b1aa56d56c5ebb5fdbf21cddce1",
-    "date": "2026-11-30"
+    "hash": "25aa50f87ad89f44bf979b23c707024da8d5afe4",
+    "date": "2026-12-02"
   },
   "/en/guides": {
     "hash": "5ef6a878ce50759b6f5997ed4c29e872cc6fc093",
     "date": "2026-11-30"
   },
   "/en/pdf-tools": {
-    "hash": "7326f529afe63ff482459cfcc5411ac3b6080627",
-    "date": "2026-11-29"
+    "hash": "4c50d1fa641affe6c2b10ff36ca3906cde1e4952",
+    "date": "2026-12-01"
   },
   "/en/video-tools": {
     "hash": "ebb46256857828becd331cc7d3ffaec64f8fb9ba",
     "date": "2026-11-29"
   },
   "/en/image-tools": {
-    "hash": "8cb83a247dc52d46371468a6fdd3d1aa9fa649bd",
-    "date": "2026-11-29"
+    "hash": "aee69c883c23b556b2d1894f8fb5c67e2712567e",
+    "date": "2026-12-02"
   },
   "/en/data-tools": {
     "hash": "31373c4b1619d71a9c31e7e461632d1956c8de19",
     "date": "2026-11-30"
   },
   "/en/ai-tools": {
-    "hash": "2a5bc6c6a56f5542c367d2ba43e1d4b6ac52160c",
-    "date": "2026-11-24"
+    "hash": "ccf6543eaac07e7c5c01340a3bee260705b6c7c9",
+    "date": "2026-12-01"
   },
   "/en/office-tools": {
-    "hash": "eb200484c96d8a82356f74cae02d1e11c6938df6",
-    "date": "2026-11-30"
+    "hash": "639bf018f25e22809f81b09c43cb268b41f730ff",
+    "date": "2026-12-01"
   },
   "/en/all-tools": {
-    "hash": "29f57ebd18accc6c2491422c71ea971a25f4cb3a",
-    "date": "2026-11-30"
+    "hash": "879ce9154a0e956a3a14c48e85a533ef864bcf76",
+    "date": "2026-12-01"
   },
   "/en/pdf-viewer": {
-    "hash": "5bc838e2a8167d9f53ddfa01d88310f024095d26",
-    "date": "2026-12-01"
+    "hash": "0432b51124699716738614520abe9aef4c03feb5",
+    "date": "2026-12-03"
   },
   "/en/merge-pdf": {
-    "hash": "9ac5f3858f8b484950b5f882df096d06aec0a287",
-    "date": "2026-12-01"
+    "hash": "dd59d913e5e9871358bea8d484807694b688d1a6",
+    "date": "2026-12-02"
   },
   "/en/split-pdf": {
-    "hash": "bc4f64cb61eed18be80e49071464e79d56e6d286",
-    "date": "2026-12-01"
+    "hash": "7b097034a824384f981869ac728d187a66720038",
+    "date": "2026-12-02"
   },
   "/en/remove-pdf-pages": {
-    "hash": "3fbddebeac011e6deaaf79cfaa67219eb4917281",
-    "date": "2026-12-01"
+    "hash": "51f929f908d7c51279827ebe08e88b4f4107cf80",
+    "date": "2026-12-02"
   },
   "/en/extract-pdf-pages": {
-    "hash": "e2a17334e3efa269330fc067d5a7ce454d96b339",
-    "date": "2026-12-01"
+    "hash": "1af4b1c5d63f442a8ea1d29bac7136c2ff66bc26",
+    "date": "2026-12-02"
   },
   "/en/organize-pdf": {
-    "hash": "35455f246085edca31f4895676f1e406a1b2bc4a",
-    "date": "2026-12-01"
+    "hash": "d0fcc9888fb91cdad2d47b0a8588bba29346031f",
+    "date": "2026-12-02"
   },
   "/en/add-blank-page-pdf": {
-    "hash": "03e5d893cd1a1cf5dd9b752023f8539da2b3b057",
-    "date": "2026-12-01"
+    "hash": "49e3a521a63fe672fccb61fe6a25c6ca30ddd653",
+    "date": "2026-12-02"
   },
   "/en/scan-to-pdf": {
-    "hash": "3a767cc2a4cd7caff1bd108b25c2e302506d0f54",
-    "date": "2026-12-01"
+    "hash": "8804969f5ce10060a2c51e7cd02dfa84063c70db",
+    "date": "2026-12-02"
   },
   "/en/rotate-pdf": {
-    "hash": "624a970a84a23042264d616ccedd10d48240266b",
-    "date": "2026-12-01"
+    "hash": "26263ba926dd8d16ae0657b8a46ddfcd162cf1c1",
+    "date": "2026-12-02"
   },
   "/en/crop-pdf": {
-    "hash": "65dc84c99e68e8f089ef6f98e0a34874d75ba1c3",
-    "date": "2026-12-01"
+    "hash": "ed3c3bc7974364c6ad6755a17224acfe80fbad88",
+    "date": "2026-12-02"
   },
   "/en/ocr-pdf": {
-    "hash": "e298219a07d2805d7779c73da802cd35443cf122",
-    "date": "2026-12-01"
+    "hash": "bd62301efedf40e53c8acf555391da4897e0c877",
+    "date": "2026-12-02"
   },
   "/en/compress-pdf": {
-    "hash": "75fe956f25b85d1a682558d67dc972712067eb90",
-    "date": "2026-12-01"
+    "hash": "30635de312388a77705edd88ea10ca4f7d22f1cd",
+    "date": "2026-12-02"
   },
   "/en/pdf-to-grayscale": {
-    "hash": "87aad54f5797fc21ba4d51646181eb2954f2bf0f",
-    "date": "2026-12-01"
+    "hash": "38c704a5b7ba1c6327014eee35ba15f50470f0a2",
+    "date": "2026-12-02"
   },
   "/en/repair-pdf": {
-    "hash": "d5abafed3eeaa9aacd5596cc5d3e5f1d3e6ee900",
-    "date": "2026-12-01"
+    "hash": "bc9440a8a83c4a32892aefda342ca1e70a8d9cdb",
+    "date": "2026-12-02"
   },
   "/en/jpg-to-pdf": {
-    "hash": "376819152b220182886aad7290e7940f32acbb23",
-    "date": "2026-12-01"
+    "hash": "3b2e94a9b199f1023ee9e4b6f2c63afb0138685a",
+    "date": "2026-12-02"
   },
   "/en/word-to-pdf": {
-    "hash": "ee3d33ce65a1912fe1e1c470a19d58f6f30c520c",
-    "date": "2026-12-01"
+    "hash": "2719afd43cfd99febf7c34d2fcaa53ee4bbe4337",
+    "date": "2026-12-02"
   },
   "/en/excel-to-pdf": {
-    "hash": "e823a646390d975d718a146caadf27d1274ac85e",
-    "date": "2026-12-01"
+    "hash": "6dedc54a2d2e148aa39f3b47f180292fb53bbac5",
+    "date": "2026-12-02"
+  },
+  "/en/epub-to-pdf": {
+    "hash": "3a7a164f1d7cea2f96679620356620a5ee902151",
+    "date": "2026-12-02"
   },
   "/en/pptx-to-pdf": {
-    "hash": "dd8f6fd260f0b52ddbdc9bb71a925b540482e90b",
-    "date": "2026-12-01"
+    "hash": "0b8adbe839c10d2c434b31a929101dd4b32e15b3",
+    "date": "2026-12-02"
   },
   "/en/markdown-to-pdf": {
-    "hash": "d7271f593746d896756e5894f6f9af0e2240270a",
-    "date": "2026-12-01"
+    "hash": "5a62879da0abb3697b364c27ae41107348aef564",
+    "date": "2026-12-02"
   },
   "/en/text-to-pdf": {
-    "hash": "b5d27d76c094216821329fefbe5b73c72dd583a5",
-    "date": "2026-12-01"
+    "hash": "84031116a12ba556fb4f87621328b78858a8a450",
+    "date": "2026-12-02"
   },
   "/en/csv-to-pdf": {
-    "hash": "a218bc1bcda6a28b2c7cd62e2e766c6315f25fb0",
-    "date": "2026-12-01"
+    "hash": "0396db95cdd8f5b031cf77197bc628eed89d43b5",
+    "date": "2026-12-02"
   },
   "/en/html-to-pdf": {
-    "hash": "8fdf3883a33c7d3090a753efacd6f354451ca61d",
-    "date": "2026-12-01"
+    "hash": "8d1c278a79300f1acf3fcdecd9e224771632c512",
+    "date": "2026-12-03"
   },
   "/en/pdf-to-jpg": {
-    "hash": "b9cd73ed9936187c2057acedfdb6344bfd30acdd",
-    "date": "2026-12-01"
+    "hash": "76b6a8c8ad145c976dcd00a4b1b30b0b7da53f9c",
+    "date": "2026-12-02"
   },
   "/en/pdf-to-png": {
-    "hash": "dd395658a6ee35c039458981be21bc5fe1120590",
-    "date": "2026-12-01"
+    "hash": "a9f1f555ede0699bee8efd24fd91278da5bca4a0",
+    "date": "2026-12-02"
   },
   "/en/pdf-to-text": {
-    "hash": "1297587a0913e98993e2dc60bfc72c87fe67d41e",
-    "date": "2026-12-01"
+    "hash": "03c1d70cb9d36279a774f86d469081d6b4d90303",
+    "date": "2026-12-02"
   },
   "/en/pdf-to-word": {
-    "hash": "640637ce5926105324c43839bceca31d8b576976",
-    "date": "2026-12-01"
+    "hash": "fc4a0362b4a5d701bcd525c7166cc38d1c215704",
+    "date": "2026-12-02"
   },
   "/en/pdf-to-excel": {
-    "hash": "907a4127e989965fd05c5e5e86105901b546d67d",
-    "date": "2026-12-01"
+    "hash": "bdea5f0d03d6a29b73b31678c35eb762e47e72cb",
+    "date": "2026-12-02"
   },
   "/en/pdf-to-powerpoint": {
-    "hash": "6f7e9f41d98582c3fffaf8c6dca559f5c72b1c5e",
-    "date": "2026-12-01"
+    "hash": "c7db99936366d0015b8aefd9972ecd58fbbe423c",
+    "date": "2026-12-02"
   },
   "/en/pdf-to-markdown": {
     "hash": "d4adeb82b49ab8b40808282021242f1bf619ad95",
     "date": "2026-12-01"
   },
   "/en/extract-pdf-images": {
-    "hash": "c8620a761f91f16f8bbabf9cd3eb815d101e111d",
-    "date": "2026-12-01"
+    "hash": "91d2f7732a1aeaef8662cdeb94592de3f04045e0",
+    "date": "2026-12-02"
   },
   "/en/add-page-numbers": {
     "hash": "ae872672cb55619c1a32532fd14902ad5ef92d3d",
     "date": "2026-12-01"
   },
   "/en/edit-pdf": {
-    "hash": "4d1949c4820258bece61f70c51dbf235ee8734fc",
-    "date": "2026-12-01"
+    "hash": "9ec6517f667bb3968cf9fbe33fb82f0431ba33e1",
+    "date": "2026-12-02"
   },
   "/en/fill-pdf": {
-    "hash": "1a0b8f52233165a20478ca05d2122e3e2fbd3296",
-    "date": "2026-12-01"
+    "hash": "a129ca2d249f6095d232c79dade783fc820f4283",
+    "date": "2026-12-02"
   },
   "/en/flatten-pdf": {
-    "hash": "ae53b518b812cd71e000b769be58dda2cf306b45",
-    "date": "2026-12-01"
+    "hash": "999a4e3222555ce3137fb7e74ade9c503849b6aa",
+    "date": "2026-12-02"
   },
   "/en/pdf-forms": {
-    "hash": "c1f21bfdeea4c367aab554cd3bf528db24658123",
-    "date": "2026-12-01"
+    "hash": "70c21991f8466d8f272098ea97a69e19edc09168",
+    "date": "2026-12-02"
   },
   "/en/watermark-pdf": {
-    "hash": "270a01e415d7c841f1b7820b6c22dddcf4653a17",
-    "date": "2026-12-01"
+    "hash": "e5dec14e677daba3c1b5ebcf11f829a5494db5fd",
+    "date": "2026-12-02"
   },
   "/en/header-footer-pdf": {
     "hash": "8393d9e3d216df71d702b4f480b449a5d18f8687",
     "date": "2026-12-01"
   },
   "/en/sign-pdf": {
-    "hash": "56065a200e4ed0910ef682967837abfabb29389e",
-    "date": "2026-12-01"
+    "hash": "30659079d65198afc7eb2e248933a3e05bca3f74",
+    "date": "2026-12-02"
   },
   "/en/redact-pdf": {
-    "hash": "161c1734501cb9a61e554f2288b44ddd52c820dd",
-    "date": "2026-12-01"
+    "hash": "31dad96d92fb72ca6c33c0a9c6dfbcbb9cc635c7",
+    "date": "2026-12-02"
   },
   "/en/compare-pdf": {
-    "hash": "e9e8bbc4baf58c8b338fd18a360343f35ebdb5a4",
-    "date": "2026-12-01"
+    "hash": "c7983bbf42f58f03431b7f75f2500dc1b87eb0d0",
+    "date": "2026-12-02"
   },
   "/en/protect-pdf": {
-    "hash": "9e6295ada8eab4cefe06968d3d44f26c4052e95b",
-    "date": "2026-12-01"
+    "hash": "a003bc7f0c21bdfea812218dd8cf9240b0588f76",
+    "date": "2026-12-02"
   },
   "/en/remove-pdf-metadata": {
-    "hash": "f980300cab40c92592b462336489ab2f8b4eb0a5",
-    "date": "2026-12-01"
+    "hash": "de888cf33955a57abee36b9cb784506de6b019c6",
+    "date": "2026-12-02"
   },
   "/en/unlock-pdf": {
-    "hash": "252668ab4ed4d3eee51158b58132c89998e6b7b4",
-    "date": "2026-12-01"
+    "hash": "bf5150e23baa5ef92b6f09cda94a2d09b0d891ff",
+    "date": "2026-12-02"
   },
   "/en/translate-pdf": {
-    "hash": "0cb3838e00a0c75f76fe0f2cfb18b88421512fbc",
-    "date": "2026-12-01"
+    "hash": "5a3be348e52e09012d759d7d2d055a7fd44660b3",
+    "date": "2026-12-02"
   },
   "/en/image-viewer": {
-    "hash": "adb58a9f1d266410df55aaa33dbd310c597a4b19",
-    "date": "2026-12-01"
+    "hash": "5ac1be4d9b18eda4038d99c1d9b05806f2c788d3",
+    "date": "2026-12-03"
   },
   "/en/image-metadata-viewer": {
-    "hash": "6757f1b7b732ca00f682d4032687e6a4a82c4909",
-    "date": "2026-12-01"
+    "hash": "6b2fbbc12544e286683b722ef792a460daa959c4",
+    "date": "2026-12-03"
   },
   "/en/compress-image": {
-    "hash": "57ac9d32fb0d9511c3484061e06063f4fa15812d",
-    "date": "2026-12-01"
+    "hash": "e722b45f12eedb78d048cf7a72c6bf43d1923fb0",
+    "date": "2026-12-02"
   },
   "/en/resize-image": {
-    "hash": "15dcfea69efccbc8117570b37bfaca6492d0f5db",
-    "date": "2026-12-01"
+    "hash": "07e09b7d09e7652fbafa23cbc9e00b8f4427af0b",
+    "date": "2026-12-02"
   },
   "/en/crop-image": {
-    "hash": "d99628399fa33243942d6aa9991c3347c806391d",
-    "date": "2026-12-01"
+    "hash": "1f1c94d91836c3c75792e050c4069aa9328c8585",
+    "date": "2026-12-02"
   },
   "/en/rotate-image": {
-    "hash": "70fe345e9474ffcfbeb53ced4a7773f4a7cfcb72",
-    "date": "2026-12-01"
+    "hash": "2aa0a8e259f2e51699542b89d01b9236dfca1872",
+    "date": "2026-12-02"
   },
   "/en/flip-image": {
-    "hash": "0fdcbd8dc34a85caebbc5c27694c8cc11e1eb6a7",
-    "date": "2026-12-01"
+    "hash": "f3c1ea260c81a8a8ba46a6202ae3c4db98f2344b",
+    "date": "2026-12-02"
   },
   "/en/watermark-image": {
-    "hash": "b8863f9b5aa040b8a45b0f0bf53054cf7f5d28e8",
-    "date": "2026-12-01"
+    "hash": "843da90e488c7c11a224643f21e1335f42de95e4",
+    "date": "2026-12-02"
   },
   "/en/blur-face": {
-    "hash": "fc30e08b9f0640a34abf611e24b74c58bacc1422",
-    "date": "2026-12-01"
+    "hash": "3a26ea7836d3eccb984cff01ef1ccaefd8af9246",
+    "date": "2026-12-02"
   },
   "/en/remove-background": {
-    "hash": "102d51c542b2edd9d7ede5ffb7409065307b8e31",
-    "date": "2026-12-01"
+    "hash": "6ce39a3b138522ef86d3cb4e70e82c47ae02dd4b",
+    "date": "2026-12-02"
   },
   "/en/upscale-image": {
-    "hash": "98d1a5ee65a39bed5df62071b88aa99b0555c088",
-    "date": "2026-12-01"
+    "hash": "e423e90e02cf5d47c13441298c90f32e11c3c4b3",
+    "date": "2026-12-02"
   },
   "/en/image-to-text": {
-    "hash": "628ab20faf7c380abe306da1c383b966f9be433d",
-    "date": "2026-12-01"
+    "hash": "4db13ab892385c1f8f6d4a989d1deaeb2c0b708a",
+    "date": "2026-12-02"
   },
   "/en/remove-image-metadata": {
-    "hash": "006d2fd87f59eed1bea0cfb461c2d23a74f82e79",
-    "date": "2026-12-01"
+    "hash": "1e7475258c5951da01495a7c4110aa050ebc8717",
+    "date": "2026-12-02"
   },
   "/en/photo-editor": {
-    "hash": "21cba17d04dc1c94a06987bacdecb33510844c59",
-    "date": "2026-12-01"
+    "hash": "94327b2cf3fb0f95ece3c3bf62eff19ebe1dc491",
+    "date": "2026-12-02"
   },
   "/en/convert-image": {
-    "hash": "2ec7d5e47dd61271dd84519e7e8ac783f8b994c9",
-    "date": "2026-12-01"
+    "hash": "474799f2bca47c994541dbf721722b6a3e96a7f2",
+    "date": "2026-12-02"
   },
   "/en/heic-to-jpg": {
-    "hash": "fb3b98465036a3c9bc0e30fa36eca0004fb789c6",
-    "date": "2026-12-01"
+    "hash": "7cecf9951a79172ec4551035a22642aacf5a4ac4",
+    "date": "2026-12-02"
   },
   "/en/webp-to-jpg": {
-    "hash": "b2de0ee88ecde571d9e2efbe2b90929a79980602",
-    "date": "2026-12-01"
+    "hash": "e6a3d19f409e506f1dccecaa1e37c835a1b0aca4",
+    "date": "2026-12-02"
   },
   "/en/png-to-jpg": {
-    "hash": "ddd96a5cfc1ee5b317c0ea6e9baa60df91434170",
-    "date": "2026-12-01"
+    "hash": "67fa00e1253600aac1f0cc0359bda757ced7a662",
+    "date": "2026-12-02"
   },
   "/en/jpg-to-png": {
-    "hash": "fb39c704a2fcf307f80d90524dafebd0d02cfd10",
-    "date": "2026-12-01"
+    "hash": "c10de881639132c754199dc52dbafed9d005a324",
+    "date": "2026-12-02"
   },
   "/en/svg-to-png": {
-    "hash": "09a5d88ed9fd0dd3e2fa9fce591b7103b5c2fa0f",
-    "date": "2026-12-01"
+    "hash": "52eac4fe064b490dfde3d47a7627ea8a5000fc41",
+    "date": "2026-12-02"
   },
   "/en/image-to-webp": {
-    "hash": "dcc8b4d50124052987e18f25cab1d88f83ce1105",
-    "date": "2026-12-01"
+    "hash": "47d77e53091091f0b337f782de86d28aadd2f321",
+    "date": "2026-12-02"
   },
   "/en/meme-generator": {
-    "hash": "05fabcc7b87b47623e9cc36899a8c8f91dfa8fdb",
-    "date": "2026-12-01"
+    "hash": "805842849017566906a7d76b7f70b04533185788",
+    "date": "2026-12-02"
   },
   "/en/video-player": {
-    "hash": "f3054f64b9e9050a33812f68c2e9c7dd9d6c4706",
-    "date": "2026-12-01"
+    "hash": "96e3c060f2746634053fe6cdb6668c953e60b499",
+    "date": "2026-12-02"
   },
   "/en/video-converter": {
-    "hash": "ee005c16c6570459d0047f3fe7cc91f182a47135",
-    "date": "2026-12-01"
+    "hash": "12ca47128ef6fa9d189dc6318b475fd06ba5da2c",
+    "date": "2026-12-02"
   },
   "/en/mov-to-mp4": {
-    "hash": "e79e7fd2876b7ca2408be1321ca7804bcde0fc6c",
-    "date": "2026-12-01"
+    "hash": "eefe01813938936f27fc58e7f911b6ceb270a3ea",
+    "date": "2026-12-02"
   },
   "/en/webm-to-mp4": {
-    "hash": "d6de329d9c75c76d66039408860e327be527bb91",
-    "date": "2026-12-01"
+    "hash": "d86bf6e3fee995893e61fce04298873509f55921",
+    "date": "2026-12-02"
   },
   "/en/mkv-to-mp4": {
-    "hash": "cc5498b6a7982509c22069c0414bf58f4f7173ab",
-    "date": "2026-12-01"
+    "hash": "cec3b31edbe6398bcd002b0c23facab971a3111e",
+    "date": "2026-12-02"
   },
   "/en/compress-video": {
-    "hash": "184876650ed90857cb8f64430c9d39e89aae7c3d",
-    "date": "2026-12-01"
+    "hash": "fd38c31a5ea19d5637e6a848ac5cc479d98cac01",
+    "date": "2026-12-02"
   },
   "/en/resize-video": {
-    "hash": "9d69d9b01da518287abba1169d4e8e1645182d11",
-    "date": "2026-12-01"
+    "hash": "d4cc133850bfe2d5df653c3cd6f0c447e78b9bc6",
+    "date": "2026-12-02"
   },
   "/en/trim-video": {
-    "hash": "1f274115afa018d28c3faf78038705c4289478c5",
-    "date": "2026-12-01"
+    "hash": "31f495c5299d7ccc0d2123072a02f0435c8d2c5d",
+    "date": "2026-12-02"
   },
   "/en/crop-video": {
-    "hash": "3278a9154ffbc1fe8097303c0d1ed6a79cc9bcdb",
-    "date": "2026-12-01"
+    "hash": "88031b7713a7eb38d1a8015aa785793b894bee4d",
+    "date": "2026-12-02"
   },
   "/en/rotate-video": {
-    "hash": "e43e9651a5995f9bf78a287987e6a19905626036",
-    "date": "2026-12-01"
+    "hash": "9bd6c1bcf00c43b70cb161d07bd7a93072323cd4",
+    "date": "2026-12-02"
   },
   "/en/flip-video": {
-    "hash": "69791d5261e69ef272f65e52a80cc1eb29aa043e",
-    "date": "2026-12-01"
+    "hash": "cd2b9e686c656159d84d2dc0ac2a12f8058dc44a",
+    "date": "2026-12-02"
   },
   "/en/merge-videos": {
-    "hash": "c83baff4d8ba8e1fc738b0f2fffc0505e56c19ce",
-    "date": "2026-12-01"
+    "hash": "e22625070615a4af20bf1beae7aee86652258cfc",
+    "date": "2026-12-02"
   },
   "/en/loop-video": {
-    "hash": "07fecc65916f16077d78732b2ac8985281345d1b",
-    "date": "2026-12-01"
+    "hash": "f1c5b81835cb9bba0ded13c758c1417a5f35d854",
+    "date": "2026-12-02"
   },
   "/en/change-video-speed": {
-    "hash": "4498ddc932d3dbd8a016de3126590d79d7167e47",
-    "date": "2026-12-01"
+    "hash": "f3ed0cac4f5b1822919cef823814e224e45cf3b4",
+    "date": "2026-12-02"
   },
   "/en/mute-video": {
-    "hash": "f048a5e6f53fcda2c1a5283d2c0c584183a21122",
-    "date": "2026-12-01"
+    "hash": "1295607924377141f6005f6f455c0d6797440f91",
+    "date": "2026-12-02"
   },
   "/en/add-audio-to-video": {
-    "hash": "11025b80b238a2ec9444a0d133833c11fdc9a699",
-    "date": "2026-12-01"
+    "hash": "8a3f16ebdbf41ba9372f8b6a2347ef933a3b5ed1",
+    "date": "2026-12-02"
   },
   "/en/add-text-to-video": {
-    "hash": "45fffee438ff69e8e8c070e7449267d8ba20e531",
-    "date": "2026-12-01"
+    "hash": "93ac20a7ccac6b80b9b3f509e6dabf56006c3550",
+    "date": "2026-12-02"
   },
   "/en/blur-video-area": {
-    "hash": "ffe5349fa0f0e148bfa3d9e67e9b74291caab1f0",
-    "date": "2026-12-01"
+    "hash": "29f2598a3d4274469a55a584cc9decab6807978b",
+    "date": "2026-12-02"
   },
   "/en/video-to-mp3": {
-    "hash": "94ff0837180d454767afaabc363131263e71721d",
-    "date": "2026-12-01"
+    "hash": "d2d03f5bca6b3bb66e0d178cbf8e543776d7fb97",
+    "date": "2026-12-02"
   },
   "/en/video-to-gif": {
-    "hash": "e3e1980958da54f1a892175cdb778b569eecb3e0",
-    "date": "2026-12-01"
+    "hash": "ffe2513aba834e736b392404fc1fb687f7b47c85",
+    "date": "2026-12-02"
   },
   "/en/extract-video-frames": {
-    "hash": "b766af69e6d8f39e8fcf9bff05f96fbfd7c664d5",
-    "date": "2026-12-01"
+    "hash": "3c01c5a106d588aa967d3a2d2ffcf34b2954ed9a",
+    "date": "2026-12-02"
   },
   "/en/pptx-to-video": {
-    "hash": "27db3e85d6bef1b9a3ebd0259c99b72d82f0d6e4",
-    "date": "2026-12-01"
+    "hash": "01bd007155ddd1445aca6096f27216b7dee1a421",
+    "date": "2026-12-02"
   },
   "/en/images-to-video": {
-    "hash": "b96b8195a9a35056745b85c1f8139f02acc9fda7",
-    "date": "2026-12-01"
+    "hash": "345710f8624f8945a8afd10070165f1572d422c5",
+    "date": "2026-12-02"
   },
   "/en/screen-recorder": {
-    "hash": "ddb2ebd6e81608cd5b8132a11474f2a2e39ddfe7",
-    "date": "2026-12-01"
+    "hash": "d5736ecd6aa3a201ea095f8141cc852c87fe05e1",
+    "date": "2026-12-02"
   },
   "/en/webcam-recorder": {
-    "hash": "c6dc2500c06d8432a228c429934eba86ced5cd86",
-    "date": "2026-12-01"
+    "hash": "53152e49910812827ac474827e0a1afc7f29b169",
+    "date": "2026-12-02"
   },
   "/en/csv-viewer": {
-    "hash": "4c9de92dbef2c142b1d8ad4cdf0308f9e2583c08",
-    "date": "2026-12-01"
+    "hash": "f1c6a82273d5f48666c9f5e0455a5a24fcc39aad",
+    "date": "2026-12-03"
   },
   "/en/large-csv-viewer": {
-    "hash": "88bfb04efda4d85ffdc5b95f5302cfec977a6789",
-    "date": "2026-12-01"
+    "hash": "ae0b4dbf040f188452efbf8033c941b63c553656",
+    "date": "2026-12-03"
   },
   "/en/tsv-viewer": {
-    "hash": "c8020904f1641d2384326db2701b24fa212e6b19",
-    "date": "2026-12-01"
+    "hash": "a6338792d43a74257418c613156a107b7f0222b1",
+    "date": "2026-12-03"
   },
   "/en/json-viewer": {
-    "hash": "4c8a2f196205b131d541a05024545d5c3817fe62",
-    "date": "2026-12-01"
+    "hash": "7291785da9d4fa8b3d23771dd8d87bdde2c2dc1e",
+    "date": "2026-12-03"
   },
   "/en/json-formatter": {
-    "hash": "af6cba51f4169e9afc841fa22989f3019404ea86",
-    "date": "2026-12-01"
+    "hash": "e84691dea7c7bef55213ceb7ee550075aa7aa9cb",
+    "date": "2026-12-03"
   },
   "/en/json-validator": {
-    "hash": "cb37ac66ed9a94a6e3716ffdfa8fd0965c204045",
-    "date": "2026-12-01"
+    "hash": "afcf34a8b89db95f69f201b0f0b249fb87618a40",
+    "date": "2026-12-03"
   },
   "/en/json-escape": {
-    "hash": "7d3b3730937c8d97b4c050dfa61354da65a82119",
-    "date": "2026-12-01"
+    "hash": "8f205820a9167364c3e6afc4f5d0f14c0311aecb",
+    "date": "2026-12-03"
   },
   "/en/json-minify": {
-    "hash": "4084b2354419373d167b56192eb62edffd8f2662",
-    "date": "2026-12-01"
+    "hash": "22973c0090ca151047df33c4374e6206855151eb",
+    "date": "2026-12-03"
   },
   "/en/json-sort": {
-    "hash": "7e4cc8674f62ca9c0c792ff32e0982a9a6c45f7d",
-    "date": "2026-12-01"
+    "hash": "1bdce634b920e55ea2be0da5c4a7c4f95ded8b45",
+    "date": "2026-12-03"
   },
   "/en/json-tree-viewer": {
-    "hash": "86f4c9ad7d9f245d369e7448687ad28986e1ca3c",
-    "date": "2026-12-01"
+    "hash": "ac2de1cc50ddd6b171ebe2dacf9ba011ca7c850d",
+    "date": "2026-12-03"
   },
   "/en/json-graph": {
-    "hash": "e09d268fb45a859b88f7cc3208ecbd8ce5c8a966",
-    "date": "2026-12-01"
+    "hash": "39ddd4c804e2ad4abfdfbca46a81e745daca0acd",
+    "date": "2026-12-03"
   },
   "/en/json-compare": {
-    "hash": "f14f2b8f2c378c42dc03127ecc1bf2188e8056c6",
-    "date": "2026-12-01"
+    "hash": "43883c45bf4e7ca32aa6f1ac5a9b833264397bb0",
+    "date": "2026-12-03"
   },
   "/en/json-schema": {
-    "hash": "ec64b70f234e135903b0266f769f43bde8e7d194",
-    "date": "2026-12-01"
+    "hash": "784e3959678c70095937627351f2c595cbf1c31f",
+    "date": "2026-12-03"
   },
   "/en/jsonpath": {
-    "hash": "405d9d9aaec76e2dba5e9f42824db578adced938",
-    "date": "2026-12-01"
+    "hash": "20e5aeefe7ea9d47e83b48e1dd7e504bafebdbd5",
+    "date": "2026-12-03"
   },
   "/en/json-to-yaml": {
-    "hash": "46f79dea9371e4c8a3c1e7e56ff94890fce51390",
-    "date": "2026-12-01"
+    "hash": "ae2ee906bc28c911f11b4309ce87359690abc3c0",
+    "date": "2026-12-03"
   },
   "/en/yaml-to-json": {
-    "hash": "2bcde1fa86ed67e421a91643f120b055b2657fe1",
-    "date": "2026-12-01"
+    "hash": "e0e78f001fa2894b75a08816a5412d6e424ae4a2",
+    "date": "2026-12-03"
   },
   "/en/json-to-xml": {
-    "hash": "cc6651d11232976815e1eb3eeb1bf3be56b9ac86",
-    "date": "2026-12-01"
+    "hash": "e92e8c0ed7d48a33ed1fce342b37e0cdbae0322f",
+    "date": "2026-12-03"
   },
   "/en/xml-to-json": {
-    "hash": "4c090e1918092c0c10a05280295e824f578c6ea7",
-    "date": "2026-12-01"
+    "hash": "080beeb5e50f0b8ceb267fdfee04c768890cc92b",
+    "date": "2026-12-03"
   },
   "/en/json-to-typescript": {
-    "hash": "87c95596b3a7c66aa842d429a56d7874112acdb1",
-    "date": "2026-12-01"
+    "hash": "685fd021157883e5135fb8284cedc59ab596e762",
+    "date": "2026-12-03"
   },
   "/en/json-to-python": {
-    "hash": "772eda86fd3f68f39ba9e7bcdf298c5ef620300a",
-    "date": "2026-12-01"
+    "hash": "d4c2da596ce6e4e4c3ca92ac7ef803dbc4025fd4",
+    "date": "2026-12-03"
   },
   "/en/json-to-go": {
-    "hash": "449de526a299b6ba8a7765227076fa35cd7da1e2",
-    "date": "2026-12-01"
+    "hash": "7be27575b0d49bde1f9b7e56d46c1a945ad9ad8f",
+    "date": "2026-12-03"
   },
   "/en/json-to-java": {
-    "hash": "9458bf98bbba69d929d5b493f8605ddfddd197d7",
-    "date": "2026-12-01"
+    "hash": "25775ed4108b2c02bee10b0595b1c440701fd9cf",
+    "date": "2026-12-03"
   },
   "/en/json-to-csharp": {
-    "hash": "5d86c808fb11c9b5174091686ad874a67bb6918a",
-    "date": "2026-12-01"
+    "hash": "a7ed399d5e0d3370d63af24afb99bb135376fa14",
+    "date": "2026-12-03"
   },
   "/en/jsonl-viewer": {
-    "hash": "b028a392211703776551edfbe77d6f117e127dc3",
-    "date": "2026-12-01"
+    "hash": "aa484e5a9d65448502ef8b95d7ee346c0bc8f2fc",
+    "date": "2026-12-03"
   },
   "/en/json5-viewer": {
-    "hash": "a4e5b243881447c9c23a1332bb015d6fa952f2e5",
-    "date": "2026-12-01"
+    "hash": "13f37949fc8c8378afc88b7457dbdf134c18b857",
+    "date": "2026-12-03"
   },
   "/en/geojson-viewer": {
-    "hash": "1446935d6b9ff06f9494dabf1f7979dd2fc058de",
-    "date": "2026-12-01"
+    "hash": "7ba9254b54b09d689935cb71a7d42d3daab58f44",
+    "date": "2026-12-03"
   },
   "/en/json-table-viewer": {
-    "hash": "1e11e9dee8209d838d6166651995d1349ecdcf93",
-    "date": "2026-12-01"
+    "hash": "e6b6f74fc7e222b5a708157bd7c44663720c895b",
+    "date": "2026-12-03"
   },
   "/en/json-repair": {
-    "hash": "ab5b820b2702e4265c1800d4ef386fcea09db52a",
-    "date": "2026-12-01"
+    "hash": "af3b2fb60d9ac674d0d0a5a9639f32ef5e100217",
+    "date": "2026-12-03"
   },
   "/en/json-remove-empty": {
-    "hash": "65f9cf0acd902381f8c1ef819fd2f5986fbd2d14",
-    "date": "2026-12-01"
+    "hash": "538ed8e7ed353c8426e0870d720a59f8eb7b94a4",
+    "date": "2026-12-03"
   },
   "/en/open-json-from-url": {
-    "hash": "973e66f1e9e6defea68aa3f3d1ca675f934aa54a",
-    "date": "2026-12-01"
+    "hash": "f98b185b6bebb0318a222f9574a840c76d953286",
+    "date": "2026-12-03"
   },
   "/en/json-to-excel": {
-    "hash": "a9f88dcf413c956a5eb5f0b1912d0f025eada0c7",
-    "date": "2026-12-01"
+    "hash": "632db32690b3d4d1df7ae26aa00d1ef4c129f23d",
+    "date": "2026-12-03"
   },
   "/en/csv-to-sql": {
-    "hash": "bbff4a8b146c049d8708d2bacc276accd49123cc",
-    "date": "2026-12-01"
+    "hash": "eb8372fe7c552c89aabe04ab85b207463679195d",
+    "date": "2026-12-02"
   },
   "/en/excel-to-sql": {
     "hash": "68ef8561d7895af9f12725d9684f9435181efb02",
     "date": "2026-12-01"
   },
   "/en/csv-to-xml": {
-    "hash": "8ac5194f50341e47a8d2bcb05abfae733ba82330",
+    "hash": "730c3ec82a3f00677c580eba080742537d83d825",
     "date": "2026-12-01"
   },
   "/en/excel-to-xml": {
@@ -768,7 +772,7 @@
     "date": "2026-12-01"
   },
   "/en/csv-to-yaml": {
-    "hash": "c75ead12ce121fc3db3b78a0effbad1393eff505",
+    "hash": "eaf491b0233f496e53fb51f7a29daa852272e414",
     "date": "2026-12-01"
   },
   "/en/excel-to-yaml": {
@@ -776,7 +780,7 @@
     "date": "2026-12-01"
   },
   "/en/csv-to-markdown": {
-    "hash": "9481251559c7dfcd196a920664c424915d39931f",
+    "hash": "13bedb96a9ab3ca241386b4ea3ef1c5706edc55e",
     "date": "2026-12-01"
   },
   "/en/excel-to-markdown": {
@@ -784,7 +788,7 @@
     "date": "2026-12-01"
   },
   "/en/csv-to-html": {
-    "hash": "ff6311104cdab9bc550876b5252abc60af5a9d2f",
+    "hash": "1714c2f47738a45b8341a189e0956a4e742f78fc",
     "date": "2026-12-01"
   },
   "/en/excel-to-html": {
@@ -792,391 +796,407 @@
     "date": "2026-12-01"
   },
   "/en/csv-to-latex": {
-    "hash": "c5bd1280666e9c7da13e0ea7a682a9065b9594db",
-    "date": "2026-12-01"
+    "hash": "f1c6e0704f28fba180dae60620b4e48621ce5590",
+    "date": "2026-12-02"
   },
   "/en/excel-to-latex": {
     "hash": "3d661c72701d046a1a596a97d446c157343f32da",
     "date": "2026-12-01"
   },
   "/en/csv-to-fixed-width": {
-    "hash": "59f766c6409cfc77447009e494d9aeec6674e6fd",
-    "date": "2026-12-01"
+    "hash": "ef8a5bf970e0a0986b58d9df240a9bf21869c49a",
+    "date": "2026-12-02"
   },
   "/en/excel-to-fixed-width": {
     "hash": "897b5fab9815aee200b607668439095313f98b3f",
     "date": "2026-12-01"
   },
   "/en/xml-to-csv": {
-    "hash": "a487cd9f207eeeef0949cf612c138d19548df3ff",
-    "date": "2026-12-01"
+    "hash": "20c18a815c6393b473072e6d1cfc0d9d50565618",
+    "date": "2026-12-03"
   },
   "/en/yaml-to-csv": {
-    "hash": "cb1d754372e3866de171f46c5c04437385ddcfb7",
-    "date": "2026-12-01"
+    "hash": "27a614c298282cc5e036bac0375a186e265bee5f",
+    "date": "2026-12-03"
   },
   "/en/html-table-to-csv": {
-    "hash": "7aacbdbfa39d6696dbcb426a5ed316a1437d0ea1",
-    "date": "2026-12-01"
+    "hash": "e76d22bc61a8678151622d6b9f48dfbbfe6f738e",
+    "date": "2026-12-03"
   },
   "/en/sql-to-csv": {
-    "hash": "d31b51e65a857989ce7edd2facad039dfae9ef6c",
-    "date": "2026-12-01"
+    "hash": "69311551cc5cccee815e92827b629f2863e8b627",
+    "date": "2026-12-03"
   },
   "/en/csv-validator": {
-    "hash": "6b6c435e2350d0bfae7332437743b75575b9ce6f",
-    "date": "2026-12-01"
+    "hash": "1aed46875dbcd28deee76f871b4f49ee7da5fefe",
+    "date": "2026-12-03"
   },
   "/en/split-csv": {
-    "hash": "b4f1cfccd5c3e7bcbf8a3a49601fb718ddaa4291",
-    "date": "2026-12-01"
+    "hash": "496a2c8ffba664589c1d14db8b48a166750bb5e7",
+    "date": "2026-12-03"
   },
   "/en/sql-on-csv": {
-    "hash": "bdc8f328ad2189e598894eccc439c4e5900e9314",
-    "date": "2026-12-01"
+    "hash": "527e076a7f4910e5d78eb76a22ab8c9fcfd87432",
+    "date": "2026-12-03"
   },
   "/en/pivot-table": {
-    "hash": "46693e4918677b7993920be5b498f4d0a994fe3e",
-    "date": "2026-12-01"
+    "hash": "0e8c7e11dee5afa3fca7f2716bd3a810d4aa2fec",
+    "date": "2026-12-03"
   },
   "/en/chart-maker": {
-    "hash": "2457cd6af33ea43fee8362114df301fe21d8b74f",
-    "date": "2026-12-01"
+    "hash": "38cc0c31d03e48f300b8098e85d767a5c7304889",
+    "date": "2026-12-03"
   },
   "/en/remove-duplicates": {
-    "hash": "ca604b2de8665097491f1701ba70a8ebb065ba76",
-    "date": "2026-12-01"
+    "hash": "0e4bc37f4387834858ad868007312abca2a55357",
+    "date": "2026-12-03"
   },
   "/en/transpose": {
-    "hash": "1ea912e4c0ace4548ff8a8fbd8aee5d97e907764",
-    "date": "2026-12-01"
+    "hash": "6dd59e040ac64e2c8ad24a994019aee05a81745f",
+    "date": "2026-12-03"
   },
   "/en/change-case": {
-    "hash": "ed27a0bdf2db15c10a2698b08586187352d51161",
-    "date": "2026-12-01"
+    "hash": "8d01531b34f22f7e1c201efc995382cc3784507c",
+    "date": "2026-12-03"
   },
   "/en/parquet-viewer": {
-    "hash": "b97a93f09c391bbe9cfd6901bd1c4fc7f3c752af",
-    "date": "2026-12-01"
+    "hash": "872d80158e936456b20d2e4e0c47162b68a2061f",
+    "date": "2026-12-03"
   },
   "/en/column-profile": {
-    "hash": "25e701e0caceddaa7df5f5ed61daf2e38cac51e8",
-    "date": "2026-12-01"
+    "hash": "ac4f58bea59aa44c6d06f6f4dbf559be08f42633",
+    "date": "2026-12-03"
   },
   "/en/trim-spaces": {
-    "hash": "8af7cf19342d684fa8b672875d8e238252a9c329",
-    "date": "2026-12-01"
+    "hash": "62d5a351ad5c03e154a03634e0b2516a5ba45b65",
+    "date": "2026-12-03"
   },
   "/en/fill-down": {
-    "hash": "e12832de00abab73cd8509a937f40ec3e3e496cb",
-    "date": "2026-12-01"
+    "hash": "f783522b8d8e412ddf436d94684b9fd3f92ae4b0",
+    "date": "2026-12-03"
   },
   "/en/split-column": {
-    "hash": "b67b8f26daa10b868151a4997ebcd0fcbb6503d1",
-    "date": "2026-12-01"
+    "hash": "d7d1b935c60a5b89848ac4df3b5f94b2b08aeb96",
+    "date": "2026-12-03"
   },
   "/en/merge-columns": {
-    "hash": "cc5d753ba459fe9b0078fdb7efb2fba93526b20a",
-    "date": "2026-12-01"
+    "hash": "c76efbf2d0a3996dc8aac73b19bfef20f2cd9181",
+    "date": "2026-12-03"
   },
   "/en/sort-csv": {
-    "hash": "4e057e631d8f8a67c431b2d399241a824c9056b2",
-    "date": "2026-12-01"
+    "hash": "f7c53dbf71c79dbf82585406d6ad672579682dff",
+    "date": "2026-12-03"
   },
   "/en/csv-find-replace": {
-    "hash": "9d7402ae92ee570675eb5a1648a7abf8302157c6",
-    "date": "2026-12-01"
+    "hash": "257aaeeac38ba6e74dfa44d6aac9c7b71db0ff61",
+    "date": "2026-12-03"
   },
   "/en/merge-csv": {
-    "hash": "0914548615518acb7e325304d5bca2d81a08b461",
+    "hash": "af4e6a20884ded2f0047b66bba600b7d2e351907",
     "date": "2026-12-01"
   },
   "/en/compare-csv": {
-    "hash": "60d6e390b3f339723ecfeee968af45c405f8af6f",
-    "date": "2026-12-01"
+    "hash": "65c279cfb631b9535af112f4142f817b692ea020",
+    "date": "2026-12-02"
   },
   "/en/change-csv-encoding": {
-    "hash": "800e1a4d228fe0c5a292119007de44e95d4a3e42",
+    "hash": "35e9599412716abc7a492992a85083b050aec7d0",
     "date": "2026-12-01"
   },
   "/en/change-csv-delimiter": {
-    "hash": "ea61b970fc308d2a0311a6adb88ca147f1053d51",
+    "hash": "ed5655903458f834801e5da76927763ad1604ea7",
     "date": "2026-12-01"
   },
   "/en/test-data-generator": {
-    "hash": "104fbe897394452ae618c43f80525bcd23fb7bad",
-    "date": "2026-12-01"
+    "hash": "62cb58afd65be2c74947e6d8eeb9a4a4015f8663",
+    "date": "2026-12-02"
   },
   "/en/word-to-markdown": {
     "hash": "b1af70b4981f912e25eb69e2038490750dbeac68",
     "date": "2026-12-01"
+  },
+  "/en/epub-to-markdown": {
+    "hash": "b7b2f69dfa9a91dc99bb4d1eef3fe73318a3152e",
+    "date": "2026-12-02"
   },
   "/en/pptx-to-markdown": {
     "hash": "d802d4823292d272fd1abefee5f2bcc26a976fb3",
     "date": "2026-12-01"
   },
   "/en/token-counter": {
-    "hash": "622c2f0bd0466ab198c254681afe022c02baeb09",
+    "hash": "32329f47894a6942c305b776837320e977fe585b",
     "date": "2026-12-01"
   },
   "/en/json-to-toon": {
-    "hash": "320a2b3343590d929b03d2bf352cbd2f493de504",
-    "date": "2026-12-01"
+    "hash": "1554a345586e0bde306cea9791a6efc9c6348e48",
+    "date": "2026-12-03"
   },
   "/en/ai-summarizer": {
-    "hash": "94a77f23951245077dd32e681c31eff74a662c33",
-    "date": "2026-12-01"
+    "hash": "9dc350739b35e68ac64d8c3e1a20b2edc52cb1b0",
+    "date": "2026-12-02"
   },
   "/en/translate-document": {
-    "hash": "d1c6cd0660056d6d4861c0c9b900bfafa259caf0",
-    "date": "2026-12-01"
+    "hash": "2fb4eb1adc127b282e8b59b8cd3793d195e618ca",
+    "date": "2026-12-02"
   },
   "/en/chat-with-pdf": {
-    "hash": "0d80bc0a78afc525586d9dd53e172e46c3424ab5",
-    "date": "2026-12-01"
+    "hash": "1347cb25e3ba68a773c7a855e449d10b63f31b65",
+    "date": "2026-12-02"
   },
   "/en/xml-viewer": {
-    "hash": "88c250627da851fe0bb7f4d1bb4ccf5ba5b6c569",
-    "date": "2026-12-01"
+    "hash": "3250a5c62c8b68a535e17af03c97f57ae1154fa9",
+    "date": "2026-12-03"
   },
   "/en/yaml-formatter": {
-    "hash": "5d54a4a555d574185602d1f6b1b2b0356859fdb2",
-    "date": "2026-12-01"
+    "hash": "71556dab6915e6a9c2edd71fbd71052adbb6abd5",
+    "date": "2026-12-03"
   },
   "/en/base64-encode-decode": {
-    "hash": "cf979826d51a9a6c7f28fc69ba251a549cb8c64b",
-    "date": "2026-12-01"
+    "hash": "7a1c4cb0fd2f582511a26a7aef9f00cdda5d7a7e",
+    "date": "2026-12-02"
   },
   "/en/url-encode-decode": {
-    "hash": "645e2db5e9b9cdadaeb08e09cabe7edf6159c24a",
-    "date": "2026-12-01"
+    "hash": "a2c9d5038c687c7270f33db25e07f4b82405fdae",
+    "date": "2026-12-02"
   },
   "/en/jwt-decoder": {
-    "hash": "473968c81822ebd304372e61f39a3b3101830cb2",
-    "date": "2026-12-01"
+    "hash": "6981649bf280063bf5444eda146090d262bd6fb0",
+    "date": "2026-12-02"
   },
   "/en/mask-data": {
-    "hash": "61cd03efa50d827c0394c336b45dec36537a73e6",
-    "date": "2026-12-01"
+    "hash": "6fc4bca883aeb84e961edc4e3f58ea8315df15b7",
+    "date": "2026-12-02"
   },
   "/en/csv-to-excel": {
-    "hash": "fd1695bc8551a60f485c0c368f181cb67e7c1a3a",
-    "date": "2026-12-01"
+    "hash": "956461e7eb97a356bd2cf92d594256bc50b783c3",
+    "date": "2026-12-03"
   },
   "/en/csv-to-json": {
-    "hash": "875f195af91c2bd0d0f1c53073209fa7b4f3f706",
-    "date": "2026-12-01"
+    "hash": "f3f12a3eee071eb500197af2066485dc7e2ef993",
+    "date": "2026-12-03"
   },
   "/en/json-to-csv": {
-    "hash": "db0bc4146468119d61a576e88d812f02fd23c21e",
-    "date": "2026-12-01"
+    "hash": "6c4a1e18be56a33122340492b179408b1b7c8163",
+    "date": "2026-12-03"
   },
   "/en/excel-to-csv": {
-    "hash": "bd325e9844af4ee9827750b4b9149eaf23c0eb43",
-    "date": "2026-12-01"
+    "hash": "5894fb0404ebbbdab01c681d3ae720315df13dda",
+    "date": "2026-12-02"
   },
   "/en/excel-to-json": {
-    "hash": "3e336fb2b85c1f22d5496990b864fc326d944f9c",
-    "date": "2026-12-01"
+    "hash": "e21b0cec82c0f073319f09558f977de36164cfc5",
+    "date": "2026-12-02"
   },
   "/en/excel-viewer": {
-    "hash": "b5a3564fbf715bdd42b476cc31718e2b4c4355f3",
-    "date": "2026-12-01"
+    "hash": "dbd5b5259e425cf1f0f06cc59634bf62b521c815",
+    "date": "2026-12-03"
   },
   "/en/xls-viewer": {
-    "hash": "154748f5fdba4955b6cb0909217a8e69a42bb579",
-    "date": "2026-12-01"
+    "hash": "b07f900028bdceaf4d6b2acc6a9606113e1d6a5e",
+    "date": "2026-12-03"
   },
   "/en/excel-formula-list": {
-    "hash": "75c6162cd8d8ab962b51f07a642ee83466296a43",
-    "date": "2026-12-01"
+    "hash": "67e2d3768b5d2df0939c3265d4f5adf6c2df49af",
+    "date": "2026-12-03"
   },
   "/en/search-excel": {
-    "hash": "038109facfd4354d6e1249cfeb6098af2d8b3ee4",
-    "date": "2026-12-01"
+    "hash": "520bbcb801ad2a6b2b36fd57dda10d90e6e9ea7a",
+    "date": "2026-12-03"
   },
   "/en/read-word-aloud": {
-    "hash": "1c5c1ecea0c2bdd1c35a46290c9e1afee0aaf584",
-    "date": "2026-12-01"
+    "hash": "81225c570522d31d59ba4bd5833c9b11b708b04e",
+    "date": "2026-12-03"
   },
   "/en/word-comments-viewer": {
-    "hash": "10c8166a5273a4a8027cf3fb4e1cbd606204445d",
-    "date": "2026-12-01"
+    "hash": "2895a9f6e91aeac1fd4020cb355f1c149dbeeefb",
+    "date": "2026-12-03"
   },
   "/en/word-outline": {
-    "hash": "caefb11d46bb51aa65e128cc7628f516b5f1f39d",
-    "date": "2026-12-01"
+    "hash": "f07081d0c7ccd9599e1a35f24ed855eecab04213",
+    "date": "2026-12-03"
   },
   "/en/search-word": {
-    "hash": "b00771cf43c8b7a057ac5aa573725755591c2047",
-    "date": "2026-12-01"
+    "hash": "83c1ca41fe73cab1387d4c26b5a347aa4fe7048f",
+    "date": "2026-12-03"
   },
   "/en/read-pptx-aloud": {
-    "hash": "67334057b53d07b09faf2907212e38d8271333c6",
-    "date": "2026-12-01"
+    "hash": "22b2b4fd5c5f40cbe6f3e9539e7211c819aec1fd",
+    "date": "2026-12-03"
   },
   "/en/pptx-presenter-view": {
-    "hash": "93068846acba30ff16785c31e88f714be62abce4",
-    "date": "2026-12-01"
+    "hash": "fd441614456a40bc9a959cd3f1f1f4ee18803ff4",
+    "date": "2026-12-03"
   },
   "/en/word-viewer": {
-    "hash": "3d5e9d130c2e7505e4046995b91a891f3712d91c",
-    "date": "2026-12-01"
+    "hash": "72e79f96095a3f277990ca903c091eb153944c31",
+    "date": "2026-12-03"
+  },
+  "/en/epub-viewer": {
+    "hash": "49df340824bd6ee5f0016c493688489a2df38e9b",
+    "date": "2026-12-03"
   },
   "/en/powerpoint-viewer": {
-    "hash": "7db8b6b2c7763f14500da7ee7ddaedd2f69f7b31",
-    "date": "2026-12-01"
+    "hash": "e29c0d1f5a2fe8ed150ff225f049f202c329d362",
+    "date": "2026-12-03"
   },
   "/en/txt-viewer": {
-    "hash": "a28371191f241df6b6dc3fd7cc40afaad65aa98d",
-    "date": "2026-12-01"
+    "hash": "c21bcf2e244bd0b13a79267e8f6e0ba68ae9fd38",
+    "date": "2026-12-03"
   },
   "/en/text-case-converter": {
-    "hash": "c8331dbd371cd3b528a9189d59f2067554afc23c",
-    "date": "2026-12-01"
+    "hash": "65cf29868af147053f40aebffbb7f3fa4469923f",
+    "date": "2026-12-03"
   },
   "/en/sort-lines": {
-    "hash": "881482024febd7919204ed37db41bf4742439376",
-    "date": "2026-12-01"
+    "hash": "a343bb8c012594cda63f65db011098fe206d2c80",
+    "date": "2026-12-03"
   },
   "/en/remove-duplicate-lines": {
-    "hash": "8f765a0074c0bd89399a3b2801af4e1b91892bea",
-    "date": "2026-12-01"
+    "hash": "6059532c3dfbbf6fe9577d4b30c18eab281c2432",
+    "date": "2026-12-03"
   },
   "/en/pptx-to-jpg": {
-    "hash": "17003f67e43a0e5086006e2ab8f5d05cdff66f54",
-    "date": "2026-12-01"
+    "hash": "0d0100c5502b2e313e45bff340dec4dce86250bb",
+    "date": "2026-12-02"
+  },
+  "/en/epub-to-text": {
+    "hash": "363921b2a846aa3633b1b7e9ef621096231f55b7",
+    "date": "2026-12-02"
+  },
+  "/en/epub-metadata": {
+    "hash": "9380d3c7ccc6c3a3d517daeca03225b63f09c0e8",
+    "date": "2026-12-02"
   },
   "/en/word-to-jpg": {
-    "hash": "96fca531240eedcf0807287dfd76cc3c3f91d280",
-    "date": "2026-12-01"
+    "hash": "d08a29ccfd59fbd5785cc80d0ca31f801b53d63d",
+    "date": "2026-12-02"
   },
   "/en/excel-to-jpg": {
-    "hash": "f219df2765fdad556e4d4a549442119a74b02cca",
-    "date": "2026-12-01"
+    "hash": "fab02be2690f21e969d402f9847844167a58575f",
+    "date": "2026-12-02"
   },
   "/en/markdown-to-word": {
-    "hash": "cd970fcbd035679e6bf77c7979cfc6fec598a79f",
-    "date": "2026-12-01"
+    "hash": "7dc41480cefaca3a9c2a9755b0ede134d20204f5",
+    "date": "2026-12-02"
   },
   "/en/html-to-word": {
-    "hash": "348f3420336abda924d699a5e7ff30b1f1f0c69b",
-    "date": "2026-12-01"
+    "hash": "715bc25a8234786b213d46429b904ec3c22b0877",
+    "date": "2026-12-03"
   },
   "/en/text-to-word": {
-    "hash": "ad006ee41dcc93f11af988c186a81a1ed3501261",
-    "date": "2026-12-01"
+    "hash": "f89705598f4881465ba7f6d49fc1eb297c5dd30f",
+    "date": "2026-12-02"
   },
   "/en/images-to-pptx": {
-    "hash": "d5b89e37a37206a46927fc267709d51b289c4cc6",
-    "date": "2026-12-01"
+    "hash": "458dd68c6180b1b72ce76db8a62ebd20fb05bc72",
+    "date": "2026-12-02"
   },
   "/en/merge-word": {
-    "hash": "7b97d41ae67fab6768aca186626a969e9d7ec4e7",
-    "date": "2026-12-01"
+    "hash": "8ce212ce5989fd73b7bfac18950dc0fe782151fa",
+    "date": "2026-12-02"
   },
   "/en/split-word": {
-    "hash": "4db6e061f803e1eef53aecc7182f213aef507311",
-    "date": "2026-12-01"
+    "hash": "654835efb6ca2b5b12e7d41ae475f426f4f2f0e0",
+    "date": "2026-12-02"
   },
   "/en/compare-word": {
-    "hash": "08533f936b9519f73138e96658018e1e28d14818",
-    "date": "2026-12-01"
+    "hash": "a9ebbec17b72bef086dd256df8d79bd17540d02e",
+    "date": "2026-12-02"
   },
   "/en/word-counter": {
-    "hash": "d912cd4f10325e9ee25c6f4d2fbbd242e33a1aca",
-    "date": "2026-12-01"
+    "hash": "0c6587496daecb8933f1838daaeb2dc7e339f65b",
+    "date": "2026-12-02"
   },
   "/en/word-find-replace": {
-    "hash": "bbae20020662db712a1f1ee7c4f61233c21d795e",
-    "date": "2026-12-01"
+    "hash": "782d9d8639acb9113796930eb207f10911e40130",
+    "date": "2026-12-02"
   },
   "/en/remove-word-comments": {
-    "hash": "6903457ba5afe1960f343e075141370909f65208",
-    "date": "2026-12-01"
+    "hash": "cac18fe56b07e8db1b32c7bed08c4a8edc8bafa4",
+    "date": "2026-12-02"
   },
   "/en/word-metadata": {
-    "hash": "05936ba68f642bdc714b0e45cd8a98c2fb267543",
-    "date": "2026-12-01"
+    "hash": "88956c65356c36a8fadc2c8549c9f871aebc63ae",
+    "date": "2026-12-02"
   },
   "/en/extract-word-images": {
-    "hash": "335b0fa98d98dc67b92557f1c3095ad9e749a96a",
-    "date": "2026-12-01"
+    "hash": "d09cb5a20f5d3780835789b4888964282207b272",
+    "date": "2026-12-02"
   },
   "/en/watermark-word": {
-    "hash": "b59a9bf4473ff99f4a1139d3cdbade3b10a4d872",
-    "date": "2026-12-01"
+    "hash": "fdd3875499ed1ad0350c281f7f46c340d2da02f7",
+    "date": "2026-12-02"
   },
   "/en/word-mail-merge": {
-    "hash": "af138a0365df72ea5e773d6421fd55c60a022e41",
-    "date": "2026-12-01"
+    "hash": "c806f9bdc84b061df280128e1a6b8e088f903b33",
+    "date": "2026-12-02"
   },
   "/en/merge-excel": {
-    "hash": "2e75b666b854e733683acc67a9ec15c489d41d84",
-    "date": "2026-12-01"
+    "hash": "74b9ea4b82a0bdaa4b2b2b0c13047cc913fd2091",
+    "date": "2026-12-02"
   },
   "/en/split-excel": {
-    "hash": "aff539a8e6e955604647c9a5bc21c2182eec1abc",
-    "date": "2026-12-01"
+    "hash": "a948890659205ca6a67f3535088bb634e0c0c416",
+    "date": "2026-12-02"
   },
   "/en/compare-excel": {
-    "hash": "96f3c686d969609722030f0cedf6c8cc105199aa",
-    "date": "2026-12-01"
+    "hash": "2fee81f2c418cf5f180419dbb5d9a583f30ff211",
+    "date": "2026-12-02"
   },
   "/en/unprotect-excel": {
-    "hash": "07f8cac6c948a09bf5b967aa104334ae71ffe13b",
-    "date": "2026-12-01"
+    "hash": "fb8345b4d6fa8158bf7cc95339b2767addf8d809",
+    "date": "2026-12-02"
   },
   "/en/repair-excel": {
-    "hash": "14ce239974cf7dbf048b6abf658564a02598e2d7",
-    "date": "2026-12-01"
+    "hash": "f3c6391f42f62f9d1454d5d46b31a4f8a5a0d65c",
+    "date": "2026-12-02"
   },
   "/en/excel-metadata": {
-    "hash": "72df56eef4752dbd10605bab3501e4ecf53c970a",
-    "date": "2026-12-01"
+    "hash": "ccaa34de58d5c3ed093eec8723e46b916d64f29f",
+    "date": "2026-12-02"
   },
   "/en/excel-to-word": {
-    "hash": "bc520337d9326e8d654280354cf67f3476255d4b",
-    "date": "2026-12-01"
+    "hash": "8f693cc64f450b03a1de81cf36616629a3725a95",
+    "date": "2026-12-02"
   },
   "/en/merge-pptx": {
-    "hash": "c5c43312867262be8b623907accc7245e2b416e5",
-    "date": "2026-12-01"
+    "hash": "5dc3464a990fb84ff340f59127bffa855b360117",
+    "date": "2026-12-02"
   },
   "/en/split-pptx": {
-    "hash": "7db867b7f48035b3bf625bd0002440bc222969ac",
-    "date": "2026-12-01"
+    "hash": "c2de9bf892273e4d5966bca5eda984f6ca6a6b33",
+    "date": "2026-12-02"
   },
   "/en/extract-pptx-media": {
-    "hash": "97ecececf9644f21df01aeb51384385e88c16bdb",
-    "date": "2026-12-01"
+    "hash": "4a854a84e5535f160bdeb1f5b57cc16468a26b42",
+    "date": "2026-12-02"
   },
   "/en/search-pptx": {
-    "hash": "b20e66325099e54ed2f1ccbd78a90de0a00c03ce",
-    "date": "2026-12-01"
+    "hash": "583e2f41f3e5ab92f979b38db5825a0108d681d2",
+    "date": "2026-12-02"
   },
   "/en/pptx-metadata": {
-    "hash": "7ea25d4c4f8e9e23503832ff91ccc5830b307603",
-    "date": "2026-12-01"
+    "hash": "6efa52eb6ad96c554c8ffcd53bd630373cf548db",
+    "date": "2026-12-02"
   },
   "/en/pptm-to-pptx": {
-    "hash": "26c2abf93c3ddd7652c1c487ea2f4b6cfce1d08e",
-    "date": "2026-12-01"
+    "hash": "3382acd9f26e76481aa7fc2a9cb3b41eb00d5e69",
+    "date": "2026-12-02"
   },
   "/en/watermark-pptx": {
-    "hash": "16ebf546d2e25ca927879ec144d5533ace8be93a",
-    "date": "2026-12-01"
+    "hash": "27574d14a0a663aea3b0e4fe3af78a8452306d44",
+    "date": "2026-12-02"
   },
   "/ar": {
-    "hash": "0ca702f44c34b283bee4828c18e157e3214a01b2",
-    "date": "2026-12-01"
+    "hash": "f0da3fd555b7e2d038652fe91973ecdafb50341e",
+    "date": "2026-12-03"
   },
   "/ar/about": {
-    "hash": "7e3fe1feb4e9310c7be2a167f8eea91976714d80",
+    "hash": "8ac9e35c8cf7b52bf318f9f6086e24ce47f2706a",
     "date": "2026-12-01"
   },
   "/ar/privacy": {
-    "hash": "5bad257e41e532d2681f2ef538c0aba458e26400",
+    "hash": "aecad3cf988934bd57638301a317fb992bbd028b",
     "date": "2026-12-01"
   },
   "/ar/terms": {
@@ -1228,8 +1248,8 @@
     "date": "2026-11-30"
   },
   "/ar/pdf-tools-without-upload": {
-    "hash": "cbffe5ebf39e425a89d25e391dcc65e880b882c3",
-    "date": "2026-11-30"
+    "hash": "633dad72f984cab382999e980062f9af360f7329",
+    "date": "2026-12-01"
   },
   "/ar/open-txt-file": {
     "hash": "7ce128279a5f404d5a4af871c99f7a5d3bb9bdbf",
@@ -1280,8 +1300,8 @@
     "date": "2026-11-30"
   },
   "/ar/remove-background-without-upload": {
-    "hash": "03b7e8246a1870363ae4cc782db8b1892d2672f1",
-    "date": "2026-11-30"
+    "hash": "ad23f479a00b5405b0697d436b7f9b47a1cbc9d5",
+    "date": "2026-12-02"
   },
   "/ar/spreadsheet-to-ai-chat": {
     "hash": "ec8ebbe10b0aa65d15815673499051556a93b568",
@@ -1396,152 +1416,156 @@
     "date": "2026-11-30"
   },
   "/ar/make-scanned-pdf-searchable": {
-    "hash": "fa978a247427791c713cc6e5212213a65bd26178",
-    "date": "2026-12-01"
+    "hash": "f40a2f1ac9243595db02725ecdff7a06692cf841",
+    "date": "2026-12-02"
   },
   "/ar/guides": {
     "hash": "7c2f3a0cc31cf3d0ccad7605740d84f98de957ab",
     "date": "2026-11-30"
   },
   "/ar/pdf-tools": {
-    "hash": "d35afc81f77b84eaba4cc5ed07204e6edc319630",
-    "date": "2026-11-29"
+    "hash": "8ce0100cc041336c508350db715eea6f397eafc2",
+    "date": "2026-12-01"
   },
   "/ar/video-tools": {
     "hash": "8656a5d63f3ba33893da6391759769a43c446f4f",
     "date": "2026-11-29"
   },
   "/ar/image-tools": {
-    "hash": "a6d0442da3799b8b8300cde29742c26a8f8dd999",
-    "date": "2026-11-29"
+    "hash": "60505648d9926d30349dc81e218eee679e66f2d9",
+    "date": "2026-12-02"
   },
   "/ar/data-tools": {
     "hash": "0e5525f9e0fb524d7dcd8060196277542e49cb47",
     "date": "2026-11-30"
   },
   "/ar/ai-tools": {
-    "hash": "ab49c050e8d8453f14dc6a63a227bae5e5533af2",
-    "date": "2026-11-24"
+    "hash": "7da676d5a091b83da99f9ff0aafb9369319bd198",
+    "date": "2026-12-01"
   },
   "/ar/office-tools": {
-    "hash": "8e19c2182372007973e95183c359c27aed684a04",
-    "date": "2026-11-30"
+    "hash": "07aa067d717f824edb03ca4a9af53e00f5d58988",
+    "date": "2026-12-01"
   },
   "/ar/all-tools": {
-    "hash": "914d8fb0edd340cdd69f71bb3d88fd4fffc8aab8",
-    "date": "2026-11-30"
+    "hash": "6ce7d523e52fad10c155d4bea54a219b32f2041f",
+    "date": "2026-12-01"
   },
   "/ar/pdf-viewer": {
-    "hash": "d9fdbc506a33d3c1ff88b759ad54d4cb782e4d86",
-    "date": "2026-12-01"
+    "hash": "72788953648dd9faa5aacd98cc9adaec0e8cb992",
+    "date": "2026-12-02"
   },
   "/ar/merge-pdf": {
-    "hash": "01af91b43f7ce1d43a93b29dcc5829c8820b09f7",
-    "date": "2026-12-01"
+    "hash": "92f29b0660c34e4a30d181550984ba493bda57f7",
+    "date": "2026-12-02"
   },
   "/ar/split-pdf": {
-    "hash": "0216971bae20461dee776bc1ed479df1b8e2d6b7",
-    "date": "2026-12-01"
+    "hash": "fe69fc06f36a8a329c1562614013739fdebdbcc9",
+    "date": "2026-12-02"
   },
   "/ar/remove-pdf-pages": {
-    "hash": "efc5b97249f239a8c1d0decc4cd035d5baa8624a",
-    "date": "2026-12-01"
+    "hash": "d56bb4badc0a2b9fd7d74656cafa5a817cc02069",
+    "date": "2026-12-02"
   },
   "/ar/extract-pdf-pages": {
-    "hash": "658e8da15852b351ec51696acae9dbe3dd7f16b9",
-    "date": "2026-12-01"
+    "hash": "c44daf87d32b4ff2ef8ae437a001ecbab9d4ccc9",
+    "date": "2026-12-02"
   },
   "/ar/organize-pdf": {
-    "hash": "9df8fa5f8dc5d057cf1f3b26c3938386ba2b6093",
-    "date": "2026-12-01"
+    "hash": "0d2f506d29e819dc4cba0e6f8c611b79aed1e1a4",
+    "date": "2026-12-02"
   },
   "/ar/add-blank-page-pdf": {
-    "hash": "a589d0429f24803762b9e4e83fd91128365e138e",
-    "date": "2026-12-01"
+    "hash": "84cc415a8e2516d18f2f3ef61f29ce8845bc9f54",
+    "date": "2026-12-02"
   },
   "/ar/scan-to-pdf": {
-    "hash": "bb6ebbc9723a2dbdac2564b097d418f5a778cc5e",
-    "date": "2026-12-01"
+    "hash": "7e9a253c2157ea8dd3cc9a20196bcf909d3aef71",
+    "date": "2026-12-02"
   },
   "/ar/rotate-pdf": {
-    "hash": "ea320c69eefa749cc930f1ada104fa2e84a8dc5a",
-    "date": "2026-12-01"
+    "hash": "707681f5c478022188f5af906a8658b90282d9bf",
+    "date": "2026-12-02"
   },
   "/ar/crop-pdf": {
-    "hash": "61be5c657fc6a79c7d537f1c6d9ec2c2143d54ba",
-    "date": "2026-12-01"
+    "hash": "076301c2c701f5d119a7874b7ee593f0c243fbe0",
+    "date": "2026-12-02"
   },
   "/ar/ocr-pdf": {
-    "hash": "d25b21688a41a9121fb356f24db0d2ee33983199",
-    "date": "2026-12-01"
+    "hash": "e839ff60d4332b54e4da69f7b7cf0ce7a922c074",
+    "date": "2026-12-02"
   },
   "/ar/compress-pdf": {
-    "hash": "94a33bd0b2cdff181efc45c8eae45ca566dcfbe6",
-    "date": "2026-12-01"
+    "hash": "d091cd6da74a1a5d4f61c705617c513a531d9626",
+    "date": "2026-12-02"
   },
   "/ar/pdf-to-grayscale": {
-    "hash": "3642b17a133d2e79632a3e8648d4dd91ce13cfa6",
-    "date": "2026-12-01"
+    "hash": "19810b2dec200860077fd7dd63ff4aa108093291",
+    "date": "2026-12-02"
   },
   "/ar/repair-pdf": {
-    "hash": "ba4b5b21474066b4a821f64ce79e80d9c000c2ea",
-    "date": "2026-12-01"
+    "hash": "5c1f94d36d72d2c70438b1906d7d146e08f9c73a",
+    "date": "2026-12-02"
   },
   "/ar/jpg-to-pdf": {
-    "hash": "4a9368c80c668a60135ac1373917a1d695a27a2e",
-    "date": "2026-12-01"
+    "hash": "f06e4e2c8a5f82d7a879917b028291fb1bf0b402",
+    "date": "2026-12-02"
   },
   "/ar/word-to-pdf": {
-    "hash": "8692b02776fd98cbd3346e10bdd4f1651a235d14",
-    "date": "2026-12-01"
+    "hash": "133bbe81f4c684b4bea5ff9f0e5a8cb612e64c09",
+    "date": "2026-12-02"
   },
   "/ar/excel-to-pdf": {
-    "hash": "9b737261215083c499949c66751f99a61e64b652",
-    "date": "2026-12-01"
+    "hash": "b84c0ef7cded92b713651fd17312ade3ea2f0605",
+    "date": "2026-12-02"
+  },
+  "/ar/epub-to-pdf": {
+    "hash": "dd835f7f9226c034e503df3ad57fd9421ca07634",
+    "date": "2026-12-02"
   },
   "/ar/pptx-to-pdf": {
-    "hash": "6a4af9f37e6be4aa713b75500b9b95b21a1bc3a8",
-    "date": "2026-12-01"
+    "hash": "0190db8c3e32d6e2b91c3690f556150c70f1550a",
+    "date": "2026-12-02"
   },
   "/ar/markdown-to-pdf": {
-    "hash": "6ac62653a6658d3f5e7233c9e6eb740418db8cf7",
-    "date": "2026-12-01"
+    "hash": "dc9ba97834f55a78ab772281894077f1d8df7f93",
+    "date": "2026-12-02"
   },
   "/ar/text-to-pdf": {
-    "hash": "58ea09e182da7fade3f10e335eee33fa8a59016e",
-    "date": "2026-12-01"
+    "hash": "bbc3cdb5791874e5305241de2e8d825882cf5350",
+    "date": "2026-12-02"
   },
   "/ar/csv-to-pdf": {
-    "hash": "9e32a29b182db94187a621fb3eb41f589bb1f658",
-    "date": "2026-12-01"
+    "hash": "e2faeaf162684514eec6c0de92032cb5376fd785",
+    "date": "2026-12-02"
   },
   "/ar/html-to-pdf": {
-    "hash": "121fa3a14ed79dce9b8d3fb5a9f36f4c2afb7200",
-    "date": "2026-12-01"
+    "hash": "a94848c5ee5a04040dd631d96f3e2c0427eef1c5",
+    "date": "2026-12-03"
   },
   "/ar/pdf-to-jpg": {
-    "hash": "d6447b22485837f45c10e18ebcab0b835e0d0b4d",
-    "date": "2026-12-01"
+    "hash": "82abd062edfb67c621bc5bc6e46142d5415b13b7",
+    "date": "2026-12-02"
   },
   "/ar/pdf-to-png": {
-    "hash": "9baeb64c1e0b9fc5a7a1b778d1f00a30a1263dff",
-    "date": "2026-12-01"
+    "hash": "33a0f90a770da993b7a26fe0d86f8a5c58bb18d6",
+    "date": "2026-12-02"
   },
   "/ar/pdf-to-text": {
-    "hash": "8ad02a5f868143c36e3c01a90f93bc878fcdff3c",
-    "date": "2026-12-01"
+    "hash": "f72eede91e860ed328b9aa2f57acc5ad25547f1f",
+    "date": "2026-12-02"
   },
   "/ar/pdf-to-word": {
-    "hash": "3c97da61a7d05f281a10230863ee7281b2340402",
-    "date": "2026-12-01"
+    "hash": "e59c47a7cd275f4c956bbd440c3b5b83a3a4d3ef",
+    "date": "2026-12-02"
   },
   "/ar/pdf-to-excel": {
-    "hash": "383da8e15edace84581c8c7d08160271594f7900",
-    "date": "2026-12-01"
+    "hash": "de6ece5127edfc0ddf865fa05e8ed5fee7023540",
+    "date": "2026-12-02"
   },
   "/ar/pdf-to-powerpoint": {
-    "hash": "651b840bcf79fc7dea4422f73b1adcb84ac378a7",
-    "date": "2026-12-01"
+    "hash": "49caf96bd89e7d06f81b0b9754e1fe107b3d71e5",
+    "date": "2026-12-02"
   },
   "/ar/pdf-to-markdown": {
     "hash": "2ec826f60d5f0fd719f0a756d566f0c1a991cb55",
@@ -1556,379 +1580,379 @@
     "date": "2026-12-01"
   },
   "/ar/edit-pdf": {
-    "hash": "a7dab603395e57582aacca8606a5b54bd3c15dfc",
-    "date": "2026-12-01"
+    "hash": "280e0bf8cd29a72916d4df00acbc476bb405fa35",
+    "date": "2026-12-02"
   },
   "/ar/fill-pdf": {
-    "hash": "7905c640c6540fbd733a8eab4732b840a36af71b",
-    "date": "2026-12-01"
+    "hash": "fae0f23a95394cb168e09e1c6d8426b543b4ec49",
+    "date": "2026-12-02"
   },
   "/ar/flatten-pdf": {
-    "hash": "f43d5fcdb88852b9912d899eed6ed0a85eaae95c",
-    "date": "2026-12-01"
+    "hash": "1a8e2d01bc97edc406db221ba0e2b0f9f7410986",
+    "date": "2026-12-02"
   },
   "/ar/pdf-forms": {
-    "hash": "01bbaf368af0a1aee1554c1b3510007f41a27bbc",
-    "date": "2026-12-01"
+    "hash": "4a7c0b693f5cacb09b5cf6cd1dbd883013b8e288",
+    "date": "2026-12-02"
   },
   "/ar/watermark-pdf": {
-    "hash": "30f3b2e6a70d153144ac19674a2bdc5f9325eabe",
-    "date": "2026-12-01"
+    "hash": "7e00a41645241d6577b14b0d97dc464fa914dadc",
+    "date": "2026-12-02"
   },
   "/ar/header-footer-pdf": {
     "hash": "854a517a408a54aa92eb4d87e42ba2ebe49533e9",
     "date": "2026-12-01"
   },
   "/ar/sign-pdf": {
-    "hash": "31abdd0912a0bf667a330760489b948cc3e6c3bf",
-    "date": "2026-12-01"
+    "hash": "a710ec754f58ac9ceb0165ec10fe99a447028fd3",
+    "date": "2026-12-02"
   },
   "/ar/redact-pdf": {
-    "hash": "6deec1e0cd486ffabc63697f6acd9e76d3ff31e8",
-    "date": "2026-12-01"
+    "hash": "c6933a5e40605cb78d9a70f9e70751a76b2b52e2",
+    "date": "2026-12-02"
   },
   "/ar/compare-pdf": {
-    "hash": "b6ba046b84e25c25a02c7424d766ecbc580f1e9c",
-    "date": "2026-12-01"
+    "hash": "3e669f95939c5e6c758c62fb79c5fe9ca8b570e5",
+    "date": "2026-12-02"
   },
   "/ar/protect-pdf": {
-    "hash": "12510c296026dad83f1f283d2f0a9bbc9635bcc9",
-    "date": "2026-12-01"
+    "hash": "56ec8f17953bf83c223d696c9f8ba3806a3b3183",
+    "date": "2026-12-02"
   },
   "/ar/remove-pdf-metadata": {
-    "hash": "760fe067692f3a86379f38ec7c861d60eab2a450",
-    "date": "2026-12-01"
+    "hash": "6b52d485155f5adc66be745e6b8f72b1ab9a7801",
+    "date": "2026-12-02"
   },
   "/ar/unlock-pdf": {
-    "hash": "dfa9caea6df4a82b2224d79ce1828ba971bf38be",
-    "date": "2026-12-01"
+    "hash": "56cc14cfc5dafe230c81fe7e5132fef7437c0c3b",
+    "date": "2026-12-02"
   },
   "/ar/translate-pdf": {
-    "hash": "210264c10d9cc26d17b3c8d44f6c3f33397b9c07",
-    "date": "2026-12-01"
+    "hash": "b9e2b0ec8846e29d72d5d60207e0b6ac83fd9f4c",
+    "date": "2026-12-02"
   },
   "/ar/image-viewer": {
-    "hash": "fec343387d8448cfa8fd124c60eaa7e9cad9a486",
-    "date": "2026-12-01"
+    "hash": "85f0c76b629d54e32456ee703e19d863adb1fbc1",
+    "date": "2026-12-02"
   },
   "/ar/image-metadata-viewer": {
-    "hash": "b5640941a02bd56b2d0a9ebe3a51e096b62c201d",
-    "date": "2026-12-01"
+    "hash": "5d7151947c513672861814d03ee5eb4f368cadf2",
+    "date": "2026-12-02"
   },
   "/ar/compress-image": {
-    "hash": "a0421bc52fcfdda1a03f7fd9124177900c25834a",
-    "date": "2026-12-01"
+    "hash": "6dc8188b24b27dc06718bfe98db9309df43a74ae",
+    "date": "2026-12-02"
   },
   "/ar/resize-image": {
-    "hash": "3bcd64679691f491c211e047675f4256bd42718c",
-    "date": "2026-12-01"
+    "hash": "3fd1469888277ca11aade91d7b505a4ea7c51692",
+    "date": "2026-12-02"
   },
   "/ar/crop-image": {
-    "hash": "c6750b6c912da7423d6a0bc04d2574ece270ce0d",
-    "date": "2026-12-01"
+    "hash": "6f2eb7d68a408e0cdedbe1284010e2c7c5964dca",
+    "date": "2026-12-02"
   },
   "/ar/rotate-image": {
-    "hash": "dba98f2ac91ed4b98eeb8b22976fea6f676a1c8f",
-    "date": "2026-12-01"
+    "hash": "88c62cbad2aad58576b0dbe92e1897af92b76dc6",
+    "date": "2026-12-02"
   },
   "/ar/flip-image": {
-    "hash": "8acfad919efb539e01828d173406d30a7e8bad3e",
-    "date": "2026-12-01"
+    "hash": "1ea3c823f255764de2f0f8b71a0e014ac3069286",
+    "date": "2026-12-02"
   },
   "/ar/watermark-image": {
-    "hash": "fc74119ff8857d37652b7a343ecaab4a8b19a989",
-    "date": "2026-12-01"
+    "hash": "0cab07239a34f504b905d2ddd860030ef83e09cc",
+    "date": "2026-12-02"
   },
   "/ar/blur-face": {
-    "hash": "62291cd9228395ae58e816ff0079aa125330f1bd",
-    "date": "2026-12-01"
+    "hash": "479dd74af278d52eb709088217ebfe54735eb129",
+    "date": "2026-12-02"
   },
   "/ar/remove-background": {
-    "hash": "5f9eb222095452e61071262968c5db2419ec5a18",
-    "date": "2026-12-01"
+    "hash": "b7ca57898bf41e0c248e248d5a639c86b3a3e880",
+    "date": "2026-12-02"
   },
   "/ar/upscale-image": {
-    "hash": "2a46e3c1afd5cd886302bc49064122b0f680eff4",
-    "date": "2026-12-01"
+    "hash": "87c4fafb14aa905d77decf4576ea39dfc7852e56",
+    "date": "2026-12-02"
   },
   "/ar/image-to-text": {
-    "hash": "ffa6dad61f38615f9e355f8085cb417cc79ff416",
-    "date": "2026-12-01"
+    "hash": "4bc3b32ba1d915aa3b55bbceeb65c4fab7cd5ffe",
+    "date": "2026-12-02"
   },
   "/ar/remove-image-metadata": {
-    "hash": "cd0cf7e139ff7af148c65788108f91d6ed0afbf8",
-    "date": "2026-12-01"
+    "hash": "8ffcab406b2fcf858e5de31d98fd597d2d2b52b3",
+    "date": "2026-12-02"
   },
   "/ar/photo-editor": {
-    "hash": "cff72a2067d9a664ea7233d02c83b649e000cd9a",
-    "date": "2026-12-01"
+    "hash": "3171da1ee392583abbe1960183d42b78697a038d",
+    "date": "2026-12-02"
   },
   "/ar/convert-image": {
-    "hash": "4c2ceb32c9720e679fde4e814bd4d67dee9f5e12",
-    "date": "2026-12-01"
+    "hash": "f0fcb2a9e2a4489600abcccca5f63d087441d9b5",
+    "date": "2026-12-02"
   },
   "/ar/heic-to-jpg": {
-    "hash": "5d1225dc5ed4d270716e25a028e9db6fade39cc7",
-    "date": "2026-12-01"
+    "hash": "bc68162bc3166b8550f0f20cbaf1feb86ae0f332",
+    "date": "2026-12-02"
   },
   "/ar/webp-to-jpg": {
-    "hash": "49e11da1ec4c6babfba6d9a8f26bc721d7fb03e5",
-    "date": "2026-12-01"
+    "hash": "6d4b6d14c49cfd7a21d115f17105416b98f1fa2a",
+    "date": "2026-12-02"
   },
   "/ar/png-to-jpg": {
-    "hash": "a2c9c264ccb8f6034b642f794b13c1388791c5df",
-    "date": "2026-12-01"
+    "hash": "c6bf0eacb47d78be63fc06e102517a2d5950313b",
+    "date": "2026-12-02"
   },
   "/ar/jpg-to-png": {
-    "hash": "c1cf9dc4cc415e095f9992f246e26e431bdabcc5",
-    "date": "2026-12-01"
+    "hash": "77a7f099530514e32f417a94a97844456d989c25",
+    "date": "2026-12-02"
   },
   "/ar/svg-to-png": {
-    "hash": "d4f5ddd9e5f9b3d9f3a07f6b44777c331efbabd6",
-    "date": "2026-12-01"
+    "hash": "bdfcb3855a41007a6ff5fddf88b62c6ba16a95d4",
+    "date": "2026-12-02"
   },
   "/ar/image-to-webp": {
-    "hash": "ad4bf87e030b53eaeec3d7f504d10ccea858017c",
-    "date": "2026-12-01"
+    "hash": "5967ea9e0b1bba11b9f9a80f6bc6a41ba9e20347",
+    "date": "2026-12-02"
   },
   "/ar/meme-generator": {
-    "hash": "c9ae7e063dcb5b34e5409a311405cb15db23d632",
-    "date": "2026-12-01"
+    "hash": "36354b0f1a2d93ed227bce3444a843a7bbc67359",
+    "date": "2026-12-02"
   },
   "/ar/video-player": {
-    "hash": "d0ec87425f85271009f4067798e3a5943bab0ddf",
-    "date": "2026-12-01"
+    "hash": "375f370888e6d6a08a6d060c8401694c03438469",
+    "date": "2026-12-02"
   },
   "/ar/video-converter": {
-    "hash": "ba9cbe9841789ef7476dc1b0b2e13bf1cac52af9",
-    "date": "2026-12-01"
+    "hash": "6362d3ccfab0e2be0e8ffb1d58b05ef16137fa1e",
+    "date": "2026-12-02"
   },
   "/ar/mov-to-mp4": {
-    "hash": "920a5038f9723e4725db7d06911b7b87eaa1e3d3",
-    "date": "2026-12-01"
+    "hash": "c6d3424857ec87e59055ec2563396c815806ef8c",
+    "date": "2026-12-02"
   },
   "/ar/webm-to-mp4": {
-    "hash": "3226645885d45c5cb3866d402f85db40e1231847",
-    "date": "2026-12-01"
+    "hash": "0d41ff85e87b98c5b2a41cf8c370d70520cc8cee",
+    "date": "2026-12-02"
   },
   "/ar/mkv-to-mp4": {
-    "hash": "e80eb3c90deba0f9e7687c84127ce4c20dfe373a",
-    "date": "2026-12-01"
+    "hash": "29fdc7a3119a6a83499c016bebfdaf7f214f13d7",
+    "date": "2026-12-02"
   },
   "/ar/compress-video": {
-    "hash": "282c0a5c6f746cc6ff3237d45084628ba320bc02",
-    "date": "2026-12-01"
+    "hash": "52335fb39d9f8da90d93ef55b31ddfe680316a1c",
+    "date": "2026-12-02"
   },
   "/ar/resize-video": {
-    "hash": "ab5d067983dbe9faf7a5ea9dc1c7a769826e95e8",
-    "date": "2026-12-01"
+    "hash": "1794f3736fdd958e38a14c3138ba1b527db376d9",
+    "date": "2026-12-02"
   },
   "/ar/trim-video": {
-    "hash": "5a4c4454b2a8f822f1e3e607452cf31b5729eba5",
-    "date": "2026-12-01"
+    "hash": "9cbad9015a16cbbb2a9ed95012508177a7d4004f",
+    "date": "2026-12-02"
   },
   "/ar/crop-video": {
-    "hash": "d8752a1b28ecc48892b8b7fafd6c993d74d9b4b8",
-    "date": "2026-12-01"
+    "hash": "92146265e8a8c435d5e2a5a355d5e0916a733072",
+    "date": "2026-12-02"
   },
   "/ar/rotate-video": {
-    "hash": "fa04a6f1556c8ee4b146f41b6ba377db5feb93b9",
-    "date": "2026-12-01"
+    "hash": "9279d7ee01a84b05fca5d412aa2586d080034718",
+    "date": "2026-12-02"
   },
   "/ar/flip-video": {
-    "hash": "27b99bec58b319db16a133fbb770491676a75b38",
-    "date": "2026-12-01"
+    "hash": "ec6deb0dcfbf28222ae8f8286ed9572b48368396",
+    "date": "2026-12-02"
   },
   "/ar/merge-videos": {
-    "hash": "dd156acd6f344361ea6dc260e3e2babda72d2bac",
-    "date": "2026-12-01"
+    "hash": "0ec9c4b4414cf4b153e29c772b72605a4fb709cd",
+    "date": "2026-12-02"
   },
   "/ar/loop-video": {
-    "hash": "51fa84b3712d98dca0a240e5a8a4108974b324b0",
-    "date": "2026-12-01"
+    "hash": "fd347ba8c29575a02a14775d9f3771fc31de5cba",
+    "date": "2026-12-02"
   },
   "/ar/change-video-speed": {
-    "hash": "9ce0ce65110bef57ed5f47fc314254287378a79d",
-    "date": "2026-12-01"
+    "hash": "dc4b3b7a89fb2ca67037d1ec1c05d4f22f87c98c",
+    "date": "2026-12-02"
   },
   "/ar/mute-video": {
-    "hash": "4efe627908506af41796b3de8997052a4a6dcfb8",
-    "date": "2026-12-01"
+    "hash": "246efa21344d3ab2de9b8c883e8ee9b45c8801e7",
+    "date": "2026-12-02"
   },
   "/ar/add-audio-to-video": {
-    "hash": "c021e065da0cdd040cfdfa04c5cff1bcbafb25d5",
-    "date": "2026-12-01"
+    "hash": "bbf8d91bb382c236634466ceb19459f7b0b82cb8",
+    "date": "2026-12-02"
   },
   "/ar/add-text-to-video": {
-    "hash": "3435cad973b64efd33199f8534c3482cbf33d46c",
-    "date": "2026-12-01"
+    "hash": "0d057ef40fa1a9b22e032731206ca6ca207450e6",
+    "date": "2026-12-02"
   },
   "/ar/blur-video-area": {
-    "hash": "e32fbe1ac0b8f02785527d673e276ff8068db3bf",
-    "date": "2026-12-01"
+    "hash": "dd6c230092186d3e90907d1a9178a0c1f4c92723",
+    "date": "2026-12-02"
   },
   "/ar/video-to-mp3": {
-    "hash": "a4d08bbee5aa402b3b4d1a008a356475ae3cb348",
-    "date": "2026-12-01"
+    "hash": "a43261ce7eda40998e9cd1e466610aeb616368e9",
+    "date": "2026-12-02"
   },
   "/ar/video-to-gif": {
-    "hash": "0cc5f068154a3a3b89a8f0b82e128138a94c1cb2",
-    "date": "2026-12-01"
+    "hash": "54cf7de6ab5bcdb3f71d5364e13f3e57b3abab01",
+    "date": "2026-12-02"
   },
   "/ar/extract-video-frames": {
-    "hash": "7a1a4b14340d4dd295b109b513a244afa4bbb8ab",
-    "date": "2026-12-01"
+    "hash": "aa748aae77b10f9f1ae052c5ba11c202dec2451e",
+    "date": "2026-12-02"
   },
   "/ar/pptx-to-video": {
-    "hash": "0e2dfd8f6903b1eb5e6e4fd20358d04c30411364",
-    "date": "2026-12-01"
+    "hash": "47538ca14c8d10b52cee0f43307f0ebbc2887e8f",
+    "date": "2026-12-02"
   },
   "/ar/images-to-video": {
-    "hash": "a57e668b3207eb45236e61a7e6d18c6b98ba65e5",
-    "date": "2026-12-01"
+    "hash": "a91b4b34151f4ddb3cd8c1af701dfa1f3bd437d4",
+    "date": "2026-12-02"
   },
   "/ar/screen-recorder": {
-    "hash": "e4a193c3bf12be818c73ee8622f1a8220e100e7a",
-    "date": "2026-12-01"
+    "hash": "dcd045e7518bd2228471ef5725ed2b81cd165ed8",
+    "date": "2026-12-02"
   },
   "/ar/webcam-recorder": {
-    "hash": "01ddf2a2b491e9a2e2aa4cbb47117e3cbf19da62",
-    "date": "2026-12-01"
+    "hash": "2cf21d1cee1ea135a8cfd30b66cf4e4ca26625ae",
+    "date": "2026-12-02"
   },
   "/ar/csv-viewer": {
-    "hash": "e8753c6c002c8668f88d88824cc2d212335b7afd",
-    "date": "2026-12-01"
+    "hash": "55d82e8506a84c74ea657c4daef8d877cc5e2cd7",
+    "date": "2026-12-03"
   },
   "/ar/large-csv-viewer": {
-    "hash": "b90bcca5d6a5881d67b59eab0553c329328095d0",
-    "date": "2026-12-01"
+    "hash": "516fdbdeb16688063bb5ecb7c057a86ab7c3328b",
+    "date": "2026-12-03"
   },
   "/ar/tsv-viewer": {
-    "hash": "a6c7e7e31a550157b0660792d6f357a7011a87d9",
-    "date": "2026-12-01"
+    "hash": "4f121fe02ccb73c3187bd9e30b7b0481957b1cee",
+    "date": "2026-12-02"
   },
   "/ar/json-viewer": {
-    "hash": "9bd7143c497d708f77668a99f1b048906d3c7313",
-    "date": "2026-12-01"
+    "hash": "5e4e68834de65359388e42e6271c409bb4b9c5c9",
+    "date": "2026-12-03"
   },
   "/ar/json-formatter": {
-    "hash": "49c85b0a249690ace2b5cbfd0f9927de80df81f2",
-    "date": "2026-12-01"
+    "hash": "a67b1a7eeed9bdead5658c1b57a4df3ae3486d55",
+    "date": "2026-12-03"
   },
   "/ar/json-validator": {
-    "hash": "2c22f8726e8dafb464bd591ca72eb3d3c8d680e5",
-    "date": "2026-12-01"
+    "hash": "165121ef245cb1ee50798a3139794533c681306a",
+    "date": "2026-12-03"
   },
   "/ar/json-escape": {
-    "hash": "1377a704045545debd5d37a4003454b441ec6998",
-    "date": "2026-12-01"
+    "hash": "5c5e68978b280cb8a9077b4d57598a828a1d7e64",
+    "date": "2026-12-03"
   },
   "/ar/json-minify": {
-    "hash": "629e39aee55c46420f2176b34438d1ec94843025",
-    "date": "2026-12-01"
+    "hash": "9fe2042f5ca4180fe696ddc82657070bc1b77f62",
+    "date": "2026-12-03"
   },
   "/ar/json-sort": {
-    "hash": "4ad40898890c8208dfc3781a443cedeb9dc1b692",
-    "date": "2026-12-01"
+    "hash": "10937e2005b38b37adba1ea6d6817fa3fce80516",
+    "date": "2026-12-03"
   },
   "/ar/json-tree-viewer": {
-    "hash": "4a35a923f9740c4bb6dbb218fbaa54f1b21426ac",
-    "date": "2026-12-01"
+    "hash": "ef0e4886af8b49e991045f19ae081e61688c6096",
+    "date": "2026-12-03"
   },
   "/ar/json-graph": {
-    "hash": "4d681b3254c29cd802c774d581aeea63fd2c3b52",
-    "date": "2026-12-01"
+    "hash": "f841ab59933895f83ac1b0acdd91019c90d58f25",
+    "date": "2026-12-03"
   },
   "/ar/json-compare": {
-    "hash": "be30fd8cf631e04d8a9786dd61c75cc7e55e1b9e",
-    "date": "2026-12-01"
+    "hash": "1e0cfd5cf68f26c1dfe0e8671a6ef9441a2b2497",
+    "date": "2026-12-03"
   },
   "/ar/json-schema": {
-    "hash": "2ab1ae26fa1230e3c5441e6a06acd582a2113c59",
-    "date": "2026-12-01"
+    "hash": "c1d06d0323000fe8df63f47ba40444e6989844ea",
+    "date": "2026-12-03"
   },
   "/ar/jsonpath": {
-    "hash": "f0cf6a72266ae6fa3cde16f77a17bf696b965a21",
-    "date": "2026-12-01"
+    "hash": "05263d7ba5df154b4ddc64c9c9265363b76ec3db",
+    "date": "2026-12-03"
   },
   "/ar/json-to-yaml": {
-    "hash": "185eadc80be0740880ee1431d9b057d28c9e5646",
-    "date": "2026-12-01"
+    "hash": "d03584d493a94892a754dd4b866666d3bb7172c3",
+    "date": "2026-12-03"
   },
   "/ar/yaml-to-json": {
-    "hash": "8e5cf5efa7f321367447aa4d20123c8e5fa41fae",
-    "date": "2026-12-01"
+    "hash": "bbec5217b537b658103fd3e831ff57fca6a70000",
+    "date": "2026-12-03"
   },
   "/ar/json-to-xml": {
-    "hash": "36ef8cd1e472ffea688f1d829bcf109526630a89",
-    "date": "2026-12-01"
+    "hash": "06abed980e74dbd9a8bd9cddf059f695fdf2c5ea",
+    "date": "2026-12-03"
   },
   "/ar/xml-to-json": {
-    "hash": "7a069a6373bffd39c21960cab77416a0c16b4b55",
-    "date": "2026-12-01"
+    "hash": "a24941b95c73b2890bf11381a0a9bdb60efd7ae5",
+    "date": "2026-12-03"
   },
   "/ar/json-to-typescript": {
-    "hash": "8a3520ccfce21b0b051378d4fe4ac74598dd5503",
-    "date": "2026-12-01"
+    "hash": "6a6ee94e71e45a6a4d5a778ed466f3e7dab6cd8a",
+    "date": "2026-12-03"
   },
   "/ar/json-to-python": {
-    "hash": "46d8ab2f68dc3b3f420f238fc2d6761e7092c89f",
-    "date": "2026-12-01"
+    "hash": "8b22514513d2cd8e584d8e55d5099689161d72a3",
+    "date": "2026-12-03"
   },
   "/ar/json-to-go": {
-    "hash": "e2a96d81f2be9c7dbc609882def3717f1fe2b420",
-    "date": "2026-12-01"
+    "hash": "c90f62cf73ab984e3739981865efd2db4b733adc",
+    "date": "2026-12-03"
   },
   "/ar/json-to-java": {
-    "hash": "d1aedbf4c4b6f927f183cdd18285ec91f5999856",
-    "date": "2026-12-01"
+    "hash": "d89ff247dafba722e931b1292c3cdfe197ab4165",
+    "date": "2026-12-03"
   },
   "/ar/json-to-csharp": {
-    "hash": "1df2a7d9b8fff24f8c09e4cf7da3d4e52d108eab",
-    "date": "2026-12-01"
+    "hash": "97539b5d0a8187e80c5e9d0fe280d73657487da3",
+    "date": "2026-12-03"
   },
   "/ar/jsonl-viewer": {
-    "hash": "426afbdd6f06639b260ebcd5408d51aa20bf4833",
-    "date": "2026-12-01"
+    "hash": "cd44a36e2ca724a6bb6a32836810eced32b99caa",
+    "date": "2026-12-02"
   },
   "/ar/json5-viewer": {
-    "hash": "964549e5597a510767e7b5753fc76eb95a5055fb",
-    "date": "2026-12-01"
+    "hash": "00e02aa5014b40e7fc7894a99c048ec68f44caf6",
+    "date": "2026-12-02"
   },
   "/ar/geojson-viewer": {
-    "hash": "039793a78ee8681b370e6f567d4b73cdb97319fd",
-    "date": "2026-12-01"
+    "hash": "fd7150d294317da79671572df7578e8acb959936",
+    "date": "2026-12-03"
   },
   "/ar/json-table-viewer": {
-    "hash": "c62876caf45fa9e7a1b558c9fd3bdd4295312869",
-    "date": "2026-12-01"
+    "hash": "a66e822fc183c6fa02aef01c8e8a06147bc758e4",
+    "date": "2026-12-03"
   },
   "/ar/json-repair": {
-    "hash": "ab12b58659cf05731e3987feccb57cc9cf7c06dc",
-    "date": "2026-12-01"
+    "hash": "8248de90dafd2c3f7189f8f02db8ab3fcf2086bd",
+    "date": "2026-12-03"
   },
   "/ar/json-remove-empty": {
-    "hash": "3bf2cf6bbe428eb27b610df0a974f0d5e09fa39b",
-    "date": "2026-12-01"
+    "hash": "799276094c33b9c278863c15ec51b813068901d0",
+    "date": "2026-12-03"
   },
   "/ar/open-json-from-url": {
-    "hash": "65a7a89a9bb547f7e6a12375c3f047d69e09a75f",
-    "date": "2026-12-01"
+    "hash": "9ad55745ba55c79108421deaa1d15d84c61ce98d",
+    "date": "2026-12-03"
   },
   "/ar/json-to-excel": {
-    "hash": "8016549ccbf8110aaa824224a840ad87148c8546",
-    "date": "2026-12-01"
+    "hash": "e91260c62aafd5ab994b92fb3ecda2410a08c1d3",
+    "date": "2026-12-03"
   },
   "/ar/csv-to-sql": {
-    "hash": "3b42498bc6d361e9bf3e5e91621f158b12bd63db",
-    "date": "2026-12-01"
+    "hash": "fe841e2b44648d6b760f5ea406f8044b9898f635",
+    "date": "2026-12-02"
   },
   "/ar/excel-to-sql": {
     "hash": "66b9aea5184574ad5568661e61702dcb61d001b9",
     "date": "2026-12-01"
   },
   "/ar/csv-to-xml": {
-    "hash": "0bce84acff0d6825135ee332c5508adaae319641",
+    "hash": "c1a60c14b58493d1b460c220d0a2f7295eaa10f4",
     "date": "2026-12-01"
   },
   "/ar/excel-to-xml": {
@@ -1936,7 +1960,7 @@
     "date": "2026-12-01"
   },
   "/ar/csv-to-yaml": {
-    "hash": "f70f3c2264a230ce6b8091020fdaa302d8ebc1e6",
+    "hash": "0b0d9490aeb46e687df4862c15f37226fc28e43f",
     "date": "2026-12-01"
   },
   "/ar/excel-to-yaml": {
@@ -1944,7 +1968,7 @@
     "date": "2026-12-01"
   },
   "/ar/csv-to-markdown": {
-    "hash": "7892a6a2ef775777a51517312966fcae512a404f",
+    "hash": "83a9e9996def98f8eefe3f8e3f985d4c1d91f8e9",
     "date": "2026-12-01"
   },
   "/ar/excel-to-markdown": {
@@ -1952,7 +1976,7 @@
     "date": "2026-12-01"
   },
   "/ar/csv-to-html": {
-    "hash": "5119d7f73262e0e69c49d12d3068aefa0aa50d1f",
+    "hash": "7ef37172d8a22ff54ef76625b8c0ed1e8cb1e7c4",
     "date": "2026-12-01"
   },
   "/ar/excel-to-html": {
@@ -1960,379 +1984,395 @@
     "date": "2026-12-01"
   },
   "/ar/csv-to-latex": {
-    "hash": "2e19e67351c2e632fa9784ea8f2ed8538678f0f5",
-    "date": "2026-12-01"
+    "hash": "dfd16d853f9e76fb5afa33700d6064b9e4469250",
+    "date": "2026-12-02"
   },
   "/ar/excel-to-latex": {
     "hash": "9614820ec67299f2230fe78f4ec88984f2cf006a",
     "date": "2026-12-01"
   },
   "/ar/csv-to-fixed-width": {
-    "hash": "00c308aa0d7d71b2567b931d13d9c5fbbf499d7c",
-    "date": "2026-12-01"
+    "hash": "336d7073daa08d497f02c83d99a89e6dc2c097d2",
+    "date": "2026-12-02"
   },
   "/ar/excel-to-fixed-width": {
     "hash": "b14a2ef26123d2bb20fa81afd32d86595184ffec",
     "date": "2026-12-01"
   },
   "/ar/xml-to-csv": {
-    "hash": "eb9b9f64ffec82b72959da4d09db9ef9fb5986d8",
-    "date": "2026-12-01"
+    "hash": "4b456e446ecce66c54ad4ff816127841bcd92e5f",
+    "date": "2026-12-03"
   },
   "/ar/yaml-to-csv": {
-    "hash": "7fb4958b60ea80e0292761c8d2f08b805c5b1a69",
-    "date": "2026-12-01"
+    "hash": "7958ec4cdcd353ca6154cb1cb66be1d18a2f7e7a",
+    "date": "2026-12-03"
   },
   "/ar/html-table-to-csv": {
-    "hash": "0491909326794e38d1d68aab92067070df56542b",
-    "date": "2026-12-01"
+    "hash": "3991ac7170ddf911b675c942c72d658b23de0f93",
+    "date": "2026-12-03"
   },
   "/ar/sql-to-csv": {
-    "hash": "d6db10e864095516ad3c8c6e8dbb67152d606e6b",
-    "date": "2026-12-01"
+    "hash": "61bcfaad0de497730369ac27626c19f448665abf",
+    "date": "2026-12-03"
   },
   "/ar/csv-validator": {
-    "hash": "b1202c1e9ea54d6ef4b3f843619ccca331d8f823",
-    "date": "2026-12-01"
+    "hash": "bf83d56ed0721e1434b147058d94bac6783bf830",
+    "date": "2026-12-03"
   },
   "/ar/split-csv": {
-    "hash": "a3405fa153d126098418860fded7d5b85cd5e044",
-    "date": "2026-12-01"
+    "hash": "4a9476f2ea205d27608ba3c97a02f1f07d44bfe1",
+    "date": "2026-12-03"
   },
   "/ar/sql-on-csv": {
-    "hash": "9060848c308e6c79c9f81b9a4a9f25bd6df26f9b",
-    "date": "2026-12-01"
+    "hash": "96f3b4695de9b695ed6cc22c4d26d15f7a789276",
+    "date": "2026-12-03"
   },
   "/ar/pivot-table": {
-    "hash": "4bd30a3f1acb046793233b5fd95fd178156eacd7",
-    "date": "2026-12-01"
+    "hash": "d69aacce609b387c4d500b4d9390d63d42f051bc",
+    "date": "2026-12-03"
   },
   "/ar/chart-maker": {
-    "hash": "1a0b970156a305dbc3043ee8eca9773c25c0543b",
-    "date": "2026-12-01"
+    "hash": "d4eab058e1fb90e1a0a5fa6aa37f239ae008dc56",
+    "date": "2026-12-03"
   },
   "/ar/remove-duplicates": {
-    "hash": "cc82dce0e4d35abd91d4fc14efa429378f3d564b",
-    "date": "2026-12-01"
+    "hash": "a5cbd756f43214906c6252d988179dd53170ae41",
+    "date": "2026-12-03"
   },
   "/ar/transpose": {
-    "hash": "54bbdb53337ccac309c518b10200014120532f21",
-    "date": "2026-12-01"
+    "hash": "7214c8ec6219e067e1d1363fc689d3f2a21e3d51",
+    "date": "2026-12-03"
   },
   "/ar/change-case": {
-    "hash": "a5d0a364ae3d5f63747a946659683db1b1eef63e",
-    "date": "2026-12-01"
+    "hash": "cfc34d2c7020c614bdfee792ffbd990510a53b24",
+    "date": "2026-12-03"
   },
   "/ar/parquet-viewer": {
-    "hash": "e3b9c4c187ac406e503391af7e6396fa91028f57",
-    "date": "2026-12-01"
+    "hash": "fd185ec9777abd677d94ae0625d7c463c984e229",
+    "date": "2026-12-02"
   },
   "/ar/column-profile": {
-    "hash": "aa266e91bf27309ad802c14168f993bc5d02c32e",
-    "date": "2026-12-01"
+    "hash": "d4086c94d184e6bced2f03a8b0bf3ce863d71d3c",
+    "date": "2026-12-03"
   },
   "/ar/trim-spaces": {
-    "hash": "b766987284807fb111c6cb08cff878d5c0522d94",
-    "date": "2026-12-01"
+    "hash": "293feaa082010f6f80012f1249c06ad2ccd47621",
+    "date": "2026-12-03"
   },
   "/ar/fill-down": {
-    "hash": "2b424b1ff836d35e503358fadd7802ee4636f9f2",
-    "date": "2026-12-01"
+    "hash": "b8f8973cb7a6e439660ba394b7f6cb8271b16faf",
+    "date": "2026-12-03"
   },
   "/ar/split-column": {
-    "hash": "e9f39e1d920a7985787fd928d6f368404a5877c5",
-    "date": "2026-12-01"
+    "hash": "a943f3b23ebe3c12527b470eb9d72477d7c74998",
+    "date": "2026-12-03"
   },
   "/ar/merge-columns": {
-    "hash": "87e438b692af69936c68cb3a52f72ec8908add02",
-    "date": "2026-12-01"
+    "hash": "753246f9ae97d91b8303aa7cecef61ca1f109bd8",
+    "date": "2026-12-03"
   },
   "/ar/sort-csv": {
-    "hash": "5558b499980d2c03231036972c94c4e3506ae16d",
-    "date": "2026-12-01"
+    "hash": "b5af3dbd4410bd4510a55fbea4ef4c188a29d1ce",
+    "date": "2026-12-03"
   },
   "/ar/csv-find-replace": {
-    "hash": "60ba7a13bf5d43e6d06ba95824caacd67594b48d",
-    "date": "2026-12-01"
+    "hash": "5a99ed27beb07c266eb701408203d98938ff640f",
+    "date": "2026-12-03"
   },
   "/ar/merge-csv": {
-    "hash": "8cf027be8c1514b6c1be50860b72c143b1a62d80",
+    "hash": "a5a8c35603dc8050036687036a15b8082c4c203f",
     "date": "2026-12-01"
   },
   "/ar/compare-csv": {
-    "hash": "261494fc4c3af976b82055e2a2571c48c237a20e",
-    "date": "2026-12-01"
+    "hash": "66398f83419d5650d4554847d7c65cb5482efdd9",
+    "date": "2026-12-02"
   },
   "/ar/change-csv-encoding": {
-    "hash": "ea2eca9fa469a76b409320b62ab3166cbe34bb2e",
+    "hash": "9fa60577d9a5a2680e05f126edf9608f6d78eb3d",
     "date": "2026-12-01"
   },
   "/ar/change-csv-delimiter": {
-    "hash": "1b3bbc751b71a8b656e7abf7f5f2427d22c9e2f4",
+    "hash": "ab2513e11061fd197ef0d8e71106a51b640f5a26",
     "date": "2026-12-01"
   },
   "/ar/test-data-generator": {
-    "hash": "63da3878d6e31875de4920af16f81018602b5bd2",
-    "date": "2026-12-01"
+    "hash": "c294991354c4305fb9cb0f5bd808bc902eff7692",
+    "date": "2026-12-02"
   },
   "/ar/word-to-markdown": {
     "hash": "8eede564d5414d11d88e4350118ee17e2ad8bb1f",
     "date": "2026-12-01"
+  },
+  "/ar/epub-to-markdown": {
+    "hash": "33046b8bc8ebaa57c5c2812f38f4aa01b52cced5",
+    "date": "2026-12-02"
   },
   "/ar/pptx-to-markdown": {
     "hash": "a5da46df64ec42a402ce93ddb76a127b6ac9d8d3",
     "date": "2026-12-01"
   },
   "/ar/token-counter": {
-    "hash": "b39250832baace042ac85aaf2f9fb927b0b37cf7",
+    "hash": "84cd50ec2dddf25d98a85155c0f781cbcc518d43",
     "date": "2026-12-01"
   },
   "/ar/json-to-toon": {
-    "hash": "c5509db2dc2d53a48fbeb55a172304255f4c865d",
-    "date": "2026-12-01"
+    "hash": "27660c25cfd218b41562bb9ee4f8c8c343e4e93a",
+    "date": "2026-12-03"
   },
   "/ar/ai-summarizer": {
-    "hash": "a1e4db43fbcca3eab9837d6ef1b4ec039b695011",
-    "date": "2026-12-01"
+    "hash": "f54aaa5ee95d8a5e9d84e3957686c67e3136c7de",
+    "date": "2026-12-02"
   },
   "/ar/translate-document": {
-    "hash": "faba17495e64159eb1f0a62c0a185a47ea2e5539",
-    "date": "2026-12-01"
+    "hash": "19796a0ad0a85da4ca2b7520f4eb53829f47d17a",
+    "date": "2026-12-02"
   },
   "/ar/chat-with-pdf": {
-    "hash": "d3e149c0afcd11fbb8d435b682b754e7f10374df",
-    "date": "2026-12-01"
+    "hash": "0df0ddd9c9ead8c764895cc5cb3e21ef8cfead1e",
+    "date": "2026-12-02"
   },
   "/ar/xml-viewer": {
-    "hash": "cbc7420d8d3cc3ad5d406f7d114b87075cdbaeab",
-    "date": "2026-12-01"
+    "hash": "90aaa10239b7146986a20edc835b03b42e4ebcc9",
+    "date": "2026-12-03"
   },
   "/ar/yaml-formatter": {
-    "hash": "e92aa35acfa630dedec7269b407b1ff4f666ec71",
-    "date": "2026-12-01"
+    "hash": "5b50862cea79da40aaf949291ba84a8839c5b951",
+    "date": "2026-12-03"
   },
   "/ar/base64-encode-decode": {
-    "hash": "61b7395cd40d18f18b477d61845e6d397459beed",
-    "date": "2026-12-01"
+    "hash": "23775c4a5aa621c87e3c85b16f49325d2b6afe6c",
+    "date": "2026-12-02"
   },
   "/ar/url-encode-decode": {
-    "hash": "7ebe8305c6663bbf948ce970e376926e2e0ba955",
-    "date": "2026-12-01"
+    "hash": "6f913d568fa07a4be3b8879d55a72555faf927ec",
+    "date": "2026-12-02"
   },
   "/ar/jwt-decoder": {
-    "hash": "f415906eb5762de202cd7462e09a38361c9172bb",
-    "date": "2026-12-01"
+    "hash": "34f1446783d516db890a28cdbc7f187e4a426408",
+    "date": "2026-12-02"
   },
   "/ar/mask-data": {
-    "hash": "a72e8f622f8e28aa3a3bd23ebc0862bdf7fafbb7",
-    "date": "2026-12-01"
+    "hash": "a473907fe097adf77d9204a07d75a63bbf54fcea",
+    "date": "2026-12-02"
   },
   "/ar/csv-to-excel": {
-    "hash": "277ae018530b70dbae7c64c582146b095e5d0644",
-    "date": "2026-12-01"
+    "hash": "b8eb3d07e62ea8658cf95d1b4d784243ee6cb97a",
+    "date": "2026-12-03"
   },
   "/ar/csv-to-json": {
-    "hash": "5ad3edab89b079e7f3f11b21998a87d217b74c9e",
-    "date": "2026-12-01"
+    "hash": "ab390d4c0a9751e03ac362f6047551e556bcbf2e",
+    "date": "2026-12-03"
   },
   "/ar/json-to-csv": {
-    "hash": "98061550e17beaa20ae7ab4a9f6de8c5d3ac74e9",
-    "date": "2026-12-01"
+    "hash": "9523b5493e6ea6bc391c4cdc3efd18e113c2a220",
+    "date": "2026-12-03"
   },
   "/ar/excel-to-csv": {
-    "hash": "15d904a9dfa27a1624530b8146b16ff86268c875",
-    "date": "2026-12-01"
+    "hash": "7bb38509c74aadc9b52dd5d582a4dac639a02497",
+    "date": "2026-12-02"
   },
   "/ar/excel-to-json": {
-    "hash": "60b594fde9a55448c90b20a2006f3fa0245f6426",
-    "date": "2026-12-01"
+    "hash": "bbe5442ee5b2bd34b268b6f12cae512641e293e3",
+    "date": "2026-12-02"
   },
   "/ar/excel-viewer": {
-    "hash": "6288d8cc82123f6e8255dfef7b66b92573db300d",
-    "date": "2026-12-01"
+    "hash": "311bef0f4c0795a204a6f517c44d03a15e472ebb",
+    "date": "2026-12-02"
   },
   "/ar/xls-viewer": {
-    "hash": "97a5e3a2bcd60caf2ddd730533d166230d1fbe23",
-    "date": "2026-12-01"
+    "hash": "98f2a3338b6715938d02d7d7c91bb38648d15c61",
+    "date": "2026-12-02"
   },
   "/ar/excel-formula-list": {
-    "hash": "cab32388068c68722356c2acae961d67c1d860cc",
-    "date": "2026-12-01"
+    "hash": "0e77babc99906ff57e4ef694d8b1f94d5f0daa5f",
+    "date": "2026-12-02"
   },
   "/ar/search-excel": {
-    "hash": "40e5e8c6b1407f5370f252334f96cf3ae5e2e221",
-    "date": "2026-12-01"
+    "hash": "06a4bcb71041c27efa77c36d872c44552dd53a17",
+    "date": "2026-12-02"
   },
   "/ar/read-word-aloud": {
-    "hash": "94c265aef10cc449d7415316be351d69da8cf04e",
-    "date": "2026-12-01"
+    "hash": "959af623b3ed7d5b5e80319a1ed43f5d26e7257e",
+    "date": "2026-12-02"
   },
   "/ar/word-comments-viewer": {
-    "hash": "40384924609e5bfd7d20dbb328279f9d8eca3792",
-    "date": "2026-12-01"
+    "hash": "7e3cf4cee1aa1c0b0085e1818dd51116aff777e4",
+    "date": "2026-12-02"
   },
   "/ar/word-outline": {
-    "hash": "efb837ab1d6f957551264aa1c10a1ba3933522fa",
-    "date": "2026-12-01"
+    "hash": "6c6860d712869f9645c458432c8ad2ca9e8a9684",
+    "date": "2026-12-02"
   },
   "/ar/search-word": {
-    "hash": "719d6b4d166cf44dc8eb0b262ac30b1debf5ba6d",
-    "date": "2026-12-01"
+    "hash": "8a2ebec95fdf00a65f77112df66ec51eb843bd03",
+    "date": "2026-12-02"
   },
   "/ar/read-pptx-aloud": {
-    "hash": "1bcd4555e140a48769b6d085734f1cf94c8d5577",
-    "date": "2026-12-01"
+    "hash": "394a4d18698a703c7202d6597ff1c64f30a297b1",
+    "date": "2026-12-02"
   },
   "/ar/pptx-presenter-view": {
-    "hash": "dd5bbb94dc5c853a2006c49868a2b51382b9d593",
-    "date": "2026-12-01"
+    "hash": "f885112dfd52eda40945b1e96c2aa254adbd57f8",
+    "date": "2026-12-02"
   },
   "/ar/word-viewer": {
-    "hash": "449cdac33c2d38ca41fbaa52895b73d6607ff27b",
-    "date": "2026-12-01"
+    "hash": "475623b39086eeba1286324d5171be71e67cc790",
+    "date": "2026-12-02"
+  },
+  "/ar/epub-viewer": {
+    "hash": "0f02cc1713f163ac9adf2978bd7a518307a43eea",
+    "date": "2026-12-02"
   },
   "/ar/powerpoint-viewer": {
-    "hash": "72868607eb1df148cd324125351b72608aa904cc",
-    "date": "2026-12-01"
+    "hash": "729ff029677d741cf82695716b3299d41e9ac54c",
+    "date": "2026-12-02"
   },
   "/ar/txt-viewer": {
-    "hash": "07ff5437b2656f6d44e29d9d8294b242648ca6ea",
-    "date": "2026-12-01"
+    "hash": "9cc2307ad0a351e0c24435842cae70dc14d2b596",
+    "date": "2026-12-02"
   },
   "/ar/text-case-converter": {
-    "hash": "bf6cf49fed6b568c299a70a355ab8231c3a924cd",
-    "date": "2026-12-01"
+    "hash": "fc0355ba5035df2f27b6679187dfc8e7bda4e6bc",
+    "date": "2026-12-02"
   },
   "/ar/sort-lines": {
-    "hash": "935121a6523f5adfcb207a8fd85f477868c3fb6d",
-    "date": "2026-12-01"
+    "hash": "e71bafe0ec5468bff83b41be9e27fb274cf0e2b4",
+    "date": "2026-12-02"
   },
   "/ar/remove-duplicate-lines": {
-    "hash": "4d0e9988890b5f60ed06a4d9b4c3241117ce58de",
-    "date": "2026-12-01"
+    "hash": "f3327a95ffd0c281b173c16b09d2333c560c1af4",
+    "date": "2026-12-02"
   },
   "/ar/pptx-to-jpg": {
-    "hash": "725622d2158b4ec6a9408593bc87c22859d75cf4",
-    "date": "2026-12-01"
+    "hash": "270a0c20bf11cb04b8b779678bafe1bfbc9e6d47",
+    "date": "2026-12-02"
+  },
+  "/ar/epub-to-text": {
+    "hash": "a2d7e7c5fc5df85999b12aaae0f7cdaba99b303c",
+    "date": "2026-12-02"
+  },
+  "/ar/epub-metadata": {
+    "hash": "ce6424395771eb6a34a0cf3a130497a6e5bde2e1",
+    "date": "2026-12-02"
   },
   "/ar/word-to-jpg": {
-    "hash": "37b2463b594e6dec0034c6c817020b544bff26bf",
-    "date": "2026-12-01"
+    "hash": "330b3001cd97bb068e8126ffd59611f16b8c6e87",
+    "date": "2026-12-02"
   },
   "/ar/excel-to-jpg": {
-    "hash": "3627132554e0cfa5f07b37091503504861544fad",
-    "date": "2026-12-01"
+    "hash": "5f4644f4a595dcb1444d42ab3bc83b8f94ce8454",
+    "date": "2026-12-02"
   },
   "/ar/markdown-to-word": {
-    "hash": "39efcb63d1d41072f4d738ae1016450dbf93bbb6",
-    "date": "2026-12-01"
+    "hash": "b195b9e044f3d6a565b4c6e4ec2bbf6a66fb5ea4",
+    "date": "2026-12-02"
   },
   "/ar/html-to-word": {
-    "hash": "0e93213d7475cc9281b562f63038a50e9b7bf49d",
-    "date": "2026-12-01"
+    "hash": "091e614e7cf5320f8637f7a7bbe6f86b525c5f71",
+    "date": "2026-12-03"
   },
   "/ar/text-to-word": {
-    "hash": "33e91c92a4185f72d8342ce0b6f40ac2a71a0280",
-    "date": "2026-12-01"
+    "hash": "46f79ac28c2ff8f3a5b8e4a69e5fdf48b0967971",
+    "date": "2026-12-02"
   },
   "/ar/images-to-pptx": {
-    "hash": "56f0dd7ac8bdb1638018d34864bc381d32671c54",
-    "date": "2026-12-01"
+    "hash": "f676931004a8f4f6a1756fde8ef135c5c070366e",
+    "date": "2026-12-02"
   },
   "/ar/merge-word": {
-    "hash": "574dc6edecebcf25df117c0a543b67abe5f07dd8",
-    "date": "2026-12-01"
+    "hash": "66785e44b273c01dc78c9236c76b516d07cb6d87",
+    "date": "2026-12-02"
   },
   "/ar/split-word": {
-    "hash": "8ae0f17df3c8758f525536aa6355abae22679faf",
-    "date": "2026-12-01"
+    "hash": "ea54999ba9f6de94f1972bc9694032400256a822",
+    "date": "2026-12-02"
   },
   "/ar/compare-word": {
-    "hash": "812275b7c05ba490652482f2aebec9a1a22873c2",
-    "date": "2026-12-01"
+    "hash": "51fe9ce427330d0ac2ed578eaf3353340328c56a",
+    "date": "2026-12-02"
   },
   "/ar/word-counter": {
-    "hash": "003f888007004f3e5662e711a597ec3074de09d3",
-    "date": "2026-12-01"
+    "hash": "997391e95cab099621b7c52522e6694eb9e0c657",
+    "date": "2026-12-02"
   },
   "/ar/word-find-replace": {
-    "hash": "dbd5635adce65cefc356cef4dee6871f281c1f0f",
-    "date": "2026-12-01"
+    "hash": "64a3070c82145e1445ecf6cccd124091e6b715c4",
+    "date": "2026-12-02"
   },
   "/ar/remove-word-comments": {
-    "hash": "e151253bf7c31330c308de366022a9c9afef7318",
-    "date": "2026-12-01"
+    "hash": "4841f6d5b73a308d5c4cbd7043d3ec8420e9549f",
+    "date": "2026-12-02"
   },
   "/ar/word-metadata": {
-    "hash": "c923622d6f3c9da0fcdc105715878a6a273277c8",
-    "date": "2026-12-01"
+    "hash": "c34a91da1429d53f5e3801dc50907552a6d1e911",
+    "date": "2026-12-02"
   },
   "/ar/extract-word-images": {
-    "hash": "37155ca308442dc4ad77cd9520387d41170070a2",
-    "date": "2026-12-01"
+    "hash": "d5184a9204cdc94d8725ac2594a5ff267807ceee",
+    "date": "2026-12-02"
   },
   "/ar/watermark-word": {
-    "hash": "12e9f43b4818f614729772882b1d6a02e0bfe0cb",
-    "date": "2026-12-01"
+    "hash": "fbe63528a87d997ffee1d70cab42f265790563d9",
+    "date": "2026-12-02"
   },
   "/ar/word-mail-merge": {
-    "hash": "ef88882901c9e4d5fc85de9885f3f362a5155bd3",
-    "date": "2026-12-01"
+    "hash": "22a617325b6e269269763498f81bb9c1324bdc8c",
+    "date": "2026-12-02"
   },
   "/ar/merge-excel": {
-    "hash": "6bdfbf5f31961928920dfd5e0f3c78ef370b9308",
-    "date": "2026-12-01"
+    "hash": "589a375ac12448012361a550fb1e2433b67fee64",
+    "date": "2026-12-02"
   },
   "/ar/split-excel": {
-    "hash": "690a708302eaf650158f4341a11ace438c59d8cb",
-    "date": "2026-12-01"
+    "hash": "6eb245c200ecc9138e8a4891e59be776afd20b90",
+    "date": "2026-12-02"
   },
   "/ar/compare-excel": {
-    "hash": "0c5f3f03fc6c8e009f8744246f64fa2469796e7b",
-    "date": "2026-12-01"
+    "hash": "dcbc70c0f08d00d553cc1149db3942591c47cc27",
+    "date": "2026-12-02"
   },
   "/ar/unprotect-excel": {
-    "hash": "d3ad033c415c531c5c7d5d13ff0f1a974a2aeab1",
-    "date": "2026-12-01"
+    "hash": "1c957061ac95a3452068fb91b8ef4a55b59ccd86",
+    "date": "2026-12-02"
   },
   "/ar/repair-excel": {
-    "hash": "779e10cf1dee4235d540169d257bada3270e9f03",
-    "date": "2026-12-01"
+    "hash": "cb7db6de798101f2e4dede3c48cd3e9d21e38131",
+    "date": "2026-12-02"
   },
   "/ar/excel-metadata": {
-    "hash": "3d3f62edbbb51e52c7cd8d485b35c58a572d00f9",
-    "date": "2026-12-01"
+    "hash": "1a0a010c8309c6ced4199d981db8459b11d5e92d",
+    "date": "2026-12-02"
   },
   "/ar/excel-to-word": {
-    "hash": "35a593ea96d93234da3f6be8f5c8fd219f97de25",
-    "date": "2026-12-01"
+    "hash": "f9f7b17dba5e569e7619f5d0f27b7e473fbe48a1",
+    "date": "2026-12-02"
   },
   "/ar/merge-pptx": {
-    "hash": "aff2516668fa6844d88834ff4b698008273cd239",
-    "date": "2026-12-01"
+    "hash": "fc978846ff03e7505c3f0d006edc8fadf5ff0fab",
+    "date": "2026-12-02"
   },
   "/ar/split-pptx": {
-    "hash": "c83ef4f3571d57f3a898eead570d5de2210ddaf3",
-    "date": "2026-12-01"
+    "hash": "c708b0816f286a34d53977237c67b63edc5b4c56",
+    "date": "2026-12-02"
   },
   "/ar/extract-pptx-media": {
-    "hash": "743278d6ef1be3e473b68d0db57bf0780b131379",
-    "date": "2026-12-01"
+    "hash": "99f2d98e0a8b7382784cf011f99ebcf7f0b57783",
+    "date": "2026-12-02"
   },
   "/ar/search-pptx": {
-    "hash": "994c1d1505c00ef8537c2f4264f5a99f0db89d8d",
-    "date": "2026-12-01"
+    "hash": "be3e1abe3f7c2515098e3da4a3a999713fd89500",
+    "date": "2026-12-02"
   },
   "/ar/pptx-metadata": {
-    "hash": "9f0552ad11b1afc3965537e5b75e0fabee04a21c",
-    "date": "2026-12-01"
+    "hash": "47dd050ca59b752bca8f54227d01891ebdc1f5bc",
+    "date": "2026-12-02"
   },
   "/ar/pptm-to-pptx": {
-    "hash": "8971cd342217acc128f0fad358fb22cc174f1626",
-    "date": "2026-12-01"
+    "hash": "15b46086bebcfb8837e0a62d49400784489ee928",
+    "date": "2026-12-02"
   },
   "/ar/watermark-pptx": {
-    "hash": "980d03db584891fbeefda1d3649981f3d0c5317f",
-    "date": "2026-12-01"
+    "hash": "abf6409fecf43ecc3251db0860adc51c2369447f",
+    "date": "2026-12-02"
   }
 }

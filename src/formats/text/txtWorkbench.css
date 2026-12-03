@@ -322,29 +322,31 @@ html[lang="ar"] #txt-workbench .kind{letter-spacing:0}
 #txt-workbench #chain-steps li:not(.chain-empty)::before{content:counter(step);width:22px;height:22px;border-radius:7px;background:var(--tint);color:var(--accent-text);font:600 11.5px/22px var(--ui);text-align:center;flex:none}
 #txt-workbench #chain-steps li .nm{flex:1;min-width:0;font-weight:500}
 #txt-workbench #chain-steps li .nm small{color:var(--ink-3);font-size:12px;margin-inline-start:4px;font-weight:400}
-#txt-workbench .mini{width:28px;height:28px;border:0;border-radius:8px;background:none;display:grid;place-items:center;color:var(--ink-2);padding:0}
-#txt-workbench .mini:hover:not(:disabled){background:var(--hover);color:var(--ink)}
-#txt-workbench .mini:disabled{opacity:.35}
-#txt-workbench .mini .ic{width:15px;height:15px;stroke-width:2}
 #txt-workbench #chain-steps li.chain-empty{display:block;padding:14px;color:var(--ink-3);font-size:12.5px;text-align:center;border:1px dashed var(--rule-strong);border-radius:10px;background:none}
 #txt-workbench .chain-add{display:flex;gap:6px;padding:0 12px 12px}
-#txt-workbench .chain-add select{flex:1;height:32px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--surface);padding:0 8px;min-width:0}
+#txt-workbench .chain-add .field{flex:1;min-width:0;padding:0}
+#txt-workbench .chain-add .field select{flex:1;min-width:0;height:32px;font-size:13px}
 #txt-workbench .pop-foot{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--rule);background:var(--surface-2);border-radius:0 0 12px 12px}
 #txt-workbench #chain-preview{flex:1;font-size:12px;color:var(--ink-2)}
 
-#txt-workbench .btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);white-space:nowrap;font-weight:500;color:var(--ink)}
-#txt-workbench .btn .ic{width:17px;height:17px}
-#txt-workbench .btn.primary{background:var(--accent);border-color:transparent;color:var(--btn-ink);font-weight:600;box-shadow:0 6px 14px -8px var(--accent)}
-#txt-workbench .btn.primary:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 86%,var(--ink))}
+/* Buttons in panels and dialogs, one vocabulary and one 32px height: btn primary, btn outline, btn icon. The site's own .btn
+   (48px, lift shadow) is reset here. */
+#txt-workbench .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:0;height:32px;padding:0 12px;border:1px solid transparent;border-radius:8px;background:transparent;box-shadow:none;white-space:nowrap;font-size:12.5px;font-weight:500;color:var(--ink)}
+#txt-workbench .btn .ic{width:16px;height:16px}
+#txt-workbench .btn:hover:not(:disabled){background:var(--hover)}
 #txt-workbench .btn:disabled{opacity:.45;cursor:default}
-#txt-workbench .sbtn{height:32px;padding:0 11px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;white-space:nowrap;color:var(--ink)}
-#txt-workbench .sbtn:hover:not(:disabled){background:var(--hover);border-color:var(--rule-strong)}
-#txt-workbench .sbtn:active:not(:disabled){background:var(--tint)}
-#txt-workbench .sbtn:disabled{opacity:.45;cursor:default}
-#txt-workbench .sbtn .ic{width:16px;height:16px}
-#txt-workbench .note-strip .sbtn{background:var(--surface);color:var(--ink)}
+#txt-workbench .btn.primary{background:var(--accent);color:var(--btn-ink);font-weight:600;box-shadow:0 6px 14px -8px var(--accent)}
+#txt-workbench .btn.primary:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 86%,var(--ink))}
+#txt-workbench .btn.outline{border-color:var(--rule-strong);background:var(--surface)}
+/* Tailwind's own .outline utility (a 1px outline) also matches this class name; only the focus ring may draw one. */
+#txt-workbench .btn.outline:not(:focus-visible){outline:0}
+#txt-workbench .btn.outline:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 6%,var(--surface))}
+#txt-workbench .btn.outline:active:not(:disabled){background:var(--tint)}
+#txt-workbench .btn.icon{width:32px;padding:0;color:var(--ink-2)}
+#txt-workbench .btn.icon:hover:not(:disabled){color:var(--ink)}
+#txt-workbench .btn.icon .ic{width:15px;height:15px;stroke-width:2}
 
-#txt-workbench dialog{border:1px solid var(--rule);border-radius:14px;padding:0;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-pop);max-width:calc(100vw - 32px)}
+#txt-workbench dialog{margin:auto;border:1px solid var(--rule);border-radius:14px;padding:0;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-pop);max-width:calc(100vw - 32px)}
 #txt-workbench dialog::backdrop{background:var(--scrim);backdrop-filter:blur(2px)}
 #txt-workbench .dlg-head{display:flex;align-items:center;gap:10px;padding-block:14px 12px;padding-inline:18px 16px;border-bottom:1px solid var(--rule)}
 #txt-workbench .dlg-head h2{margin:0;font-size:16px;font-weight:600;flex:1}
@@ -355,7 +357,8 @@ html[lang="ar"] #txt-workbench .kind{letter-spacing:0}
 #txt-workbench .form-row{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 #txt-workbench .form-row label,#txt-workbench .legend{font-size:12.5px;font-weight:600}
 #txt-workbench .form-row .inp{width:100%}
-#txt-workbench .form-row select.inp{padding:0 8px}
+#txt-workbench .form-row .field{height:auto;padding:0}
+#txt-workbench .form-row .field select{flex:1;min-width:0;height:32px;padding:0 8px;font-size:13px}
 #txt-workbench .form-hint{font-size:12px;color:var(--ink-3)}
 #txt-workbench fieldset{border:0;margin:0 0 14px;padding:0}
 #txt-workbench .radio-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}

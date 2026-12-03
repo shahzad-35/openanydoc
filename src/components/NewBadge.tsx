@@ -22,7 +22,7 @@ export default function NewBadge({ viewerId }: { viewerId: Viewer['id'] }) {
   return (
     <span
       data-file-type={viewerId}
-      className="ms-2 inline-flex items-center rounded-full bg-(--file-color) px-2 py-px align-middle text-[11px] font-semibold leading-4 text-on-accent"
+      className="ms-2 inline-flex items-center rounded-full bg-(--file-color) px-2 py-px align-middle text-xs font-semibold leading-4 text-on-accent"
     >
       <span className="sr-only">, </span>
       {t('badge.new')}

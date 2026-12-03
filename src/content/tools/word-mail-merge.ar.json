@@ -1,5 +1,5 @@
 {
-  "title": "دمج المراسلات في وورد من اكسل أو CSV – مجانًا ودون رفع",
+  "title": "دمج المراسلات في وورد من اكسل أو CSV | OpenAnyDoc",
   "description": "املأ قالب وورد بكل صف من ملف CSV أو Excel واحصل على ملف DOCX لكل صف في ZIP: خطابات وشهادات وعقود. مجاني ولا يُرفع أي شيء.",
   "heading": "دمج المراسلات في Word",
   "subtitle": "املأ قالب Word من قائمة CSV أو Excel واحصل على مستند لكل صف؛ لا يُرفع شيء.",
@@ -37,6 +37,19 @@
       "text": "انقر إنشاء المستندات ونزّل ملف ZIP الذي يضم المستندات."
     }
   ],
+  "example": {
+    "title": "مثال: رسالة لكل عميل",
+    "scenario": "يريد نشاط تجاري صغير أن يرسل إلى كل عميل رسالة شكر شخصية فيها اسمه وعدد طلباته وإجماليها، من قالب Word واحد وقائمة عملاء.",
+    "beforeLabel": "letter-template.docx (المتن)، وأول صف في customers.csv",
+    "before": "Dear {{name}},\nThank you for your {{orders}} orders since {{joined}}. Your total so far is {{total}}.\nWe will send the next catalogue to our {{city}} shop.\n\ncustomers.csv\nid,name,email,city,orders,total,joined\n1,Chloé Martin,chloe.martin@example.com,Lyon,4,182.50,2025-02-11",
+    "afterLabel": "ما تحصل عليه: ملف ZIP فيه ملف ‎.docx لكل صف",
+    "after": "document-001.docx\nDear Chloé Martin,\nThank you for your 4 orders since 2025-02-11. Your total so far is 182.50.\nWe will send the next catalogue to our Lyon shop.\n\n…ثم document-002.docx حتى document-010.docx، مستند لكل صف، في ملف ZIP واحد."
+  },
+  "screenshot": {
+    "alt": "نتيجة دمج المراسلات: الملف letter-template-merged-documents.zip وفيه عشرة مستندات Word من document-001.docx إلى document-010.docx",
+    "caption": "عشرة صفوف في القائمة، عشرة مستندات في ملف ZIP؛ ويمكن تسمية كل مستند من عمود بدل الرقم.",
+    "image": "word-mail-merge"
+  },
   "handlesTitle": "ما يدعمه دمج المراسلات",
   "handles": [
     "القالب: ملف DOCX فيه حقول {{Column}}.",

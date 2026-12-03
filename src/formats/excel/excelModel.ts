@@ -69,7 +69,7 @@ export type SheetView = {
 
 export type ExcelExportSource = { parsed: ParsedWorkbook }
 
-export type ExcelPanelTab = 'profile' | 'formulas' | 'search' | 'compare'
+export type ExcelPanelTab = 'profile' | 'formulas' | 'search' | 'compare' | 'group'
 export type ExcelWorkbookDialog = 'info' | 'print' | 'files'
 
 // What the toolbar menus need to know about the selection.
@@ -361,6 +361,23 @@ export function getCellText(sheet: SheetView, rowId: number, columnId: number) {
   return cell && result ? formatFormulaResult(result, cell) : formatCellText(cell)
 }
 
+const NUMBER_FORMAT_COLORS: Record<string, string> = { black: '#000000', blue: '#0000ff', cyan: '#00ffff', green: '#008000', magenta: '#ff00ff', red: '#ff0000', white: '#ffffff', yellow: '#ffff00' }
+
+// The colour a number format gives a number, as in "$#,##0;[Red]-$#,##0": the section for positive, negative or zero values
+// is picked the way Excel does (negative falls back to the first section, zero too), and its [Colour] is returned.
+export function getNumberFormatColor(sheet: SheetView, rowId: number, columnId: number) {
+  const key = cellKey(rowId, columnId)
+  const cell = sheet.edits?.cells.has(key) ? (sheet.edits.cells.get(key) ?? undefined) : readOriginalCell(sheet, rowId, columnId)
+  if (!cell || typeof cell.z !== 'string' || !cell.z.includes('[')) return undefined
+  const result = cell.f ? sheet.calculator?.(sheet.id, rowId, columnId) : undefined
+  const value = result ? ('value' in result ? result.value : null) : cell.v
+  if (typeof value !== 'number') return undefined
+  const sections = cell.z.split(';')
+  const section = (value < 0 ? sections[1] : value === 0 ? sections[2] : undefined) ?? sections[0]
+  const colorName = /\[(black|blue|cyan|green|magenta|red|white|yellow)\]/i.exec(section)?.[1]
+  return colorName ? NUMBER_FORMAT_COLORS[colorName.toLowerCase()] : undefined
+}
+
 const twoDigits = (number: number) => String(number).padStart(2, '0')
 
 // A cell's value as plain text, for filters and the column profile: numbers without their number format and dates as yyyy-mm-dd,
@@ -582,8 +599,10 @@ export function withTransformedText(edits: ExcelEdits, parsed: ParsedWorkbook, s
   for (const position of positions) {
     const cell = readCell(sheet, position.rowId, position.columnId)
     if (cell?.t !== 's' || cell.f || typeof cell.v !== 'string') continue
+    const newText = transform(cell.v)
+    if (newText === cell.v) continue
     const { w: _formattedText, r: _richText, h: _html, ...plainCell } = cell
-    changedCells.push([position, { ...plainCell, v: transform(cell.v) }])
+    changedCells.push([position, { ...plainCell, v: newText }])
   }
   return withCells(edits, parsed, sheet.id, changedCells)
 }

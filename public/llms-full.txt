@@ -71,6 +71,8 @@ What it handles:
 - [Merge PowerPoint](https://www.openanydoc.com/en/merge-pptx) (beta), [Split PowerPoint](https://www.openanydoc.com/en/split-pptx), [Extract PowerPoint media](https://www.openanydoc.com/en/extract-pptx-media), [Search PowerPoint](https://www.openanydoc.com/en/search-pptx), [Watermark PowerPoint](https://www.openanydoc.com/en/watermark-pptx), [Remove macros (.pptm to .pptx)](https://www.openanydoc.com/en/pptm-to-pptx)
 - Metadata for [Word](https://www.openanydoc.com/en/word-metadata), [Excel](https://www.openanydoc.com/en/excel-metadata) and [PowerPoint](https://www.openanydoc.com/en/pptx-metadata): author, company and dates shown, then removed in a copy
 - [PowerPoint viewer (beta)](https://www.openanydoc.com/en/powerpoint-viewer): PPTX, PPSX, POTX and PPTM slides with text, images, tables and shapes; thumbnails, grid, speaker notes, presenter view, search, read aloud; outline export, PNG pictures, print and save as PDF
+- [ePub reader](https://www.openanydoc.com/en/epub-viewer): EPUB 2 and 3 books without DRM; contents, scrolling or page by page (two pages side by side on wide screens), text size, font, spacing, margins, light, sepia and dark pages, right-to-left books, footnote pop-ups, search with a results list, read aloud, bookmarks, highlights and notes kept in the browser and exported as Markdown, remembered place, full screen, print; export as text, Markdown, a web page or the pictures. Books with store DRM are refused; fixed-layout books are shown as flowing text
+- [Edit ePub metadata](https://www.openanydoc.com/en/epub-metadata): title, author, language, publisher, description and cover changed, saved as a new .epub; [ePub to text](https://www.openanydoc.com/en/epub-to-text): every chapter as plain text
 - [PDF viewer](https://www.openanydoc.com/en/pdf-viewer): PDFs as continuous pages with thumbnails, zoom, rotation, go to page, search with highlights, selectable Arabic text, and a local password prompt
 - [Large CSV viewer](https://www.openanydoc.com/en/large-csv-viewer): files beyond Excel's row limit
 - [TSV viewer](https://www.openanydoc.com/en/tsv-viewer)
@@ -118,7 +120,7 @@ What it handles:
 - [Remove duplicates](https://www.openanydoc.com/en/remove-duplicates),[Transpose](https://www.openanydoc.com/en/transpose), [Change case](https://www.openanydoc.com/en/change-case) for CSV and Excel files; [Change CSV encoding](https://www.openanydoc.com/en/change-csv-encoding) (UTF-8 with BOM for Arabic in Excel, UTF-16, Windows-1256); [Change CSV delimiter](https://www.openanydoc.com/en/change-csv-delimiter)
 - [Test data generator](https://www.openanydoc.com/en/test-data-generator): synthetic names (English and Arabic), example.com emails, fictional 555-01xx phones, dates and numbers, up to 100,000 rows, as CSV, Excel or JSON; no national IDs, IBANs or card numbers
 - [AI-ready file tools](https://www.openanydoc.com/en/ai-tools): files made into text to paste into an AI chat, with the token count; no AI runs on these pages and nothing is sent to any AI service
-- [PDF to Markdown](https://www.openanydoc.com/en/pdf-to-markdown) (headings, lists, simple tables; .md, .txt or .html), [Word to Markdown](https://www.openanydoc.com/en/word-to-markdown), [PowerPoint to Markdown](https://www.openanydoc.com/en/pptx-to-markdown) (slide outline with speaker notes), [Excel to Markdown](https://www.openanydoc.com/en/excel-to-markdown), [CSV to Markdown](https://www.openanydoc.com/en/csv-to-markdown)
+- [PDF to Markdown](https://www.openanydoc.com/en/pdf-to-markdown) (headings, lists, simple tables; .md, .txt or .html), [Word to Markdown](https://www.openanydoc.com/en/word-to-markdown), [ePub to Markdown](https://www.openanydoc.com/en/epub-to-markdown), [PowerPoint to Markdown](https://www.openanydoc.com/en/pptx-to-markdown) (slide outline with speaker notes), [Excel to Markdown](https://www.openanydoc.com/en/excel-to-markdown), [CSV to Markdown](https://www.openanydoc.com/en/csv-to-markdown)
 - [Token counter](https://www.openanydoc.com/en/token-counter): tokens (a standard tokenizer; other models are estimates), words and characters of a file or pasted text; [JSON to TOON](https://www.openanydoc.com/en/json-to-toon): JSON to Token-Oriented Object Notation and back, with token counts before and after
 - On-device AI (needs a recent desktop Chrome with its built-in AI; in other browsers the feature is hidden and there is no upload fallback): [AI summarizer](https://www.openanydoc.com/en/ai-summarizer) (key points, short or long summary of a PDF, Word, PowerPoint, TXT or Markdown file), [Translate document](https://www.openanydoc.com/en/translate-document) (the text of a PDF, Word or text file into 39 languages including Arabic, not Urdu; .txt, .md or .docx), [Chat with PDF](https://www.openanydoc.com/en/chat-with-pdf) (questions answered from the PDF's text). Arabic documents are translated to English on the device, worked on, and translated back. The PDF, Word and PowerPoint viewers have Summarise and Translate buttons in Chrome.
 - OpenAnyDoc is not affiliated with OpenAI, Anthropic or Google; ChatGPT, Claude and Gemini are named only as places people paste text.
@@ -160,6 +162,7 @@ What it handles:
 - [Word to PDF](https://www.openanydoc.com/en/word-to-pdf): .docx, .dotx, .docm and .odt as PDF pages laid out like the Word viewer, text searchable
 - [Excel to PDF](https://www.openanydoc.com/en/excel-to-pdf): all visible sheets or one chosen by name, fitted to A4 or Letter with colours, borders and merges, text searchable
 - [PowerPoint to PDF](https://www.openanydoc.com/en/pptx-to-pdf): one page per slide as the PowerPoint viewer shows it, text searchable
+- [ePub to PDF](https://www.openanydoc.com/en/epub-to-pdf): each chapter on new A4 or Letter pages in a clean layout, text searchable
 - [CSV to PDF](https://www.openanydoc.com/en/csv-to-pdf): a CSV table fitted to A4 or Letter, header row in bold, text searchable
 - [Markdown to PDF](https://www.openanydoc.com/en/markdown-to-pdf), [Text to PDF](https://www.openanydoc.com/en/text-to-pdf) and [HTML to PDF](https://www.openanydoc.com/en/html-to-pdf): typed, pasted or chosen text laid out on pages, text searchable; HTML is pasted, never fetched from an address
 - [OCR PDF](https://www.openanydoc.com/en/ocr-pdf): reads scanned pages (English, Arabic) on the device and adds an invisible text layer; pages unchanged
@@ -261,6 +264,7 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [عارض JSON](https://www.openanydoc.com/ar/json-viewer)
 - [عارض Word](https://www.openanydoc.com/ar/word-viewer)
 - [عارض PowerPoint (تجريبي)](https://www.openanydoc.com/ar/powerpoint-viewer)
+- [قارئ ePub](https://www.openanydoc.com/ar/epub-viewer)
 - [عارض PDF](https://www.openanydoc.com/ar/pdf-viewer)
 - [دمج PDF](https://www.openanydoc.com/ar/merge-pdf)
 - [ترقيم صفحات PDF](https://www.openanydoc.com/ar/add-page-numbers)
@@ -299,6 +303,7 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [تحويل Word إلى PDF](https://www.openanydoc.com/ar/word-to-pdf)
 - [تحويل Excel إلى PDF](https://www.openanydoc.com/ar/excel-to-pdf)
 - [تحويل PowerPoint إلى PDF](https://www.openanydoc.com/ar/pptx-to-pdf)
+- [تحويل ePub إلى PDF](https://www.openanydoc.com/ar/epub-to-pdf)
 - [تحويل Markdown إلى PDF](https://www.openanydoc.com/ar/markdown-to-pdf)
 - [تحويل النص إلى PDF](https://www.openanydoc.com/ar/text-to-pdf)
 - [تحويل CSV إلى PDF](https://www.openanydoc.com/ar/csv-to-pdf)
@@ -309,6 +314,8 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [تحويل Markdown إلى Word](https://www.openanydoc.com/ar/markdown-to-word)
 - [تحويل HTML إلى Word](https://www.openanydoc.com/ar/html-to-word)
 - [تحويل النص إلى Word](https://www.openanydoc.com/ar/text-to-word)
+- [تحويل ePub إلى نص](https://www.openanydoc.com/ar/epub-to-text)
+- [تعديل بيانات ePub الوصفية](https://www.openanydoc.com/ar/epub-metadata)
 - [تحويل الصور إلى PowerPoint](https://www.openanydoc.com/ar/images-to-pptx)
 - [دمج ملفات Word](https://www.openanydoc.com/ar/merge-word)
 - [تقسيم ملف Word](https://www.openanydoc.com/ar/split-word)
@@ -502,6 +509,7 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [تغيير فاصل CSV](https://www.openanydoc.com/ar/change-csv-delimiter)
 - [مولّد بيانات الاختبار](https://www.openanydoc.com/ar/test-data-generator)
 - [تحويل Word إلى Markdown](https://www.openanydoc.com/ar/word-to-markdown)
+- [تحويل ePub إلى Markdown](https://www.openanydoc.com/ar/epub-to-markdown)
 - [تحويل PowerPoint إلى Markdown](https://www.openanydoc.com/ar/pptx-to-markdown)
 - [عدّاد الرموز](https://www.openanydoc.com/ar/token-counter)
 - [تحويل JSON إلى TOON](https://www.openanydoc.com/ar/json-to-toon)

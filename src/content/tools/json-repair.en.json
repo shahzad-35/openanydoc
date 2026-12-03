@@ -1,5 +1,5 @@
 {
-  "title": "JSON Repair Online – Fix Broken JSON, Preview First",
+  "title": "JSON Repair Online – Fix Broken JSON | OpenAnyDoc",
   "description": "JSON repair online: fix trailing commas, single quotes, unquoted keys, comments and missing commas, and preview every changed line first. No upload.",
   "heading": "JSON Repair: Fix Broken JSON With a Preview",
   "subtitle": "Open or paste broken JSON and see, line by line, what Repair will change before you apply it; nothing is uploaded.",
@@ -16,6 +16,19 @@
     { "title": "Apply or cancel", "text": "Apply repair replaces the text in one step that Undo takes back. Cancel closes the preview and changes nothing." },
     { "title": "Copy or download", "text": "Once the JSON is valid, copy it or download it as a .json file. Format tidies the indentation if you want it." }
   ],
+  "example": {
+    "title": "Example: JSON copied from code",
+    "scenario": "Someone copied a settings object from a script: it has a comment, single quotes, True and None, and stray commas, so every JSON tool rejects it.",
+    "beforeLabel": "copied-from-code.json",
+    "before": "{\n  // copied from a script's output\n  'title': 'Weekly report',\n  'published': True,\n  'reviewer': None,\n  pages: 12\n  \"tags\": [\"sales\", \"q2\",],\n}",
+    "afterLabel": "After Repair",
+    "after": "{\n  \n  \"title\": \"Weekly report\",\n  \"published\": true,\n  \"reviewer\": null,\n  \"pages\": 12,\n  \"tags\": [\"sales\", \"q2\"]\n}"
+  },
+  "screenshot": {
+    "alt": "The Repair preview listing each line that will change, old lines struck through and the repaired lines below, with a summary of the fixes",
+    "caption": "Repair shows every change line by line before you apply it.",
+    "image": "json-repair"
+  },
   "handlesTitle": "What JSON Repair fixes",
   "handles": [
     "Trailing commas before a closing bracket or brace.",

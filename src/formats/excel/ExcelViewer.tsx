@@ -1,6 +1,5 @@
-import { Suspense, lazy, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ClipboardEvent, KeyboardEvent, MouseEvent } from 'react'
-import { textControlClassName } from '../../buttonStyles'
 import { FatalFileError, Notice } from '../../components/Messages'
 import { formatFileSize, getLargeFileWarning } from '../../useFileIntake'
 import { isolateText, useT } from '../../i18n'
@@ -8,16 +7,18 @@ import type { Locale } from '../../i18n'
 import type { FormatViewerProps } from '../registry'
 import { ColumnProfileView } from '../ColumnProfile'
 import { COLUMN_TYPE_LABEL_KEYS, buildColumnProfile, detectColumnInfo, formatFilterRowText, parseFilterRowText, parseNumber, passesFilter } from '../csv/csvAnalysis'
-import type { ColumnFilter } from '../csv/csvAnalysis'
-import { Sidebar, WorkbenchDialog } from '../sheet/SheetChrome'
-import DataTable, { SearchIcon, columnLabel, getRowNumberColumnWidthPx, measureColumnWidthsPx, useVisibleRowIds } from '../DataTable'
-import type { DataTableHandle, SortState } from '../DataTable'
+import type { ColumnFilter, SortLevel } from '../csv/csvAnalysis'
+import { cellTextTransforms } from '../csv/csvCells'
+import { Icon, Sidebar, ToolbarSearch, WorkbenchDialog } from '../sheet/SheetChrome'
+import DataTable, { columnLabel, getRowNumberColumnWidthPx, measureColumnWidthsPx, useVisibleRowIds } from '../DataTable'
+import type { DataTableHandle } from '../DataTable'
 import type { EditSession } from '../useEditSession'
 import {
   cellKey,
   findMatchingCells,
   getCellEditText,
   getCellText,
+  getNumberFormatColor,
   getColumnIds,
   getMerges,
   getOriginalCellText,
@@ -65,6 +66,9 @@ import type * as XLSX from 'xlsx'
 
 type EditingCell = CellPosition & { draft: string; source: 'cell' | 'bar' | 'header'; startedByTyping: boolean }
 type CellRange = { anchor: CellPosition; focus: CellPosition }
+// The command row's popovers, each opened by its button (focus goes back to it when the popover closes).
+type CommandPopover = { kind: 'sort' | 'columns' | 'clean' | 'more'; anchor: HTMLElement }
+type CommandMenuItem = { id: string; label: string; isChecked?: boolean; isDisabled?: boolean; disabledReason?: string; onSelect: () => void } | { heading: string } | 'separator'
 
 const noIds: number[] = []
 const MAX_CLIPBOARD_CELLS = 200_000
@@ -86,6 +90,7 @@ function isSafeLink(address: string) {
 const FormulaListPanel = lazy(() => import('./ExcelPanels').then((panels) => ({ default: panels.FormulaListPanel })))
 const WorkbookSearchPanel = lazy(() => import('./ExcelPanels').then((panels) => ({ default: panels.WorkbookSearchPanel })))
 const SheetComparePanel = lazy(() => import('./ExcelPanels').then((panels) => ({ default: panels.SheetComparePanel })))
+const GroupByPanel = lazy(() => import('./ExcelPanels').then((panels) => ({ default: panels.GroupByPanel })))
 const WorkbookInfoDialog = lazy(() => import('./ExcelDialogs').then((dialogs) => ({ default: dialogs.WorkbookInfoDialog })))
 const PrintSheetDialog = lazy(() => import('./ExcelDialogs').then((dialogs) => ({ default: dialogs.PrintSheetDialog })))
 const WorkbookFilesDialog = lazy(() => import('./ExcelDialogs').then((dialogs) => ({ default: dialogs.WorkbookFilesDialog })))
@@ -109,6 +114,20 @@ export function readWorkbookInWorker(contents: ArrayBuffer, fileName: string, lo
     const request: ExcelParseRequest = { contents, fileName }
     worker.postMessage(request)
   })
+}
+
+// The columns in the order the visitor arranged them in the Columns popover (a view only: the file keeps its order). A column added
+// afterwards goes after its left neighbour.
+function arrangeColumns(columnIds: number[], viewColumnOrder: readonly number[] | null) {
+  if (!viewColumnOrder) return columnIds
+  const existingColumnIds = new Set(columnIds)
+  const arrangedColumnIds = viewColumnOrder.filter((columnId) => existingColumnIds.has(columnId))
+  columnIds.forEach((columnId, position) => {
+    if (arrangedColumnIds.includes(columnId)) return
+    const leftNeighbourPosition = position === 0 ? -1 : arrangedColumnIds.indexOf(columnIds[position - 1])
+    arrangedColumnIds.splice(leftNeighbourPosition + 1, 0, columnId)
+  })
+  return arrangedColumnIds
 }
 
 // A first row of text-only cells, one in every column, reads as a header, like in most spreadsheets.
@@ -147,7 +166,11 @@ export default function ExcelViewer({
   const [pickedSheetId, setPickedSheetId] = useState<number | null>(null)
   const [headerChoiceBySheetId, setHeaderChoiceBySheetId] = useState<Record<number, boolean>>({})
   const [searchText, setSearchText] = useState('')
-  const [sortState, setSortState] = useState<SortState>(null)
+  const [sortLevels, setSortLevels] = useState<SortLevel[]>([])
+  // The Columns popover's view of the active sheet: an order and the columns taken out of view. Neither is saved.
+  const [viewColumnOrder, setViewColumnOrder] = useState<number[] | null>(null)
+  const [viewHiddenColumnIds, setViewHiddenColumnIds] = useState<ReadonlySet<number>>(new Set())
+  const [commandPopover, setCommandPopover] = useState<CommandPopover | null>(null)
   const [pickedRange, setRange] = useState<CellRange | null>(null)
   const [editingCell, setEditingCell] = useState<EditingCell | null>(null)
   const [inputMessage, setInputMessage] = useState('')
@@ -175,6 +198,7 @@ export default function ExcelViewer({
   const deferredFindText = useDeferredValue(findText)
   const tableRef = useRef<DataTableHandle>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
+  const popoverRef = useRef<HTMLDivElement>(null)
   const pendingRevealRef = useRef<CellPosition | null>(null)
   const editWasCancelledRef = useRef(false)
   const { reset: resetEditSession } = session
@@ -187,7 +211,9 @@ export default function ExcelViewer({
     setParseResult(null)
     setPickedSheetId(null)
     setHeaderChoiceBySheetId({})
-    setSortState(null)
+    setSortLevels([])
+    setViewColumnOrder(null)
+    setViewHiddenColumnIds(new Set())
     setRange(null)
     setEditingCell(null)
     setColumnFilters([])
@@ -286,12 +312,18 @@ export default function ExcelViewer({
   const headerRowId = hasHeaderRow ? allRowIds[0] : undefined
   const displayRowIds = useMemo(() => (hasHeaderRow ? allRowIds.slice(1) : allRowIds), [allRowIds, hasHeaderRow])
   const allRowPositionById = useMemo(() => new Map(allRowIds.map((rowId, position) => [rowId, position])), [allRowIds])
+  // Column letters and typed formulas follow the file's column order, never the Columns popover's view.
+  const columnPositionById = useMemo(() => new Map(columnIds.map((columnId, position) => [columnId, position])), [columnIds])
 
   // Rows and columns the file hides are left out unless "Show hidden rows and columns" is on.
   const hiddenRowIds = useMemo(() => new Set((sheetOriginal?.worksheet['!rows'] ?? []).flatMap((rowInfo, rowId) => (rowInfo?.hidden ? [rowId] : []))), [sheetOriginal])
   const hiddenColumnIds = useMemo(() => new Set((sheetOriginal?.worksheet['!cols'] ?? []).flatMap((columnInfo, columnId) => (columnInfo?.hidden ? [columnId] : []))), [sheetOriginal])
   const unhiddenRowIds = useMemo(() => (showHidden || hiddenRowIds.size === 0 ? displayRowIds : displayRowIds.filter((rowId) => !hiddenRowIds.has(rowId))), [displayRowIds, hiddenRowIds, showHidden])
-  const shownColumnIds = useMemo(() => (showHidden || hiddenColumnIds.size === 0 ? columnIds : columnIds.filter((columnId) => !hiddenColumnIds.has(columnId))), [columnIds, hiddenColumnIds, showHidden])
+  const arrangedColumnIds = useMemo(() => arrangeColumns(columnIds, viewColumnOrder), [columnIds, viewColumnOrder])
+  const arrangedPositionById = useMemo(() => new Map(arrangedColumnIds.map((columnId, position) => [columnId, position])), [arrangedColumnIds])
+  // The columns the Columns popover lists: all but those the file hides, unless they are shown.
+  const listedColumnIds = useMemo(() => (showHidden || hiddenColumnIds.size === 0 ? arrangedColumnIds : arrangedColumnIds.filter((columnId) => !hiddenColumnIds.has(columnId))), [arrangedColumnIds, hiddenColumnIds, showHidden])
+  const shownColumnIds = useMemo(() => (viewHiddenColumnIds.size === 0 ? listedColumnIds : listedColumnIds.filter((columnId) => !viewHiddenColumnIds.has(columnId))), [listedColumnIds, viewHiddenColumnIds])
   const shownColumnPositionById = useMemo(() => new Map(shownColumnIds.map((columnId, position) => [columnId, position])), [shownColumnIds])
 
   const columnNames = useMemo(
@@ -315,7 +347,7 @@ export default function ExcelViewer({
   )
   const rowNumberColumnWidthPx = getRowNumberColumnWidthPx(allRowIds.length)
 
-  const activeSort = sortState && columnIds.includes(sortState.columnId) ? sortState : null
+  const activeSortLevels = useMemo(() => sortLevels.filter((level) => columnPositionById.has(level.columnId)), [sortLevels, columnPositionById])
   const sheetDataKey = useMemo(() => ({}), [parsed, activeSheetId]) // oxlint-disable-line react-hooks/exhaustive-deps
 
   // Column filters compare a cell's plain value (numbers without their format, dates as yyyy-mm-dd), read when the filters change.
@@ -332,14 +364,13 @@ export default function ExcelViewer({
     rowIds: filteredRowIds,
     columnIds: shownColumnIds,
     searchText: deferredSearchText,
-    sort: activeSort,
+    sort: activeSortLevels,
     readText: (rowId, columnId) => (sheetRef.current ? getCellText(sheetRef.current, rowId, columnId) : ''),
     // Rows added here stay in view while searching, so a new row never disappears as it is created.
     isAlwaysShown: (rowId) => rowId < 0,
     dataKey: sheetDataKey,
   })
   const visiblePositionByRowId = useMemo(() => new Map(visibleRowIds.map((rowId, position) => [rowId, position])), [visibleRowIds])
-  const columnPositionById = useMemo(() => new Map(columnIds.map((columnId, position) => [columnId, position])), [columnIds])
 
   // A merge is drawn as one big cell when its rows and columns are next to each other on screen (not while sorted or searched).
   const mergeSpanByAnchorKey = useMemo(() => {
@@ -384,9 +415,9 @@ export default function ExcelViewer({
   const rangeBounds = useMemo(() => {
     if (!range || !selectedCell) return null
     const anchorRow = visiblePositionByRowId.get(range.anchor.rowId)
-    const anchorColumn = columnPositionById.get(range.anchor.columnId)
+    const anchorColumn = arrangedPositionById.get(range.anchor.columnId)
     const focusRow = visiblePositionByRowId.get(range.focus.rowId) as number
-    const focusColumn = columnPositionById.get(range.focus.columnId) as number
+    const focusColumn = arrangedPositionById.get(range.focus.columnId) as number
     const startRow = anchorRow ?? focusRow
     const startColumn = anchorColumn ?? focusColumn
     return {
@@ -395,9 +426,9 @@ export default function ExcelViewer({
       firstColumn: Math.min(startColumn, focusColumn),
       lastColumn: Math.max(startColumn, focusColumn),
     }
-  }, [range, selectedCell, visiblePositionByRowId, columnPositionById])
+  }, [range, selectedCell, visiblePositionByRowId, arrangedPositionById])
   const selectedRowIds = rangeBounds ? visibleRowIds.slice(rangeBounds.firstRow, rangeBounds.lastRow + 1) : noIds
-  const selectedColumnIds = rangeBounds ? columnIds.slice(rangeBounds.firstColumn, rangeBounds.lastColumn + 1) : noIds
+  const selectedColumnIds = rangeBounds ? arrangedColumnIds.slice(rangeBounds.firstColumn, rangeBounds.lastColumn + 1) : noIds
   const selectedPositions = useMemo(
     () => selectedRowIds.flatMap((rowId) => selectedColumnIds.map((columnId) => ({ rowId, columnId }))),
     [selectedRowIds, selectedColumnIds],
@@ -464,8 +495,8 @@ export default function ExcelViewer({
   }
 
   function selectRows(firstRowId: number, lastRowId: number) {
-    if (columnIds.length === 0) return
-    setRange({ anchor: { rowId: firstRowId, columnId: columnIds[0] }, focus: { rowId: lastRowId, columnId: columnIds[columnIds.length - 1] } })
+    if (arrangedColumnIds.length === 0) return
+    setRange({ anchor: { rowId: firstRowId, columnId: arrangedColumnIds[0] }, focus: { rowId: lastRowId, columnId: arrangedColumnIds[arrangedColumnIds.length - 1] } })
   }
 
   function selectColumn(columnId: number) {
@@ -665,11 +696,11 @@ export default function ExcelViewer({
     const pastedCells: [CellPosition, XLSX.CellObject | null][] = []
     let skippedCount = 0
     function addPastedCell(rowPosition: number, columnPosition: number, text: string) {
-      if (rowPosition >= visibleRowIds.length || columnPosition >= columnIds.length) {
+      if (rowPosition >= visibleRowIds.length || columnPosition >= arrangedColumnIds.length) {
         skippedCount++
         return
       }
-      const position = { rowId: visibleRowIds[rowPosition], columnId: columnIds[columnPosition] }
+      const position = { rowId: visibleRowIds[rowPosition], columnId: arrangedColumnIds[columnPosition] }
       const result = parseTypedCell(text, position)
       if ('error' in result) skippedCount++
       else pastedCells.push([position, result.cell])
@@ -678,7 +709,7 @@ export default function ExcelViewer({
       for (let rowPosition = rangeBounds.firstRow; rowPosition <= rangeBounds.lastRow; rowPosition++) {
         for (let columnPosition = rangeBounds.firstColumn; columnPosition <= rangeBounds.lastColumn; columnPosition++) addPastedCell(rowPosition, columnPosition, pastedRows[0][0])
       }
-    } else if (pastedRows.length * Math.max(...pastedRows.map((pastedRow) => pastedRow.length)) <= MAX_CLIPBOARD_CELLS) {
+    } else if (pastedRows.length * pastedRows.reduce((widest, pastedRow) => Math.max(widest, pastedRow.length), 0) <= MAX_CLIPBOARD_CELLS) {
       pastedRows.forEach((pastedRow, rowOffset) =>
         pastedRow.forEach((text, columnOffset) => addPastedCell(rangeBounds.firstRow + rowOffset, rangeBounds.firstColumn + columnOffset, text)),
       )
@@ -715,7 +746,10 @@ export default function ExcelViewer({
 
   function selectSheet(sheetId: number) {
     setPickedSheetId(sheetId)
-    setSortState(null)
+    setSortLevels([])
+    setViewColumnOrder(null)
+    setViewHiddenColumnIds(new Set())
+    setCommandPopover(null)
     setRange(null)
     setEditingCell(null)
     setInputMessage('')
@@ -805,14 +839,20 @@ export default function ExcelViewer({
   const deferredSheet = useDeferredValue(sheet)
   const profileColumnId = panelTab === 'profile' ? (selectedCell?.columnId ?? null) : null
   const deferredVisibleRowIds = useDeferredValue(visibleRowIds)
+  const dataRowIds = useMemo(
+    () => (frozenRowCount > 0 ? deferredVisibleRowIds.filter((rowId) => (allRowPositionById.get(rowId) ?? Infinity) >= frozenRowCount) : deferredVisibleRowIds),
+    [deferredVisibleRowIds, frozenRowCount, allRowPositionById],
+  )
   const columnProfile = useMemo(() => {
     if (profileColumnId === null || !deferredSheet) return null
-    const dataRowIds = frozenRowCount > 0 ? deferredVisibleRowIds.filter((rowId) => (allRowPositionById.get(rowId) ?? Infinity) >= frozenRowCount) : deferredVisibleRowIds
     const readValue = (rowId: number) => getCellValueText(deferredSheet, rowId, profileColumnId)
     const columnInfo = detectColumnInfo(readValue, dataRowIds)
     const texts = dataRowIds.map(readValue)
     return { ...columnInfo, texts, profile: buildColumnProfile(texts, columnInfo.type) }
-  }, [profileColumnId, deferredVisibleRowIds, deferredSheet, frozenRowCount, allRowPositionById])
+  }, [profileColumnId, dataRowIds, deferredSheet])
+  // Group by reads the same rows; the readers change only with the sheet, so the totals follow the edits.
+  const readShownTextForGroups = useCallback((rowId: number, columnId: number) => (deferredSheet ? getCellText(deferredSheet, rowId, columnId) : ''), [deferredSheet])
+  const readValueTextForGroups = useCallback((rowId: number, columnId: number) => (deferredSheet ? getCellValueText(deferredSheet, rowId, columnId) : ''), [deferredSheet])
 
   // A click on a profile value shows only its rows, and opens the filter row so the filter can be seen and cleared.
   function filterColumnToValue(columnId: number, value: string) {
@@ -844,12 +884,78 @@ export default function ExcelViewer({
     session.update((currentEdits) => withColumnWidth(currentEdits, activeSheetId, columnId, widthPx))
   }
 
+  // A header's sort button: a column not yet sorted becomes the only sort, A to Z; one already sorted turns Z to A, then stops sorting.
   function cycleSort(columnId: number) {
-    setSortState((currentSort) => {
-      if (currentSort?.columnId !== columnId) return { columnId, direction: 'asc' }
-      return currentSort.direction === 'asc' ? { columnId, direction: 'desc' } : null
+    setSortLevels((currentLevels) => {
+      const level = currentLevels.find((existing) => existing.columnId === columnId)
+      if (!level) return [{ columnId, direction: 'asc' }]
+      if (level.direction === 'asc') return currentLevels.map((existing) => (existing.columnId === columnId ? { columnId, direction: 'desc' } : existing))
+      return currentLevels.filter((existing) => existing.columnId !== columnId)
     })
   }
+
+  // ------------------------------------------------------------ the command row: columns view and popovers
+
+  function setColumnShownInView(columnId: number, isShown: boolean) {
+    setViewHiddenColumnIds((currentIds) => {
+      const nextIds = new Set(currentIds)
+      if (isShown) nextIds.delete(columnId)
+      else nextIds.add(columnId)
+      return nextIds
+    })
+  }
+
+  // Moves a column one place among the listed columns, on screen only.
+  function moveColumnInView(columnId: number, step: -1 | 1) {
+    const neighbourId = listedColumnIds[listedColumnIds.indexOf(columnId) + step]
+    if (neighbourId === undefined) return
+    const nextOrder = arrangedColumnIds.filter((existingId) => existingId !== columnId)
+    const neighbourPosition = nextOrder.indexOf(neighbourId)
+    nextOrder.splice(step === 1 ? neighbourPosition + 1 : neighbourPosition, 0, columnId)
+    setViewColumnOrder(nextOrder)
+  }
+
+  function resetColumnView() {
+    setViewColumnOrder(null)
+    setViewHiddenColumnIds(new Set())
+  }
+
+  function toggleCommandPopover(kind: CommandPopover['kind'], anchor: HTMLElement) {
+    setCommandPopover((currentPopover) => (currentPopover?.kind === kind ? null : { kind, anchor }))
+  }
+
+  // A popover opens under its button, kept on screen (on a phone the stylesheet makes it a bottom sheet), and takes the focus.
+  useLayoutEffect(() => {
+    const element = popoverRef.current
+    if (!commandPopover || !element) return
+    const anchorBox = commandPopover.anchor.getBoundingClientRect()
+    const isRightToLeft = getComputedStyle(element).direction === 'rtl'
+    const preferredLeft = isRightToLeft ? anchorBox.right - element.offsetWidth : anchorBox.left
+    element.style.left = `${Math.max(8, Math.min(preferredLeft, window.innerWidth - element.offsetWidth - 8))}px`
+    element.style.top = `${anchorBox.bottom + 6}px`
+    element.style.maxHeight = `${window.innerHeight - anchorBox.bottom - 14}px`
+    element.querySelector<HTMLElement>('select, button, input')?.focus({ preventScroll: true })
+  }, [commandPopover])
+
+  // A press outside the popover (on the dimmed backdrop) closes it; Escape closes it and returns to its button.
+  useEffect(() => {
+    if (!commandPopover) return
+    function closeOnOutsideMouseDown(event: globalThis.MouseEvent) {
+      if (!popoverRef.current?.contains(event.target as Node)) setCommandPopover(null)
+    }
+    function closeOnEscape(event: globalThis.KeyboardEvent) {
+      if (event.key !== 'Escape' || !commandPopover) return
+      event.preventDefault()
+      commandPopover.anchor.focus()
+      setCommandPopover(null)
+    }
+    document.addEventListener('mousedown', closeOnOutsideMouseDown)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('mousedown', closeOnOutsideMouseDown)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [commandPopover])
 
   // Find and replace works on every shown cell of the active sheet; a live count and next / previous move the selection.
   const matchingCells = useMemo(
@@ -952,7 +1058,7 @@ export default function ExcelViewer({
   const isSheetEmpty = allRowIds.length === 0 || columnIds.length === 0
   const largeFileWarning = getLargeFileWarning(openedFile.file, locale)
   const isMacroFile = openedFile.file.name.toLowerCase().endsWith('.xlsm')
-  const saveNote = [t('excel.view.saveNoteBase'), canStyle ? t('excel.view.saveNoteStyles') : t('excel.view.saveNoteNoStyles'), isMacroFile && t('excel.view.saveNoteMacros')].filter(Boolean).join(' ')
+  const saveNote = [t('excel.view.saveNoteBase'), canStyle ? t('excel.view.saveNoteStyles') : stylesUnavailable !== 'loading' && t('excel.view.saveNoteNoStyles'), isMacroFile && t('excel.view.saveNoteMacros')].filter(Boolean).join(' ')
   const selectedCellLabel = selectedCell
     ? `${columnLabel(columnPositionById.get(selectedCell.columnId) as number)}${(allRowPositionById.get(selectedCell.rowId) ?? 0) + 1}`
     : '–'
@@ -962,6 +1068,9 @@ export default function ExcelViewer({
   const isSelectedLinkInWorkbook = selectedCellLinkTarget.startsWith('#') || Boolean((selectedCellLink as { location?: string } | undefined)?.location)
   const selectedCellNote = sheet && selectedCell ? getCellNote(sheet, selectedCell.rowId, selectedCell.columnId) : null
   const isFiltered = columnFilters.length > 0
+  const isColumnOrderChanged = arrangedColumnIds.some((columnId, position) => columnId !== columnIds[position])
+  const isColumnViewChanged = viewHiddenColumnIds.size > 0 || isColumnOrderChanged
+  const nameOfColumn = (columnId: number) => columnNames[columnPositionById.get(columnId) ?? 0] ?? ''
   // Hidden sheets have no tab until the visitor asks to see one (or goes to a cell in it).
   const hiddenSheetRecords = sheetRecords.filter((sheetRecord) => isHiddenSheet(sheetRecord.id) && !revealedSheetIds.has(sheetRecord.id) && sheetRecord.id !== activeSheetId)
   const tabSheetRecords = sheetRecords.filter((sheetRecord) => !hiddenSheetRecords.includes(sheetRecord))
@@ -990,9 +1099,16 @@ export default function ExcelViewer({
         ? (shownColumnNames[shownColumnPositionById.get(selectedCell.columnId) ?? 0] ?? '')
         : t('excel.panel.profile')
       : panelTab
-        ? t(({ formulas: 'excel.panel.formulas', search: 'excel.panel.search', compare: 'excel.panel.compare' } as const)[panelTab])
+        ? t(({ formulas: 'excel.panel.formulas', search: 'excel.panel.search', compare: 'excel.panel.compare', group: 'csv.wb.groupBy' } as const)[panelTab])
         : ''
-  const panelSubtitle = panelTab === 'profile' && columnProfile ? `${t(COLUMN_TYPE_LABEL_KEYS[columnProfile.type])} · ${tp('csv.wb.shownRows', columnProfile.texts.length)}` : panelTab === 'search' || panelTab === 'formulas' ? t('excel.panel.allSheets') : ''
+  const panelSubtitle =
+    panelTab === 'profile' && columnProfile
+      ? `${t(COLUMN_TYPE_LABEL_KEYS[columnProfile.type])} · ${tp('csv.wb.shownRows', columnProfile.texts.length)}`
+      : panelTab === 'search' || panelTab === 'formulas'
+        ? t('excel.panel.allSheets')
+        : panelTab === 'group'
+          ? tp('csv.wb.shownRows', dataRowIds.length)
+          : ''
 
   const actions: ExcelActions = {
     insertRows: (side) => insertLines('row', side === 'above' ? 'before' : 'after'),
@@ -1045,13 +1161,7 @@ export default function ExcelViewer({
       })),
     transformText: (kind) => {
       if (!parsed || !sheet) return
-      const transforms = {
-        upper: (text: string) => text.toLocaleUpperCase(),
-        lower: (text: string) => text.toLocaleLowerCase(),
-        capitalize: (text: string) => text.toLocaleLowerCase().replace(/(^|[\s\-(])(\p{L})/gu, (_match, before: string, letter: string) => before + letter.toLocaleUpperCase()),
-        trim: (text: string) => text.trim().replace(/\s+/g, ' '),
-      }
-      session.update((currentEdits) => withTransformedText(currentEdits, parsed, sheet, selectedPositions, transforms[kind]))
+      session.update((currentEdits) => withTransformedText(currentEdits, parsed, sheet, selectedPositions, cellTextTransforms[kind]))
     },
     moveSheet: (delta) => {
       if (activeSheetId !== null) session.update((currentEdits) => withMovedSheet(currentEdits, sheetRecords, activeSheetId, delta))
@@ -1086,15 +1196,258 @@ export default function ExcelViewer({
     openPanel: (tab) => setPanelTab(tab),
     openWorkbookDialog: (kind) => setWorkbookDialog(kind),
   }
+  function trimEveryCellOfSheet() {
+    if (!parsed || !sheet) return
+    const everyPosition = allRowIds.flatMap((rowId) => columnIds.map((columnId) => ({ rowId, columnId })))
+    session.update((currentEdits) => withTransformedText(currentEdits, parsed, sheet, everyPosition, cellTextTransforms.trim))
+  }
+
+  function renderCommandMenu(items: CommandMenuItem[]) {
+    return (
+      <div role="menu" aria-labelledby={commandPopover?.anchor.id}>
+        {items.map((item, position) =>
+          item === 'separator' ? (
+            <div key={position} className="mi-sep" />
+          ) : 'heading' in item ? (
+            <div key={position} className="menu-label">
+              {item.heading}
+            </div>
+          ) : (
+            <button
+              key={item.id}
+              className="mi"
+              id={item.id}
+              type="button"
+              role={item.isChecked === undefined ? 'menuitem' : 'menuitemcheckbox'}
+              aria-checked={item.isChecked}
+              disabled={item.isDisabled}
+              title={item.isDisabled ? item.disabledReason : undefined}
+              onClick={() => {
+                // Back on the button first, so a dialog the item opens gives the focus back to it when it closes.
+                commandPopover?.anchor.focus()
+                setCommandPopover(null)
+                item.onSelect()
+              }}
+            >
+              <svg className="ico sm" viewBox="0 0 24 24" aria-hidden="true">
+                {item.isChecked && <path d="m5 12.5 4.5 4.5L19 7.5" />}
+              </svg>
+              {item.label}
+            </button>
+          ),
+        )}
+      </div>
+    )
+  }
+
+  // The direction as the column's values read it: low to high for numbers, A to Z for text.
+  function describeSortDirection(level: SortLevel) {
+    const isNumberColumn = sheet !== null && detectColumnInfo((rowId) => getCellValueText(sheet, rowId, level.columnId), displayRowIds).type === 'number'
+    if (isNumberColumn) return t(level.direction === 'asc' ? 'csv.wb.lowToHigh' : 'csv.wb.highToLow')
+    return t(level.direction === 'asc' ? 'csv.wb.aToZ' : 'csv.wb.zToA')
+  }
+
+  function renderSortPopover() {
+    const columnOptions = (keptColumnId: number | null) =>
+      listedColumnIds
+        .filter((columnId) => columnId === keptColumnId || !activeSortLevels.some((level) => level.columnId === columnId))
+        .map((columnId) => (
+          <option key={columnId} value={columnId}>
+            {nameOfColumn(columnId)}
+          </option>
+        ))
+    return (
+      <>
+        <div className="pop-head">
+          <span className="pop-title" id="excel-popover-title">
+            {t('csv.wb.sort')}
+          </span>
+          <span className="spacer" />
+          <span className="small-note">{t('csv.wb.stableSort')}</span>
+        </div>
+        <div className="pop-sec">
+          {activeSortLevels.length === 0 && <p className="small-note sort-empty-note">{t('csv.wb.fileOrder')}</p>}
+          {activeSortLevels.map((level, position) => (
+            <div key={level.columnId} className="sort-level">
+              <span className="ord">{position + 1}</span>
+              <select
+                id={`sort-key-select-${position}`}
+                aria-label={t('csv.wb.sortLevelColumn', { level: position + 1 })}
+                value={level.columnId}
+                onChange={(event) => setSortLevels(activeSortLevels.map((existing, index) => (index === position ? { ...existing, columnId: Number(event.target.value) } : existing)))}
+              >
+                {columnOptions(level.columnId)}
+              </select>
+              <button
+                className="btn sm outline"
+                id={`sort-direction-${position}-button`}
+                type="button"
+                onClick={() => setSortLevels(activeSortLevels.map((existing, index) => (index === position ? { ...existing, direction: existing.direction === 'asc' ? 'desc' : 'asc' } : existing)))}
+              >
+                {describeSortDirection(level)}
+              </button>
+              <button className="btn sm icon" id={`sort-remove-${position}-button`} type="button" aria-label={t('csv.wb.removeSortLevel', { level: position + 1 })} onClick={() => setSortLevels(activeSortLevels.filter((_, index) => index !== position))}>
+                <Icon name="x" size="sm" />
+              </button>
+            </div>
+          ))}
+          <label className="field">
+            {t('csv.wb.addSortLevel')}
+            <select
+              id="sort-key-select-new"
+              value=""
+              onChange={(event) => event.target.value !== '' && setSortLevels([...activeSortLevels, { columnId: Number(event.target.value), direction: 'asc' }])}
+            >
+              <option value="">{t('csv.wb.thenBy')}</option>
+              {columnOptions(null)}
+            </select>
+          </label>
+        </div>
+        <div className="pop-actions">
+          <button className="btn sm" id="sort-clear-button" type="button" disabled={activeSortLevels.length === 0} onClick={() => setSortLevels([])}>
+            {t('csv.wb.clearSort')}
+          </button>
+        </div>
+      </>
+    )
+  }
+
+  function renderColumnsPopover() {
+    return (
+      <>
+        <div className="pop-head">
+          <span className="pop-title" id="excel-popover-title">
+            {t('csv.wb.columns')}
+          </span>
+          <span className="small-note" id="columns-shown-count">
+            {t('csv.wb.columnsShown', { shown: shownColumnIds.length, total: listedColumnIds.length })}
+          </span>
+          <span className="spacer" />
+          <button className="btn sm" id="columns-show-all-button" type="button" disabled={viewHiddenColumnIds.size === 0} onClick={() => setViewHiddenColumnIds(new Set())}>
+            {t('csv.wb.showAll')}
+          </button>
+        </div>
+        <div className="pop-sec column-list">
+          {listedColumnIds.map((columnId, position) => {
+            const isShown = !viewHiddenColumnIds.has(columnId)
+            const name = nameOfColumn(columnId)
+            return (
+              <div key={columnId} className="col-item">
+                <input type="checkbox" id={`column-visible-${position}`} checked={isShown} disabled={isShown && shownColumnIds.length <= 1} onChange={(event) => setColumnShownInView(columnId, event.target.checked)} />
+                <label className="n" htmlFor={`column-visible-${position}`}>
+                  <span className="col-letter" dir="ltr">
+                    {columnLabel(columnPositionById.get(columnId) ?? 0)}
+                  </span>
+                  <bdi dir="auto">{name}</bdi>
+                </label>
+                <span className="col-moves">
+                  <button className="btn sm icon" id={`column-up-${position}`} type="button" aria-label={t('csv.wb.moveColumnLeft', { name })} disabled={position === 0} onClick={() => moveColumnInView(columnId, -1)}>
+                    ↑
+                  </button>
+                  <button className="btn sm icon" id={`column-down-${position}`} type="button" aria-label={t('csv.wb.moveColumnRight', { name })} disabled={position === listedColumnIds.length - 1} onClick={() => moveColumnInView(columnId, 1)}>
+                    ↓
+                  </button>
+                </span>
+              </div>
+            )
+          })}
+        </div>
+        <div className="pop-actions">
+          <span className="small-note" id="columns-view-note">
+            {t('excel.cmd.columnsViewNote')}
+          </span>
+          <span className="spacer" />
+          <button className="btn sm" id="columns-file-order-button" type="button" disabled={!isColumnOrderChanged} onClick={() => setViewColumnOrder(null)}>
+            {t('excel.cmd.fileOrder')}
+          </button>
+        </div>
+      </>
+    )
+  }
+
+  const hasCell = selectedCell !== null
+  const cleanUpMenuItems: CommandMenuItem[] = [
+    { heading: t('excel.cmd.selectedCells') },
+    { id: 'clean-menu-upper', label: t('excel.menu.upperCase'), isDisabled: !hasCell, disabledReason: t('disabled.selectCell'), onSelect: () => actions.transformText('upper') },
+    { id: 'clean-menu-lower', label: t('excel.menu.lowerCase'), isDisabled: !hasCell, disabledReason: t('disabled.selectCell'), onSelect: () => actions.transformText('lower') },
+    { id: 'clean-menu-capitalize', label: t('excel.menu.capitalizeEachWord'), isDisabled: !hasCell, disabledReason: t('disabled.selectCell'), onSelect: () => actions.transformText('capitalize') },
+    { id: 'clean-menu-trim', label: t('excel.menu.trimExtraSpaces'), isDisabled: !hasCell, disabledReason: t('disabled.selectCell'), onSelect: () => actions.transformText('trim') },
+    { id: 'clean-menu-fill-down', label: t('excel.menu.fillDown'), isDisabled: selectedRowIds.length < 2, disabledReason: t('disabled.selectTwoRows'), onSelect: actions.fillDown },
+    { id: 'clean-menu-fill-right', label: t('excel.menu.fillRight'), isDisabled: selectedColumnIds.length < 2, disabledReason: t('disabled.selectTwoColumns'), onSelect: actions.fillRight },
+    'separator',
+    { heading: t('excel.cmd.wholeSheet') },
+    { id: 'clean-menu-trim-sheet', label: t('excel.cmd.trimSheet'), onSelect: trimEveryCellOfSheet },
+  ]
+  const moreMenuItems: CommandMenuItem[] = [
+    { id: 'more-menu-show-formulas', label: t('excel.view.showFormulas'), isChecked: showFormulas, onSelect: actions.toggleShowFormulas },
+    { id: 'more-menu-show-hidden', label: t('excel.view.showHidden'), isChecked: showHidden, onSelect: actions.toggleShowHidden },
+    { id: 'more-menu-clear-filters', label: t('excel.view.clearFilters'), isDisabled: !isFiltered, disabledReason: t('excel.cmd.noFilters'), onSelect: clearColumnFilters },
+    'separator',
+    { id: 'more-menu-column-profile', label: t('excel.panel.profile'), onSelect: () => setPanelTab('profile') },
+    { id: 'more-menu-formula-list', label: t('excel.panel.formulas'), onSelect: () => setPanelTab('formulas') },
+    { id: 'more-menu-search-all-sheets', label: t('excel.panel.search'), onSelect: () => setPanelTab('search') },
+    { id: 'more-menu-compare-sheets', label: t('excel.panel.compare'), onSelect: () => setPanelTab('compare') },
+    'separator',
+    { id: 'more-menu-workbook-info', label: t('excel.info.title'), onSelect: () => setWorkbookDialog('info') },
+    { id: 'more-menu-print', label: t('excel.print.title'), onSelect: () => setWorkbookDialog('print') },
+  ]
+
   useEffect(() => {
     latestActionsRef.current = { toggleFindReplace: () => setIsFindOpen((wasOpen) => !wasOpen), actions }
   })
 
   return (
     <div className="flex min-h-0 flex-1 flex-col text-[13px]">
-      {parsed && (
+      {/* The command row and the value bar are drawn while the file is read, so the sheet does not move down when it opens. */}
+      {parseResult?.status !== 'error' && (
+        <nav id="command-bar" aria-label={t('csv.wb.commands')}>
+          <ToolbarSearch inputRef={searchInputRef} value={searchText} placeholder={t('excel.view.searchRows')} countText={isSearching ? tp('csv.wb.rowCount', visibleRowIds.length) : ''} onChange={setSearchText} />
+          <div className="cmd-group">
+            <button className={`btn${isFilterRowShown ? ' on' : ''}`} id="filter-button" type="button" aria-pressed={isFilterRowShown} disabled={isSheetEmpty} onClick={() => setIsFilterRowShown((isShown) => !isShown)}>
+              <Icon name="filter" />
+              {t('csv.wb.filter')}
+              {columnFilters.length > 0 && (
+                <span className="count" id="filter-count">
+                  {columnFilters.length}
+                </span>
+              )}
+            </button>
+            <button className={`btn${activeSortLevels.length > 0 ? ' on' : ''}`} id="sort-button" type="button" aria-haspopup="dialog" aria-expanded={commandPopover?.kind === 'sort'} disabled={isSheetEmpty} onClick={(event) => toggleCommandPopover('sort', event.currentTarget)}>
+              <Icon name="sort" />
+              {t('csv.wb.sort')}
+            </button>
+            <button className={`btn${isColumnViewChanged ? ' on' : ''}`} id="columns-button" type="button" aria-haspopup="dialog" aria-expanded={commandPopover?.kind === 'columns'} disabled={isSheetEmpty} onClick={(event) => toggleCommandPopover('columns', event.currentTarget)}>
+              <Icon name="columns" />
+              {t('csv.wb.columns')}
+            </button>
+            <button className="btn" id="group-by-button" type="button" aria-pressed={panelTab === 'group'} disabled={isSheetEmpty} onClick={() => setPanelTab((currentTab) => (currentTab === 'group' ? null : 'group'))}>
+              <Icon name="group" />
+              {t('csv.wb.groupBy')}
+            </button>
+          </div>
+          <span className="vsep" />
+          <div className="cmd-group">
+            <button className="btn" id="clean-menu-button" type="button" aria-haspopup="menu" aria-expanded={commandPopover?.kind === 'clean'} disabled={!isEditable || isSheetEmpty} onClick={(event) => toggleCommandPopover('clean', event.currentTarget)}>
+              <Icon name="wand" />
+              {t('csv.wb.cleanUp')}
+              <Icon name="down" className="caret" />
+            </button>
+            <button className="btn" id="find-replace-button" type="button" aria-pressed={isFindOpen} disabled={!isEditable} onClick={() => setIsFindOpen((wasOpen) => !wasOpen)}>
+              <Icon name="replace" />
+              {t('csv.wb.findReplace')}
+            </button>
+            <button className="btn" id="more-menu-button" type="button" aria-haspopup="menu" aria-expanded={commandPopover?.kind === 'more'} disabled={!parsed} onClick={(event) => toggleCommandPopover('more', event.currentTarget)}>
+              <Icon name="more" />
+              {t('csv.wb.more')}
+              <Icon name="down" className="caret" />
+            </button>
+          </div>
+        </nav>
+      )}
+
+      {mode === 'edit' && parseResult?.status !== 'error' && (
         <div id="value-bar">
-          {isEditable && (
+          {parsed && editing && (
             <editing.EditBar
               selectedCellLabel={selectedCellLabel}
               isDisabled={!selectedCell}
@@ -1123,27 +1476,6 @@ export default function ExcelViewer({
               }}
             />
           )}
-
-          <label className="relative shrink-0">
-            <span className="sr-only">{t('excel.view.searchRows')}</span>
-            <SearchIcon />
-            <input
-              id="search-input"
-              ref={searchInputRef}
-              type="search"
-              dir="auto"
-              placeholder={t('excel.view.searchRows')}
-              value={searchText}
-              onChange={(event) => setSearchText(event.target.value)}
-              className={`${textControlClassName} w-48 ps-9 pe-10`}
-            />
-            {searchText === '' && (
-              <kbd aria-hidden="true" className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 rounded border border-rule px-1.5 text-xs text-ink-soft">
-                /
-              </kbd>
-            )}
-          </label>
-
         </div>
       )}
 
@@ -1285,7 +1617,10 @@ export default function ExcelViewer({
               isCellEdited={(rowId, columnId) => rowId < 0 || columnId < 0 || (sheet.edits?.cells.has(cellKey(rowId, columnId)) ?? false)}
               getCellSpan={(rowId, columnId) => mergeSpanByAnchorKey.get(cellKey(rowId, columnId)) ?? null}
               getCellStyle={(rowId, columnId) => {
-                const css = cssForStyle(readStyle(sheet, rowId, columnId))
+                const styleCss = cssForStyle(readStyle(sheet, rowId, columnId))
+                // A number format's [Red] (and other colours) wins over the font colour, as in Excel.
+                const formatColor = getNumberFormatColor(sheet, rowId, columnId)
+                const css = formatColor ? { ...styleCss, color: formatColor } : styleCss
                 // A cell with a link looks like a link unless it was given its own colour; a cell that differs in Compare is tinted.
                 const linkedCss = readCell(sheet, rowId, columnId)?.l?.Target ? { color: LINK_COLOR_CSS, textDecoration: 'underline', ...css } : css
                 return comparedCellKeys.has(cellKey(rowId, columnId)) ? { ...linkedCss, backgroundColor: 'color-mix(in srgb, #f5a623 32%, var(--paper-raised))' } : linkedCss
@@ -1295,7 +1630,7 @@ export default function ExcelViewer({
               isCellInSelection={(rowId, columnId) => {
                 if (!rangeBounds || (rangeBounds.firstRow === rangeBounds.lastRow && rangeBounds.firstColumn === rangeBounds.lastColumn)) return false
                 const rowPosition = visiblePositionByRowId.get(rowId) as number
-                const columnPosition = columnPositionById.get(columnId) as number
+                const columnPosition = arrangedPositionById.get(columnId) as number
                 return rowPosition >= rangeBounds.firstRow && rowPosition <= rangeBounds.lastRow && columnPosition >= rangeBounds.firstColumn && columnPosition <= rangeBounds.lastColumn
               }}
               onCellMouseDown={(position, event: MouseEvent<HTMLDivElement>) => {
@@ -1313,7 +1648,7 @@ export default function ExcelViewer({
               onCellDragOver={(position) => setRange((currentRange) => (currentRange ? { anchor: currentRange.anchor, focus: position } : currentRange))}
               onRowHeaderClick={(rowId, event) => (event.shiftKey && range ? selectRows(range.anchor.rowId, rowId) : selectRows(rowId, rowId))}
               selectedCell={selectedCell}
-              sort={activeSort}
+              sort={activeSortLevels}
               onCycleSort={cycleSort}
               isEditable={isEditable}
               showColumnLetters={hasHeaderRow}
@@ -1405,6 +1740,7 @@ export default function ExcelViewer({
             { id: 'formulas', label: t('excel.panel.formulasShort') },
             { id: 'search', label: t('excel.panel.searchShort') },
             { id: 'compare', label: t('excel.panel.compareShort') },
+            { id: 'group', label: t('excel.panel.groupShort') },
           ]}
           activeTab={panelTab}
           onTabChange={(tabId) => setPanelTab(tabId as ExcelPanelTab)}
@@ -1432,6 +1768,7 @@ export default function ExcelViewer({
                 <p className="excel-panel-summary">{t('excel.panel.selectCell')}</p>
               ))}
             {panelTab === 'formulas' && <FormulaListPanel parsed={parsed} edits={edits} calculator={formulaCalculator} sheetRecords={sheetRecords} activeSheetId={activeSheetId} onGoToCell={goToCell} />}
+            {panelTab === 'group' && <GroupByPanel columnIds={shownColumnIds} columnNames={shownColumnNames} rowIds={dataRowIds} readShownText={readShownTextForGroups} readValueText={readValueTextForGroups} />}
             {panelTab === 'search' && <WorkbookSearchPanel parsed={parsed} edits={edits} calculator={formulaCalculator} sheetRecords={sheetRecords} onGoToCell={goToCell} />}
             {panelTab === 'compare' && (
               <SheetComparePanel
@@ -1483,6 +1820,11 @@ export default function ExcelViewer({
               {showHidden ? t('excel.status.hideHidden') : t('excel.status.hiddenLines', { rows: hiddenRowIds.size, columns: hiddenColumnIds.size })}
             </button>
           )}
+          {isColumnViewChanged && (
+            <button type="button" id="reset-column-view-button" className="link" onClick={resetColumnView}>
+              {t('excel.status.columnView', { shown: shownColumnIds.length, total: listedColumnIds.length })}
+            </button>
+          )}
           {showFormulas && (
             <button type="button" id="hide-formulas-button" className="link" onClick={() => setShowFormulas(false)}>
               {t('excel.status.showingFormulas')}
@@ -1501,7 +1843,7 @@ export default function ExcelViewer({
                 if (activeSheetId === null) return
                 const newChoice = event.target.checked
                 setHeaderChoiceBySheetId((choices) => ({ ...choices, [activeSheetId]: newChoice }))
-                setSortState(null)
+                setSortLevels([])
               }}
               className="size-3.5 pointer-coarse:size-5"
             />
@@ -1509,11 +1851,29 @@ export default function ExcelViewer({
           </label>
           {isEditable && (
             <span title={saveNote} className="hidden cursor-help text-ink-soft lg:inline">
-              {canStyle ? t('excel.status.recalcStyles') : t('excel.status.recalcNoStyles')}
+              {/* While styles are still being read, nothing is said yet about what is kept. */}
+              {canStyle ? t('excel.status.recalcStyles') : stylesUnavailable === 'loading' ? t('excel.status.recalc') : t('excel.status.recalcNoStyles')}
             </span>
           )}
           <span className="ms-auto hidden text-ink-soft md:inline">{isEditable ? t('excel.status.editHint') : t('excel.status.searchHint')}</span>
         </footer>
+      )}
+
+      {/* Dims the rest of the screen while a command popover is open; a press on it closes the popover. */}
+      {commandPopover && <div className="pop-backdrop" id="excel-popover-backdrop" aria-hidden="true" />}
+      {commandPopover && (
+        <div
+          className={`pop excel-pop-${commandPopover.kind}`}
+          id="excel-popover"
+          ref={popoverRef}
+          role={commandPopover.kind === 'sort' || commandPopover.kind === 'columns' ? 'dialog' : undefined}
+          aria-labelledby={commandPopover.kind === 'sort' || commandPopover.kind === 'columns' ? 'excel-popover-title' : undefined}
+        >
+          {commandPopover.kind === 'sort' && renderSortPopover()}
+          {commandPopover.kind === 'columns' && renderColumnsPopover()}
+          {commandPopover.kind === 'clean' && renderCommandMenu(cleanUpMenuItems)}
+          {commandPopover.kind === 'more' && renderCommandMenu(moreMenuItems)}
+        </div>
       )}
 
       <WorkbenchDialog id="workbook-dialog" titleId={workbookDialog ? DIALOG_TITLE_IDS[workbookDialog] : 'workbook-info-title'} isOpen={workbookDialog !== null && parsed !== null} onClose={() => setWorkbookDialog(null)}>

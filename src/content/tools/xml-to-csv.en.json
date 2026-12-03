@@ -37,6 +37,19 @@
       "text": "Download saves a .csv file; the viewer can also save it as Excel, Markdown, HTML or SQL."
     }
   ],
+  "example": {
+    "title": "Example: a catalogue feed as a table",
+    "scenario": "Someone receives a product feed as XML and needs it in a spreadsheet, one row per item, with the attributes as columns too.",
+    "beforeLabel": "catalog.xml",
+    "before": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<catalog updated=\"2026-11-01\">\n  <book id=\"b1\" lang=\"en\">\n    <title>Learning Data Formats</title>\n    <author>Example Author</author>\n    <price currency=\"SAR\">89.00</price>\n  </book>\n  <book id=\"b2\" lang=\"ar\">\n    <title>مقدمة في البيانات</title>\n    <author>مؤلف تجريبي</author>\n    <price currency=\"SAR\">65.50</price>\n  </book>\n</catalog>",
+    "afterLabel": "The table it opens as (CSV)",
+    "after": "@id,@lang,title,author,price.@currency,price.#text\nb1,en,Learning Data Formats,Example Author,SAR,89.00\nb2,ar,مقدمة في البيانات,مؤلف تجريبي,SAR,65.50"
+  },
+  "screenshot": {
+    "alt": "The CSV viewer with two books from an XML catalogue as rows and their attributes and elements as columns",
+    "caption": "Each repeated element becomes a row; attributes get an @ in their column name.",
+    "image": "xml-to-csv"
+  },
   "handlesTitle": "What the XML to CSV converter handles",
   "handles": [
     "Input: an .xml file or pasted XML text.",

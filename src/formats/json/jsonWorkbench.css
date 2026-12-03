@@ -56,6 +56,8 @@
 #json-workbench .btn.primary { background: var(--accent); color: var(--on-accent); font-weight: 500 }
 #json-workbench .btn.primary:hover { filter: brightness(1.08); background: var(--accent) }
 #json-workbench .btn.outline { border-color: var(--line-strong); background: var(--panel) }
+/* Tailwind's own .outline utility (a 1px outline) also matches this class name; only the focus ring may draw one. */
+#json-workbench .btn.outline:not(:focus-visible) { outline: 0 }
 #json-workbench .btn.danger { color: var(--err) }
 
 /* Command bar */
@@ -75,7 +77,7 @@
 #json-workbench .cmds { display: flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2) }
 #json-workbench .cmds .btn { height: 28px }
 #json-workbench .split-btn { position: relative; display: inline-flex; align-items: center }
-#json-workbench .split-btn .caret { padding-block: 0; padding-inline: 7px 8px; border-inline-start: 1px solid var(--line); border-radius: 0; border-start-end-radius: 7px; border-end-end-radius: 7px; gap: 4px; font-family: var(--mono); font-size: 11.5px; color: var(--muted) }
+#json-workbench .split-btn .caret { padding-block: 0; padding-inline: 7px 8px; border-inline-start: 1px solid var(--line); border-radius: 0; border-start-end-radius: 7px; border-end-end-radius: 7px; gap: 4px; font-size: 11.5px; color: var(--muted) }
 #json-workbench .split-btn .main { border-radius: 0; border-start-start-radius: 7px; border-end-start-radius: 7px }
 #json-workbench .search { display: flex; flex: 0 1 232px; min-width: 120px; align-items: center; gap: 7px; height: 30px; padding-block: 0; padding-inline: 9px 6px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel-2); color: var(--muted) }
 #json-workbench .search:focus-within { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft) }
@@ -181,7 +183,7 @@
 #json-workbench .chip[aria-pressed="true"] .box::after { content: ""; width: 5px; height: 3px; border: solid var(--on-accent); border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg) translate(0.5px, -0.5px) }
 #json-workbench .seg { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line-strong); border-radius: 7px; overflow: hidden; height: 24px; margin-inline-start: 4px; flex: none }
 #json-workbench .seg .lbl { padding: 0 8px; font-size: 11.5px; color: var(--muted); border-inline-end: 1px solid var(--line-strong); height: 100%; display: flex; align-items: center; white-space: nowrap }
-#json-workbench .seg button { height: 100%; min-width: 26px; padding: 0 7px; border: 0; background: transparent; font: 11.5px var(--mono); color: var(--muted) }
+#json-workbench .seg button { height: 100%; min-width: 26px; padding: 0 7px; border: 0; background: transparent; font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--muted) }
 #json-workbench .seg button + button { border-inline-start: 1px solid var(--line) }
 #json-workbench .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600 }
 #json-workbench #stale-banner { display: flex; align-items: center; gap: 8px; padding: 7px 12px; font-size: 12px; color: var(--warn); background: var(--warn-soft); border-bottom: 1px solid var(--line); flex: none }
@@ -225,6 +227,8 @@
 #json-workbench .acts button:disabled { opacity: .35; pointer-events: none }
 #json-workbench mark { background: color-mix(in srgb, var(--warn) 30%, transparent); color: inherit; border-radius: 2px }
 #json-workbench .empty { padding: 40px 24px; color: var(--muted); text-align: center; font-family: var(--ui); font-size: 13px; line-height: 1.6 }
+/* "Reading…" fills its pane, so the drop hint and the details drawer under it are at their final place before the file is read. */
+#json-workbench :is(#text-loading, #tree-loading) { flex: 1; margin: 0 }
 
 /* Table */
 #json-workbench #table-view { display: flex; flex-direction: column; overflow: hidden }
@@ -277,7 +281,7 @@
 #json-workbench #path-query-input::placeholder { color: var(--faint) }
 #json-workbench #query-results-button { height: 16px; padding: 0 6px; border: 0; border-radius: 4px; background: var(--accent); color: var(--on-accent); font: 700 10.5px var(--mono) }
 #json-workbench #query-results-button.none { background: var(--line-strong); color: var(--muted) }
-#json-workbench #query-results-popover { position: absolute; bottom: calc(100% + 8px); inset-inline-start: -8px; width: 290px; max-height: 320px; overflow: auto; padding: 6px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: var(--shadow) }
+#json-workbench #query-results-popover { position: absolute; z-index: 2; bottom: calc(100% + 8px); inset-inline-start: -8px; width: 290px; max-width: calc(100vw - 16px); max-height: min(320px, 60dvh); overflow: auto; padding: 6px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: var(--shadow) }
 #json-workbench .qp-head { display: flex; align-items: center; gap: 8px; padding: 4px 6px 8px; font-size: 11.5px; color: var(--muted); border-bottom: 1px solid var(--line); margin-bottom: 4px }
 #json-workbench .qp-head code { font: 11.5px var(--mono); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 #json-workbench .qp-row { display: flex; align-items: center; gap: 10px; width: 100%; height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; font: 12px var(--mono); text-align: start }
@@ -304,8 +308,16 @@
   #json-workbench .cmds .btn .lbl-opt { display: none }
   #json-workbench .search { width: 190px }
 }
+/* The header's buttons keep their size at every width; below 1080 px the search box becomes the search button (as on phones), so
+   More, the theme switch and Download always fit. */
+#json-workbench #command-bar > :is(.btn, .split-btn) { flex: none }
 @media (max-width: 1080px) {
   #json-workbench .page-title, #json-workbench .slash { display: none }
+  #json-workbench .search { display: none; position: absolute; top: 54px; left: 12px; right: 12px; width: auto; height: 38px; background: var(--raised); box-shadow: var(--shadow); z-index: 40 }
+  #json-workbench #command-bar.search-open .search { display: flex }
+  #json-workbench #mobile-search-button { display: inline-flex }
+  /* The indent menu shows only its arrow (its name stays on the button), and full screen is left to phones' and browsers' own. */
+  #json-workbench #indent-label, #json-workbench #fullscreen-button { display: none }
   #json-workbench #stat-values, #json-workbench #indent-status, #json-workbench #encoding-status { display: none }
 }
 
@@ -313,7 +325,11 @@
 @media (max-width: 760px) {
   #json-workbench { grid-template-rows: auto auto 1fr auto auto }
   #json-workbench #command-bar { height: 54px; padding-block: 0; padding-inline: 12px 10px; gap: 8px }
-  #json-workbench .brand { flex-direction: row; gap: 9px }
+  #json-workbench .brand { flex-direction: row; gap: 9px; flex: 1 1 auto; min-width: 0 }
+  #json-workbench .brand-text { min-width: 0 }
+  #json-workbench .page-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  /* As in the CSV and Excel viewers, the phone header leaves out the language link so every action fits. */
+  #json-workbench #command-bar #language-switch-link { display: none }
   #json-workbench .brand-text { display: flex; flex-direction: column; line-height: 1.15 }
   #json-workbench .brand-name { font-size: 11px; color: var(--muted); font-weight: 500; order: 2 }
   #json-workbench .page-title { display: block; font-size: 14px; font-weight: 500; color: var(--text); order: 1 }
@@ -380,7 +396,9 @@
 }
 
 /* The view tabs can be more than fit (Tree, Table, Graph, Compare, Schema, Map data): they scroll sideways. */
-#json-workbench .pane-head .tabs { overflow-x: auto; min-width: 0; scrollbar-width: none }
+#json-workbench .pane-head .tabs { overflow-x: auto; min-width: 0; scrollbar-width: none; scroll-padding-inline: 8px }
+#json-workbench .pane-head .tabs [role=tab] { flex: none; white-space: nowrap }
+#json-workbench #tree-pane .pane-head > :not(.tabs, .spacer) { flex-shrink: 0 }
 
 /* Graph view (JsonGraph.tsx, React Flow). The canvas stays left to right. */
 #json-workbench #graph-view { display: flex; flex-direction: column; overflow: hidden }
@@ -428,8 +446,10 @@
 /* The JSON page's dialogs: Repair's preview, remove empty values, a converted text, open from a URL. */
 #json-dialog { margin: auto; padding: 0; width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 48px); border: 1px solid var(--line-strong); border-radius: 10px; background: var(--raised); color: var(--text); box-shadow: var(--shadow) }
 #json-dialog::backdrop { background: rgba(10, 14, 22, .45) }
-#json-dialog .jdlg { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; max-height: calc(100dvh - 50px) }
-#json-dialog .jdlg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+#json-dialog .jdlg { display: flex; flex-direction: column; max-height: calc(100dvh - 50px) }
+#json-dialog .dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line) }
+#json-dialog .dlg-body { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; overflow: auto; padding: 14px 16px }
+#json-dialog .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--panel-2); border-end-start-radius: 10px; border-end-end-radius: 10px }
 #json-dialog h2 { margin: 0; font-size: 15px; font-weight: 600 }
 #json-dialog .jdlg-note { margin: 0; font-size: 13px; color: var(--muted) }
 #json-dialog .jdlg-check { display: flex; gap: 8px; align-items: center; min-height: 32px; font-size: 13px }
@@ -440,8 +460,7 @@
 #json-dialog .dl .sg { display: inline-block; width: 16px; font-weight: 700 }
 #json-dialog .dl.added { background: var(--ok-soft) }
 #json-dialog .dl.removed { background: var(--err-soft); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--err) 50%, transparent) }
-#json-dialog .jdlg-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap }
-#json-dialog .url-loader { max-width: none; margin: 0 }
+#json-dialog .url-loader { display: flex; flex-direction: column; flex: 1; min-height: 0; max-width: none; margin: 0; gap: 0 }
 #json-dialog .url-loader input { border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); color: var(--text); min-height: 36px }
 #json-dialog .url-loader .url-note { color: var(--muted) }
 #json-dialog .url-loader .url-error { color: var(--err) }
@@ -457,7 +476,8 @@
 #json-workbench.markup-workbench .mw-group { display: inline-flex; align-items: center; gap: 4px }
 #json-workbench.markup-workbench select { height: 26px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--panel); color: var(--text); font-size: 12px; padding-inline: 6px }
 #json-workbench.markup-workbench .mw-status { margin: 0; padding: 7px 12px; font-size: 12.5px; color: var(--muted); border-bottom: 1px solid var(--line) }
-#json-workbench.markup-workbench .mw-status.valid { color: var(--ok); background: var(--ok-soft) }
+/* The green is darkened toward the text colour: on the light tint plain --ok read 3.8:1. */
+#json-workbench.markup-workbench .mw-status.valid { color: color-mix(in srgb, var(--ok) 70%, var(--text)); background: var(--ok-soft) }
 #json-workbench.markup-workbench .mw-status.invalid { color: var(--err); background: var(--err-soft); overflow-wrap: anywhere }
 #json-workbench.markup-workbench .mw-panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 0 }
 #json-workbench.markup-workbench .mw-text-pane { display: flex; flex-direction: column; min-height: 0; border-inline-end: 1px solid var(--line) }

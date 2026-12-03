@@ -1,8 +1,9 @@
+import { Fragment } from 'react'
 import { useT } from '../i18n'
 import { CONTACT_EMAIL } from '../legalContent'
 import { pageSeo } from '../seo'
 import type { ToolContent, ToolQuestion } from '../tools/registry'
-import type { Viewer } from '../viewers'
+import { screenshotAddress, type Viewer } from '../viewers'
 import { PrivacySection } from './AboutSections'
 import { PageLink } from './SiteFooter'
 
@@ -22,7 +23,7 @@ function withPageLink(item: ToolQuestion, onNavigate: (path: string) => void) {
   )
 }
 
-// The text of a tool page under the tool: numbered steps ("How it works"), the viewer's screenshot, what it handles, a comparison
+// The text of a tool page under the tool: numbered steps ("How it works"), a worked example (input and output), the screenshot, what it handles, a comparison
 // table, what it can't do, the questions and answers, related pages, then the privacy note. Read from the tool's
 // src/content/tools/<slug>.<locale>.json, which the build also uses for the page's static HTML and FAQ data. `fileType` colours the
 // step numbers (data-file-type in index.css).
@@ -30,6 +31,34 @@ export default function FormatGuide({ content, toolName, fileType, relatedPages,
   const { locale, t } = useT()
   return (
     <div id="format-guide" data-file-type={fileType} className="mx-auto max-w-3xl space-y-12">
+      {(content.useWhen || content.useInstead) && (
+        <section id="use-when-section">
+          <h2 id="use-when-heading" className="type-h3">{t('tools.useWhenHeading', { tool: toolName })}</h2>
+          {content.useWhen && (
+            <ul id="use-when-list" className="mt-4 list-disc space-y-2 ps-6">
+              {content.useWhen.map((situation, position) => (
+                <li key={situation} id={`use-when-item-${position + 1}`}>{situation}</li>
+              ))}
+            </ul>
+          )}
+          {content.useInstead && (
+            <>
+              <h3 id="use-instead-heading" className="mt-6 font-semibold">{t('tools.useInsteadHeading')}</h3>
+              <ul id="use-instead-list" className="mt-2 list-disc space-y-2 ps-6">
+                {/* A page not built yet (a tool that is not live) has no words, so its line is left out. */}
+                {content.useInstead.filter((item) => pageSeo[locale][item.path]).map((item) => (
+                  <li key={item.path} id={`use-instead-item-${item.path.slice(1)}`}>
+                    {item.text}:{' '}
+                    <PageLink id={`use-instead-link-${item.path.slice(1)}`} path={item.path} onNavigate={onNavigate} className="font-medium underline underline-offset-2 hover:text-accent">
+                      {pageSeo[locale][item.path].linkText ?? pageSeo[locale][item.path].heading}
+                    </PageLink>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
       <section id="how-to-section">
         <h2 id="how-to-heading" className="type-h3">{content.stepsTitle ?? t('tools.howToHeading', { tool: content.heading })}</h2>
         <ol id="how-to-steps" className="mt-4 space-y-5">
@@ -46,10 +75,54 @@ export default function FormatGuide({ content, toolName, fileType, relatedPages,
           ))}
         </ol>
       </section>
+      {content.example && (
+        <section id="tool-example">
+          <h2 id="tool-example-heading" className="type-h3">{content.example.title}</h2>
+          <p id="tool-example-scenario" className="mt-2 text-ink-soft">{content.example.scenario}</p>
+          <div className="mt-4 grid items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+            {[
+              { id: 'tool-example-before', label: content.example.beforeLabel, text: content.example.before },
+              { id: 'tool-example-after', label: content.example.afterLabel, text: content.example.after },
+            ].map((pane, position) => (
+              <Fragment key={pane.id}>
+                {/* Points from the input to the output: down when the panes stack on a phone, toward the reading direction beside them. */}
+                {position === 1 && (
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="mx-auto size-7 rotate-90 text-ink-soft sm:rotate-0 sm:rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 12h15M13 6l6 6-6 6" />
+                  </svg>
+                )}
+                <figure id={pane.id} className="flex h-full min-w-0 flex-col overflow-hidden rounded-[22px] border-2 border-rule bg-paper-raised">
+                  <figcaption className="border-b border-rule px-4 py-2 text-sm font-semibold">{pane.label}</figcaption>
+                  <pre dir="ltr" className="max-h-72 flex-1 overflow-auto px-4 py-3 text-start font-mono text-[13px] leading-relaxed">{pane.text}</pre>
+                </figure>
+              </Fragment>
+            ))}
+          </div>
+        </section>
+      )}
       {content.screenshot && (
         <figure id="viewer-screenshot" className="overflow-hidden rounded-[22px] border-2 border-rule bg-paper-raised">
-          <img src={`/screenshots/${locale}-${content.screenshot.image ?? fileType}.webp`} width="1200" height="750" loading="lazy" decoding="async" alt={content.screenshot.alt} className="block h-auto w-full" />
+          <img src={screenshotAddress(content.screenshot.image ?? fileType, locale)} width="1200" height="750" loading="lazy" decoding="async" alt={content.screenshot.alt} className="block h-auto w-full" />
           <figcaption className="border-t border-rule px-4 py-3 text-sm text-ink-soft">{content.screenshot.caption}</figcaption>
+        </figure>
+      )}
+      {/* Served from this site, and nothing is read until Play is pressed (preload none), so the page still makes no request elsewhere. */}
+      {content.video && (
+        <figure id="tool-video" className="overflow-hidden rounded-[22px] border-2 border-rule bg-paper-raised">
+          <video id="tool-video-player" controls preload="none" playsInline poster={`/videos/${content.video.file}.webp`} width="1280" height="720" className="block h-auto w-full bg-ink">
+            <source src={`/videos/${content.video.file}.mp4`} type="video/mp4" />
+            <track kind="captions" src={`/videos/${content.video.file}.en.vtt`} srcLang="en" label="English" default={locale === 'en'} />
+            <track kind="captions" src={`/videos/${content.video.file}.ar.vtt`} srcLang="ar" label="العربية" default={locale === 'ar'} />
+          </video>
+          <figcaption className="border-t border-rule px-4 py-3 text-sm">
+            <span className="font-semibold">{content.video.title}</span>
+            <details id="video-transcript" className="mt-2">
+              <summary id="video-transcript-summary" className="btn btn--quiet btn--compact press list-none">{t('tools.videoTranscript')}</summary>
+              {content.video.transcript.map((paragraph, position) => (
+                <p key={paragraph} id={`video-transcript-paragraph-${position + 1}`} className="mt-2 text-ink-soft">{paragraph}</p>
+              ))}
+            </details>
+          </figcaption>
         </figure>
       )}
       {content.handles && (

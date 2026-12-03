@@ -50,6 +50,7 @@
   --pptx: #f0643a; --pptx-base: #b03d16; --pptx-ink: #ffffff;
   --pdf: #e5484d; --pdf-base: #a1242a; --pdf-ink: #ffffff;
   --image: #d6409f; --image-base: #932a6c; --image-ink: #ffffff;
+  --epub: #b8732f; --epub-base: #7d4a17; --epub-ink: #ffffff;
   --yellow: #ffd84d; --yellow-base: #d9a900; --yellow-glow: rgba(217, 169, 0, 0.55); --yellow-ink: #2a2100;
   --warn: #ffb020; --warn-base: #c27c00; --warn-ink: #2a1d00; --warn-bg: #fff8ec;
   --ok: #2ead60; --ok-base: #19733d;
@@ -65,6 +66,7 @@
   --type-pdf: #b0214f;
   --type-powerpoint: #c2441a;
   --type-image: #a8287a;
+  --type-epub: #8a5214;
 
   /* Ten hues for the extension pills in the "Choose a file" box. Pill N is painted with --ext-pill-N, which public/theme-init.js
      points at one of the hues in the order shuffled for this browser session, before the first paint. */
@@ -98,9 +100,44 @@ html[lang="ar"] .type-h3 {
 }
 
 html[lang="ar"] {
-  --font-display: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
-  --font-sans: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
-  --font-rounded: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
+  --font-display: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", system-ui, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", system-ui, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
+  --font-rounded: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", system-ui, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
+}
+
+/* Until the Arabic web fonts arrive, Arabic letters are drawn in Tahoma (Windows and macOS) scaled to the web font's width and
+   line metrics, so lines wrap the same way and nothing moves when the font swaps in (it moved 47-90 px on a first visit). Measured
+   on the guides' Arabic text: IBM Plex Sans Arabic is 0.89 of Tahoma's width (0.84 in bold), Baloo Bhaijaan 2 bold 0.845. The
+   overrides are the web fonts' own ascent and descent divided by size-adjust. Arabic letters only, so Latin text is untouched. */
+@font-face {
+  font-family: "IBM Plex Sans Arabic Fallback";
+  src: local("Tahoma");
+  font-weight: 400;
+  size-adjust: 89%;
+  ascent-override: 121.9%;
+  descent-override: 46.6%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic Fallback";
+  src: local("Tahoma Bold"), local("Tahoma-Bold");
+  font-weight: 700;
+  size-adjust: 84%;
+  ascent-override: 129.2%;
+  descent-override: 49.4%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Baloo Bhaijaan 2 Fallback";
+  src: local("Tahoma Bold"), local("Tahoma-Bold");
+  font-weight: 600 700;
+  size-adjust: 84.5%;
+  ascent-override: 127.8%;
+  descent-override: 74.8%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
 }
 
 .dark {
@@ -115,8 +152,9 @@ html[lang="ar"] {
   --danger: #ff8a80;
   --edit-mark: #fbbf24;
 
-  --surface: #1c2130;
-  --surface-2: #171b27;
+  /* Navy like the page (hue 225): a step above --paper-raised for quiet fields and buttons, a step below it for the footer. */
+  --surface: #1a2444;
+  --surface-2: #0e1631;
   --ink-3: #8a93aa;
   --accent-hover: #a5baff;
   --warn-bg: #2a2312;
@@ -135,6 +173,7 @@ html[lang="ar"] {
   --type-pdf: #ff7a9f;
   --type-powerpoint: #ff8f66;
   --type-image: #f28ad0;
+  --type-epub: #f0b36b;
 
   --ext-1: #ff8f66;
   --ext-2: #f2b04c;
@@ -179,6 +218,15 @@ html[lang="ar"] {
 
 [data-file-type="image"] {
   --file-color: var(--type-image);
+}
+
+[data-file-type="epub"] {
+  --file-color: var(--type-epub);
+}
+
+/* A changelog release of tools that belong to no file type (video, AI). */
+[data-file-type="tools"] {
+  --file-color: var(--type-text);
 }
 
 @theme inline {
@@ -315,7 +363,19 @@ html {
   font-size: 13px;
   white-space: nowrap;
 }
-#next-steps #next-steps-list { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; overflow-x: auto; }
+/* When the actions run past the end edge they fade out there, a sign that the row scrolls; the end padding keeps the last action
+   clear of the fade (and of the close button) once the row is scrolled to its end. */
+#next-steps #next-steps-list {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-inline-end: 28px;
+  overflow-x: auto;
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+#next-steps #next-steps-list:dir(rtl) { mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
 #next-steps #next-steps-title { font-weight: 600; color: var(--ink-soft); }
 #next-steps .next-step-button {
   flex-shrink: 0;
@@ -345,16 +405,25 @@ html {
 
 /* A page heading focused after moving to it in the app (App.tsx focusNewPageHeading) is a starting point, not a control: no ring. */
 h1[tabindex="-1"]:focus { outline: none; }
+/* The same for a viewer's main area focused after a file opens, and the tool area focused after a file is chosen. */
+#file-page main[tabindex="-1"]:focus,
+#tool-workspace:focus { outline: none; }
+/* The tool pages' video player shows the site's focus ring, drawn inside it because its rounded card clips anything outside. */
+#tool-video-player:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+/* The header search: its rounded input row shows the focus (an outline on the input itself is a square inside the row). Outside the
+   components layer, or `.toy-page :focus-visible` (unlayered) would win over it. */
+#site-search-input:focus { outline: none; }
+.site-search-input-row:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
 
 /* On touch screens every control can be tapped across at least 44 x 44 px while it keeps its drawn size: an invisible ::before
    (::after is the tooltip) grows the hit area. Where controls sit closer than that, the later one takes the shared edge, so a
    tap on any control's middle still lands on it. inset, not transform: the reduced-motion rule turns transforms off. */
 @media (pointer: coarse) {
-  :where(button, [role="button"], [role="tab"], summary, a.tbtn, #brand-home-link, #changelog-brand-link, #banner-changelog-link-compact, #language-switch-link, #changelog-home-link, [id^="footer-link-"], [id^="status-link-"], [id^="breadcrumb-link-"], [id^="hub-link-"], [id^="not-found-link-"], [id^="release-"][id*="-try-"]) {
+  :where(button, [role="button"], [role="tab"], summary, a.tbtn, #brand-home-link, #changelog-brand-link, #banner-changelog-link-compact, #language-switch-link, #changelog-home-link, #not-found-home-link, #page-proof-link, [id^="footer-link-"], [id^="status-link-"], [id^="breadcrumb-link-"], [id^="hub-link-"], [id^="not-found-link-"], [id^="release-"][id*="-try-"], [id^="tool-card-link-"], [id^="format-video-link-"], #info-sections li > [id^="info-link-"]) {
     position: relative;
   }
 
-  :where(button, [role="button"], [role="tab"], summary, a.tbtn, #brand-home-link, #changelog-brand-link, #banner-changelog-link-compact, #language-switch-link, #changelog-home-link, [id^="footer-link-"], [id^="status-link-"], [id^="breadcrumb-link-"], [id^="hub-link-"], [id^="not-found-link-"], [id^="release-"][id*="-try-"]):not(#txt-workbench .ib[aria-haspopup], #txt-workbench #bottom-bar button)::before {
+  :where(button, [role="button"], [role="tab"], summary, a.tbtn, #brand-home-link, #changelog-brand-link, #banner-changelog-link-compact, #language-switch-link, #changelog-home-link, #not-found-home-link, #page-proof-link, [id^="footer-link-"], [id^="status-link-"], [id^="breadcrumb-link-"], [id^="hub-link-"], [id^="not-found-link-"], [id^="release-"][id*="-try-"], [id^="tool-card-link-"], [id^="format-video-link-"], #info-sections li > [id^="info-link-"]):not(#txt-workbench .ib[aria-haspopup], #txt-workbench #bottom-bar button)::before {
     content: "";
     position: absolute;
     inset-block: min(0px, (100% - 44px) / 2);
@@ -379,10 +448,13 @@ h1[tabindex="-1"]:focus { outline: none; }
 /* ---- Toy Blocks: the home, format and landing pages (src/pages/HomePage.tsx). ---- */
 
 /* The Toy Blocks type on every page, Arabic included (Baloo Bhaijaan 2 and Plex Arabic carry the Arabic letters). */
-:root,
-html[lang="ar"] {
+:root {
   --font-display: "Fredoka", "Baloo Bhaijaan 2", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
   --font-body: "Nunito Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html[lang="ar"] {
+  --font-display: "Fredoka", "Baloo Bhaijaan 2", "Baloo Bhaijaan 2 Fallback", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body: "Nunito Sans", "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 body {
@@ -429,6 +501,29 @@ body {
 #changelog-header.is-scrolled-away {
   transform: translateY(-100%);
 }
+/* Under 360 px the logo, language link and theme button no longer fit on one row and the header took three rows (194 px): a
+   smaller logo, a narrower language pill and a tighter gap keep them on the first row. */
+@media (max-width: 359.98px) {
+  #site-header,
+  #changelog-header {
+    column-gap: 8px;
+  }
+  #site-header .wordmark,
+  #changelog-header .wordmark {
+    font-size: 22px;
+  }
+  #site-header .wordmark-mark,
+  #changelog-header .wordmark-mark {
+    width: 28px;
+    height: 28px;
+    margin-inline-end: 8px;
+    vertical-align: -7px;
+  }
+  #site-header #language-switch-link,
+  #changelog-header #language-switch-link {
+    padding-inline: 10px;
+  }
+}
 
 .toy-page {
   font-family: var(--font-body);
@@ -438,8 +533,8 @@ body {
 }
 
 html[lang="ar"] .toy-page {
-  --font-display: "Baloo Bhaijaan 2", "Fredoka", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans Arabic", "Nunito Sans", system-ui, sans-serif;
+  --font-display: "Baloo Bhaijaan 2", "Baloo Bhaijaan 2 Fallback", "Fredoka", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", "Nunito Sans", system-ui, sans-serif;
 }
 
 .toy-page :focus-visible {
@@ -595,10 +690,6 @@ html[lang="ar"] .type-h2 {
   color: var(--paper-raised);
 }
 
-/* The header search: its input row shows the focus (an outline on the input itself would sit inside the row). */
-#site-search-input:focus { outline: none; }
-.site-search-input-row:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
-
 /* Format blocks in the header nav (the MiniFormatIcon blocks of KitIcon.tsx as data URIs: the CSP allows data: images and no
    inline styles, and the static changelog nav must be the same markup as React's). */
 .nav-icon { flex: none; width: 24px; height: 24px; background: center / contain no-repeat; }
@@ -612,6 +703,7 @@ html[lang="ar"] .type-h2 {
 .nav-icon-guide { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23c3cad8%22/%3E%3Crect x=%222%22 y=%221.5%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23e7ebf3%22/%3E%3Cg fill=%22none%22 stroke=%22%231f2433%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate%280 -1%29%22%3E%3Cpath d=%22M8 7.5h5.5a2.5 2.5 0 0 1 2.5 2.5v6.5H10.5A2.5 2.5 0 0 1 8 14z%22/%3E%3C/g%3E%3C/svg%3E"); }
 .nav-icon-pdf { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23b42323%22/%3E%3Crect x=%222%22 y=%221.5%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23ff5c5c%22/%3E%3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate%280 -1%29%22%3E%3Cpath d=%22M8 16.5V7.5h3a2.5 2.5 0 0 1 0 5H8M14.5 16.5v-9H17M14.5 12H16.5%22/%3E%3C/g%3E%3C/svg%3E"); }
 .nav-icon-image { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23932a6c%22/%3E%3Crect x=%222%22 y=%221.5%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23d6409f%22/%3E%3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate%280 -1%29%22%3E%3Cpath d=%22M6.5 16.5l3.5-4.5 2.5 3 2-2.5 3 4M14.5 9.5h.01%22/%3E%3C/g%3E%3C/svg%3E"); }
+.nav-icon-epub { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%237d4a17%22/%3E%3Crect x=%222%22 y=%221.5%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23b8732f%22/%3E%3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate%280 -1%29%22%3E%3Cpath d=%22M12 9c-1.5-1.3-3.3-1.8-5.5-1.5v8c2.2-.3 4 .2 5.5 1.5 1.5-1.3 3.3-1.8 5.5-1.5v-8c-2.2-.3-4 .2-5.5 1.5zM12 9v8%22/%3E%3C/g%3E%3C/svg%3E"); }
 .nav-icon-video { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%230b5a86%22/%3E%3Crect x=%222%22 y=%221.5%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%231e93d6%22/%3E%3Cg fill=%22%23ffffff%22 stroke=%22%23ffffff%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate%280 -1%29%22%3E%3Cpath d=%22M10 8.5v7l5.5-3.5z%22/%3E%3C/g%3E%3C/svg%3E"); }
 .nav-icon-mask { background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23c3cad8%22/%3E%3Crect x=%222%22 y=%221.5%22 width=%2220%22 height=%2219%22 rx=%225.5%22 fill=%22%23e7ebf3%22/%3E%3Cg fill=%22none%22 stroke=%22%231f2433%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate%280 -1%29%22%3E%3Cpath d=%22M5.5 10c2-2 11-2 13 0 .6 2.6-.7 5-3 5-1.6 0-2-1.5-3.5-1.5S10.1 15 8.5 15c-2.3 0-3.6-2.4-3-5z%22/%3E%3C/g%3E%3C/svg%3E"); }
 
@@ -658,7 +750,7 @@ html[lang="ar"] .type-h2 {
 }
 
 .keycap-symbol {
-  font-size: 22px;
+  font-size: 1.4rem;
   font-weight: 600;
   line-height: 1;
 }
@@ -669,7 +761,7 @@ html[lang="ar"] .type-h2 {
 
 .keycap-name {
   margin-top: 3px;
-  font: 600 11px/1 var(--font-body);
+  font: 600 12px/1 var(--font-body);
   color: var(--ink-soft);
 }
 
@@ -745,7 +837,16 @@ html[lang="ar"] .type-h2 {
   font: 500 15px/1 var(--font-mono, ui-monospace, Menlo, monospace);
   box-shadow: 0 var(--lift) 0 var(--base);
   cursor: grab;
-  touch-action: manipulation;
+  /* A finger on a chip drags it (DemoStage.tsx moves it by hand), instead of scrolling the page. */
+  touch-action: none;
+}
+
+/* While a finger drags it, the chip follows the finger above the rest of the stage and lets the box under it be found. */
+.demo-chip.is-touch-dragging {
+  position: relative;
+  z-index: 20;
+  pointer-events: none;
+  transition: none;
 }
 
 .demo-chip:active {
@@ -814,6 +915,35 @@ html[lang="ar"] .type-h2 {
   max-height: 248px;
   overflow: auto;
   overscroll-behavior: contain;
+}
+
+/* The drop box and an opened sample take the same fixed space, so opening, switching or resetting a sample never moves the page
+   below. A viewer whose header wraps gives the difference to its scrolling body. Heights: the tallest sample viewer measured in
+   both languages (one column on phones, two from 768 px). */
+.demo-pane {
+  height: 420px;
+}
+
+@media (min-width: 768px) {
+  .demo-pane {
+    height: 316px;
+  }
+}
+
+.demo-pane > .demo-target,
+.demo-pane > .demo-viewer {
+  height: 100%;
+}
+
+.demo-pane > .demo-viewer {
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-pane .demo-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
 }
 
 .demo-table {

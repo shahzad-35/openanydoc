@@ -1,5 +1,5 @@
 {
-  "title": "Compress PDF Without Uploading – Smaller File, Sharp Text",
+  "title": "Compress PDF Without Uploading – Sharp Text | OpenAnyDoc",
   "description": "Compress PDF without uploading: pictures are re-saved at one of three levels, text stays sharp, and you see the size before and after. Free, no sign-up.",
   "heading": "Compress PDF",
   "subtitle": "Make a PDF smaller by re-saving its pictures at one of three levels while the text stays sharp; the file stays on your device.",
@@ -19,6 +19,24 @@
     }
   ],
   "stepsTitle": "How to compress a PDF",
+  "useWhen": [
+    "A PDF is too big to email or to upload to a form.",
+    "The PDF holds pictures or scans, and its text has to stay sharp."
+  ],
+  "useInstead": [
+    {
+      "text": "Colour doesn't matter and you want the file smaller still",
+      "path": "/pdf-to-grayscale"
+    },
+    {
+      "text": "Some pages aren't needed at all",
+      "path": "/remove-pdf-pages"
+    },
+    {
+      "text": "It's a photo, not a PDF",
+      "path": "/compress-image"
+    }
+  ],
   "steps": [
     {
       "title": "Choose your PDF",
@@ -98,6 +116,11 @@
       }
     ]
   },
+  "screenshot": {
+    "image": "compress-pdf",
+    "alt": "Compress PDF result showing the file size going from 39.1 KB to 27.6 KB, 29% smaller, with page previews and a Download button",
+    "caption": "The compressed copy of a 2-page PDF with photos: the size before and after, and a preview of each page."
+  },
   "limits": [
     "There is no target size: you choose a level, not a number of KB or MB.",
     "Pictures already stored as JPEG are left as they are, so a PDF built from phone photos may barely shrink.",
@@ -160,6 +183,10 @@
         "text": "Merge PDF",
         "path": "/merge-pdf"
       }
+    },
+    {
+      "question": "Does it add a watermark?",
+      "answer": "No. Nothing is added to your pages: no watermark, logo or footer line. There is no account and no paid version."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "title": "Video Converter – MP4, WebM, MOV and MKV, No Upload",
+  "title": "Video Converter – MP4, WebM, MOV and MKV | OpenAnyDoc",
   "description": "Convert videos between MP4, WebM, MOV and MKV in your browser. Pick H.264, H.265, VP9 or AV1 and a quality. Your video is never uploaded.",
   "heading": "Convert Videos to MP4, WebM, MOV or MKV",
   "subtitle": "Change a video to MP4, WebM, MOV or MKV and choose its codec and quality; nothing is uploaded.",
@@ -74,6 +74,10 @@
     {
       "question": "Is there a size limit?",
       "answer": "There is no fixed limit; the work happens on your device. Very long or 4K videos need time and memory, so a phone may struggle with what a laptop handles easily."
+    },
+    {
+      "question": "Does it add a watermark?",
+      "answer": "No. The video you download has no watermark or logo, whatever its length. There is no account and no paid version."
     }
   ]
 }

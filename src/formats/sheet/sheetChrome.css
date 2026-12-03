@@ -46,6 +46,8 @@
   & .btn.primary{background:var(--chrome-accent);color:var(--chrome-on-accent);font-weight:500}
   & .btn.primary:hover{filter:brightness(1.07);background:var(--chrome-accent)}
   & .btn.outline{border-color:var(--line-strong);background:var(--panel)}
+  /* Tailwind's .outline utility also matches this class; keep only the focus ring. */
+  & .btn.outline:not(:focus-visible){outline:0}
   & .btn.danger{color:var(--err)}
   & .btn[aria-pressed="true"],& .btn.on{background:var(--accent-soft);color:var(--accent-text)}
   & .link{border:0;background:transparent;color:var(--accent-text);font-size:12px;padding:0;font-weight:500}
@@ -82,7 +84,7 @@
   & .brand-name{font:600 17px/1 var(--font-display);letter-spacing:-.01em}
   & .file-title{display:flex;align-items:center;gap:8px;min-width:0}
   & #file-name{margin:0;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  & .file-size{color:var(--faint);font:11px var(--mono);white-space:nowrap}
+  & .file-size{color:var(--muted);font:11px var(--mono);white-space:nowrap}
   & .mod{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
   & .privacy-pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding-inline:8px;border-radius:12px;background:var(--panel-2);color:var(--muted);font-size:12px;white-space:nowrap}
 
@@ -96,7 +98,7 @@
   & .search{display:flex;align-items:center;gap:7px;height:28px;width:220px;padding-inline:8px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);color:var(--muted);margin-inline:4px}
   & .search:focus-within{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
   & .search input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:13px;color:var(--text)}
-  & .search input::placeholder{color:var(--faint)}
+  & .search input::placeholder,& #cell-value-input::placeholder{color:var(--muted)}
   & #search-count{font:11px var(--mono);color:var(--accent-text);white-space:nowrap}
 
   /* value bar */
@@ -233,6 +235,16 @@
 .dark #excel-workbench{--accent:#4fd18a; --chrome-accent:#2ead60; --on-accent:#06110a; --chrome-on-accent:#06110a}
 .dark #csv-workbench,.dark #excel-workbench,.dark #docs-workbench{--ok:#6fdc9a;--warn:#f3bb69;--warn-soft:rgba(243,187,105,.12);--shadow:0 18px 44px -12px rgba(0,0,0,.75),0 2px 8px rgba(0,0,0,.45);color-scheme:dark}
 #file-page[data-dragging="true"] #drop-overlay{display:grid}
+/* The header's buttons keep their size at every width; on tablets and small laptops the long labels (page title, privacy pill,
+   the words next to Convert and Mask) give way instead, so Download and the theme switch are never squeezed or pushed off. */
+#csv-workbench,#excel-workbench,#docs-workbench{
+  & #top-bar > .btn{flex:none}
+}
+@media (max-width:1100px){
+#csv-workbench,#excel-workbench,#docs-workbench{
+  & #top-bar .privacy-pill,& #top-bar .page-title,& #top-bar .slash,& #convert-button .desk-only,& #mask-button .desk-only{display:none!important}
+}
+}
 @media (max-width:760px){
 #csv-workbench,#excel-workbench,#docs-workbench{
   & #top-bar{height:48px;gap:6px;padding-inline:8px}
@@ -277,8 +289,6 @@
 #excel-workbench #value-bar{
   & #selected-cell-label{min-width:64px;min-height:0;height:24px;padding-inline:6px;border:1px solid var(--line);border-radius:5px;background:var(--panel);font:500 12px var(--mono)}
   & #cell-value-input{min-height:0;height:24px;border-radius:5px;background:transparent;font:13px var(--mono)}
-  & label{margin-inline-start:auto}
-  & #search-input{min-height:0;height:28px;width:220px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);font-size:13px}
 }
 #excel-workbench [role="columnheader"],#excel-workbench [role="rowheader"]{background:var(--head)}
 
@@ -296,7 +306,10 @@
 /* Excel: the side panel (profile, formula list, search, compare), the cell details bar, hidden lines, frozen panes, the filter row,
    hidden sheets and the workbook dialogs. */
 #excel-workbench{
-  & #sidebar{width:min(340px,40vw);border-inline-start:1px solid var(--line)}
+  & #sidebar{width:min(360px,40vw);border-inline-start:1px solid var(--line)}
+  /* Five panel tabs: a little tighter than the CSV page's, and they scroll sideways when the panel is narrower still. */
+  & #sidebar-tabs{overflow-x:auto;scrollbar-width:none}
+  & #sidebar-tabs [role=tab]{padding-inline:7px;flex:none}
   & .cell-details-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:4px 12px;background:var(--panel-2);border-bottom:1px solid var(--line);font-size:12px}
   & .cell-details-item{display:inline-flex;align-items:baseline;gap:6px;min-width:0;max-width:100%}
   & .cell-details-item a{color:var(--accent-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -306,7 +319,7 @@
   & .after-hidden-row{border-top:3px double var(--line-strong)}
   & .after-hidden-column{border-left:3px double var(--line-strong)}
   & .filter-row-input{border:1px solid var(--line);border-radius:5px;background:var(--panel);font:12px var(--ui);padding-inline:6px;color:var(--text);min-height:0}
-  & .filter-row-input::placeholder{color:var(--faint)}
+  & .filter-row-input::placeholder{color:var(--muted)}
   & .filter-row-input:focus{outline:2px solid var(--sel-line);outline-offset:-1px}
   & .hidden-sheets{flex:none;margin-inline-start:auto}
   & .hidden-sheets-list{position:fixed;inset-inline-end:12px;bottom:64px;z-index:50;min-width:200px;max-height:50dvh;overflow:auto;margin:0;padding:4px;list-style:none;background:var(--raised);border:1px solid var(--line-strong);border-radius:8px;box-shadow:var(--shadow)}
@@ -350,6 +363,49 @@
   & .excel-files h3{margin:0;font-size:13px;font-weight:500}
   & .excel-merge-source{display:grid;gap:2px;width:100%;margin:0;padding:6px 10px;border:1px solid var(--line);border-radius:6px}
   & .excel-merge-source legend{padding-inline:4px;font-size:12px;color:var(--muted)}
+}
+/* Excel: the command row (the CSV page's Filter, Sort, Columns, Group by | Clean up, Find & replace, More) and its popovers, which
+   dim the page behind them; the Group by panel. */
+#excel-workbench{
+  & #command-bar{display:flex;align-items:center;gap:4px;height:40px;padding-inline:8px;background:var(--panel);border-bottom:1px solid var(--line)}
+  & #command-bar .search{margin-inline:0 4px}
+  & .cmd-group{display:flex;align-items:center;gap:1px}
+  & .btn .count{min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--accent-soft);color:var(--accent-text);font:500 10.5px/17px var(--mono);text-align:center}
+  & .btn .caret{width:10px;height:10px;opacity:.7}
+  & .pop-backdrop{position:fixed;inset:0;z-index:49;background:rgba(10,14,22,.28)}
+  & .pop{overflow:auto}
+  & .excel-pop-sort{width:340px}
+  & .excel-pop-columns{width:360px}
+  & .excel-pop-clean,& .excel-pop-more{width:270px}
+  & .sort-empty-note{margin:0 0 8px}
+  & .sort-level{display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:6px;align-items:center;margin-bottom:6px}
+  & .sort-level .ord{width:18px;height:18px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);font:500 10.5px/18px var(--mono);text-align:center}
+  & .column-list{padding:4px 6px;max-height:320px;overflow:auto}
+  & .col-item{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:30px;padding-inline:6px;border-radius:6px;font-size:12.5px}
+  & .col-item:hover{background:var(--hover)}
+  & .col-item .n{display:flex;align-items:baseline;gap:8px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  & .col-letter{font:11px var(--mono);color:var(--faint)}
+  & .col-moves{display:flex;gap:2px}
+  & .pop-actions .small-note{flex:1 1 auto;min-width:0}
+  & .excel-group-title{margin:4px 0 0;font-size:12px;font-weight:500}
+  & .excel-group-list{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+  & .excel-group-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12px}
+  & .excel-group-bar{position:relative;display:flex;align-items:center;height:22px;padding-inline:8px;border-radius:5px;background:var(--panel-2);overflow:hidden}
+  & .excel-group-fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--bar-dim)}
+  & .excel-group-name{position:relative;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  & .excel-group-value{font:11.5px var(--mono);font-variant-numeric:tabular-nums;color:var(--text);text-align:end}
+}
+.dark #excel-workbench .pop-backdrop{background:rgba(0,0,0,.5)}
+@media (max-width:760px){
+  /* On a phone the command row scrolls sideways, as the formatting row above it does; popovers become bottom sheets. */
+  #excel-workbench #command-bar{overflow-x:auto;scrollbar-width:none}
+  #excel-workbench #command-bar .search{flex:0 0 170px}
+  #excel-workbench .pop-backdrop{z-index:59}
+}
+@media (pointer:coarse){
+  #excel-workbench .pop select{min-height:44px}
+  #excel-workbench .col-item{min-height:44px}
+  #excel-workbench .col-item input{width:20px;height:20px}
 }
 @media (pointer:coarse){
   #excel-workbench .filter-row-input,#excel-workbench .excel-panel-input,#excel-workbench .excel-panel-field select{min-height:44px}

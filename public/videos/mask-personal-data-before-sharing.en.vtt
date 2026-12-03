@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00.200 --> 00:03.050
+Share the spreadsheet, not the people in it.
+
+00:03.300 --> 00:06.950
+This file is full of names, emails, ID numbers and IBANs.
+
+00:07.200 --> 00:11.050
+OpenAnyDoc scans it in your browser and ticks the sensitive columns.
+
+00:11.300 --> 00:14.750
+Every value becomes a token. Even inside the notes.
+
+00:15.000 --> 00:16.850
+Save it as CSV, Excel or JSON.
+
+00:17.100 --> 00:19.750
+Nothing is uploaded. Try it at OpenAnyDoc.com

@@ -1,5 +1,5 @@
 {
-  "title": "تقسيم عمود في CSV – النص إلى أعمدة أونلاين مجانًا دون رفع",
+  "title": "تقسيم عمود في CSV – النص إلى أعمدة مجانًا | OpenAnyDoc",
   "description": "قسّم عمودًا من ملف CSV أو Excel إلى عدة أعمدة حسب فاصل مثل المسافة أو الفاصلة، مع معاينة قبل التطبيق، في متصفحك. بدون رفع أي ملف.",
   "heading": "قسّم عمودًا إلى عدة أعمدة",
   "subtitle": "أفلت ملف CSV أو Excel وقسّم عمودًا عند فاصل، كتقسيم الاسم الكامل إلى اسم أول واسم عائلة؛ لا يُرفع أي شيء.",
@@ -37,6 +37,19 @@
       "text": "احفظ النتيجة بصيغة CSV، أو Excel أو Markdown أو HTML أو SQL."
     }
   ],
+  "example": {
+    "title": "مثال: الاسم الأول والأخير من عمود واحد",
+    "scenario": "قائمة تسجيل تحفظ الاسم الكامل في عمود واحد، لكن أداة المراسلة تطلب الاسم الأول واسم العائلة منفصلين.",
+    "beforeLabel": "full-names.csv",
+    "before": "full_name,location,joined\nChloé Martin,\"Lyon, France\",2025-02-11\nJonas Weber,\"Graz, Austria\",2025-03-02\nInês Costa,\"Porto, Portugal\",2025-03-19\nHugo Bernard,\"Bilbao, Spain\",2025-04-07",
+    "afterLabel": "بعد تقسيم full_name عند المسافة",
+    "after": "full_name,full_name_1,full_name_2,location,joined\nChloé Martin,Chloé,Martin,\"Lyon, France\",2025-02-11\nJonas Weber,Jonas,Weber,\"Graz, Austria\",2025-03-02\nInês Costa,Inês,Costa,\"Porto, Portugal\",2025-03-19\nHugo Bernard,Hugo,Bernard,\"Bilbao, Spain\",2025-04-07"
+  },
+  "screenshot": {
+    "alt": "عارض CSV بعد تقسيم العمود: بقي full_name وأُضيف عمودان جديدان full_name_1 وfull_name_2 فيهما الاسم الأول والأخير",
+    "caption": "تُضاف الأعمدة الجديدة بعد العمود الأصلي، ولك أن تُبقيه أو تحذفه.",
+    "image": "split-column"
+  },
   "handlesTitle": "ما تدعمه أداة تقسيم العمود",
   "handles": [
     "المدخلات: ملفات CSV وTSV، وملفات Excel بصيغة .xlsx و.xls (الورقة الأولى).",

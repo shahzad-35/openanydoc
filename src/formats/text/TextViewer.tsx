@@ -462,8 +462,8 @@ function useIsPhoneLayout() {
   return isPhone
 }
 
-// A native modal <dialog> that is open while `isOpen` is true; Escape and the backdrop close it through `onClose`. The browser
-// gives focus back to the button that opened it.
+// A native modal <dialog> that is open while `isOpen` is true; Escape and the backdrop close it through `onClose` (not called
+// when the page itself closes it).
 function WorkbenchDialog({ id, titleId, isOpen, onClose, children }: { id: string; titleId: string; isOpen: boolean; onClose: () => void; children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -473,7 +473,7 @@ function WorkbenchDialog({ id, titleId, isOpen, onClose, children }: { id: strin
     if (!isOpen && dialog.open) dialog.close()
   }, [isOpen])
   return (
-    <dialog id={id} ref={dialogRef} aria-labelledby={titleId} onClose={onClose}>
+    <dialog id={id} ref={dialogRef} aria-labelledby={titleId} onClose={() => isOpen && onClose()}>
       {isOpen && children}
     </dialog>
   )
@@ -599,6 +599,8 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
   const [isToolsSheetOpen, setIsToolsSheetOpen] = useState(pageMode.ribbonTab !== undefined && isPhone)
   const [panelView, setPanelView] = useState<PanelView>('text')
   const [openDialog, setOpenDialog] = useState<OpenDialog>(null)
+  // The button that opened the dialog: a ribbon button keeps the focus in the text when clicked, so the browser can't return to it.
+  const dialogOpenerRef = useRef<HTMLElement | null>(null)
   const [openPopover, setOpenPopover] = useState<OpenPopover>(null)
   const [toast, setToast] = useState<Toast | null>(null)
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'))
@@ -834,7 +836,8 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
     else showToast(end > start ? t('text.toast.appliedToLines', { tool: label, first: first + 1, last: last + 1 }) : label, true)
   }
 
-  function openToolOptions(toolId: TextTransformId) {
+  function openToolOptions(toolId: TextTransformId, opener: HTMLElement) {
+    dialogOpenerRef.current = opener
     setOptionsTool(toolId)
     setOptionsDraft({ ...TEXT_TOOL_DEFAULT_OPTIONS[toolId] })
     setOpenDialog('options')
@@ -1012,13 +1015,15 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
     }
   }
 
-  function openGoToDialog() {
+  function openGoToDialog(opener?: HTMLElement) {
+    dialogOpenerRef.current = opener ?? (document.activeElement as HTMLElement | null)
     setGoToText(String(cursor.line + 1))
     setGoToHint(t('text.goTo.hint', { last: lines.length }))
     setOpenDialog('goTo')
   }
 
-  function openDownloadDialog() {
+  function openDownloadDialog(opener: HTMLElement) {
+    dialogOpenerRef.current = opener
     const sourceEncoding: TextDownloadEncoding = exportSource?.hadByteOrderMark
       ? 'utf-8-bom'
       : readableText.status === 'ok' && readableText.encodingLabel === 'UTF-16 LE'
@@ -1028,6 +1033,12 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
           : 'utf-8'
     setDownloadSettings({ fileName: buildDownloadName(fileName, isEdited, null), encoding: sourceEncoding, lineEnding: effectiveLineEnding })
     setOpenDialog('download')
+  }
+
+  // Cancel, the close button, Escape and the backdrop: back to the button that opened the dialog (after the dialog is gone).
+  function cancelDialog() {
+    setOpenDialog(null)
+    requestAnimationFrame(() => dialogOpenerRef.current?.focus({ preventScroll: true }))
   }
 
   function toggleTheme() {
@@ -1163,7 +1174,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
         return plain(() => runTransform('insertDateTime'), { hint: showReadView ? t('text.tip.insertNeedsEditing') : t('text.tip.insertDateTime'), isDisabled: showReadView })
       default: {
         const hasOptions = TOOL_OPTION_FIELDS[key] !== undefined
-        return plain(() => (hasOptions ? openToolOptions(key) : runTransform(key)), { hint: hasOptions ? `${label}…` : label })
+        return plain((anchor) => (hasOptions ? openToolOptions(key, anchor) : runTransform(key)), { hint: hasOptions ? `${label}…` : label })
       }
     }
   }
@@ -1182,7 +1193,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
   useEffect(() => {
     latestShortcutsRef.current = {
       openFind: () => openFind(true),
-      openGoTo: openGoToDialog,
+      openGoTo: () => openGoToDialog(),
       toggleRibbon: toggleRibbonCollapsed,
       bookmarkKey: (event) => (event.ctrlKey || event.metaKey ? toggleBookmark() : jumpToBookmark(event.shiftKey ? -1 : 1)),
       undo,
@@ -1277,10 +1288,13 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
   const textPaddingStartPx = isPhone ? 10 : 18
   const textPaddingEndPx = effectiveWrapColumn > 0 ? Math.max(isPhone ? 12 : 32, editorSize.clientWidth - textPaddingStartPx - effectiveWrapColumn * characterWidthPx) : isPhone ? 12 : 32
 
-  useEffect(() => {
+  // Measured before the first paint too, so wrapped lines are drawn at their final height at once (no layout shift).
+  useLayoutEffect(() => {
     const textarea = textareaRef.current
     if (!textarea) return
-    const observer = new ResizeObserver(() => setEditorSize({ clientWidth: textarea.clientWidth, clientHeight: textarea.clientHeight }))
+    const readEditorSize = () => setEditorSize({ clientWidth: textarea.clientWidth, clientHeight: textarea.clientHeight })
+    readEditorSize()
+    const observer = new ResizeObserver(readEditorSize)
     observer.observe(textarea)
     return () => observer.disconnect()
   }, [showReadView, isPlainEditor, showLineNumbers])
@@ -1398,6 +1412,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
           popover.style.left = `${clamp(isRightToLeft ? box.right - popover.offsetWidth : box.left, 8, window.innerWidth - popover.offsetWidth - 8)}px`
           popover.style.top = `${box.bottom + 4}px`
         }
+        popover.querySelector<HTMLElement>('button:not(:disabled), select')?.focus({ preventScroll: true })
       } else if (!shouldBeOpen && popover.matches(':popover-open')) popover.hidePopover()
     }
   }, [openPopover])
@@ -1405,7 +1420,12 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
   useEffect(() => {
     const popovers = [sortMenuRef.current, chainPopoverRef.current]
     const closeWhenDismissed = (event: Event) => {
-      if ((event as ToggleEvent).newState === 'closed') setOpenPopover((current) => (current && document.getElementById(current.kind === 'sort' ? 'sort-menu' : 'chain-popover') === event.target ? null : current))
+      if ((event as ToggleEvent).newState !== 'closed') return
+      // Escape (focus was inside and is now lost): back to the button that opened it. A click elsewhere keeps its own focus.
+      const popover = event.target as HTMLElement
+      if (document.activeElement === document.body || popover.contains(document.activeElement))
+        [...document.querySelectorAll<HTMLElement>(`[aria-controls="${popover.id}"]`)].find((trigger) => trigger.offsetParent)?.focus({ preventScroll: true })
+      setOpenPopover((current) => (current && document.getElementById(current.kind === 'sort' ? 'sort-menu' : 'chain-popover') === event.target ? null : current))
     }
     for (const popover of popovers) popover?.addEventListener('toggle', closeWhenDismissed)
     return () => {
@@ -1652,7 +1672,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
         <div className="grabber" aria-hidden="true" />
         <div className="sheet-head">
           <h2 id="sheet-title">{t('text.sheet.title', { tab: t(RIBBON_TABS.find(([key]) => key === activeTab)![1]) })}</h2>
-          <button type="button" className="mini" id="sheet-close-button" aria-label={t('text.sheet.close')} onClick={() => setIsToolsSheetOpen(false)}>
+          <button type="button" className="btn icon" id="sheet-close-button" aria-label={t('text.sheet.close')} onClick={() => setIsToolsSheetOpen(false)}>
             <Icon name="close" />
           </button>
         </div>
@@ -1754,23 +1774,22 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
                 {t(`text.tool.${step.toolId}` as MessageKey)}
                 <small>{[describeOptions(step.toolId, step.options), preview ? tp('text.chain.changedLines', preview.changedLineCounts[position]) : ''].filter(Boolean).join(' · ')}</small>
               </span>
-              <button type="button" className="mini" id={`chain-up-${position + 1}`} aria-label={t('text.chain.moveUp', { step: position + 1 })} disabled={position === 0} onClick={() => moveStep(position, -1)}>
+              <button type="button" className="btn icon" id={`chain-up-${position + 1}`} aria-label={t('text.chain.moveUp', { step: position + 1 })} disabled={position === 0} onClick={() => moveStep(position, -1)}>
                 <Icon name="up" />
               </button>
-              <button type="button" className="mini" id={`chain-down-${position + 1}`} aria-label={t('text.chain.moveDown', { step: position + 1 })} disabled={position === chainSteps.length - 1} onClick={() => moveStep(position, 1)}>
+              <button type="button" className="btn icon" id={`chain-down-${position + 1}`} aria-label={t('text.chain.moveDown', { step: position + 1 })} disabled={position === chainSteps.length - 1} onClick={() => moveStep(position, 1)}>
                 <Icon name="chev" />
               </button>
-              <button type="button" className="mini" id={`chain-remove-${position + 1}`} aria-label={t('text.chain.remove', { step: position + 1 })} onClick={() => setChainSteps((current) => current.filter((_, index) => index !== position))}>
+              <button type="button" className="btn icon" id={`chain-remove-${position + 1}`} aria-label={t('text.chain.remove', { step: position + 1 })} onClick={() => setChainSteps((current) => current.filter((_, index) => index !== position))}>
                 <Icon name="trash" />
               </button>
             </li>
           ))}
         </ol>
         <div className="chain-add">
-          <label className="vh" htmlFor="chain-add-select">
-            {t('text.chain.toolToAdd')}
-          </label>
-          <select id="chain-add-select" value={chainToolToAdd} onChange={(event) => setChainToolToAdd(event.target.value as TextTransformId)}>
+          <label className="field" htmlFor="chain-add-select">
+            <span className="vh">{t('text.chain.toolToAdd')}</span>
+            <select id="chain-add-select" value={chainToolToAdd} onChange={(event) => setChainToolToAdd(event.target.value as TextTransformId)}>
             {TRANSFORM_GROUPS.map(([groupKey, toolIds]) => (
               <optgroup key={groupKey} label={t(groupKey)}>
                 {toolIds.map((toolId) => (
@@ -1780,18 +1799,19 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
                 ))}
               </optgroup>
             ))}
-          </select>
-          <button type="button" className="sbtn" id="chain-add-button" onClick={() => setChainSteps((current) => [...current, { toolId: chainToolToAdd, options: { ...TEXT_TOOL_DEFAULT_OPTIONS[chainToolToAdd] }, enabled: true }])}>
+            </select>
+          </label>
+          <button type="button" className="btn outline" id="chain-add-button" onClick={() => setChainSteps((current) => [...current, { toolId: chainToolToAdd, options: { ...TEXT_TOOL_DEFAULT_OPTIONS[chainToolToAdd] }, enabled: true }])}>
             <Icon name="plus" />
             {t('text.chain.addStep')}
           </button>
         </div>
         <div className="pop-foot">
           <span id="chain-preview">{chainSteps.length === 0 ? t('text.chain.runsOn') : t(hasSelection ? 'text.chain.onSelection' : 'text.chain.onWholeFile')}</span>
-          <button type="button" className="sbtn" id="chain-clear-button" disabled={chainSteps.length === 0} onClick={() => setChainSteps([])}>
+          <button type="button" className="btn outline" id="chain-clear-button" disabled={chainSteps.length === 0} data-hint={chainSteps.length === 0 ? t('disabled.noChainSteps') : undefined} onClick={() => setChainSteps([])}>
             {t('text.chain.clear')}
           </button>
-          <button type="button" className="btn primary" id="chain-apply-button" disabled={chainSteps.length === 0} onClick={runChain}>
+          <button type="button" className="btn primary" id="chain-apply-button" disabled={chainSteps.length === 0} data-hint={chainSteps.length === 0 ? t('disabled.noChainSteps') : undefined} onClick={runChain}>
             <Icon name="play" />
             {t('text.chain.run')}
           </button>
@@ -2366,7 +2386,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
           <span className="note">
             <kbd>{shortcutLabel('G')}</kbd>
           </span>
-          <button type="button" className="sbtn" id="goto-cancel-button" onClick={() => setOpenDialog(null)}>
+          <button type="button" className="btn outline" id="goto-cancel-button" onClick={cancelDialog}>
             {t('text.dialog.cancel')}
           </button>
           <button type="submit" className="btn primary" id="goto-confirm-button">
@@ -2407,7 +2427,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
         <div className="dlg-head">
           <Icon name={TOOL_ICONS[optionsTool]} />
           <h2 id="options-title">{t(`text.tool.${optionsTool}` as MessageKey)}</h2>
-          <button type="button" className="mini" id="options-close-button" aria-label={t('text.dialog.close')} onClick={() => setOpenDialog(null)}>
+          <button type="button" className="btn icon" id="options-close-button" aria-label={t('text.dialog.close')} onClick={cancelDialog}>
             <Icon name="close" />
           </button>
         </div>
@@ -2428,13 +2448,15 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
                   <div key={field.key} className="form-row">
                     <label htmlFor={inputId}>{t(field.labelKey)}</label>
                     {field.type === 'select' ? (
-                      <select className="inp" id={inputId} dir="ltr" value={String(value)} onChange={(event) => setOption(field.key, event.target.value)}>
-                        {field.choices!.map(([choice, choiceLabel]) => (
-                          <option key={choice} value={choice}>
-                            {choiceLabel}
-                          </option>
-                        ))}
-                      </select>
+                      <span className="field">
+                        <select id={inputId} dir="ltr" value={String(value)} onChange={(event) => setOption(field.key, event.target.value)}>
+                          {field.choices!.map(([choice, choiceLabel]) => (
+                            <option key={choice} value={choice}>
+                              {choiceLabel}
+                            </option>
+                          ))}
+                        </select>
+                      </span>
                     ) : (
                       <input
                         className="inp"
@@ -2474,7 +2496,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
         <div className="dlg-foot">
           <button
             type="button"
-            className="sbtn"
+            className="btn outline"
             id="options-chain-button"
             onClick={() => {
               setChainSteps((current) => [...current, { toolId: optionsTool, options: optionsDraft, enabled: true }])
@@ -2486,7 +2508,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
             {t('text.options.addToChain')}
           </button>
           <span className="note" />
-          <button type="button" className="sbtn" id="options-cancel-button" onClick={() => setOpenDialog(null)}>
+          <button type="button" className="btn outline" id="options-cancel-button" onClick={cancelDialog}>
             {t('text.dialog.cancel')}
           </button>
           <button type="submit" className="btn primary" id="options-apply-button">
@@ -2531,7 +2553,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
         <div className="dlg-head">
           <Icon name="download" />
           <h2 id="download-title">{t('text.download.title')}</h2>
-          <button type="button" className="mini" id="download-close-button" aria-label={t('text.dialog.close')} onClick={() => setOpenDialog(null)}>
+          <button type="button" className="btn icon" id="download-close-button" aria-label={t('text.dialog.close')} onClick={cancelDialog}>
             <Icon name="close" />
           </button>
         </div>
@@ -2593,7 +2615,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
         </div>
         <div className="dlg-foot">
           <span className="note">{t('text.download.privacy')}</span>
-          <button type="button" className="sbtn" id="download-cancel-button" onClick={() => setOpenDialog(null)}>
+          <button type="button" className="btn outline" id="download-cancel-button" onClick={cancelDialog}>
             {t('text.dialog.cancel')}
           </button>
           <button type="submit" className="btn primary" id="download-confirm-button">
@@ -2729,7 +2751,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
             </button>
           </div>
           <LanguageSwitcher className="" />
-          <button type="button" className="ib primary" id="download-button" disabled={!exportSource} aria-label={t('text.tool.downloadOptions')} data-hint={t('text.tool.downloadOptions')} onClick={openDownloadDialog}>
+          <button type="button" className="ib primary" id="download-button" disabled={!exportSource} aria-label={t('text.tool.downloadOptions')} data-hint={t('text.tool.downloadOptions')} onClick={(event) => openDownloadDialog(event.currentTarget)}>
             <Icon name="download" />
           </button>
           <button type="button" className="ib" id="theme-toggle" aria-label={isDark ? t('theme.toLight') : t('theme.toDark')} data-hint={isDark ? t('theme.toLight') : t('theme.toDark')} onClick={toggleTheme}>
@@ -2766,7 +2788,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
               <div className="note-strip" id="large-file-note" role="status">
                 <Icon name="info" />
                 <span>{t('text.large.readView', { size: isolateLeftToRight(formatFileSize(openedFile.file.size)) })}</span>
-                <button type="button" className="sbtn" id="edit-anyway-button" onClick={() => setIsEditingLargeFile(true)}>
+                <button type="button" className="btn outline" id="edit-anyway-button" onClick={() => setIsEditingLargeFile(true)}>
                   {t('text.large.editAnyway')}
                 </button>
               </div>
@@ -2776,7 +2798,7 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
                 <Icon name="info" />
                 <span>{t(draftText.length > LARGE_EDIT_CHARACTER_COUNT ? 'text.large.plainEditor' : 'text.large.wrapTooLong', { lines: WRAPPED_MIRROR_LINE_LIMIT })}</span>
                 {draftText.length <= LARGE_EDIT_CHARACTER_COUNT && (
-                  <button type="button" className="sbtn" id="turn-wrap-off-button" onClick={() => setWrapLines(false)}>
+                  <button type="button" className="btn outline" id="turn-wrap-off-button" onClick={() => setWrapLines(false)}>
                     {t('text.large.turnWrapOff')}
                   </button>
                 )}
@@ -2828,13 +2850,13 @@ export default function TextViewer({ openedFile, session: untypedSession, confir
       {renderChainPopover()}
       <div id="tooltip" role="tooltip" popover="manual" ref={tooltipRef} />
       {renderToolsSheet()}
-      <WorkbenchDialog id="goto-dialog" titleId="goto-title" isOpen={openDialog === 'goTo'} onClose={() => setOpenDialog(null)}>
+      <WorkbenchDialog id="goto-dialog" titleId="goto-title" isOpen={openDialog === 'goTo'} onClose={cancelDialog}>
         {renderGoToDialog()}
       </WorkbenchDialog>
-      <WorkbenchDialog id="options-dialog" titleId="options-title" isOpen={openDialog === 'options'} onClose={() => setOpenDialog(null)}>
+      <WorkbenchDialog id="options-dialog" titleId="options-title" isOpen={openDialog === 'options'} onClose={cancelDialog}>
         {openDialog === 'options' && renderOptionsDialog()}
       </WorkbenchDialog>
-      <WorkbenchDialog id="download-dialog" titleId="download-title" isOpen={openDialog === 'download'} onClose={() => setOpenDialog(null)}>
+      <WorkbenchDialog id="download-dialog" titleId="download-title" isOpen={openDialog === 'download'} onClose={cancelDialog}>
         {openDialog === 'download' && renderDownloadDialog()}
       </WorkbenchDialog>
 

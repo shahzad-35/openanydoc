@@ -1,5 +1,5 @@
 {
-  "title": "Make a Scanned PDF Searchable Free – English and Arabic OCR",
+  "title": "Make a Scanned PDF Searchable – Free OCR | OpenAnyDoc",
   "description": "Make a scanned PDF searchable, free, with OCR for English, Arabic or both. The first use needs a connection for the reader; the file stays on your device.",
   "heading": "Make a Scanned PDF Searchable",
   "subtitle": "Turn a scanned PDF into one you can search, select and copy, in English or Arabic; the file stays on your device.",
@@ -47,11 +47,11 @@
   ],
   "whatHappens": [
     "Each page without text is drawn at 250 dots per inch and read by an on-device text recognition model. Every word it is reasonably sure of is written into the PDF as invisible text at the place where it sits on the page; words it is unsure of are left out instead of guessed.",
-    "The file you chose is the one that is saved: its pictures, page sizes and existing text stay as they are, and only the text layer is added. The model and the data for the language you choose are read from this site on first use (up to about 10 MB) and then kept by your browser."
+    "The file you chose is the one that is saved: its pictures, page sizes and existing text stay as they are, and only the text layer is added. The model and the data for the language you choose are read from this site on first use (up to about 7 MB) and then kept by your browser."
   ],
   "limits": [
     "Text recognition makes mistakes, more so on blurry, small or handwritten text. Check the names, numbers and dates that matter.",
-    "The first use needs a connection: the text reader and the language data (up to about 10 MB) are read from this site, then kept by your browser.",
+    "The first use needs a connection: the text reader and the language data (up to about 7 MB) are read from this site, then kept by your browser.",
     "Only English and Arabic are read. Text in other languages comes out wrong or is left out.",
     "Tables and columns become words in their places, not a table structure.",
     "One PDF at a time, and a PDF that needs a password to open can't be read; remove the password first."
@@ -84,7 +84,7 @@
     },
     {
       "question": "Why does the first use need a connection?",
-      "answer": "The text reader and the data for the language you choose, up to about 10 MB (English alone is about 8 MB), are read from this site itself the first time. Your browser keeps them, and your PDF is not sent anywhere at any point."
+      "answer": "The text reader and the data for the language you choose, up to about 7 MB (English alone is about 6 MB), are read from this site itself the first time. Your browser keeps them, and your PDF is not sent anywhere at any point."
     },
     {
       "question": "Does it read handwriting?",

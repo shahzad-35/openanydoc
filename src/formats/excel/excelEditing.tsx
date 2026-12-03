@@ -448,6 +448,7 @@ function EditBar({ selectedCellLabel, isDisabled, value, onChange, onKeyDown, on
         aria-label={t('excel.toolbar.valueInputLabel')}
         placeholder={t('excel.toolbar.valueInputPlaceholder')}
         disabled={isDisabled}
+        title={isDisabled ? t('disabled.selectCell') : undefined}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={onKeyDown}
@@ -631,6 +632,7 @@ function buildExcelMenus(selection: unknown, commands: unknown, locale: Locale):
         { id: 'formula-list', label: text('excel.panel.formulas'), kind: 'radio', isChecked: current?.panelTab === 'formulas', onSelect: run((actions) => actions.openPanel('formulas')) },
         { id: 'search-all-sheets', label: text('excel.panel.search'), kind: 'radio', isChecked: current?.panelTab === 'search', hint: IS_MAC ? '⇧⌘F' : 'Ctrl+Shift+F', onSelect: run((actions) => actions.openPanel('search')) },
         { id: 'compare-sheets', label: text('excel.panel.compare'), kind: 'radio', isChecked: current?.panelTab === 'compare', onSelect: run((actions) => actions.openPanel('compare')) },
+        { id: 'group-by', label: text('csv.wb.groupBy'), kind: 'radio', isChecked: current?.panelTab === 'group', onSelect: run((actions) => actions.openPanel('group')) },
         'separator',
         { id: 'workbook-info', label: text('excel.info.title'), onSelect: run((actions) => actions.openWorkbookDialog('info')) },
         { id: 'print', label: text('excel.print.title'), onSelect: run((actions) => actions.openWorkbookDialog('print')) },

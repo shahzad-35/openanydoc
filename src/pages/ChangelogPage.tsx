@@ -2,11 +2,13 @@ import NewBadge from '../components/NewBadge'
 import SiteFooter, { PageBreadcrumb } from '../components/SiteFooter'
 import { Wordmark } from '../components/KitIcon'
 import SiteNav from '../components/SiteNav'
+import ThemeToggle from '../components/ThemeToggle'
 import changelog from '../data/changelog.json'
 import { localizePath, useT } from '../i18n'
 import { CHECK_ICON_PATH, changelogClasses, changelogIds, headerRowBreak } from './changelogMarkup'
 import { usePageHead } from './HomePage'
 import type { Locale, MessageKey } from '../i18n'
+import { findLiveTool, toolPath } from '../tools/registry'
 import { viewers } from '../viewers'
 import type { Viewer } from '../viewers'
 
@@ -49,7 +51,10 @@ export default function ChangelogPage({ onNavigate }: { onNavigate: (path: strin
         <p>{pageLink(changelogIds.brandLink, localizePath(locale, '/'), changelogClasses.brandLink, <Wordmark withMark />)}</p>
         <span aria-hidden="true" className={headerRowBreak} />
         <SiteNav currentPath="/changelog" onNavigate={onNavigate} />
-        <p>{pageLink(changelogIds.languageLink, `/${otherLocale(locale)}/changelog`, changelogClasses.languageLink, t('changelog.otherLanguage'), otherLocale(locale))}</p>
+        <div className={changelogClasses.headerControls}>
+          <p>{pageLink(changelogIds.languageLink, `/${otherLocale(locale)}/changelog`, changelogClasses.languageLink, t('changelog.otherLanguage'), otherLocale(locale))}</p>
+          <ThemeToggle />
+        </div>
       </header>
       <main id={changelogIds.main} className={changelogClasses.main}>
         <div className={changelogClasses.intro}>
@@ -59,7 +64,7 @@ export default function ChangelogPage({ onNavigate }: { onNavigate: (path: strin
         </div>
         <ol id={changelogIds.timeline} className={changelogClasses.timeline}>
           {changelog.map((entry) => (
-            <li key={entry.version} id={changelogIds.release(entry.version)} data-file-type={entry.formats[0]} className={changelogClasses.entry}>
+            <li key={entry.version} id={changelogIds.release(entry.version)} data-file-type={entry.formats[0] ?? 'tools'} className={changelogClasses.entry}>
               <span aria-hidden="true" className={changelogClasses.dot} />
               <article className={changelogClasses.card}>
                 <p className={changelogClasses.meta}>
@@ -87,6 +92,11 @@ export default function ChangelogPage({ onNavigate }: { onNavigate: (path: strin
                         <NewBadge viewerId={viewer.id} />
                       </span>
                     )
+                  })}
+                  {entry.tools?.map((slug) => {
+                    const tool = findLiveTool(slug)
+                    if (!tool) return null
+                    return <span key={slug} className="inline-flex items-center">{pageLink(changelogIds.tryFormat(entry.version, slug), localizePath(locale, toolPath(tool)), changelogClasses.formatLink, tool.name?.[locale] ?? tool.slug)}</span>
                   })}
                 </p>
               </article>

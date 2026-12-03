@@ -21,8 +21,8 @@ const ChangelogPage = lazy(() => import('./pages/ChangelogPage'))
 const loadFileViewPage = () => import('./pages/FileViewPage')
 const FileViewPage = lazy(loadFileViewPage)
 const viewerIdForConversion: Record<ConversionTarget, Viewer['id']> = { csv: 'csv', xlsx: 'excel', json: 'json' }
-// Word, Excel, PowerPoint and OpenDocument files are ZIP packages: the file intake reads their file list (fflate) before opening.
-const OFFICE_PACKAGE_EXTENSIONS = ['.docx', '.dotx', '.docm', '.xlsx', '.xlsm', '.pptx', '.ppsx', '.potx', '.pptm', '.odt', '.ods']
+// Word, Excel, PowerPoint, OpenDocument and ePub files are ZIP packages: the file intake reads their file list (fflate) before opening.
+const OFFICE_PACKAGE_EXTENSIONS = ['.docx', '.dotx', '.docm', '.xlsx', '.xlsm', '.pptx', '.ppsx', '.potx', '.pptm', '.odt', '.ods', '.epub']
 const acceptsOfficePackages = (extensions: string[]) => extensions.some((extension) => OFFICE_PACKAGE_EXTENSIONS.includes(extension))
 
 // A tiny script run in the SQL worker, so the worker and SQLite are fetched once.
@@ -60,6 +60,10 @@ const pageTaskCodeByPath: Record<string, () => Promise<unknown>> = {
   '/json-to-excel': startJsonParseWorker,
   '/word-to-markdown': () => Promise.all([import('./formats/word/wordDocument'), import('mammoth'), import('./formats/csv/csvExport')]),
   '/pptx-to-markdown': () => import('./formats/powerpoint/presentationText'),
+  '/epub-to-markdown': () => Promise.all([import('./formats/epub/epubBook'), import('./formats/csv/csvExport')]),
+  '/epub-to-text': () => import('./formats/epub/epubBook'),
+  '/epub-to-pdf': () => Promise.all([import('./formats/epub/epubBook'), import('./formats/word/wordDocument'), import('modern-screenshot')]),
+  '/epub-metadata': () => Promise.all([import('./formats/epub/epubBook'), import('fflate')]),
   '/excel-formula-list': () => import('./formats/excel/ExcelPanels'),
   '/search-excel': () => import('./formats/excel/ExcelPanels'),
   '/read-word-aloud': () => import('./formats/word/WordPanels'),
@@ -68,7 +72,7 @@ const pageTaskCodeByPath: Record<string, () => Promise<unknown>> = {
   '/search-word': () => import('./formats/word/WordPanels'),
   '/read-pptx-aloud': () => import('./formats/powerpoint/PowerPointPanels'),
   '/pptx-presenter-view': () => import('./formats/powerpoint/PowerPointPanels'),
-  '/token-counter': () => Promise.all([import('./tools/pdf/PdfExtractTools'), import('mammoth'), import('./formats/powerpoint/presentationText'), import('./formats/conversion'), import('./formats/csv/csvExport')]),
+  '/token-counter': () => Promise.all([import('./tools/pdf/PdfExtractTools'), import('mammoth'), import('./formats/powerpoint/presentationText'), import('./formats/conversion'), import('./formats/csv/csvExport'), import('./formats/epub/epubBook')]),
 }
 
 // Tools outside the image and video hubs whose task needs the image worker or qpdf (fetched only when used otherwise).
@@ -170,6 +174,21 @@ function focusNewPageHeading(oldHeading = document.querySelector('h1'), framesLe
   })
 }
 
+// After a file opens, focus goes to its viewer's main area once drawn (the pressed sample or choose button is gone), unless the
+// viewer has already focused something of its own.
+function focusOpenedFile(framesLeft = 180) {
+  requestAnimationFrame(() => {
+    const viewerMain = document.querySelector<HTMLElement>('#file-page main')
+    if (!viewerMain) {
+      if (framesLeft > 0) focusOpenedFile(framesLeft - 1)
+      return
+    }
+    if (document.activeElement?.closest('#file-page')) return
+    viewerMain.tabIndex = -1
+    viewerMain.focus({ preventScroll: true })
+  })
+}
+
 // What a page needs before it is drawn: its language file and, on a tool page, that tool's words (fetched per page, src/seo.ts).
 function loadAddressWords(address: string) {
   const { locale, path } = splitLocalePath(address)
@@ -261,6 +280,7 @@ export default function App({ initialPathname }: { initialPathname?: string }) {
     openedFilePathRef.current = localizePath(locale, getFileViewPath(file.name))
     window.history.pushState({ fromHomePage: true }, '', openedFilePathRef.current)
     setPathname(openedFilePathRef.current)
+    focusOpenedFile()
   }
 
   // Another file on the same file page: no new history entry, but the address follows the new file's type. The new key gives

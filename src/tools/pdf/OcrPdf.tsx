@@ -1,7 +1,7 @@
 // OCR PDF and Image to text: pages that are pictures (scans, photos) are read by tesseract.js (Apache-2.0) in its own worker, and the words found are
 // laid over the unchanged pages as invisible text (pdfTools.worker.ts, `text-layer-pdf`), so the PDF can be searched, selected and
 // copied; Image to text gives the words of pictures as text. tesseract's worker, its WebAssembly core and the English and Arabic language data are files on this site (/models/), read
-// on first use and then kept by the browser; nothing goes anywhere else (DECISIONS.md, Batch 6).
+// when a file is chosen and then kept by the browser; nothing goes anywhere else (DECISIONS.md, Batch 6).
 import { useState } from 'react'
 import { useT } from '../../i18n'
 import type { MessageKey } from '../../i18n'
@@ -11,7 +11,9 @@ import TextResultPanel from '../ai/TextResultPanel'
 import type { ToolProps } from '../registry'
 import { runPdfTask } from './pdfTasks'
 import type { LayerWord } from './pdfTasks'
-import { PdfThumbnailGrid, ProgressBar, baseNameOf, pdfResultFile, problemMessageKey, useOpenedPdfs } from './PdfToolParts'
+import { readModelFiles, useModelRead } from '../modelFiles'
+import type { ModelDownload, ModelFile } from '../modelFiles'
+import { ModelDownloadBar, PdfThumbnailGrid, ProgressBar, baseNameOf, pdfResultFile, problemMessageKey, useOpenedPdfs } from './PdfToolParts'
 import type { GridCard } from './PdfToolParts'
 
 type OcrLanguage = 'eng' | 'ara' | 'ara+eng'
@@ -22,15 +24,36 @@ const POINTS_PER_INCH = 72
 // A page with at least this many characters of text already has a text layer and is left as it is.
 const TEXT_PAGE_CHARACTERS = 40
 const LOWEST_WORD_CONFIDENCE = 45
-// The tesseract files: from node_modules while developing, copied to /models/tesseract/ by the build (build-static-pages.mjs).
-const TESSERACT_ROOT = import.meta.env.DEV ? { worker: '/node_modules/tesseract.js/dist/worker.min.js', core: '/node_modules/tesseract.js-core/' } : { worker: '/models/tesseract/worker.min.js', core: '/models/tesseract/' }
+// The tesseract files: from node_modules while developing, copied into versioned folders of /models/ by the build
+// (build-static-pages.mjs). The language data is kept gzipped, and tesseract unpacks it.
+const TESSERACT_FOLDERS = import.meta.env.DEV ? { worker: '/node_modules/tesseract.js/dist/', core: '/node_modules/tesseract.js-core/' } : { worker: '/models/tesseract.js-7.0.0/', core: '/models/tesseract.js-core-7.0.0/' }
+const LANGUAGE_DATA_FOLDER = '/models/tessdata_fast-4.1.0'
+const LANGUAGE_DATA_BYTES: Record<string, number> = { eng: 1_967_599, ara: 716_700 }
+// wasm-feature-detect's test modules for relaxed SIMD and SIMD: tesseract picks its core with the same tests, and the core is
+// named here so it is downloaded with the bar, before tesseract's worker loads it from the cache.
+const RELAXED_SIMD_TEST = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 15, 1, 13, 0, 65, 1, 253, 15, 65, 2, 253, 15, 253, 128, 2, 11])
+const SIMD_TEST = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])
 const fieldClass = 'control-shape min-h-11 border-2 border-rule bg-paper-raised px-3 text-ink'
+
+function ocrFiles(language: OcrLanguage) {
+  const coreName = WebAssembly.validate(RELAXED_SIMD_TEST) ? 'tesseract-core-relaxedsimd-lstm.wasm.js' : WebAssembly.validate(SIMD_TEST) ? 'tesseract-core-simd-lstm.wasm.js' : 'tesseract-core-lstm.wasm.js'
+  const worker: ModelFile = { url: `${TESSERACT_FOLDERS.worker}worker.min.js`, bytes: 111_307 }
+  const core: ModelFile = { url: `${TESSERACT_FOLDERS.core}${coreName}`, bytes: 3_900_000 }
+  const languageData = language.split('+').map((code): ModelFile => ({ url: `${LANGUAGE_DATA_FOLDER}/${code}.traineddata.gz`, bytes: LANGUAGE_DATA_BYTES[code] }))
+  return { worker, core, all: [worker, core, ...languageData] }
+}
+
+// Reads the reader's files for a language into the browser's cache, where tesseract's worker then finds them.
+async function downloadOcrFiles(language: OcrLanguage, onDownload: (download: ModelDownload) => void) {
+  await readModelFiles(ocrFiles(language).all, onDownload)
+}
 
 // tesseract's worker for a language, or null when its files couldn't be loaded. No copy of the language data in IndexedDB (the
 // Privacy page lists what the site stores); the HTTP cache and the service worker keep /models/*.
 async function createOcrWorker(language: OcrLanguage) {
   const { createWorker, OEM } = await import('tesseract.js')
-  return createWorker(language, OEM.LSTM_ONLY, { workerPath: TESSERACT_ROOT.worker, corePath: TESSERACT_ROOT.core, langPath: '/models/tessdata', gzip: false, workerBlobURL: false, cacheMethod: 'none' }).catch(() => null)
+  const { worker, core } = ocrFiles(language)
+  return createWorker(language, OEM.LSTM_ONLY, { workerPath: worker.url, corePath: core.url, langPath: LANGUAGE_DATA_FOLDER, gzip: true, workerBlobURL: false, cacheMethod: 'none' }).catch(() => null)
 }
 
 function OcrLanguageSelect({ language, onLanguageChange }: { language: OcrLanguage; onLanguageChange: (language: OcrLanguage) => void }) {
@@ -56,13 +79,14 @@ export default function OcrPdf({ files, onResult }: ToolProps) {
   const [isTextPageSkipped, setIsTextPageSkipped] = useState(true)
   const [progress, setProgress] = useState<{ done: number; total: number; key: MessageKey } | null>(null)
   const [message, setMessage] = useState<{ file: File; key: MessageKey } | null>(null)
+  const modelRead = useModelRead(pdfDocument ? language : null, (onDownload) => downloadOcrFiles(language, onDownload))
   const cards: GridCard[] = pdfDocument ? Array.from({ length: pdfDocument.numPages }, (_, pageIndex) => ({ key: `page-${pageIndex}`, caption: String(pageIndex + 1), document: pdfDocument, pageIndex })) : []
 
   async function readPages() {
     if (!pdfDocument) return
     setMessage(null)
-    setProgress({ done: 0, total: 0, key: 'tools.ocr.loading' })
-    const worker = await createOcrWorker(language)
+    setProgress({ done: 0, total: 0, key: 'tools.ai.preparing' })
+    const worker = await modelRead.whenRead().then(() => createOcrWorker(language), () => null)
     if (!worker) {
       setProgress(null)
       setMessage({ file, key: 'tools.ocr.loadFailed' })
@@ -136,7 +160,8 @@ export default function OcrPdf({ files, onResult }: ToolProps) {
       </div>
       {!opened && <p className="text-center text-sm text-ink-soft">{t('tools.pdf.reading')}</p>}
       {opened && 'problem' in opened && <p id="pdf-problem" role="alert" className="text-center font-medium text-danger">{t(problemMessageKey(opened.problem))}</p>}
-      {progress && <ProgressBar id="tool-progress" done={progress.done} total={progress.total} label={t(progress.key, { done: progress.done + 1, total: progress.total })} />}
+      {modelRead.download && <ModelDownloadBar download={modelRead.download} />}
+      {progress && !modelRead.download && <ProgressBar id="tool-progress" done={progress.done} total={progress.total} label={t(progress.key, { done: progress.done + 1, total: progress.total })} />}
       <Notice id="tool-error" kind="error" role="alert" className="text-center font-medium text-danger" message={message?.file === file ? t(message.key) : ''} />
       <PdfThumbnailGrid id="ocr-pdf-grid" label={t('tools.grid.pagesLabel')} cards={cards} />
     </div>
@@ -150,12 +175,13 @@ export function ImageToText({ files }: ToolProps) {
   const [progress, setProgress] = useState<{ done: number; total: number; key: MessageKey } | null>(null)
   const [result, setResult] = useState<{ files: File[]; text: string } | null>(null)
   const [message, setMessage] = useState<{ files: File[]; key: MessageKey } | null>(null)
+  const modelRead = useModelRead(files.length > 0 ? language : null, (onDownload) => downloadOcrFiles(language, onDownload))
 
   async function readImages() {
     setMessage(null)
     setResult(null)
-    setProgress({ done: 0, total: 0, key: 'tools.ocr.loading' })
-    const worker = await createOcrWorker(language)
+    setProgress({ done: 0, total: 0, key: 'tools.ai.preparing' })
+    const worker = await modelRead.whenRead().then(() => createOcrWorker(language), () => null)
     if (!worker) {
       setProgress(null)
       setMessage({ files, key: 'tools.ocr.loadFailed' })
@@ -196,7 +222,8 @@ export function ImageToText({ files }: ToolProps) {
           {progress ? t('tools.working') : t('tools.imageToText.button')}
         </button>
       </div>
-      {progress && <ProgressBar id="tool-progress" done={progress.done} total={progress.total} label={t(progress.key, { done: progress.done + 1, total: progress.total })} />}
+      {modelRead.download && <ModelDownloadBar download={modelRead.download} />}
+      {progress && !modelRead.download && <ProgressBar id="tool-progress" done={progress.done} total={progress.total} label={t(progress.key, { done: progress.done + 1, total: progress.total })} />}
       <Notice id="tool-error" kind="error" role="alert" className="text-center font-medium text-danger" message={message?.files === files ? t(message.key) : ''} />
       {result?.files === files && (
         <TextResultPanel

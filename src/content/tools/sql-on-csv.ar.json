@@ -37,6 +37,19 @@
       "text": "احفظ النتيجة ملف CSV أو Excel."
     }
   ],
+  "example": {
+    "title": "مثال: المبيعات لكل منطقة باستعلام واحد",
+    "scenario": "لدى محلّل ملف طلبات مُصدَّر، ويريد إجمالي كل منطقة مرتّبًا، دون بناء جدول محوري بيده.",
+    "beforeLabel": "الاستعلام، على orders.csv (الصفوف الأولى)",
+    "before": "SELECT region, SUM(amount) AS total\nFROM data GROUP BY region ORDER BY total DESC\n\norder_id,region,product,month,quantity,amount\n1001,North,Laptop,2026-01,2,2400\n1002,South,Phone,2026-01,5,3250\n1003,East,Laptop,2026-01,1,1200\n1004,North,Tablet,2026-02,3,1350",
+    "afterLabel": "النتيجة (4 صفوف)",
+    "after": "region | total\nNorth  | 6250\nWest   | 6200\nSouth  | 6100\nEast   | 5850"
+  },
+  "screenshot": {
+    "alt": "عارض CSV وفيه جدول طلبات على جانب، وفي لوحة SQL استعلام GROUP BY وصفوف نتيجته الأربعة",
+    "caption": "الملف جدول اسمه data؛ ويمكن تنزيل النتيجة بصيغة CSV أو Excel.",
+    "image": "sql-on-csv"
+  },
   "handlesTitle": "ما يدعمه SQL على CSV",
   "handles": [
     "المدخلات: ملفات CSV، وملفات Excel بصيغة .xlsx و.xls (الورقة الأولى).",

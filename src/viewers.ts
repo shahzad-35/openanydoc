@@ -2,7 +2,7 @@ import type { DelimiterChoice } from './parseCsv'
 import { findHubOfTool, findLiveToolPage } from './tools/registry.ts'
 
 export type Viewer = {
-  id: 'csv' | 'text' | 'json' | 'excel' | 'word' | 'pdf' | 'powerpoint' | 'image'
+  id: 'csv' | 'text' | 'json' | 'excel' | 'word' | 'pdf' | 'powerpoint' | 'image' | 'epub'
   label: string
   extensions: string[]
   // The address of this format's own page (a drop zone for just this format), without the language: /csv-viewer is served at
@@ -17,6 +17,55 @@ export type Viewer = {
   featureKeys?: string[]
 }
 
+// The format pages' screenshots (public/screenshots/<name>-<locale>.webp, drawn by scripts/take-screenshots.mjs), keyed by viewer
+// or by a page's own `screenshot.image`. The names say what the picture shows, for image search.
+export const screenshotNames: Record<string, string> = {
+  csv: 'csv-viewer-table-with-column-profile',
+  'large-csv': 'large-csv-file-open-in-browser',
+  excel: 'excel-viewer-workbook-with-sheet-tabs',
+  json: 'json-viewer-text-and-tree-view',
+  pdf: 'pdf-viewer-page-with-thumbnails',
+  powerpoint: 'powerpoint-viewer-slide-with-thumbnails',
+  text: 'text-editor-with-line-numbers',
+  word: 'word-viewer-document-page',
+  epub: 'epub-reader-book-with-contents',
+  'jwt-decoder': 'jwt-decoder-header-payload-and-expiry',
+  jsonpath: 'jsonpath-query-with-matching-values',
+  'json-to-toon': 'json-to-toon-side-by-side',
+  'json-schema': 'json-schema-generated-from-json',
+  'json-to-typescript': 'json-to-typescript-interfaces',
+  'json-escape': 'json-unescaped-string-as-tree',
+  'base64-encode-decode': 'base64-encoded-text',
+  'url-encode-decode': 'url-decoded-link',
+  'jsonl-viewer': 'jsonl-lines-as-json-list',
+  'json-repair': 'json-repair-preview-of-changes',
+  'json-graph': 'json-graph-of-connected-boxes',
+  'csv-to-sql': 'csv-to-sql-create-table-and-inserts',
+  'csv-to-latex': 'csv-to-latex-tabular',
+  'csv-to-fixed-width': 'csv-to-fixed-width-aligned-columns',
+  'xml-to-csv': 'xml-to-csv-table',
+  'sql-on-csv': 'sql-query-on-csv-result',
+  'pivot-table': 'pivot-table-sum-by-region-and-product',
+  'mask-data': 'masked-data-preview-with-tokens',
+  'test-data-generator': 'test-data-generator-preview',
+  'compare-csv': 'compare-csv-added-removed-changed-rows',
+  'csv-validator': 'csv-validator-report-by-row',
+  'fill-down': 'fill-down-blank-cells-filled',
+  'split-column': 'split-column-preview',
+  transpose: 'transposed-table',
+  'word-mail-merge': 'mail-merge-one-document-per-row',
+  'merge-pdf': 'merge-pdf-two-files-in-order',
+  'compress-pdf': 'compress-pdf-size-before-and-after',
+  'edit-pdf': 'edit-pdf-page-with-editing-tools',
+  'pdf-to-word': 'pdf-to-word-converted-document',
+  'json-formatter': 'json-formatter-formatted-json',
+  'sign-pdf': 'sign-pdf-signature-options',
+}
+
+export function screenshotAddress(image: string, locale: string) {
+  return `/screenshots/${screenshotNames[image]}-${locale}.webp`
+}
+
 export type ConversionTarget = 'csv' | 'xlsx' | 'json'
 
 export const viewers: Viewer[] = [
@@ -27,6 +76,7 @@ export const viewers: Viewer[] = [
   { id: 'word', label: 'Word', extensions: ['.docx', '.dotx', '.docm', '.odt'], toolPath: '/word-viewer', featureKeys: ['highlights.word.view', 'highlights.word.rtl', 'highlights.word.print'] },
   { id: 'pdf', label: 'PDF', extensions: ['.pdf'], toolPath: '/pdf-viewer', featureKeys: ['highlights.pdf.view', 'highlights.pdf.search', 'highlights.pdf.rtl'] },
   { id: 'image', label: 'Image', extensions: ['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.bmp', '.heic', '.heif', '.tif', '.tiff', '.svg'], toolPath: '/image-viewer', featureKeys: ['highlights.image.view', 'highlights.image.metadata', 'highlights.image.formats'] },
+  { id: 'epub', label: 'ePub', extensions: ['.epub'], toolPath: '/epub-viewer', featureKeys: ['highlights.epub.read', 'highlights.epub.notes', 'highlights.epub.rtl'] },
   { id: 'powerpoint', label: 'PowerPoint', extensions: ['.pptx', '.ppsx', '.potx', '.pptm'], toolPath: '/powerpoint-viewer', featureKeys: ['highlights.powerpoint.view', 'highlights.powerpoint.thumbnails', 'highlights.powerpoint.fullscreen'] },
 ]
 
@@ -86,6 +136,7 @@ export const mimeTypeByExtension: Record<string, string> = {
   '.ppsx': 'application/vnd.openxmlformats-officedocument.presentationml.slideshow',
   '.potx': 'application/vnd.openxmlformats-officedocument.presentationml.template',
   '.pptm': 'application/vnd.ms-powerpoint.presentation.macroenabled.12',
+  '.epub': 'application/epub+zip',
   // Not a viewer's format: the installed app opens it on the XML viewer page (its own file handler).
   '.xml': 'application/xml',
 }

@@ -297,13 +297,14 @@ function finishRenderedPages(pagesElement: HTMLElement, isTableRightToLeft: bool
 // close a rule and add its own, such as one that hides the site's navigation. Each parsed rule is kept only inside
 // @scope (:has(> .docx-wrapper)), the element holding the pages (scoped selectors match inside the root, and the document's own
 // rules start at .docx-wrapper), so they cannot reach the rest of the page; a browser without @scope gets the rule as it is.
-function documentCssSheet(cssText: string) {
+// An ePub's CSS is scoped to each chapter (`scopeRoot` .epub-chapter, epubBook.ts).
+export function documentCssSheet(cssText: string, scopeRoot = ':has(> .docx-wrapper)') {
   const parsedSheet = new CSSStyleSheet()
   parsedSheet.replaceSync(cssText)
   const scopedSheet = new CSSStyleSheet()
   for (const rule of Array.from(parsedSheet.cssRules)) {
     try {
-      scopedSheet.insertRule(rule instanceof CSSFontFaceRule ? rule.cssText : `@scope (:has(> .docx-wrapper)) { ${rule.cssText} }`, scopedSheet.cssRules.length)
+      scopedSheet.insertRule(rule instanceof CSSFontFaceRule ? rule.cssText : `@scope (${scopeRoot}) { ${rule.cssText} }`, scopedSheet.cssRules.length)
     } catch {
       scopedSheet.insertRule(rule.cssText, scopedSheet.cssRules.length)
     }

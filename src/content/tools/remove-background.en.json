@@ -1,9 +1,9 @@
 {
-  "title": "Remove Background from Image Online – Free, No Upload",
+  "title": "Remove Background from Image – Free, No Upload | OpenAnyDoc",
   "description": "Remove the background from a photo in your browser: cut out a person or an object as a transparent PNG or on white. Free, nothing is uploaded.",
   "heading": "Remove background",
   "subtitle": "Cut a person or an object out of a photo, on a transparent or white background; nothing is uploaded.",
-  "intro": "Remove the background from a photo without sending it anywhere: a small model running in your browser finds the subject and makes everything else transparent, or white. Choose A person for portraits (clean edges around hair and shoulders) or An object or animal for products and pets, compare before and after, and save a PNG. The first time, the model (5 to 7 MB, plus its 15 MB runtime) is loaded from this site and kept by your browser.",
+  "intro": "Remove the background from a photo without sending it anywhere: a small model running in your browser finds the subject and makes everything else transparent, or white. Choose A person for portraits (clean edges around hair and shoulders) or An object or animal for products and pets, compare before and after, and save a PNG. The first time, the model (4 to 5 MB, plus its 4 MB runtime) is loaded from this site and kept by your browser.",
   "features": [
     {
       "title": "Private",
@@ -47,7 +47,7 @@
   "limits": [
     "The models are small, so they run on your device: fine hair, glass, smoke and busy backgrounds can come out rough.",
     "One photo at a time.",
-    "Each of the two models loads from this site the first time you use it, with the runtime (up to about 22 MB); after that it works offline."
+    "Each of the two models loads from this site the first time you use it, with the runtime (up to about 9 MB); after that it works offline."
   ],
   "faqTitle": "Remove background: questions",
   "faq": [
@@ -73,7 +73,7 @@
     },
     {
       "question": "What does the first use download?",
-      "answer": "The model and the runtime that runs it, up to about 22 MB, from this site itself. Your browser keeps them, so later uses start at once and work offline."
+      "answer": "The model and the runtime that runs it, up to about 9 MB, from this site itself. Your browser keeps them, so later uses start at once and work offline."
     },
     {
       "question": "Is it really free?",

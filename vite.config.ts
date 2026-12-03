@@ -38,7 +38,7 @@ function feedQpdfWasmBytes(): Plugin {
 }
 
 // bergamot-translator (MPL-2.0; Translate PDF) starts its classic worker from a file next to its own module, which importScripts()
-// its runtime and fetches its .wasm from the same folder. Those three files are kept as they are in public/models/translate/runtime/,
+// its runtime and fetches its .wasm from the same folder. Those three files are kept as they are in public/models/translate/runtime-0.4.9/,
 // so the worker is started from there instead of being bundled. The build stops if the line changes on an upgrade.
 function startBergamotWorkerFromModels(): Plugin {
   const workerStart = "new Worker(new URL('./worker/translator-worker.js', import.meta.url))"
@@ -47,7 +47,7 @@ function startBergamotWorkerFromModels(): Plugin {
     transform(code, id) {
       if (!id.includes('@browsermt/bergamot-translator/translator.js')) return null
       if (!code.includes(workerStart)) throw new Error('@browsermt/bergamot-translator changed: check startBergamotWorkerFromModels in vite.config.ts')
-      return code.replace(workerStart, "new Worker('/models/translate/runtime/translator-worker.js')")
+      return code.replace(workerStart, "new Worker('/models/translate/runtime-0.4.9/translator-worker.js')")
     },
   }
 }
@@ -114,7 +114,7 @@ export default defineConfig({
   // Pre-bundled, the translator would skip startBergamotWorkerFromModels in dev and start its worker from node_modules.
   optimizeDeps: { exclude: ['@browsermt/bergamot-translator'] },
   // The tool pages' sample files (src/samples/) are imported with ?inline, so they arrive as data inside a script: no fetch.
-  assetsInclude: ['**/*.xlsx', '**/*.xls', '**/*.docx', '**/*.pptx', '**/*.pptm', '**/*.heic', '**/*.mkv', '**/*.parquet'],
+  assetsInclude: ['**/*.xlsx', '**/*.xls', '**/*.docx', '**/*.pptx', '**/*.pptm', '**/*.heic', '**/*.mkv', '**/*.parquet', '**/*.epub'],
   // SQLite's WebAssembly for the CSV page's query mode (CsvQueryPanel) is inlined as data, like the samples: the site never fetches
   // (Vite has no ?inline for .wasm, so its ?url address is inlined here). Every other asset keeps the default limit.
   // Workers are ES modules (they are started with type: 'module'), so a worker's dynamic import becomes its own chunk: the CSV

@@ -33,6 +33,19 @@
       "text": "Press Encode or Decode and copy the result. If the text holds a broken % sequence, the page says so instead of guessing."
     }
   ],
+  "example": {
+    "title": "Example: make a copied link readable",
+    "scenario": "Someone copied a search link from the address bar and it is full of %D9%85 sequences. They want to see what the link actually asks for.",
+    "beforeLabel": "Encoded link",
+    "before": "https://example.com/search?q=%D9%85%D9%84%D9%81%20csv&sort=newest&page=2",
+    "afterLabel": "Decoded",
+    "after": "https://example.com/search?q=ملف csv&sort=newest&page=2"
+  },
+  "screenshot": {
+    "alt": "The URL tool in Decode mode with a percent-encoded search link above and the same link with readable Arabic text below",
+    "caption": "Decode turns %XX sequences back into letters; Whole URL keeps : / ? & = # so the link still works.",
+    "image": "url-encode-decode"
+  },
   "handlesTitle": "What the URL encoder handles",
   "handles": [
     "Part of a URL: every reserved character encoded, the same as encodeURIComponent.",

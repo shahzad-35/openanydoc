@@ -1,5 +1,5 @@
 // The "Try a sample file" buttons of the tool pages: two small synthetic files per page (made-up names, example.com addresses, a
-// published example IBAN, test card numbers). Text samples are written here; the binary ones (xlsx, xls, docx, pptx, pdf, jpg, png, heic, webp) are files in
+// published example IBAN, test card numbers). Text samples are written here; the binary ones (xlsx, xls, docx, pptx, epub, pdf, jpg, png, heic, webp) are files in
 // this folder made by scripts/generate-test-files.mjs and bundled as data, so a sample opens with no network request.
 // This module is loaded on demand (and while the page is idle, so samples also open offline).
 import { SAMPLE_JSON_TEXT } from '../formats/json/jsonTools'
@@ -573,6 +573,8 @@ const samples = {
   stockXls: bundledSample('stock-xls', 'stock-two-sheets.xls', 'application/vnd.ms-excel', () => import('./stock-two-sheets.xls?inline')),
   quarterlyDocx: bundledSample('quarterly-docx', 'quarterly-summary.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', () => import('./quarterly-summary.docx?inline')),
   arabicDocx: bundledSample('arabic-docx', 'arabic-summary.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', () => import('./arabic-summary.docx?inline')),
+  lighthouseEpub: bundledSample('lighthouse-epub', 'lighthouse-notebook.epub', 'application/epub+zip', () => import('./lighthouse-notebook.epub?inline')),
+  arabicEpub: bundledSample('arabic-epub', 'arabic-lighthouse-notebook.epub', 'application/epub+zip', () => import('./arabic-lighthouse-notebook.epub?inline')),
   reviewPptx: bundledSample('review-pptx', 'quarterly-review-3-slides.pptx', 'application/vnd.openxmlformats-officedocument.presentationml.presentation', () => import('./quarterly-review-3-slides.pptx?inline')),
   arabicPptx: bundledSample('arabic-pptx', 'arabic-review-3-slides.pptx', 'application/vnd.openxmlformats-officedocument.presentationml.presentation', () => import('./arabic-review-3-slides.pptx?inline')),
   summaryV2Docx: bundledSample('summary-v2-docx', 'quarterly-summary-v2.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', () => import('./quarterly-summary-v2.docx?inline')),
@@ -784,6 +786,11 @@ export const samplesByPage: Record<string, ToolSample[]> = {
   '/read-pptx-aloud': [samples.reviewPptx, samples.arabicPptx],
   '/pptx-presenter-view': [samples.reviewPptx, samples.arabicPptx],
   '/word-viewer': [samples.quarterlyDocx, samples.arabicDocx],
+  '/epub-viewer': [samples.lighthouseEpub, samples.arabicEpub],
+  '/epub-to-pdf': [samples.lighthouseEpub, samples.arabicEpub],
+  '/epub-to-markdown': [samples.lighthouseEpub, samples.arabicEpub],
+  '/epub-to-text': [samples.lighthouseEpub, samples.arabicEpub],
+  '/epub-metadata': [samples.lighthouseEpub, samples.arabicEpub],
   '/powerpoint-viewer': [samples.reviewPptx, samples.arabicPptx],
   '/mask-data': [samples.peopleCsv, samples.peopleXlsx],
   '/pdf-viewer': [samples.reportPdf, samples.guidePdf],

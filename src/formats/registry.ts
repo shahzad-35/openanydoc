@@ -108,6 +108,7 @@ const loadExcelViewer = () => import('./excel/ExcelViewer')
 export const loadExcelEditing = () => import('./excel/excelEditing')
 const loadWordViewer = () => import('./word/WordViewer')
 const loadPowerPointViewer = () => import('./powerpoint/PowerPointViewer')
+const loadEpubViewer = () => import('./epub/EpubViewer')
 const loadPdfViewer = () => import('./pdf/PdfViewer')
 const loadImageViewer = () => import('./image/ImageViewer')
 
@@ -181,6 +182,13 @@ export const formatDefinitions: FormatDefinition[] = [
     addedOn: '2026-11-02',
     ViewerComponent: lazy(loadPowerPointViewer),
     preloadViewer: loadPowerPointViewer,
+    ownsWholePage: true,
+  },
+  {
+    viewerId: 'epub',
+    addedOn: '2026-12-01',
+    ViewerComponent: lazy(loadEpubViewer),
+    preloadViewer: loadEpubViewer,
     ownsWholePage: true,
   },
 ]

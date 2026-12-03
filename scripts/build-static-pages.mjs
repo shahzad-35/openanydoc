@@ -10,13 +10,14 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { gzipSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import { faqItems } from '../src/content.ts'
 import { guidePages } from '../src/guides.ts'
 import { CONTACT_EMAIL, infoPages } from '../src/legalContent.ts'
-import { BREADCRUMB_CHEVRON_PATH, CHECK_ICON_PATH, SEARCH_ICON_PATH, SOCIAL_ICON_PATHS, breadcrumbClasses, headerRowBreak, changelogClasses, changelogIds, footerClasses, legalFooterLinks, navClasses, searchBoxFormats } from '../src/pages/changelogMarkup.ts'
+import { BREADCRUMB_CHEVRON_PATH, CHECK_ICON_PATH, MOON_ICON_PATH, SEARCH_ICON_PATH, SOCIAL_ICON_PATHS, breadcrumbClasses, headerRowBreak, changelogClasses, changelogIds, footerClasses, legalFooterLinks, navClasses, searchBoxFormats, themeToggleClasses } from '../src/pages/changelogMarkup.ts'
 import { ALL_PROFILE_URLS, AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SOCIAL_PROFILES, X_HANDLE, SITE_ORIGIN, getShareImage, guideAddresses, setToolPageWords, openGraphLocales, pageSeo } from '../src/seo.ts'
-import { findBreadcrumbParent, findViewerByToolPath, landingPages, mimeTypeByExtension, viewers } from '../src/viewers.ts'
+import { findBreadcrumbParent, findViewerByToolPath, landingPages, mimeTypeByExtension, screenshotAddress, viewers } from '../src/viewers.ts'
 import { ALL_TOOLS_PATH, findLiveHub, findLiveToolPage, hubs, liveHubs, liveTools, toolContent, toolPath } from '../src/tools/registry.ts'
 const projectRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distFolder = path.join(projectRoot, 'dist')
@@ -38,16 +39,42 @@ const otherLocale = (locale) => (locale === 'en' ? 'ar' : 'en')
 const localizePath = (locale, address) => (address === '/' ? `/${locale}` : `/${locale}${address}`)
 const viewerById = new Map(viewers.map((viewer) => [viewer.id, viewer]))
 
-// The header's closed search box as src/components/SiteNav.tsx draws it on the changelog page; React adds the results panel.
-function renderChangelogNav(locale) {
+// The header's closed search box as src/components/SiteNav.tsx draws it on the changelog page; React adds the results panel. The 404
+// pages have no app script to open a search panel, so there the same box is a link to the list of all tools.
+function renderChangelogNav(locale, { linkToAllTools = false } = {}) {
   const label = escapeHtml(translate(locale, 'search.label'))
   // The classes hold "&" (arbitrary variants), which React writes as &amp;.
   const n = Object.fromEntries(Object.entries(navClasses).map(([part, classes]) => [part, escapeHtml(classes)]))
   const formatBlocks = searchBoxFormats.map((format) => `<span class="nav-icon nav-icon-${format}"></span>`).join('')
-  return (
-    `<nav id="site-nav" aria-label="${label}" class="${n.nav}"><button id="site-search-button" type="button" class="${n.searchButton}" aria-haspopup="dialog" aria-expanded="false">` +
+  const boxContent =
     `<svg aria-hidden="true" viewBox="0 0 24 24" class="${n.searchIcon}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${SEARCH_ICON_PATH}"></path></svg>` +
-    `<span class="${n.searchLabel}">${escapeHtml(translate(locale, 'search.button'))}</span><span class="${n.searchFormats}" aria-hidden="true">${formatBlocks}</span></button></nav>`
+    `<span class="${n.searchLabel}">${escapeHtml(translate(locale, 'search.button'))}</span><span class="${n.searchFormats}" aria-hidden="true">${formatBlocks}</span>`
+  const searchBox = linkToAllTools
+    ? `<a id="site-search-button" href="${localizePath(locale, '/all-tools')}" class="${n.searchButton.replace('cursor-text ', '')}">${boxContent}</a>`
+    : `<button id="site-search-button" type="button" class="${n.searchButton}" aria-haspopup="dialog" aria-expanded="false">${boxContent}</button>`
+  return `<nav id="site-nav" aria-label="${label}" class="${n.nav}">${searchBox}</nav>`
+}
+
+// The header's language link and theme button (src/components/ThemeToggle.tsx). On the changelog React redraws the button with its
+// icon; the 404 pages load no app code, so they draw a moon and a sun (CSS shows the one for the theme) and public/theme-toggle.js
+// switches the theme and the button's label.
+function renderHeaderControls(locale, languageLinkAddress, { withThemeIcons = false } = {}) {
+  const t = (key) => escapeHtml(translate(locale, key))
+  const other = otherLocale(locale)
+  const c = changelogClasses
+  const sunRays = Array.from({ length: 8 }, (_, rayIndex) => {
+    const angle = (rayIndex * Math.PI) / 4
+    const point = (radius) => `${(12 + radius * Math.cos(angle)).toFixed(2)} ${(12 + radius * Math.sin(angle)).toFixed(2)}`
+    return `M${point(8)}L${point(11.5)}`
+  }).join('')
+  const icon = (className, content) => `<svg aria-hidden="true" viewBox="0 0 24 24" class="${className}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${content}</svg>`
+  const icons = withThemeIcons
+    ? icon(themeToggleClasses.moonIcon, `<path d="${MOON_ICON_PATH}"></path>`) + icon(themeToggleClasses.sunIcon, `<circle cx="12" cy="12" r="5"></circle><path d="${sunRays}"></path>`)
+    : `<svg aria-hidden="true" viewBox="0 0 24 24" class="${themeToggleClasses.icon}" fill="none"></svg>`
+  const labels = withThemeIcons ? ` data-label-dark="${t('theme.toDark')}" data-label-light="${t('theme.toLight')}"` : ''
+  return (
+    `<div class="${c.headerControls}"><p><a id="${changelogIds.languageLink}" href="${languageLinkAddress}" hreflang="${other}" lang="${other}" class="${c.languageLink}">${t('changelog.otherLanguage')}</a></p>` +
+    `<button id="theme-toggle" type="button" aria-label="${t('theme.toDark')}"${labels} class="${themeToggleClasses.button}">${icons}</button></div>`
   )
 }
 
@@ -74,7 +101,7 @@ function renderChangelogFooter(locale) {
       `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="${SOCIAL_ICON_PATHS[profile.id]}"></path></svg></a></li>`,
   ).join('')
   // The wordmark with the brand mark, as src/components/KitIcon.tsx draws it.
-  const wordmark = '<span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="" width="34" height="34" class="wordmark-mark">open<span class="text-accent">any</span>doc</span>'
+  const wordmark = '<span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="OpenAnyDoc" width="34" height="34" class="wordmark-mark"><span aria-hidden="true">open<span class="text-accent">any</span>doc</span></span>'
   const column = (id, headingKey, items, className) => `<nav id="${id}" aria-label="${t(headingKey)}"${className ? ` class="${className}"` : ''}><h2 class="${f.heading}">${t(headingKey)}</h2><ul class="${f.list}">${items}</ul></nav>`
   return (
     `<footer id="site-footer" class="${f.footer}"><div class="${f.inner}"><div class="${f.columns}">` +
@@ -104,19 +131,24 @@ function renderChangelogBody(locale) {
           return `<span class="inline-flex items-center"><a id="${changelogIds.tryFormat(entry.version, viewerId)}" href="${localizePath(locale, viewer.toolPath)}" class="${c.formatLink}">${t('viewer.name', { format: viewer.label })}</a></span>`
         })
         .join('')
+      const toolLinks = (entry.tools ?? [])
+        .map((slug) => liveTools.find((tool) => tool.slug === slug))
+        .filter(Boolean)
+        .map((tool) => `<span class="inline-flex items-center"><a id="${changelogIds.tryFormat(entry.version, tool.slug)}" href="${localizePath(locale, toolPath(tool))}" class="${c.formatLink}">${escapeHtml(tool.name?.[locale] ?? tool.slug)}</a></span>`)
+        .join('')
       return (
-        `<li id="${changelogIds.release(entry.version)}" data-file-type="${entry.formats[0]}" class="${c.entry}"><span aria-hidden="true" class="${c.dot}"></span><article class="${c.card}">` +
+        `<li id="${changelogIds.release(entry.version)}" data-file-type="${entry.formats[0] ?? 'tools'}" class="${c.entry}"><span aria-hidden="true" class="${c.dot}"></span><article class="${c.card}">` +
         `<p class="${c.meta}"><span class="${c.versionPill}">${t('changelog.version', { version: entry.version })}</span><time datetime="${entry.date}">${escapeHtml(formatDate(entry.date, locale))}</time></p>` +
         `<h2 id="${changelogIds.releaseTitle(entry.version)}" class="${c.entryTitle}">${t(entry.title)}</h2><ul class="${c.items}">${items}</ul>` +
-        `<p class="${c.tryIt}"><span class="${c.tryItLabel}">${t('changelog.tryIt')}</span>${links}</p></article></li>`
+        `<p class="${c.tryIt}"><span class="${c.tryItLabel}">${t('changelog.tryIt')}</span>${links}${toolLinks}</p></article></li>`
       )
     })
     .join('')
   const other = otherLocale(locale)
   return (
     `<div id="${changelogIds.page}" class="${c.page}">` +
-    `<header id="${changelogIds.header}" class="${c.header}"><p><a id="${changelogIds.brandLink}" href="/${locale}" class="${c.brandLink}"><span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="" width="34" height="34" class="wordmark-mark">open<span class="text-accent">any</span>doc</span></a></p><span aria-hidden="true" class="${headerRowBreak}"></span>${renderChangelogNav(locale)}` +
-    `<p><a id="${changelogIds.languageLink}" href="/${other}/changelog" hreflang="${other}" lang="${other}" class="${c.languageLink}">${t('changelog.otherLanguage')}</a></p></header>` +
+    `<header id="${changelogIds.header}" class="${c.header}"><p><a id="${changelogIds.brandLink}" href="/${locale}" class="${c.brandLink}"><span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="OpenAnyDoc" width="34" height="34" class="wordmark-mark"><span aria-hidden="true">open<span class="text-accent">any</span>doc</span></span></a></p><span aria-hidden="true" class="${headerRowBreak}"></span>${renderChangelogNav(locale)}` +
+    `${renderHeaderControls(locale, `/${other}/changelog`)}</header>` +
     `<main id="${changelogIds.main}" class="${c.main}"><div class="${c.intro}">` +
     `<nav id="breadcrumb" aria-label="${t('breadcrumb.label')}" class="${breadcrumbClasses.nav}"><ol class="${breadcrumbClasses.list}"><li class="${breadcrumbClasses.item}"><a id="breadcrumb-link-home" href="/${locale}" class="${breadcrumbClasses.link}">${t('breadcrumb.home')}</a><svg aria-hidden="true" viewBox="0 0 24 24" class="${breadcrumbClasses.separator}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${BREADCRUMB_CHEVRON_PATH}"></path></svg></li><li class="${breadcrumbClasses.item}"><span aria-current="page" class="${breadcrumbClasses.current}">${t('breadcrumb.changelog')}</span></li></ol></nav>` +
     `<h1 id="${changelogIds.heading}" class="${c.heading}">${t('changelog.heading')}</h1><p id="${changelogIds.intro}" class="${c.introText}">${t('changelog.intro')}</p></div>` +
@@ -131,6 +163,8 @@ function checkSearchSnippet(label, title, description, toolPageAnswer) {
   const isToolPage = toolPageAnswer !== undefined
   const [maxTitle, minDescription, maxDescription] = isToolPage ? [60, 120, 155] : [65, 150, 160]
   if (title.length > maxTitle) throw new Error(`${label}: the title is ${title.length} characters (keep it at ${maxTitle} or fewer).`)
+  // Every tool page names the brand, so a search for the brand finds its pages.
+  if (isToolPage && !title.endsWith(` | ${SITE_NAME}`)) throw new Error(`${label}: a tool page title must end with " | ${SITE_NAME}".`)
   if (description.length < minDescription || description.length > maxDescription) throw new Error(`${label}: the description is ${description.length} characters (it must be ${minDescription} to ${maxDescription}).`)
   if (isToolPage && !toolPageAnswer) throw new Error(`${label}: a tool page needs its answer sentence (answer in src/seo.ts).`)
 }
@@ -173,10 +207,11 @@ function findAsset(pattern) {
 }
 // The fonts seen first on a page are fetched right away instead of after the stylesheet: the wordmark and headings (Fredoka 700 and
 // 500, Baloo Bhaijaan 2 700 in Arabic) and the body text (Nunito Sans 400, IBM Plex Sans Arabic 400 and 700). Arabic pages also fetch
-// their language file (src/i18n/ar.json, loaded by main.tsx before the first render).
+// Nunito Sans 400 for the Latin words in Arabic sentences (drawn first in the wider system font, they re-wrapped a paragraph when it
+// arrived) and their language file (src/i18n/ar.json, loaded by main.tsx before the first render).
 const preloadedFonts = {
   en: [/^fredoka-latin-700-normal-[\w-]+\.woff2$/, /^fredoka-latin-500-normal-[\w-]+\.woff2$/, /^nunito-sans-latin-400-normal-[\w-]+\.woff2$/].map(findAsset),
-  ar: [/^ibm-plex-sans-arabic-arabic-400-normal-[\w-]+\.woff2$/, /^ibm-plex-sans-arabic-arabic-700-normal-[\w-]+\.woff2$/, /^baloo-bhaijaan-2-arabic-700-normal-[\w-]+\.woff2$/].map(findAsset),
+  ar: [/^ibm-plex-sans-arabic-arabic-400-normal-[\w-]+\.woff2$/, /^ibm-plex-sans-arabic-arabic-700-normal-[\w-]+\.woff2$/, /^baloo-bhaijaan-2-arabic-700-normal-[\w-]+\.woff2$/, /^nunito-sans-latin-400-normal-[\w-]+\.woff2$/].map(findAsset),
 }
 const fontPreloadTag = (asset) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${asset}" />`
 const preloadTags = {
@@ -201,7 +236,7 @@ fs.writeFileSync(
     locales.map((locale) => `\n/${locale}\n${earlyHintHeader(locale)}\n\n/${locale}/*\n${earlyHintHeader(locale)}\n`).join(''),
 )
 
-// dist/index.html in a language. Only "/" needs /locale-redirect.js (it picks /en or /ar); a page with a language skips that
+// dist/index.html in a language. Only "/" needs /locale-redirect.js (it goes to /en on the development server); a page with a language skips that
 // render-blocking request.
 function pageShell(locale, { keepLocaleRedirect = false } = {}) {
   const page = indexHtml
@@ -264,8 +299,8 @@ function renderNotFoundPage(locale) {
     .join('')
   const body =
     `<div id="not-found-page" class="${c.page}">` +
-    `<header id="${changelogIds.header}" class="${c.header}"><p><a id="${changelogIds.brandLink}" href="/${locale}" class="${c.brandLink}"><span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="" width="34" height="34" class="wordmark-mark">open<span class="text-accent">any</span>doc</span></a></p><span aria-hidden="true" class="${headerRowBreak}"></span>${renderChangelogNav(locale)}` +
-    `<p><a id="${changelogIds.languageLink}" href="/${other}" hreflang="${other}" lang="${other}" class="${c.languageLink}">${t('changelog.otherLanguage')}</a></p></header>` +
+    `<header id="${changelogIds.header}" class="${c.header}"><p><a id="${changelogIds.brandLink}" href="/${locale}" class="${c.brandLink}"><span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="OpenAnyDoc" width="34" height="34" class="wordmark-mark"><span aria-hidden="true">open<span class="text-accent">any</span>doc</span></span></a></p><span aria-hidden="true" class="${headerRowBreak}"></span>${renderChangelogNav(locale, { linkToAllTools: true })}` +
+    `${renderHeaderControls(locale, `/${other}`, { withThemeIcons: true })}</header>` +
     `<main id="main" class="${c.main}"><div class="${c.intro}"><h1 id="page-heading" class="${c.heading}">${t('notFound.heading')}</h1><p id="page-intro" class="${c.introText}">${t('notFound.text')}</p></div>` +
     `<ul id="not-found-links" class="mt-8 flex flex-wrap gap-3">${viewerLinks}</ul><a id="not-found-home-link" href="/${locale}" class="${c.backLink}">${t('changelog.home')}</a></main>${renderChangelogFooter(locale)}</div>`
   return pageShell(locale)
@@ -273,7 +308,7 @@ function renderNotFoundPage(locale) {
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${t('notFound.text')}$2`)
     .replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>')
     .replace(/\s*<script type="module"[^>]*><\/script>/, '')
-    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div><script src="/theme-toggle.js"></script>`)
 }
 fs.writeFileSync(path.join(distFolder, '404.html'), renderNotFoundPage('en'))
 fs.mkdirSync(path.join(distFolder, 'ar'), { recursive: true })
@@ -336,7 +371,7 @@ function renderSeoPage(locale, address, rootMarkup, shellOptions) {
   const structuredData = []
   if (address === '/') {
     structuredData.push(
-      { '@context': 'https://schema.org', '@type': 'WebSite', '@id': websiteId, name: SITE_NAME, alternateName: ['Open Any Doc', 'OpenAnyDoc.com'], url: pageUrl, inLanguage: locale, description: SITE_DESCRIPTION[locale], publisher: { '@id': organizationId } },
+      { '@context': 'https://schema.org', '@type': 'WebSite', '@id': websiteId, name: SITE_NAME, alternateName: ['Open Any Doc', 'OpenAnyDoc.com', 'openanydoc.com'], url: `${SITE_ORIGIN}/`, inLanguage: locale, description: SITE_DESCRIPTION[locale], publisher: { '@id': organizationId } },
       {
         '@context': 'https://schema.org',
         '@type': 'Organization',
@@ -434,11 +469,29 @@ function renderSeoPage(locale, address, rootMarkup, shellOptions) {
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       featureList: viewerFeatures ?? content.handles ?? content.features.map((feature) => feature.title),
-      ...(content.screenshot && { screenshot: `${SITE_ORIGIN}/screenshots/${locale}-${content.screenshot.image ?? viewer.id}.webp` }),
+      ...(content.screenshot && { screenshot: `${SITE_ORIGIN}${screenshotAddress(content.screenshot.image ?? viewer.id, locale)}` }),
       dateModified: PAGE_DATE_MARK,
       isPartOf: { '@id': websiteId },
       publisher: { '@id': organizationId },
     })
+    // The page's screen video (FormatGuide draws it under the tool), served from this site.
+    if (content.video) {
+      const videoAddress = `${SITE_ORIGIN}/videos/${content.video.file}`
+      structuredData.push({
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: content.video.title,
+        description: content.video.description,
+        thumbnailUrl: `${videoAddress}.webp`,
+        uploadDate: content.video.uploadDate,
+        duration: content.video.duration,
+        contentUrl: `${videoAddress}.mp4`,
+        inLanguage: locale,
+        transcript: content.video.transcript.join(' '),
+        publisher: { '@id': organizationId },
+        ...(content.video.youtubeUrl && { sameAs: content.video.youtubeUrl }),
+      })
+    }
   }
   // A hub page lists its live tools (/all-tools lists every live tool), in the order the page shows them.
   const hub = findLiveHub(address)
@@ -512,7 +565,8 @@ for (const locale of locales) {
     fs.writeFileSync(path.join(pageFolder, 'index.html'), renderSeoPage(locale, address, rootMarkup))
   }
 }
-// "/" has no language of its own: /locale-redirect.js sends the visitor to /en or /ar. Its HTML is the English home page's head
+// "/" has no language of its own: the Worker answers it with a 301 to /en (/locale-redirect.js does the same on the development
+// server). Its HTML is the English home page's head
 // pointing at /en (indexHtml was read before any page was written). Its root stays empty because the host also serves this file
 // for unknown addresses, which the browser draws by itself.
 fs.writeFileSync(path.join(distFolder, 'index.html'), renderSeoPage('en', '/', '', { keepLocaleRedirect: true }))
@@ -606,13 +660,33 @@ const pdfjsFolder = path.join(projectRoot, 'node_modules', 'pdfjs-dist')
 for (const [from, to] of [['cmaps', 'cmaps'], ['standard_fonts', 'standard_fonts'], ['iccs', 'iccs'], ['wasm', 'wasm'], [path.join('web', 'images'), path.join('web', 'images')]]) {
   fs.cpSync(path.join(pdfjsFolder, from), path.join(distFolder, 'pdfjs', to), { recursive: true, filter: (source) => !/quickjs/i.test(path.basename(source)) })
 }
-// OCR PDF's tesseract.js worker and its WebAssembly cores (the browser picks one by its SIMD support), read from the site itself
-// on first use; the language data and the image models are in public/models/ (DECISIONS.md, Batch 6).
-const tesseractFolder = path.join(distFolder, 'models', 'tesseract')
-fs.mkdirSync(tesseractFolder, { recursive: true })
-fs.copyFileSync(path.join(projectRoot, 'node_modules', 'tesseract.js', 'dist', 'worker.min.js'), path.join(tesseractFolder, 'worker.min.js'))
+// OCR PDF's tesseract.js worker and its WebAssembly cores (the browser gets one by its SIMD support), and the image tools'
+// onnxruntime WebAssembly (gzipped), read from the site itself on first use; the language data and the models are in
+// public/models/ (DECISIONS.md, Batch 6 and 2026-12-02). /models/* is cached for good, so each folder is named by its package's
+// version, and the tools must ask for that folder.
+const packageVersion = (packageName) => JSON.parse(fs.readFileSync(path.join(projectRoot, 'node_modules', packageName, 'package.json'), 'utf8')).version
+const modelsFolder = path.join(distFolder, 'models')
+const requireModelFolderInSource = (sourcePath, folderName) => {
+  if (!fs.readFileSync(path.join(projectRoot, sourcePath), 'utf8').includes(`/models/${folderName}/`)) throw new Error(`${sourcePath} must read /models/${folderName}/ (a package was upgraded).`)
+}
+const tesseractFolder = `tesseract.js-${packageVersion('tesseract.js')}`
+const tesseractCoreFolder = `tesseract.js-core-${packageVersion('tesseract.js-core')}`
+const onnxRuntimeFolder = `onnxruntime-web-${packageVersion('onnxruntime-web')}`
+for (const folderName of [tesseractFolder, tesseractCoreFolder]) requireModelFolderInSource('src/tools/pdf/OcrPdf.tsx', folderName)
+requireModelFolderInSource('src/tools/image/ImageAiTools.tsx', onnxRuntimeFolder)
+for (const folderName of [tesseractFolder, tesseractCoreFolder, onnxRuntimeFolder]) fs.mkdirSync(path.join(modelsFolder, folderName), { recursive: true })
+fs.copyFileSync(path.join(projectRoot, 'node_modules', 'tesseract.js', 'dist', 'worker.min.js'), path.join(modelsFolder, tesseractFolder, 'worker.min.js'))
 for (const coreName of fs.readdirSync(path.join(projectRoot, 'node_modules', 'tesseract.js-core')).filter((name) => name.endsWith('lstm.wasm.js'))) {
-  fs.copyFileSync(path.join(projectRoot, 'node_modules', 'tesseract.js-core', coreName), path.join(tesseractFolder, coreName))
+  fs.copyFileSync(path.join(projectRoot, 'node_modules', 'tesseract.js-core', coreName), path.join(modelsFolder, tesseractCoreFolder, coreName))
+}
+const onnxRuntimeWasm = fs.readFileSync(path.join(projectRoot, 'node_modules', 'onnxruntime-web', 'dist', 'ort-wasm-simd-threaded.wasm'))
+fs.writeFileSync(path.join(modelsFolder, onnxRuntimeFolder, 'ort-wasm-simd-threaded.wasm.gz'), gzipSync(onnxRuntimeWasm, { level: 9 }))
+// A model named with a hash (name.<8 hex>.ext) must still have that content: a changed model needs a new name.
+for (const modelPath of fs.readdirSync(path.join(projectRoot, 'public', 'models'), { recursive: true })) {
+  const nameHash = /\.([0-9a-f]{8})\./.exec(path.basename(modelPath))?.[1]
+  if (!nameHash) continue
+  const contentHash = createHash('sha256').update(fs.readFileSync(path.join(projectRoot, 'public', 'models', modelPath))).digest('hex').slice(0, 8)
+  if (contentHash !== nameHash) throw new Error(`public/models/${modelPath} changed: rename it to the hash of its content (${contentHash}) and update the tool that reads it.`)
 }
 fs.rmSync(serverBuildFolder, { recursive: true, force: true })
 console.log(`Wrote ${seoAddresses.length * locales.length} prerendered pages, ${locales.length} changelog pages, sitemap.xml (lastmod from src/data/pageDates.json) and robots.txt into dist/`)

@@ -37,6 +37,19 @@
       "text": "احفظ النتيجة بصيغة CSV، أو Excel أو Markdown أو HTML أو SQL."
     }
   ],
+  "example": {
+    "title": "مثال: الأرباع صفوفًا بدل الأعمدة",
+    "scenario": "ورقة ملخص فيها الأرباع في الأعلى، لكن أداة الرسم البياني أو الاستيراد تطلب صفًا لكل ربع.",
+    "beforeLabel": "quarterly.csv",
+    "before": "metric,Q1,Q2,Q3,Q4\nRevenue,120,135,128,160\nCosts,80,82,85,90\nCustomers,410,455,470,520",
+    "afterLabel": "بعد تبديل الصفوف والأعمدة",
+    "after": "metric,Revenue,Costs,Customers\nQ1,120,80,410\nQ2,135,82,455\nQ3,128,85,470\nQ4,160,90,520"
+  },
+  "screenshot": {
+    "alt": "عارض CSV بعد التبديل: أصبحت الأرباع Q1 إلى Q4 صفوفًا، وأصبحت Revenue وCosts وCustomers أعمدة",
+    "caption": "تصبح الصفوف أعمدة ويصبح صف العناوين العمود الأول؛ ويُتراجع عنه بخطوة واحدة.",
+    "image": "transpose"
+  },
   "handlesTitle": "ما تدعمه أداة التبديل",
   "handles": [
     "المدخلات: ملفات CSV، وملفات Excel بصيغة .xlsx و.xls (الورقة الأولى).",

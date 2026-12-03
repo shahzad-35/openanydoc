@@ -1,9 +1,9 @@
 {
-  "title": "Image to Text – Copy Text from a Photo or Screenshot, Free",
+  "title": "Image to Text – Copy Text from a Photo, Free | OpenAnyDoc",
   "description": "Copy the text out of a photo, scan or screenshot in your browser: English and Arabic, one picture or many. Free, nothing is uploaded.",
   "heading": "Image to text",
   "subtitle": "Get the text out of a photo, scan or screenshot, in English or Arabic; nothing is uploaded.",
-  "intro": "Turn an image into text without sending it anywhere: text recognition (OCR) runs in your browser and reads the words in a photo of a page, a scan, a receipt or a screenshot. Copy the text, or download it as a .txt or Markdown file. Choose several pictures and they are read one after another into one text, with each file's name as a heading. The first time, the text reader (about 10 MB) is loaded from this site and kept by your browser, so later it works offline.",
+  "intro": "Turn an image into text without sending it anywhere: text recognition (OCR) runs in your browser and reads the words in a photo of a page, a scan, a receipt or a screenshot. Copy the text, or download it as a .txt or Markdown file. Choose several pictures and they are read one after another into one text, with each file's name as a heading. The first time, the text reader (about 7 MB) is loaded from this site and kept by your browser, so later it works offline.",
   "features": [
     {
       "title": "Private",
@@ -46,7 +46,7 @@
   ],
   "limits": [
     "Text recognition makes mistakes, more so on blurry, small, curved or handwritten text; check what matters.",
-    "Each language's text reader loads from this site the first time you use it (about 10 MB for both); after that it works offline.",
+    "Each language's text reader loads from this site the first time you use it (about 7 MB for both); after that it works offline.",
     "Tables and columns come out as lines of words, not as a table."
   ],
   "faqTitle": "Image to text: questions",
@@ -77,7 +77,7 @@
     },
     {
       "question": "What does the first use download?",
-      "answer": "The text reader and the language data, about 10 MB, from this site itself. Your browser keeps them, so later uses start at once and work offline."
+      "answer": "The text reader and the language data, about 7 MB, from this site itself. Your browser keeps them, so later uses start at once and work offline."
     }
   ]
 }

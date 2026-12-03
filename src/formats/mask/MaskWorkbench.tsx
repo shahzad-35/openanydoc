@@ -147,6 +147,7 @@ export default function MaskWorkbench({ file, onClose }: { file: File | null; on
 
   const fields = scanState.status === 'ready' ? scanState.fields : []
   const findingsById = new Map((scanState.status === 'ready' ? scanState.findings : []).map((finding) => [finding.fieldId, finding]))
+  const hasLikelySensitiveField = [...findingsById.values()].some(isSelectedByDefault)
   const isTextFile = fields.length === 1 && fields[0].fieldId === TEXT_FIELD_ID
   const isMultiSheet = scanState.status === 'ready' && scanState.sheetNames.length > 1
   const selectedFields = fields.filter((field) => fieldChoices[field.fieldId]?.isSelected)
@@ -341,7 +342,7 @@ export default function MaskWorkbench({ file, onClose }: { file: File | null; on
 
   const chosenFieldRows = (
     <div id="mask-chosen-fields" className="mw-rows">
-      {selectedFields.length === 0 && <p className="mw-empty">{fields.length === 0 ? t('mask.noFields') : t('mask.noColumns')}</p>}
+      {selectedFields.length === 0 && <p className="mw-empty">{fields.length === 0 ? t('mask.noFields') : hasLikelySensitiveField ? t('mask.noColumns') : t('mask.noFindings')}</p>}
       {selectedFields.length > 0 && (
         <div id="mask-rows-head" className="mw-row mw-row-head">
           <span title={t('mask.header.columnTip')}>{t('mask.header.column')}</span>
@@ -397,8 +398,7 @@ export default function MaskWorkbench({ file, onClose }: { file: File | null; on
     step === 1 ? (
       <div className="mw-stack">
         {!isTextFile && columnPicker}
-        {findingsById.size === 0 && fields.length > 0 && !isTextFile && <p className="mw-muted mw-small">{t('mask.noFindings')}</p>}
-        {fields.length > 0 && <p id="mask-rows-help" className="mw-muted mw-small">{t(isTextFile ? 'mask.rowsHelpText' : 'mask.rowsHelp')}</p>}
+        {selectedFields.length > 0 && <p id="mask-rows-help" className="mw-muted mw-small">{t(isTextFile ? 'mask.rowsHelpText' : 'mask.rowsHelp')}</p>}
         {chosenFieldRows}
       </div>
     ) : step === 2 ? (

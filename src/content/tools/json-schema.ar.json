@@ -15,6 +15,19 @@
     { "title": "أنشئ مخططًا", "text": "في تبويب «المخطط» اضغط «إنشاء مخطط» لتحصل على مخطط بإصدار 2020-12 للمستند. انسخه أو نزّله ملف ‎.json." },
     { "title": "أو تحقق مقابل مخططك", "text": "الصق مخططًا في تبويب «المخطط» بدلًا من ذلك، فيُفحص المستند مقابله، ويرتبط كل خطأ بعقدته في الشجرة." }
   ],
+  "example": {
+    "title": "مثال: مخطط مكتوب من استجابة واحدة",
+    "scenario": "لدى مطوّر استجابة نموذجية واحدة من واجهة برمجية، ويحتاج مخطط JSON Schema ليفحص به الاستجابات التالية، دون كتابته بيده.",
+    "beforeLabel": "user.json",
+    "before": "{\n  \"id\": 4102,\n  \"email\": \"sara@example.com\",\n  \"createdAt\": \"2026-03-14T09:30:00Z\",\n  \"roles\": [\"editor\", \"reviewer\"],\n  \"address\": { \"city\": \"Riyadh\" },\n  \"manager\": null\n}",
+    "afterLabel": "المخطط المُنشأ (الأسطر الأولى)",
+    "after": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"id\": {\n      \"type\": \"integer\"\n    },\n    \"email\": {\n      \"type\": \"string\",\n      \"format\": \"email\"\n    },\n    \"createdAt\": {\n      \"type\": \"string\",\n      \"format\": \"date-time\"\n    },\n    \"roles\": {\n    …"
+  },
+  "screenshot": {
+    "alt": "عارض JSON وفيه سجل مستخدم على جانب، وفي تبويب المخطط مخطط أُنشئ منه مع ملاحظة أن المستند يطابقه",
+    "caption": "مخطط أُنشئ من ملف JSON المفتوح، ثم يُفحص الملف به كلما عدّلته.",
+    "image": "json-schema"
+  },
   "handlesTitle": "ما تتعامل معه أداة JSON Schema",
   "handles": [
     "إنشاء المخطط بإصدار JSON Schema ‏2020-12، من أنواع المفاتيح في مستندك.",

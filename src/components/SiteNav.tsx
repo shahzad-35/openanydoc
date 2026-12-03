@@ -5,7 +5,7 @@ import { FOCUSABLE_SELECTOR } from './ModalDialog'
 import type { Locale, MessageKey } from '../i18n'
 import { SEARCH_ICON_PATH, navClasses, searchBoxFormats } from '../pages/changelogMarkup'
 import { guideAddresses, pageSeo } from '../seo'
-import { ALL_TOOLS_PATH, findToolIcon, liveTools, toolPath } from '../tools/registry'
+import { ALL_TOOLS_PATH, findLiveToolPage, findToolIcon, liveTools, popularToolSlugs, toolPath } from '../tools/registry'
 import { landingPages, viewers } from '../viewers'
 import type { Viewer } from '../viewers'
 
@@ -16,7 +16,7 @@ type SearchEntry = { path: string; name: string; note: string; icon: string; gro
 // A file people look for that the site cannot open: shown with its advice, never opened.
 type UnsupportedEntry = { id: string; icon: string; nameKey: MessageKey; noteKey: MessageKey }
 
-const viewerIcons: Record<Viewer['id'], string> = { csv: 'csv', text: 'txt', json: 'json', excel: 'xlsx', word: 'docx', pdf: 'pdf', powerpoint: 'pptx', image: 'image' }
+const viewerIcons: Record<Viewer['id'], string> = { csv: 'csv', text: 'txt', json: 'json', excel: 'xlsx', word: 'docx', pdf: 'pdf', powerpoint: 'pptx', image: 'image', epub: 'epub' }
 const searchGroups: SearchGroup[] = ['pdf', 'image', 'video', 'viewers', 'tools', 'convert', 'guides']
 const unsupportedEntries: UnsupportedEntry[] = [
   { id: 'ppt', icon: 'pptx', nameKey: 'search.unsupported.ppt', noteKey: 'search.unsupported.pptNote' },
@@ -48,8 +48,18 @@ function buildSearchEntries(locale: Locale, translate: (key: MessageKey) => stri
 // The words of a text, for matching: letters and digits in any script, lower case.
 const wordsOf = (text: string) => text.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 
-// Every typed word must start a word of the entry (a word of one or two letters, such as "to", must be a whole word); entries
-// whose name starts with the first typed word come first. With nothing typed: the PDF tools, the viewers and the converters.
+// A tool still in beta (its English name says so), listed below the finished ones.
+const isBetaPage = (path: string) => findLiveToolPage(path)?.name?.en.includes('(beta)') ?? false
+// The most used tools first (the home page's "Popular tools"), then the rest.
+const popularityOf = (path: string) => {
+  const index = popularToolSlugs.indexOf(path.slice(1))
+  return index === -1 ? popularToolSlugs.length : index
+}
+
+// Every typed word must start a word of the entry (a word of one or two letters, such as "to", must be a whole word). Inside each
+// group: an exact name match, then finished tools before beta ones, the popular tools, the pages whose name or address starts with
+// the first typed word, and the rest in registry order, so a query such as "pdf" lists the same pages in the same order in English
+// and Arabic. With nothing typed: the PDF tools, the viewers and the converters.
 function findMatchingEntries(entries: SearchEntry[], query: string) {
   const typedWords = wordsOf(query)
   const byGroup = (first: SearchEntry, second: SearchEntry) => searchGroups.indexOf(first.group) - searchGroups.indexOf(second.group)
@@ -58,10 +68,22 @@ function findMatchingEntries(entries: SearchEntry[], query: string) {
     const words = wordsOf(text)
     return typedWords.every((typedWord) => words.some((word) => (typedWord.length <= 2 ? word === typedWord : word.startsWith(typedWord))))
   }
-  const startsWithFirstWord = (entry: SearchEntry) => (entry.name.toLocaleLowerCase().startsWith(typedWords[0]) ? 0 : 1)
+  const typedText = typedWords.join(' ')
+  const isExactMatch = (entry: SearchEntry) => (wordsOf(entry.name).join(' ') === typedText || entry.path.slice(1).replaceAll('-', ' ') === typedText ? 0 : 1)
+  // A word in Latin letters is compared with the address (the same in both languages), any other with the page's name.
+  const isLatinWord = /^[a-z0-9]/.test(typedWords[0])
+  const startsWithFirstWord = (entry: SearchEntry) => ((isLatinWord ? entry.path.slice(1) : entry.name.toLocaleLowerCase()).startsWith(typedWords[0]) ? 0 : 1)
+  const isBeta = (entry: SearchEntry) => (isBetaPage(entry.path) ? 1 : 0)
   return entries
     .filter((entry) => matchesTypedWords(entry.searchText))
-    .sort((first, second) => byGroup(first, second) || startsWithFirstWord(first) - startsWithFirstWord(second))
+    .sort(
+      (first, second) =>
+        byGroup(first, second) ||
+        isExactMatch(first) - isExactMatch(second) ||
+        isBeta(first) - isBeta(second) ||
+        popularityOf(first.path) - popularityOf(second.path) ||
+        startsWithFirstWord(first) - startsWithFirstWord(second),
+    )
 }
 
 // The header's search box, on every content page (home, format and landing pages, About, Privacy, Terms, guides, changelog). It
@@ -234,7 +256,7 @@ export default function SiteNav({ currentPath, onNavigate }: { currentPath: stri
             )}
             {matchingEntries.map((entry, index) => (
               <li key={entry.path} role="presentation">
-                {entry.group !== matchingEntries[index - 1]?.group && <p className="px-3 pt-3 pb-1.5 text-[11.5px] font-bold tracking-wide text-ink-soft uppercase">{t(`search.group.${entry.group}`)}</p>}
+                {entry.group !== matchingEntries[index - 1]?.group && <p className="px-3 pt-3 pb-1.5 text-xs font-bold tracking-wide text-ink-soft uppercase">{t(`search.group.${entry.group}`)}</p>}
                 <a
                   id={optionId(entry)}
                   role="option"
@@ -260,7 +282,7 @@ export default function SiteNav({ currentPath, onNavigate }: { currentPath: stri
             ))}
             {matchingUnsupported.map((unsupported, index) => (
               <li key={unsupported.id} role="presentation">
-                {index === 0 && <p className="px-3 pt-3 pb-1.5 text-[11.5px] font-bold tracking-wide text-ink-soft uppercase">{t('search.group.unsupported')}</p>}
+                {index === 0 && <p className="px-3 pt-3 pb-1.5 text-xs font-bold tracking-wide text-ink-soft uppercase">{t('search.group.unsupported')}</p>}
                 <p className="flex items-center gap-3 px-3 py-2.5">
                   <span className={`nav-icon nav-icon-${unsupported.icon}`} aria-hidden="true" />
                   <span className="flex flex-col leading-tight">

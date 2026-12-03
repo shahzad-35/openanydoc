@@ -1,0 +1,173 @@
+{
+  "title": "ePub Reader Online – Read EPUB Books Free | OpenAnyDoc",
+  "description": "Read EPUB books in your browser: contents, page-by-page view, sepia and dark pages, search, highlights and notes. The book never leaves your device.",
+  "heading": "ePub Reader Online",
+  "subtitle": "Drop an .epub book to read it page by page or scrolling, with contents, search and highlights; the file stays on your device.",
+  "intro": "A friend sends you an .epub, or you download a free classic, and the device in front of you has no e-book app: a work laptop, a Chromebook, a borrowed computer. OpenAnyDoc reads the book in the browser you already have. Open the contents, read scrolling or page by page (two pages side by side on a wide screen), and choose the text size, font, line spacing, margins and a light, sepia or dark page. Search the whole book, have it read aloud, bookmark your place, highlight passages and add notes. Your place, bookmarks and highlights stay in this browser, so the book opens where you stopped. Nothing is uploaded.",
+  "features": [
+    {
+      "title": "Reads like a book",
+      "text": "Contents, scrolling or page by page with two pages side by side on a wide screen, and next and previous by arrow keys, a click at the page edge or a swipe."
+    },
+    {
+      "title": "Highlights and notes that stay",
+      "text": "Bookmark a page, highlight text in four colours and write notes. They stay in this browser with your place in the book, and export as Markdown."
+    },
+    {
+      "title": "Private and offline",
+      "text": "The book is unpacked by your browser and never sent anywhere. Once this page has loaded, books open without a network."
+    }
+  ],
+  "stepsTitle": "How it works: from .epub file to an open book",
+  "steps": [
+    {
+      "title": "Drop the .epub on the page",
+      "text": "Choose the book or drop it here. Your browser unpacks it and lays out its chapters with the book's own styles."
+    },
+    {
+      "title": "Find your way",
+      "text": "Open the contents, search the book, or use Go to for a place by percentage. The bottom line shows the chapter, how far you are and the time left."
+    },
+    {
+      "title": "Make it comfortable",
+      "text": "Change the text size, font, spacing and margins, switch to page by page, or pick a sepia or dark page. The reader remembers your choices."
+    },
+    {
+      "title": "Keep what matters",
+      "text": "Bookmark, highlight and add notes, then export them as Markdown. Export the book as text, Markdown, a web page or its pictures."
+    }
+  ],
+  "handlesTitle": "What the ePub reader handles",
+  "handles": [
+    "Files: EPUB 2 and EPUB 3 books (.epub) without DRM, with their contents from the book's navigation or its older table of contents.",
+    "Layout: the book's own CSS and embedded fonts, pictures, tables, footnotes as pop-ups, and links between chapters.",
+    "Reading: scrolling or page by page, two pages side by side on wide screens, text size from 80% to 175%, three font choices, line spacing and margins, light, sepia and dark pages, full screen.",
+    "Arabic and other right-to-left books: pages turn in the book's direction, and each paragraph keeps its own direction.",
+    "Notes: bookmarks, highlights in four colours and notes, kept per book in this browser, with your last place; exported as Markdown.",
+    "Exports: plain text, Markdown, a single web page with the pictures written in, and every picture in a ZIP; print or save as PDF."
+  ],
+  "screenshot": {
+    "alt": "The ePub reader showing a book's opening page with its picture, the contents in the side panel and the reading progress at the bottom",
+    "caption": "An ePub book open in the reader: the contents in the side panel, the book's opening page with its picture, and how far you are at the bottom."
+  },
+  "comparison": {
+    "title": "Ways to read an ePub book, compared",
+    "columns": [
+      "OpenAnyDoc",
+      "Store reading apps (checked 1 December 2026)",
+      "Desktop e-book apps",
+      "Online converters that upload the file"
+    ],
+    "rows": [
+      {
+        "label": "Free",
+        "cells": [
+          "Yes",
+          "The app is free; books are bought",
+          "Varies by app",
+          "Varies by service"
+        ]
+      },
+      {
+        "label": "Account needed",
+        "cells": [
+          "No",
+          "Usually a store account",
+          "No",
+          "Varies by service"
+        ]
+      },
+      {
+        "label": "Install needed",
+        "cells": [
+          "No",
+          "Yes, or the store's web reader",
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "label": "File leaves your device",
+        "cells": [
+          "No",
+          "Varies; some copy your books to the store's cloud",
+          "No",
+          "Yes, to the service's server"
+        ]
+      },
+      {
+        "label": "Works offline after first load",
+        "cells": [
+          "Yes",
+          "Yes, for downloaded books",
+          "Yes",
+          "No"
+        ]
+      },
+      {
+        "label": "Bookmarks, highlights and notes",
+        "cells": [
+          "Yes, kept in this browser",
+          "Yes, kept in the account",
+          "Varies by app",
+          "No"
+        ]
+      },
+      {
+        "label": "Opens DRM-protected store books",
+        "cells": [
+          "No",
+          "Only the store's own books",
+          "Varies by app",
+          "No"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Books with DRM from a store (Adobe, Apple, Kobo or other locks) do not open; the reader says so instead of showing garbled text.",
+    "Fixed-layout books, such as comics and picture books, are shown as flowing text, so their pages can look different from the original.",
+    "Bookmarks, highlights and notes stay in this browser only. Another browser or device does not see them, and clearing the site's data removes them; export them as Markdown to keep a copy.",
+    "Fonts that a book hides with font obfuscation are left out and replaced by similar ones.",
+    "A book that unpacks to more than 1 GB is refused; below that the limit is your device's memory, with a warning above 50 MB."
+  ],
+  "faqTitle": "Reading ePub books: common questions",
+  "faq": [
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser unpacks the book and shows it on your screen; nothing is sent to a server, and your bookmarks and highlights stay in this browser. To check it yourself, see how to check that a website does not upload your file.",
+      "link": {
+        "text": "how to check that a website does not upload your file",
+        "path": "/check-file-upload"
+      }
+    },
+    {
+      "question": "How do I open an EPUB file on Windows or a Chromebook?",
+      "answer": "Drop the .epub on this page. It opens in the browser you already have, with no app to install and no account, and once the page has loaded it works without a network."
+    },
+    {
+      "question": "Will it remember where I stopped reading?",
+      "answer": "Yes, in this browser. When you open the same book again it goes back to the paragraph you were reading, with your bookmarks, highlights and notes. Another browser or device starts at the beginning."
+    },
+    {
+      "question": "Can I read books I bought from a store?",
+      "answer": "Only books sold without DRM. Most store books are locked so that only the store's own app can open them; the reader tells you when a book is locked. Many free books and books bought DRM-free open here."
+    },
+    {
+      "question": "Does it show Arabic books right to left?",
+      "answer": "Yes. A book marked right to left turns its pages in that direction, the arrow keys follow it, and every paragraph keeps its own direction, so English words inside Arabic sentences stay in place."
+    },
+    {
+      "question": "Can I save an ePub as PDF or Markdown?",
+      "answer": "Yes. Print / Save as PDF prints the book from the reader, and ePub to PDF makes a PDF with selectable text where each chapter starts on a new page. Export as gives text, Markdown, a web page or the pictures.",
+      "link": {
+        "text": "ePub to PDF",
+        "path": "/epub-to-pdf"
+      }
+    },
+    {
+      "question": "Why does a comic or picture book look different?",
+      "answer": "Fixed-layout books are made for set pages. The reader shows them as flowing text with their pictures, so the page layout can differ from the original."
+    }
+  ]
+}

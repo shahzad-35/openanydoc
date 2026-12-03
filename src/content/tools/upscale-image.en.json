@@ -1,9 +1,9 @@
 {
-  "title": "Upscale Image Online – Enlarge a Photo 2× or 4×, No Upload",
+  "title": "Upscale Image Online – Enlarge 2× or 4× | OpenAnyDoc",
   "description": "Upscale a picture 2× or 4× in your browser with a model that adds detail instead of blurring it. JPG, PNG, WebP and HEIC. Free, nothing is uploaded.",
   "heading": "Upscale image (beta)",
   "subtitle": "Make a small picture two or four times larger with sharper detail than a plain resize; nothing is uploaded.",
-  "intro": "Upscale an image online without sending it anywhere: a super-resolution AI model runs in your browser and redraws the picture at twice the size, guessing fine detail where a normal resize only blurs. Choose 4× to run it twice. It works best on small photos, logos and screenshots. The first time, the model (7 MB, plus its 15 MB runtime) is loaded from this site and kept by your browser.",
+  "intro": "Upscale an image online without sending it anywhere: a super-resolution AI model runs in your browser and redraws the picture at twice the size, guessing fine detail where a normal resize only blurs. Choose 4× to run it twice. It works best on small photos, logos and screenshots. The first time, the model (1.4 MB, plus its 4 MB runtime) is loaded from this site and kept by your browser.",
   "features": [
     {
       "title": "Private",
@@ -43,7 +43,7 @@
   "limits": [
     "It is a small model that runs on your device: it sharpens, but can't invent detail that was never there, and faces or text may look painted.",
     "Large pictures take a while, since every part is worked out on your device.",
-    "The first use loads the model and its runtime (about 22 MB) from this site; after that it works offline."
+    "The first use loads the model and its runtime (about 5 MB) from this site; after that it works offline."
   ],
   "faqTitle": "Upscale image: questions",
   "faq": [
@@ -69,7 +69,7 @@
     },
     {
       "question": "What does the first use download?",
-      "answer": "The model and the runtime that runs it, about 22 MB, from this site itself. Your browser keeps them, so later uses start at once and work offline."
+      "answer": "The model and the runtime that runs it, about 5 MB, from this site itself. Your browser keeps them, so later uses start at once and work offline."
     },
     {
       "question": "Is it really free?",
