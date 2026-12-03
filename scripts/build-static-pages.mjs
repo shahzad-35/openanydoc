@@ -161,6 +161,7 @@ function checkSearchSnippet(label, title, description, toolPageAnswer) {
   if (title.length > maxTitle) throw new Error(`${label}: the title is ${title.length} characters (keep it at ${maxTitle} or fewer).`)
   // Every tool page names the brand, so a search for the brand finds its pages.
   if (isToolPage && !title.endsWith(` | ${SITE_NAME}`)) throw new Error(`${label}: a tool page title must end with " | ${SITE_NAME}".`)
+  if (!title.includes(SITE_NAME)) throw new Error(`${label}: the title must name ${SITE_NAME}.`)
   if (description.length < minDescription || description.length > maxDescription) throw new Error(`${label}: the description is ${description.length} characters (it must be ${minDescription} to ${maxDescription}).`)
   if (isToolPage && !toolPageAnswer) throw new Error(`${label}: a tool page needs its answer sentence (answer in src/seo.ts).`)
 }

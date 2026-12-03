@@ -16,251 +16,251 @@
     "date": "2026-11-24"
   },
   "/en/fix-arabic-csv-in-excel": {
-    "hash": "dbd01e3a27fbcaa608c5bc131eb0500f1b70c633",
-    "date": "2026-11-30"
+    "hash": "f45dcec9318dad110520d2837e5addb5b76a6e8a",
+    "date": "2026-12-03"
   },
   "/en/csv-opens-in-one-column": {
-    "hash": "7c482b91bda2626b94a88828b757baade8ea0619",
-    "date": "2026-11-30"
+    "hash": "4bd1c154afc3defb0b9beebc1412e7c635e878dc",
+    "date": "2026-12-03"
   },
   "/en/csv-too-big-for-excel": {
-    "hash": "12406144e3d5d0634caad81c3d33c68e43bd8fc9",
+    "hash": "fc894b1c1fa64a94d0745b9f1a2bdd4cd64c48a9",
     "date": "2026-12-03"
   },
   "/en/json-unexpected-token": {
-    "hash": "694db57ba86f3143005ccf2c27a2d0afc810e9e8",
-    "date": "2026-11-30"
+    "hash": "0c166f70e8eee7b7e5962e0199dd116dc29556db",
+    "date": "2026-12-03"
   },
   "/en/check-file-upload": {
-    "hash": "d57c5364479a88c6a658d81696315ed66ae5ca1a",
-    "date": "2026-11-30"
+    "hash": "0519c2a7c03ad1b9a9db753aebcf81f533013bbc",
+    "date": "2026-12-03"
   },
   "/en/open-json-file": {
-    "hash": "7a76951ecd4826772c437991b15bbf2499c8915b",
-    "date": "2026-11-30"
+    "hash": "7017246bad5c310340d419884f6058e140f9964f",
+    "date": "2026-12-03"
   },
   "/en/open-xlsx-without-excel": {
-    "hash": "7b0b2efd67f5bef70b408efa7141f65445980788",
-    "date": "2026-11-30"
+    "hash": "227f62875cacb7bba3a9821bfaa9c09fb00eb1c7",
+    "date": "2026-12-03"
   },
   "/en/open-docx-without-word": {
-    "hash": "97d65307fadfe1af35a728c594a9074f15ef348e",
-    "date": "2026-11-30"
+    "hash": "5ccae0d23264dc54c666e12f16481c557d6fc36d",
+    "date": "2026-12-03"
   },
   "/en/csv-vs-excel-vs-json": {
-    "hash": "4aacc598dba19470a9b489045d7ea74eba69b6ff",
-    "date": "2026-11-20"
+    "hash": "689faabcd33f01891cbfd9594610ae8e2d32f379",
+    "date": "2026-12-03"
   },
   "/en/anonymize-data-before-sharing": {
-    "hash": "95c598fdd1e7c549948ba13d595bb10a17ae6d14",
-    "date": "2026-11-30"
+    "hash": "aa0c2b513107ff48e1f6bd45de6178ea19c7c18d",
+    "date": "2026-12-03"
   },
   "/en/sign-pdf-without-adobe": {
-    "hash": "e7ff1ec8be2807b0431cccc17f62eb14d258f2d4",
-    "date": "2026-11-30"
+    "hash": "2b6830657bbf2f2092077a4523fa9fa7c8de59be",
+    "date": "2026-12-03"
   },
   "/en/pdf-tools-without-upload": {
-    "hash": "f7766396cc00d9afaa3490a037acf5174bbd43b8",
-    "date": "2026-12-01"
+    "hash": "d32d6c58c491ef8ebec7843ded645b56344f5217",
+    "date": "2026-12-03"
   },
   "/en/open-txt-file": {
-    "hash": "99a7ffc37f713f572567c7b0953e08c7fba49991",
+    "hash": "61e56fa17d5ce55c6bbe38049299e95860a240da",
     "date": "2026-12-03"
   },
   "/en/open-csv-without-excel": {
-    "hash": "b64f344b995312ffe282c51782ef66d6cf8cfa2c",
+    "hash": "10feddb5838c685062eceedd9a855e63dd8b1086",
     "date": "2026-12-03"
   },
   "/en/open-pptx-without-powerpoint": {
-    "hash": "af62c0a92acbfd0d99400095e7f0b300a69949bb",
-    "date": "2026-11-30"
+    "hash": "00003c06dfeaf5463f9df1f405f2beeb04093bdf",
+    "date": "2026-12-03"
   },
   "/en/open-pdf-without-adobe": {
-    "hash": "ae4cf74cb218c12da61db4a23e228a0c1fb5fed7",
-    "date": "2026-11-30"
+    "hash": "81176ab86cca9776feb4c16cd574610a9a9bdb1f",
+    "date": "2026-12-03"
   },
   "/en/fix-arabic-text-copied-from-pdf": {
-    "hash": "3b1cbb3ab641fb90f3979cb0b55c238a9f06d568",
-    "date": "2026-11-30"
+    "hash": "237c34b249656ebb1f69426074f52a1aeb3f8e14",
+    "date": "2026-12-03"
   },
   "/en/cant-edit-text-in-pdf": {
-    "hash": "3b28ade36e076ee723e3ee06a6945dcc9e337cd0",
-    "date": "2026-11-30"
+    "hash": "b8b39be457b9df13adbedbb6621e3368ae669c1b",
+    "date": "2026-12-03"
   },
   "/en/fill-pdf-form-without-acrobat": {
-    "hash": "7e57bd6ece56bd906316b818ce07aeb92649fda1",
-    "date": "2026-11-30"
+    "hash": "7b09b9438086154f38b2529a71a3fea210ed9c8a",
+    "date": "2026-12-03"
   },
   "/en/stirling-pdf-alternative": {
-    "hash": "107842ae01ada60a1616914a1f4f3c9b583e4e02",
-    "date": "2026-11-30"
+    "hash": "b3520f789ae15b5ce548dbc0712c94d41f215f78",
+    "date": "2026-12-03"
   },
   "/en/jsonformatter-alternative": {
-    "hash": "d70740831b12b404fb2412d15cc938c3ffe2e80f",
-    "date": "2026-12-01"
+    "hash": "81ea453a6a4b046ac0ba6b3f672b44dc8edca723",
+    "date": "2026-12-03"
   },
   "/en/reduce-photo-file-size": {
-    "hash": "36e838f527c6514103960de9ace2ffced29ca72e",
-    "date": "2026-11-30"
+    "hash": "6d55ba56e5d50730efcd9617efea50daf018c498",
+    "date": "2026-12-03"
   },
   "/en/open-heic-on-windows": {
-    "hash": "ddde0db9fd62b64f075df707e55ce6138538bc39",
-    "date": "2026-11-30"
+    "hash": "c5b6039d5bff8fef5805dda1a42e98b7f6024d98",
+    "date": "2026-12-03"
   },
   "/en/remove-location-from-photo": {
-    "hash": "5f6e208b78428c53a1955d6aa4b7ee69b58ebe30",
-    "date": "2026-11-30"
+    "hash": "79f86f2b9d3468eb15c286341db923f3dbe37b41",
+    "date": "2026-12-03"
   },
   "/en/remove-background-without-upload": {
-    "hash": "85b77b9defb30c49b60851779ba6c67af6acfc3c",
-    "date": "2026-12-02"
+    "hash": "fdc1a3fa1926405681a92c1f8e33be0033c9d9ca",
+    "date": "2026-12-03"
   },
   "/en/spreadsheet-to-ai-chat": {
-    "hash": "98dddbd05681becfc6f068ed4efa47ab1a2fdfa7",
-    "date": "2026-11-30"
+    "hash": "a747f24cbdfe0c5e8d823d421cb1fd7f92efda09",
+    "date": "2026-12-03"
   },
   "/en/make-markdown-table-from-csv": {
-    "hash": "99327b95a994e14dc21f5e944a6e3cb6c6521242",
-    "date": "2026-11-30"
+    "hash": "be5777c055e5cd01bd45b170ca9acbfbf32724f4",
+    "date": "2026-12-03"
   },
   "/en/what-is-toon-format": {
-    "hash": "3136bc64c9046338591a64d1c1db7f28b2721d69",
-    "date": "2026-11-19"
+    "hash": "d78c2618b3f5460ed53e478f5bdcab176ed78441",
+    "date": "2026-12-03"
   },
   "/en/convert-excel-to-json-for-api": {
-    "hash": "43c51d18faa135840639b1d84c47849e0b982148",
-    "date": "2026-11-30"
+    "hash": "7ed0d73ab4a44797b6541b5d53d0402503f8f7ed",
+    "date": "2026-12-03"
   },
   "/en/split-large-csv": {
-    "hash": "0ea156930116f6b3750f48cbfbfa1d9a1848a0c4",
-    "date": "2026-11-30"
+    "hash": "77ecbb405b64a6f6786c8e991d8c77c413e3e47e",
+    "date": "2026-12-03"
   },
   "/en/json-vs-json-lines": {
-    "hash": "94d6a3dd48f250378a4677ef782c772429c8cb8e",
-    "date": "2026-11-30"
+    "hash": "a27c9c2aaade340933d7ae8fc979464a5e512f74",
+    "date": "2026-12-03"
   },
   "/en/compare-two-json-files": {
-    "hash": "7d3d8ee277d42c6f45c020b4b4b310faac7d09ca",
-    "date": "2026-11-30"
+    "hash": "6be1bc49f79da6001a2c59720263a7fccfd8770d",
+    "date": "2026-12-03"
   },
   "/en/excel-row-and-column-limits": {
-    "hash": "4494960aae0d2ddfddcd766496d306d29dec1936",
-    "date": "2026-11-30"
+    "hash": "89299d8eddbeac58c018ecf3db9d92a03af179db",
+    "date": "2026-12-03"
   },
   "/en/find-hidden-sheets-in-excel": {
-    "hash": "54cfddc21dfde3412526cc027872d6f188ee6f53",
-    "date": "2026-11-30"
+    "hash": "49bf502ecfe492e2b236dcf1f9a037db91578e40",
+    "date": "2026-12-03"
   },
   "/en/excel-to-csv-without-breaking-arabic": {
-    "hash": "bf5bfa994b17d96dca4c2d0cad83bfd0c3edce50",
-    "date": "2026-11-30"
+    "hash": "9b746b5b0498cdf6006f8a79dc510d9ecb68373f",
+    "date": "2026-12-03"
   },
   "/en/read-speaker-notes-without-powerpoint": {
-    "hash": "46a984ad1cd2930b27552727bcb4c802aa3a5e1a",
-    "date": "2026-11-30"
+    "hash": "ef5d84668a335b6514b3dc03ed8030d8a5fe9485",
+    "date": "2026-12-03"
   },
   "/en/compress-video-without-upload": {
-    "hash": "a2f180cb7b3dab855d0c6bad83c9aae5e182d40d",
-    "date": "2026-12-01"
+    "hash": "1e46c5b61ff2ce3dac4dcd9f5af2f3cf90ab46f3",
+    "date": "2026-12-03"
   },
   "/en/file-too-large-for-chatgpt": {
-    "hash": "2dbe364e4c2debd3f2154f87c2e3385d71632a88",
-    "date": "2026-11-30"
+    "hash": "81808955a2dc353e278cbcc96375e8ba814e7888",
+    "date": "2026-12-03"
   },
   "/en/best-free-csv-viewers": {
-    "hash": "422f207c5a33858bf58668044bebc56f077f52ae",
-    "date": "2026-11-30"
+    "hash": "20392afc329bb875945a92cf59c6db31d1783c8f",
+    "date": "2026-12-03"
   },
   "/en/best-free-json-formatters": {
-    "hash": "58deff3d930c44cf9a9242ef7da5e6e96fea7269",
-    "date": "2026-11-30"
+    "hash": "1b01ac2f1898b1c34aa26bfd646e0184307906dc",
+    "date": "2026-12-03"
   },
   "/en/openanydoc-vs-google-sheets-large-files": {
     "hash": "6c9c4248891f8c0da500a969c77a0c1d58cf78d1",
     "date": "2026-12-03"
   },
   "/en/large-csv-test": {
-    "hash": "890346e5df3941ef4c7ec57bf214baaefa49a0f7",
-    "date": "2026-11-30"
+    "hash": "fafe767aeecc2ff5bfc713b2ad12b852e6ba2bab",
+    "date": "2026-12-03"
   },
   "/en/for-teams": {
     "hash": "03ff577375877f2d0cbd07539c8755b64ac4b8cd",
     "date": "2026-12-03"
   },
   "/en/csv-leading-zeros-excel": {
-    "hash": "9727f973b4a6ea7d734dd09d30be37d5bc7c5a75",
-    "date": "2026-12-01"
+    "hash": "83de7debe2bb88b90a5dced64b42879e1c3caae3",
+    "date": "2026-12-03"
   },
   "/en/pdf-on-chromebook": {
-    "hash": "af37b6a42089643b556a2faf1af0510c330f6fd6",
-    "date": "2026-12-01"
+    "hash": "7b33785a73f32eeb2309287925d486e13cf34285",
+    "date": "2026-12-03"
   },
   "/en/pdf-to-ai-chat-with-tables": {
-    "hash": "14d59d4028b24a878bc00f74090b391ec4f5100a",
-    "date": "2026-11-30"
+    "hash": "6b31f6f643ce98d015d139ad8c0a92857739bf81",
+    "date": "2026-12-03"
   },
   "/en/how-many-tokens-is-my-pdf": {
-    "hash": "6b87fca9c73ea26690970a6d5d7f4a379a9e4bc8",
-    "date": "2026-11-30"
+    "hash": "f1cf2ddc3b3422a20e2f0d050f516e7538e43d02",
+    "date": "2026-12-03"
   },
   "/en/word-document-to-ai-chat": {
-    "hash": "8aca7483fb3040cc171b30b9e8f71de3a5eead58",
-    "date": "2026-11-30"
+    "hash": "929792f84194f3aa46214d43f651488aa7c11a19",
+    "date": "2026-12-03"
   },
   "/en/powerpoint-to-ai-chat": {
-    "hash": "34bc2694473438bf4beca798ec20ee390fcede33",
-    "date": "2026-11-30"
+    "hash": "96236ed53b9072ff5102af8d53ed21dcb9060d07",
+    "date": "2026-12-03"
   },
   "/en/how-to-merge-pdf-files": {
-    "hash": "40061e7fd49977fb7ab2ac0529cc4f2a3d64fc94",
-    "date": "2026-11-30"
+    "hash": "ec242ccb31a7a39ea1242cb1af44807b611f64b0",
+    "date": "2026-12-03"
   },
   "/en/how-to-split-a-pdf": {
-    "hash": "43e11abe79c9720153230fb02bbd5134a6e85a1b",
-    "date": "2026-11-30"
+    "hash": "15b1d0470b1e05d96c883cfdf7be603b20209673",
+    "date": "2026-12-03"
   },
   "/en/photos-to-one-pdf": {
-    "hash": "a393ce9219feb265b78b939aae3d30bd0f63ce9c",
-    "date": "2026-11-30"
+    "hash": "713098829e0ceabc4967a53fca44201eb946fefb",
+    "date": "2026-12-03"
   },
   "/en/password-protect-pdf-free": {
-    "hash": "6db1e1e1409236296e641859fa51e67d8247ea97",
-    "date": "2026-11-30"
+    "hash": "0c18570847312c55da963d449e69751297ada369",
+    "date": "2026-12-03"
   },
   "/en/make-scanned-pdf-searchable": {
-    "hash": "25aa50f87ad89f44bf979b23c707024da8d5afe4",
-    "date": "2026-12-02"
+    "hash": "3273cef0ff8a83ea5013dac0f1560140ce323c20",
+    "date": "2026-12-03"
   },
   "/en/guides": {
-    "hash": "5ef6a878ce50759b6f5997ed4c29e872cc6fc093",
-    "date": "2026-11-30"
+    "hash": "958ab36bbd119c8a604f14af4d56b6be83ccf095",
+    "date": "2026-12-03"
   },
   "/en/pdf-tools": {
-    "hash": "4c50d1fa641affe6c2b10ff36ca3906cde1e4952",
-    "date": "2026-12-01"
+    "hash": "9b526acbefae169c36f8511ea8c30dd7760ac6ef",
+    "date": "2026-12-03"
   },
   "/en/video-tools": {
-    "hash": "ebb46256857828becd331cc7d3ffaec64f8fb9ba",
-    "date": "2026-11-29"
+    "hash": "88e979a80d6f09bfd00c87effe5faf9aa78153bf",
+    "date": "2026-12-03"
   },
   "/en/image-tools": {
-    "hash": "69e2a112610ddd0f9678bff15a4f9e1fa7543e07",
+    "hash": "db4ae710f1ba9c2f4530f93567160cba5324d473",
     "date": "2026-12-03"
   },
   "/en/data-tools": {
-    "hash": "e152548f228ad46c89ba3ea133480f0cd10aabab",
+    "hash": "81677445e9f6f75c65217ba655e3c04d786a9cd9",
     "date": "2026-12-03"
   },
   "/en/ai-tools": {
-    "hash": "ccf6543eaac07e7c5c01340a3bee260705b6c7c9",
-    "date": "2026-12-01"
+    "hash": "8f6689499747e24f263e6a5aa56b637d2f485acb",
+    "date": "2026-12-03"
   },
   "/en/office-tools": {
-    "hash": "639bf018f25e22809f81b09c43cb268b41f730ff",
-    "date": "2026-12-01"
+    "hash": "1164ea7e336b3ecf77c37519019379cd98d0125e",
+    "date": "2026-12-03"
   },
   "/en/all-tools": {
-    "hash": "f61b8fa7d1f235b54151f7349fbe83bcfc547421",
+    "hash": "50b90725ea16ad7b130a5cc2f78a5ca455e3d00a",
     "date": "2026-12-03"
   },
   "/en/pdf-viewer": {
@@ -1168,251 +1168,251 @@
     "date": "2026-11-24"
   },
   "/ar/fix-arabic-csv-in-excel": {
-    "hash": "fdbdaea0140703692c935278eda2ae1074893747",
-    "date": "2026-11-30"
+    "hash": "b5a7a14f41e705d622b97968704c8968a50cc694",
+    "date": "2026-12-03"
   },
   "/ar/csv-opens-in-one-column": {
-    "hash": "63222a84c5a8488f83f22f1970cde7ff787f13d8",
-    "date": "2026-11-30"
+    "hash": "1bf96b807b62180e39c699dade2609835b887ebd",
+    "date": "2026-12-03"
   },
   "/ar/csv-too-big-for-excel": {
-    "hash": "ccfd81f40059c4172c3828569ca82142d2030310",
+    "hash": "3345d6c7d9574ac9a2e82aeb4833e932fcb10956",
     "date": "2026-12-03"
   },
   "/ar/json-unexpected-token": {
-    "hash": "4b73d10647fabb4c107c5c4832fd672bd7f024aa",
-    "date": "2026-11-30"
+    "hash": "0c34931005ab3a5bf05e95bb0976411affdbe341",
+    "date": "2026-12-03"
   },
   "/ar/check-file-upload": {
-    "hash": "a4a2d0604b47beff59f8b672fe1a1e19872b85ae",
-    "date": "2026-11-30"
+    "hash": "87ca6cc0b969a8c5e09a6b36f5bfc3a33c79f3f0",
+    "date": "2026-12-03"
   },
   "/ar/open-json-file": {
-    "hash": "80e2854d9a073054d1d76f91189c0cab52e98f91",
-    "date": "2026-11-30"
+    "hash": "d8a06ce59a4045daf3b95662935622f428494780",
+    "date": "2026-12-03"
   },
   "/ar/open-xlsx-without-excel": {
-    "hash": "10a1c3b80a2ea0be6a2d360555929a9815410a1d",
-    "date": "2026-11-30"
+    "hash": "bfbec2fe6ef9abe2cb70e854039a88122db1065b",
+    "date": "2026-12-03"
   },
   "/ar/open-docx-without-word": {
-    "hash": "54ef304f6424f517ab9cc80a89c6c101821274d4",
-    "date": "2026-11-30"
+    "hash": "58100ee4c52614a110bdb7fe00f5caf381e6ec55",
+    "date": "2026-12-03"
   },
   "/ar/csv-vs-excel-vs-json": {
-    "hash": "83004faffebeb47cc8ca2fcb5b950a83c5035d41",
-    "date": "2026-11-20"
+    "hash": "569b428b3be4e72e905d733309f035b7b692900c",
+    "date": "2026-12-03"
   },
   "/ar/anonymize-data-before-sharing": {
-    "hash": "6d81d6cc141fdd7e05dd51f4988a843a0b71f066",
-    "date": "2026-11-30"
+    "hash": "3fa191538fc73d47cb0ddd56172cfd77e896829d",
+    "date": "2026-12-03"
   },
   "/ar/sign-pdf-without-adobe": {
-    "hash": "59f9a5890aeb1d2f6cf857a5f5ca170a96dbe2fa",
-    "date": "2026-11-30"
+    "hash": "16eedceae748285c5e0ff83b578d804adeb4037a",
+    "date": "2026-12-03"
   },
   "/ar/pdf-tools-without-upload": {
-    "hash": "633dad72f984cab382999e980062f9af360f7329",
-    "date": "2026-12-01"
+    "hash": "b518d638f3b7a0d7e5340fa910ca8734ac2f5574",
+    "date": "2026-12-03"
   },
   "/ar/open-txt-file": {
-    "hash": "78da92a77a436acd89c628b6e6e61e994a635755",
+    "hash": "02dcdeffa84d4c637111985d5e176337e6b9ba0b",
     "date": "2026-12-03"
   },
   "/ar/open-csv-without-excel": {
-    "hash": "4cdfd10b4c90d879861bd1a068b52ec7ca84b646",
+    "hash": "43d5c9a37332572b6bef63978023024c47e52b3c",
     "date": "2026-12-03"
   },
   "/ar/open-pptx-without-powerpoint": {
-    "hash": "35e9572421367135501b602fc1f1e7337fd30b23",
-    "date": "2026-11-30"
+    "hash": "2f0c001a738f606c940787e137cf4ea5b2fbef36",
+    "date": "2026-12-03"
   },
   "/ar/open-pdf-without-adobe": {
-    "hash": "c938795107a5f6fbfab041d019d676d56ed680c5",
-    "date": "2026-11-30"
+    "hash": "bcf4f2fff5c76bd566d299f83eccf0d4dfdac52e",
+    "date": "2026-12-03"
   },
   "/ar/fix-arabic-text-copied-from-pdf": {
-    "hash": "f6b7c2c7d07742c7d50367944020119728b6f1b2",
-    "date": "2026-11-30"
+    "hash": "701990855bd32d3330d63b06e28686f9e65c56bc",
+    "date": "2026-12-03"
   },
   "/ar/cant-edit-text-in-pdf": {
-    "hash": "96c180dcf14a2da442078c30c05613eb64d0effb",
-    "date": "2026-11-30"
+    "hash": "74ac83acc1cd62b31932b1182a10531a7ad8c3e9",
+    "date": "2026-12-03"
   },
   "/ar/fill-pdf-form-without-acrobat": {
-    "hash": "2ef57533670b52b60593800df9c619e88f3da237",
-    "date": "2026-11-30"
+    "hash": "75385e6e1fc5efbdf7a989ddbc33cd5838792659",
+    "date": "2026-12-03"
   },
   "/ar/stirling-pdf-alternative": {
-    "hash": "2022e141e96ccd03cfb88d3f13486a7546d05cb4",
-    "date": "2026-11-30"
+    "hash": "fc086a326f1a5f31bc758ccf9a427186fb38bbbc",
+    "date": "2026-12-03"
   },
   "/ar/jsonformatter-alternative": {
-    "hash": "2af84e5a642b9f5e7dc9154974055c86ff4dc220",
-    "date": "2026-11-30"
+    "hash": "ce8af5db832211e5e6af7e89e5a20e320b39866c",
+    "date": "2026-12-03"
   },
   "/ar/reduce-photo-file-size": {
-    "hash": "3a01e93bdcc7eab1d060fd1c06dc14c700a2650c",
-    "date": "2026-11-30"
+    "hash": "5e14f3eb4b3ebf598c75d1af61f1de76c6053585",
+    "date": "2026-12-03"
   },
   "/ar/open-heic-on-windows": {
-    "hash": "43b91896a242a49626e83c583bdd927f3796401f",
-    "date": "2026-11-30"
+    "hash": "d2377bcc8636a13683f80bcff7e580b59cda2d44",
+    "date": "2026-12-03"
   },
   "/ar/remove-location-from-photo": {
-    "hash": "bf0e5ba8dd8551a7f11a1ae30f66d0dc54cc3394",
-    "date": "2026-11-30"
+    "hash": "06ee82074f0673288d9e3b996e6dd64a96f288bf",
+    "date": "2026-12-03"
   },
   "/ar/remove-background-without-upload": {
-    "hash": "ad23f479a00b5405b0697d436b7f9b47a1cbc9d5",
-    "date": "2026-12-02"
+    "hash": "9f70bf87c48fc6bc98d4415b50946037afa01784",
+    "date": "2026-12-03"
   },
   "/ar/spreadsheet-to-ai-chat": {
-    "hash": "ec8ebbe10b0aa65d15815673499051556a93b568",
-    "date": "2026-11-30"
+    "hash": "7a5eeed1f7293e9603d2ab89db7a90f3a630a8df",
+    "date": "2026-12-03"
   },
   "/ar/make-markdown-table-from-csv": {
-    "hash": "ccb1a3575a29703f2979a6b74b3199b694a1d0be",
-    "date": "2026-12-01"
+    "hash": "dcb1ac23e70514e3008cdaa6cc5d9fa764ae18c8",
+    "date": "2026-12-03"
   },
   "/ar/what-is-toon-format": {
-    "hash": "41704a737fbf7c435c1f35cbc272d39efb3673b2",
-    "date": "2026-11-19"
+    "hash": "82346b220d7d67c8a7192b825ac1c7bae810f4e6",
+    "date": "2026-12-03"
   },
   "/ar/convert-excel-to-json-for-api": {
-    "hash": "bdddc02108dab7ae673322e35426378647eb9c1c",
-    "date": "2026-11-30"
+    "hash": "29a3dee98fecc6995d7664c10643fc1ec2cffcd5",
+    "date": "2026-12-03"
   },
   "/ar/split-large-csv": {
-    "hash": "103500baa1ddf1327e4fb0642960e494af61bdf3",
-    "date": "2026-11-30"
+    "hash": "28c30b545831eb3d764849cb1c74d8e7555e451c",
+    "date": "2026-12-03"
   },
   "/ar/json-vs-json-lines": {
-    "hash": "952e87a28b32965ebf974ea8db5bd82e3c97f789",
-    "date": "2026-11-30"
+    "hash": "883e549d900e02fc23436b14741034a1a9027298",
+    "date": "2026-12-03"
   },
   "/ar/compare-two-json-files": {
-    "hash": "1d0fbfea18c1ab374326a905ac594a767046f554",
-    "date": "2026-11-30"
+    "hash": "7cff1c0f8c4f1166e9068f2804c8428c3449afeb",
+    "date": "2026-12-03"
   },
   "/ar/excel-row-and-column-limits": {
-    "hash": "fc5696b4adcdddec1132bbbcbb792e5711a4b430",
-    "date": "2026-11-30"
+    "hash": "c08ab4a45c3f5b5c26ea3f685438e5eb129c4754",
+    "date": "2026-12-03"
   },
   "/ar/find-hidden-sheets-in-excel": {
-    "hash": "125d7874c205a3a28c9da61d592980f4f6e4b457",
-    "date": "2026-11-30"
+    "hash": "ecd0971a2e8d8dc6c5ff1deeedc1890a650e230e",
+    "date": "2026-12-03"
   },
   "/ar/excel-to-csv-without-breaking-arabic": {
-    "hash": "4cd8e4554c2b93bc056547c75710b00484136ea1",
-    "date": "2026-11-30"
+    "hash": "9b25a3a59367a664c475b43d95963bc6dc7e59da",
+    "date": "2026-12-03"
   },
   "/ar/read-speaker-notes-without-powerpoint": {
-    "hash": "d152fc2c0b7ce7aecbd70b8b7409a87391b20e0b",
-    "date": "2026-12-01"
+    "hash": "3c90fcd6a0e8e26a8327816ca4cebf293314fa0b",
+    "date": "2026-12-03"
   },
   "/ar/compress-video-without-upload": {
-    "hash": "993146527e8ca7492ea610bd0e9288b08d42360f",
-    "date": "2026-11-30"
+    "hash": "a3397d8d44c12970fe9c6895556750ea80ad1b38",
+    "date": "2026-12-03"
   },
   "/ar/file-too-large-for-chatgpt": {
-    "hash": "6fbf575e1c35ef2ed5c71f311318e58aabe83917",
-    "date": "2026-11-30"
+    "hash": "aae396d1cbba22d07d5460809f202545e7d37d45",
+    "date": "2026-12-03"
   },
   "/ar/best-free-csv-viewers": {
-    "hash": "fa9ced64b114e87ffabe6d9ebedc86ed8a73e83b",
-    "date": "2026-11-30"
+    "hash": "bf431b9603622946ed7589f8dd7377f519b097ac",
+    "date": "2026-12-03"
   },
   "/ar/best-free-json-formatters": {
-    "hash": "a65d6557613d2e198088c77e567db94929674763",
-    "date": "2026-11-30"
+    "hash": "e1da02252f0b0fe8447bc22340abcaf105eb1b57",
+    "date": "2026-12-03"
   },
   "/ar/openanydoc-vs-google-sheets-large-files": {
     "hash": "04e5354f2c46b334df3b7d5fcca60db271aa7998",
     "date": "2026-12-03"
   },
   "/ar/large-csv-test": {
-    "hash": "46272b8a4a447b520a9f6529edc2b2dc4da11ec1",
-    "date": "2026-11-30"
+    "hash": "af51eaf5894781fc9daf480ee0a1da46cf1c55de",
+    "date": "2026-12-03"
   },
   "/ar/for-teams": {
     "hash": "d77a5fdc831b736ba7b9fb6d20fc527f4df8f775",
     "date": "2026-12-03"
   },
   "/ar/csv-leading-zeros-excel": {
-    "hash": "26671cea896b32f52e54e4208c9130a2af0e5968",
-    "date": "2026-12-01"
+    "hash": "a05cf6787b668dd5d2a1f7413b4087f96d5e4069",
+    "date": "2026-12-03"
   },
   "/ar/pdf-on-chromebook": {
-    "hash": "07cf1f55af89d14241cf74c8fa327014887fc95e",
-    "date": "2026-12-01"
+    "hash": "28cb121fa2fbf6addcc27aa3d2414943915e1371",
+    "date": "2026-12-03"
   },
   "/ar/pdf-to-ai-chat-with-tables": {
-    "hash": "c011aab9aa597dfa2918267f239f137d77bde42a",
-    "date": "2026-11-30"
+    "hash": "4f7065ddff3471bb9cd01ef57e1d2ab9d43ebb94",
+    "date": "2026-12-03"
   },
   "/ar/how-many-tokens-is-my-pdf": {
-    "hash": "26460c4489b092dfd415ca0a5d068ceb4abacc5d",
-    "date": "2026-11-30"
+    "hash": "cf2b6ec54818f0713525067f83d9bca069afc27e",
+    "date": "2026-12-03"
   },
   "/ar/word-document-to-ai-chat": {
-    "hash": "a952f415faf561523c41816f7392170792d898a8",
-    "date": "2026-11-30"
+    "hash": "96d65598c18b8d5414e014d71839357095c5d04e",
+    "date": "2026-12-03"
   },
   "/ar/powerpoint-to-ai-chat": {
-    "hash": "7de2f152865f94fd41462492e395a070f7ff0800",
-    "date": "2026-11-30"
+    "hash": "d3f74c60ec45ebfcc0892b4bf1c461e5ac8987e2",
+    "date": "2026-12-03"
   },
   "/ar/how-to-merge-pdf-files": {
-    "hash": "c333b2f58a0423ee3dd321869821632371592061",
-    "date": "2026-11-30"
+    "hash": "098e553d7558744482c45fb9edc2de41ee19f67a",
+    "date": "2026-12-03"
   },
   "/ar/how-to-split-a-pdf": {
-    "hash": "01d8f0283f6dbd814946d929195ad71679e018e7",
-    "date": "2026-11-30"
+    "hash": "49fc5c72c994a7559eca4cf6fb9548403536953f",
+    "date": "2026-12-03"
   },
   "/ar/photos-to-one-pdf": {
-    "hash": "4292b63916f361d2b260c91ccae097b1399967fb",
-    "date": "2026-11-30"
+    "hash": "03b78e894d9e538fbce0d86e51138b04a7b88133",
+    "date": "2026-12-03"
   },
   "/ar/password-protect-pdf-free": {
-    "hash": "4eca5b4ccbbdadd3e0c1611e61a1efff8446fc15",
-    "date": "2026-11-30"
+    "hash": "710d85ef9f483960bb47da231916e0354b8b7b0d",
+    "date": "2026-12-03"
   },
   "/ar/make-scanned-pdf-searchable": {
-    "hash": "f40a2f1ac9243595db02725ecdff7a06692cf841",
-    "date": "2026-12-02"
+    "hash": "f9074b718a5969713ba8cd23656150dc551c20fe",
+    "date": "2026-12-03"
   },
   "/ar/guides": {
-    "hash": "7c2f3a0cc31cf3d0ccad7605740d84f98de957ab",
-    "date": "2026-11-30"
+    "hash": "cf47f3a4c12ad90bfd30f612edaa854141d766da",
+    "date": "2026-12-03"
   },
   "/ar/pdf-tools": {
-    "hash": "8ce0100cc041336c508350db715eea6f397eafc2",
-    "date": "2026-12-01"
+    "hash": "eb241693b8b5854f43156261f0d44b94d55db067",
+    "date": "2026-12-03"
   },
   "/ar/video-tools": {
-    "hash": "8656a5d63f3ba33893da6391759769a43c446f4f",
-    "date": "2026-11-29"
+    "hash": "a21cabd3652b6dd8aa1edf5e3a3dbd4ccf47fbce",
+    "date": "2026-12-03"
   },
   "/ar/image-tools": {
-    "hash": "b8320b0d9b263e844d8411fd45c9e01f41a7bbfc",
+    "hash": "69130b7fbd292e89255acf781a3f0ff8574f592a",
     "date": "2026-12-03"
   },
   "/ar/data-tools": {
-    "hash": "2011e2a745bfa1e2340c1d6fed729c0513460549",
+    "hash": "95f82785c87204d98acae12f285c67c6e587bcf2",
     "date": "2026-12-03"
   },
   "/ar/ai-tools": {
-    "hash": "7da676d5a091b83da99f9ff0aafb9369319bd198",
-    "date": "2026-12-01"
+    "hash": "947cbc18d3cf7c973a298a099e098d8b8e2d8a2f",
+    "date": "2026-12-03"
   },
   "/ar/office-tools": {
-    "hash": "07aa067d717f824edb03ca4a9af53e00f5d58988",
-    "date": "2026-12-01"
+    "hash": "7dead0b1ac85e9641b0f9d3cecf3bc995b38cfc1",
+    "date": "2026-12-03"
   },
   "/ar/all-tools": {
-    "hash": "32f5547970f06bd3e794bb0ae74baf07c4507f4c",
+    "hash": "9e6ca81d90c6d9ef9283a81d266b78294cebb2cd",
     "date": "2026-12-03"
   },
   "/ar/pdf-viewer": {
