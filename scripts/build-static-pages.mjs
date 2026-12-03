@@ -317,7 +317,8 @@ const websiteId = `${SITE_ORIGIN}/#website`
 // A page's last content change is known only after every page is rendered (src/data/pageDates.json, below), so its JSON-LD carries
 // this mark, followed by a floor date for guides (their `updated`), and the dates are filled in once they are known.
 const PAGE_DATE_MARK = '__PAGE_DATE__'
-const organizationReference = { '@type': 'Organization', '@id': organizationId, name: AUTHOR_NAME, url: `${SITE_ORIGIN}/en/about` }
+// A guide's author, linking to the About page in the guide's own language.
+const guideAuthor = (locale) => ({ '@type': 'Organization', '@id': organizationId, name: AUTHOR_NAME, url: `${SITE_ORIGIN}/${locale}/about` })
 
 // The day each page's content last changed (the sitemap's lastmod, worked out at the end of this script); read here too, so a
 // guide's Article dateModified is never older than its lastmod.
@@ -367,7 +368,7 @@ function renderSeoPage(locale, address, rootMarkup, shellOptions) {
   const structuredData = []
   if (address === '/') {
     structuredData.push(
-      { '@context': 'https://schema.org', '@type': 'WebSite', '@id': websiteId, name: SITE_NAME, alternateName: ['Open Any Doc', 'OpenAnyDoc.com', 'openanydoc.com'], url: `${SITE_ORIGIN}/`, inLanguage: locale, description: SITE_DESCRIPTION[locale], publisher: { '@id': organizationId } },
+      { '@context': 'https://schema.org', '@type': 'WebSite', '@id': websiteId, name: SITE_NAME, alternateName: ['Open Any Doc', 'openanydoc', 'OpenAnyDoc.com', 'openanydoc.com'], url: `${SITE_ORIGIN}/`, inLanguage: locale, description: SITE_DESCRIPTION[locale], publisher: { '@id': organizationId } },
       {
         '@context': 'https://schema.org',
         '@type': 'Organization',
@@ -441,7 +442,7 @@ function renderSeoPage(locale, address, rootMarkup, shellOptions) {
       image: `${SITE_ORIGIN}${shareImage.path}`,
       datePublished: `${guidePage.published}T00:00:00+00:00`,
       dateModified: `${PAGE_DATE_MARK}${guidePage.updated ?? guidePage.published}`,
-      author: organizationReference,
+      author: guideAuthor(locale),
       publisher: { '@type': 'Organization', '@id': organizationId, name: SITE_NAME, logo: { '@type': 'ImageObject', url: `${SITE_ORIGIN}/logo.png` } },
       mainEntityOfPage: pageUrl,
       isPartOf: { '@id': websiteId },
