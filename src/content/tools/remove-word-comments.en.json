@@ -3,21 +3,6 @@
   "description": "Remove every comment from a Word document and accept or reject all tracked changes in your browser, for a clean .docx to send. Free, no upload.",
   "heading": "Remove comments from Word",
   "subtitle": "Delete all comments and accept or reject every tracked change in a Word document, for a clean copy to send.",
-  "intro": "Clean a DOCX file before you send it: every comment and its replies is removed, and tracked changes are either all accepted or all rejected, so the reader sees only the final text. It is useful before sending a contract, a CV or a report outside your team. The rest of the document stays as it was. The file is cleaned in your browser and never uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your document is cleaned by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Comments and replies",
-      "text": "Every comment is removed together with its replies."
-    },
-    {
-      "title": "Tracked changes settled",
-      "text": "Accept all or reject all tracked changes, so no markup is left in the file."
-    }
-  ],
   "stepsTitle": "How to remove comments from a Word document",
   "steps": [
     {
@@ -33,27 +18,11 @@
       "text": "Click Clean and download to get the clean Word document."
     }
   ],
-  "handlesTitle": "What Remove comments handles",
-  "handles": [
-    "Files: .docx documents (Word 2007 and later).",
-    "Comments: every comment and its replies.",
-    "Tracked changes: all accepted or all rejected.",
-    "Result: a clean .docx; the rest of the document is unchanged."
-  ],
   "limits": [
     "It is all or nothing: you can't keep some comments and remove others.",
     "Tracked changes are all accepted or all rejected, not one by one.",
-    "Old .doc files can't be read; save them as .docx first."
-  ],
-  "worksBest": [
-    "Contracts before signing",
-    "CVs and cover letters",
-    "Reports leaving the team"
-  ],
-  "mayNotKeep": [
-    "Comments you wanted to keep",
-    "Changes you would accept one by one",
-    "Old .doc files"
+    "Old .doc files can't be read; save them as .docx first.",
+    "May not keep: Comments you wanted to keep; Changes you would accept one by one; Old .doc files."
   ],
   "faqTitle": "Remove Word comments: questions",
   "faq": [
@@ -85,5 +54,6 @@
         "path": "/word-metadata"
       }
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

@@ -2,22 +2,7 @@
   "title": "JPG to PNG – Convert JPG Images Free, No Upload | OpenAnyDoc",
   "description": "Convert JPG photos to PNG in your browser, so further edits don't lose quality, or to meet a form that asks for PNG. Many at once, free, nothing uploaded.",
   "heading": "Convert JPG to PNG",
-  "subtitle": "Save JPG pictures as PNG for editing or for forms that ask for it; nothing is uploaded.",
-  "intro": "Convert JPG photos to PNG when a form, an app or a print shop asks for PNG, or before you edit a picture several times, because PNG saves without losing more detail each time. Phone photos are turned upright first, and you can add as many pictures as you like and download them as one ZIP.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your pictures are read and changed by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "No further loss",
-      "text": "PNG stores every pixel exactly, so later edits don't wear the picture down."
-    },
-    {
-      "title": "Many at once",
-      "text": "Add as many pictures as you like; one result downloads as a picture, several as one ZIP file."
-    }
-  ],
+  "subtitle": "Save JPG pictures as PNG for editing or for forms that ask for it.",
   "stepsTitle": "How to convert JPG to PNG",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Download",
       "text": "Download the PNG, or a ZIP of all of them."
     }
-  ],
-  "handlesTitle": "What JPG to PNG handles",
-  "handles": [
-    "Files: .jpg and .jpeg photos and pictures.",
-    "Phone photos: turned upright from their orientation tag.",
-    "Output: lossless PNG at full size.",
-    "Batch: many pictures in one ZIP."
   ],
   "limits": [
     "PNG files of photos are much larger than the JPG they came from.",

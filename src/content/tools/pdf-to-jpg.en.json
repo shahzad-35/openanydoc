@@ -2,22 +2,7 @@
   "title": "PDF to JPG High Quality – 300 dpi Pages | OpenAnyDoc",
   "description": "PDF to JPG high quality: every page or the ones you click, up to 300 dpi with a quality slider. Locked PDFs need unlocking; the file stays on your device.",
   "heading": "PDF to JPG High Quality",
-  "subtitle": "Turn every page, or only the pages you click, into JPG pictures at the resolution you choose; the file stays on your device.",
-  "intro": "A form on a website accepts only pictures, a chat app shows a PDF as a bare attachment, or you need one page of a report inside a slide. OpenAnyDoc does PDF to JPG high quality conversion in the browser, at up to 300 dpi and a JPG quality you set yourself, so a contract or a bank statement is not sent to a conversion site to become a picture. Open the PDF, click the pages you want or leave them all, and choose a resolution and a JPG quality. One page downloads as a single .jpg, and several pages arrive together in a ZIP.",
-  "features": [
-    {
-      "title": "Three resolutions",
-      "text": "Screen (72 dpi), Standard (150 dpi) or Print (300 dpi). An A4 page comes out at about 1240 × 1754 pixels at 150 dpi and about 2480 × 3508 at 300 dpi."
-    },
-    {
-      "title": "A quality slider",
-      "text": "Set JPG quality from 60% to 100%; it starts at 85%. Lower numbers give smaller files and more visible blur around small text."
-    },
-    {
-      "title": "Only the pages you need",
-      "text": "Click thumbnails to pick pages. With none picked, every page is converted, and a line under the buttons says which it will be."
-    }
-  ],
+  "subtitle": "Turn every page, or only the pages you click, into JPG pictures at the resolution you choose.",
   "stepsTitle": "How to convert PDF to JPG",
   "steps": [
     {
@@ -32,18 +17,6 @@
       "title": "Convert and download",
       "text": "Click Convert to pictures. One page downloads as a .jpg; several come in a ZIP named after your PDF."
     }
-  ],
-  "handlesTitle": "What PDF to JPG handles",
-  "handles": [
-    "Pages: all of them, or the ones you click, in page order.",
-    "Resolution: 72 dpi for screens and chat, 150 dpi for documents and slides, 300 dpi for printing.",
-    "JPG quality from 60% to 100% in steps of 5.",
-    "File names: the PDF's name with -page-01, -page-02 and so on, so the pictures sort in page order.",
-    "A PNG option in the Format list, for pages that are mostly text or line drawings."
-  ],
-  "whatHappens": [
-    "Your browser draws each chosen page onto a white canvas at the resolution you picked, with its text, vector drawings and pictures together, exactly as a PDF reader would show it. The canvas is then saved as a JPEG at your quality setting.",
-    "A JPG is a flat picture: the text on it can no longer be selected or searched, and form fields and links stop working. When you convert more than one page, the pictures are packed into one ZIP file on your device; a single page is handed over as a plain .jpg with no ZIP around it."
   ],
   "limits": [
     "PDFs that need a password to open can't be converted; remove the password with Unlock PDF first.",
@@ -71,10 +44,6 @@
       "answer": "Choose Print (300 dpi) and move JPG quality to 100%. A page still becomes a picture with a fixed number of pixels, and JPG compression leaves a little blur around letters at lower settings; for pages of text, PNG in the Format list stays sharper."
     },
     {
-      "question": "Can I convert only one page of the PDF?",
-      "answer": "Yes. Click that page's thumbnail and then Convert to pictures. The page downloads as a single .jpg file, not a ZIP."
-    },
-    {
       "question": "Can I use a password-protected PDF?",
       "answer": "Not directly: a PDF that needs a password to open can't be read by this tool. If you know the password, remove it with Unlock PDF, which also runs in your browser, then try again.",
       "link": {
@@ -89,10 +58,6 @@
         "text": "Extract images from PDF",
         "path": "/extract-pdf-images"
       }
-    },
-    {
-      "question": "Is there a page or size limit?",
-      "answer": "There is no fixed limit. Pages are drawn one after another with a progress bar, and your device's memory decides how far a very long PDF at 300 dpi gets."
     }
   ]
 }

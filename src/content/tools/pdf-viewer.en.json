@@ -2,22 +2,7 @@
   "title": "PDF Viewer Online – Search and Copy Text | OpenAnyDoc",
   "description": "PDF viewer online: thumbnails, search, text you can copy and a password box for locked files. View only, no editing; the file stays on your device.",
   "heading": "PDF Viewer Online",
-  "subtitle": "Drop a PDF to read it page by page, search it and copy its text; the file stays on your device.",
-  "intro": "A PDF arrives as an attachment and the computer in front of you has no PDF reader you trust, or will not let you install one: a library PC, a locked-down office laptop, a relative's tablet. This is a PDF viewer online: OpenAnyDoc draws every page in the browser, in one scroll, with thumbnails down the side. Search the text, select and copy it (Arabic comes out in reading order), zoom up to 400%, rotate the pages, and type the password if the file is locked. It shows the PDF and does not change it; editing, signing and filling forms are separate tools.",
-  "features": [
-    {
-      "title": "Search and copy in reading order",
-      "text": "Find a word across every page with highlighted matches, match case or whole words, and copy text that keeps its order, right to left for Arabic."
-    },
-    {
-      "title": "Password-protected PDFs",
-      "text": "A locked PDF asks for its password in a box on this page. The password is used only in this tab and is never stored or sent."
-    },
-    {
-      "title": "Opens with no connection",
-      "text": "Once this page has loaded, a PDF opens without a network."
-    }
-  ],
+  "subtitle": "Drop a PDF to read it page by page, search it and copy its text.",
   "stepsTitle": "How it works: from attachment to searchable pages",
   "steps": [
     {
@@ -36,16 +21,6 @@
       "title": "Type the password if it asks",
       "text": "A protected PDF shows a password box. A wrong password lets you try again, and cancelling leaves the file closed."
     }
-  ],
-  "handlesTitle": "What the PDF viewer handles",
-  "handles": [
-    "Files: PDF documents (.pdf) from any app, including long ones, because pages are drawn as you reach them.",
-    "Navigation: page thumbnails, a page counter with go to page, previous and next, and continuous scrolling.",
-    "View: zoom from 50% to 400%, fit to width or to the page, and rotation.",
-    "Text: search with highlighted matches, match case and whole words, and text you can select and copy.",
-    "Arabic: text is searched and selected in reading order, right to left.",
-    "Protected files: a password prompt for PDFs that need one.",
-    "Forms: fillable fields are shown with their values."
   ],
   "screenshot": {
     "alt": "The PDF viewer showing a page with thumbnails on the side and the page counter, zoom and search in the toolbar",
@@ -152,34 +127,6 @@
         "text": "fix Arabic text copied from a PDF",
         "path": "/fix-arabic-text-copied-from-pdf"
       }
-    },
-    {
-      "question": "Can I translate a PDF between English and Arabic?",
-      "answer": "Not in the viewer, which only shows the file. Translate PDF does it on your device, English to Arabic or Arabic to English, and gives you the translated text as a Word document.",
-      "link": {
-        "text": "Translate PDF",
-        "path": "/translate-pdf"
-      }
-    },
-    {
-      "question": "Can I fill in or edit the PDF?",
-      "answer": "Not here. You can type into form fields to read a form through, but the entries are not saved into the file. Fill PDF form saves your answers, and Edit PDF and Sign PDF are separate tools too.",
-      "link": {
-        "text": "Fill PDF form",
-        "path": "/fill-pdf"
-      }
-    },
-    {
-      "question": "Can I open a PDF on my iPhone or Android phone?",
-      "answer": "Yes. Open this page in the phone's browser and choose the PDF; there is no app to install. On a phone the thumbnails open from the toolbar. On a Chromebook it works in Chrome too; see how to open and edit a PDF on a Chromebook.",
-      "link": {
-        "text": "how to open and edit a PDF on a Chromebook",
-        "path": "/pdf-on-chromebook"
-      }
-    },
-    {
-      "question": "Is there a maximum file size?",
-      "answer": "No fixed one. Pages are drawn only as you reach them, so long PDFs open, and the real limit is your device's memory. Files over 50 MB show a warning first and are still tried."
     }
   ]
 }

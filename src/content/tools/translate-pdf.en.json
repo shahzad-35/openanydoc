@@ -2,22 +2,7 @@
   "title": "Translate PDF – English to Arabic, No Upload | OpenAnyDoc",
   "description": "Translate a PDF between English and Arabic in your browser and get an editable Word document, headings and pictures kept. Free, nothing is uploaded.",
   "heading": "Translate PDF",
-  "subtitle": "Translate a PDF from English to Arabic or Arabic to English into an editable Word document; nothing is uploaded.",
-  "intro": "Translate a PDF online without sending it anywhere: the text is read from each page, translated on your device by an English–Arabic translation model that runs in your browser, and written into a Word document you can edit. Headings, lists and pictures stay where they were, and Arabic comes out right to left. Machine translation makes mistakes, so the result is a Word file you can fix, not a locked PDF. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The translation runs in your own browser; neither the file nor its text is sent to a translation service."
-    },
-    {
-      "title": "Editable result",
-      "text": "A Word document with headings, lists and pictures, so a wrong word is easy to fix."
-    },
-    {
-      "title": "Both directions",
-      "text": "English to Arabic and Arabic to English, picked for you from the file's text."
-    }
-  ],
+  "subtitle": "Translate a PDF from English to Arabic or Arabic to English into an editable Word document.",
   "stepsTitle": "How to translate a PDF",
   "steps": [
     {
@@ -36,13 +21,6 @@
       "title": "Download",
       "text": "Download the .docx file and open it in Word or any word processor."
     }
-  ],
-  "handlesTitle": "What Translate PDF handles",
-  "handles": [
-    "English to Arabic and Arabic to English.",
-    "Headings, paragraphs and bulleted lists, each translated as a whole.",
-    "Pictures, placed in the flow where they sat on the page.",
-    "Numbers and codes without letters, kept as they are."
   ],
   "limits": [
     "Machine translation makes mistakes, more so with names, terms and short fragments; check what matters before you share it.",
@@ -88,14 +66,6 @@
         "text": "Translate document",
         "path": "/translate-document"
       }
-    },
-    {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I translate a PDF from English to Arabic?",
-      "answer": "Translate a PDF by reading its text, translating it and writing it into an editable document, because Arabic text does not fit the boxes of an English PDF. In OpenAnyDoc, choose the PDF and the direction, and the text is translated on your device into a Word document you can correct; the file is never uploaded."
     }
   ]
 }

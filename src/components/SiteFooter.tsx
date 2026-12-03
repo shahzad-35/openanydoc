@@ -2,15 +2,13 @@ import type { ReactNode } from 'react'
 import { localizePath, useT } from '../i18n'
 import { CONTACT_EMAIL } from '../legalContent'
 import { BREADCRUMB_CHEVRON_PATH, CHECK_ICON_PATH, SOCIAL_ICON_PATHS, breadcrumbClasses, footerClasses, legalFooterLinks } from '../pages/changelogMarkup'
-import { SOCIAL_PROFILES, guideAddresses, pageSeo } from '../seo'
+import { REPOSITORY_URL, SOCIAL_PROFILES, guideAddresses, pageSeo } from '../seo'
 import { ALL_TOOLS_PATH } from '../tools/registry'
-import { findBreadcrumbParent, viewers, type Viewer } from '../viewers'
-import { MiniFormatIcon, Wordmark, type MiniFormat } from './KitIcon'
-import NewBadge from './NewBadge'
+import { findBreadcrumbParent, viewers } from '../viewers'
+import { Wordmark } from './KitIcon'
 import { useInstallOption, useIsAvailableOffline } from '../pwa'
 
 const pagesWithOwnAddress = viewers.filter((viewer) => viewer.toolPath)
-const viewerGlyphs: Partial<Record<Viewer['id'], MiniFormat>> = { csv: 'csv', text: 'txt', json: 'json', excel: 'xlsx', word: 'docx', powerpoint: 'pptx', pdf: 'pdf', image: 'image', epub: 'epub' }
 
 // A link that changes the page without reloading (the app has no router package); modified clicks open a new tab as usual.
 // `path` is the address without its language ('/csv-viewer'); the link goes to the page in the current language.
@@ -114,6 +112,11 @@ export default function SiteFooter({ currentPath, onNavigate }: { currentPath: s
               <Wordmark withMark />
             </p>
             <p className={footerClasses.brandText}>{t('footer.text')}</p>
+            <p className={footerClasses.openSource}>
+              <a id="footer-link-github" href={REPOSITORY_URL} target="_blank" rel="noopener" className={footerClasses.link}>
+                {t('footer.openSource')}
+              </a>
+            </p>
             <nav id="footer-social" aria-label={t('footer.follow')}>
               <ul className={footerClasses.socialList}>
                 {SOCIAL_PROFILES.map((profile) => (
@@ -129,25 +132,6 @@ export default function SiteFooter({ currentPath, onNavigate }: { currentPath: s
             </nav>
             <InstallAppHint />
           </div>
-          <nav id="footer-viewers" aria-label={t('footer.viewers')} className={footerClasses.viewersColumn}>
-            <h2 className={footerClasses.heading}>{t('footer.viewers')}</h2>
-            <ul className={footerClasses.list}>
-              {pagesWithOwnAddress
-                .filter((viewer) => viewer.toolPath !== currentPath)
-                .map((viewer) => {
-                  const glyph = viewerGlyphs[viewer.id]
-                  return (
-                    <li key={viewer.id} className={footerClasses.item}>
-                      {glyph && <MiniFormatIcon format={glyph} size={20} className="shrink-0" />}
-                      <PageLink id={`footer-link-${viewer.id}`} path={viewer.toolPath as string} onNavigate={onNavigate} className={footerClasses.link}>
-                        {t('viewer.name', { format: viewer.label })}
-                      </PageLink>
-                      <NewBadge viewerId={viewer.id} />
-                    </li>
-                  )
-                })}
-            </ul>
-          </nav>
           <nav id="footer-more" aria-label={t('about.moreFileTools')}>
             <h2 className={footerClasses.heading}>{t('about.moreFileTools')}</h2>
             <ul className={footerClasses.list}>

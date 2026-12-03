@@ -2,22 +2,7 @@
   "title": "Markdown to PDF – README, Tables and Code | OpenAnyDoc",
   "description": "Convert Markdown to PDF from a .md file or pasted text: headings, tables and code on A4 or Letter. Links are not clickable; the text stays on your device.",
   "heading": "Markdown to PDF",
-  "subtitle": "Paste Markdown or open a .md file and download A4 or Letter PDF pages with searchable text; the text stays on your device.",
-  "intro": "You wrote a README, meeting notes or a report in Markdown, or copied an answer out of a chatbot, and the person you are sending it to wants something they can print, not a file full of # and ** signs. OpenAnyDoc lets you convert Markdown to PDF in the browser, which helps on a work laptop that blocks installs or a Chromebook with no Markdown editor. Paste the text or open a .md, .markdown or .txt file and pick A4 or Letter. Headings, nested lists, tables, code blocks and quotes are laid out on pages with 0.75-inch margins, and pages break between lines and between table rows.",
-  "features": [
-    {
-      "title": "Tables and code blocks",
-      "text": "GitHub-flavoured Markdown is read: tables, strikethrough, nested lists and fenced code. Long code lines wrap inside the margins."
-    },
-    {
-      "title": "Text you can search",
-      "text": "Every page carries an invisible text layer placed over its words, so the PDF can be searched, selected and copied in a PDF reader, Arabic included."
-    },
-    {
-      "title": "Arabic beside English",
-      "text": "Each paragraph, list item and table cell takes its own direction, so an Arabic paragraph runs right to left next to English ones. Code blocks stay left to right."
-    }
-  ],
+  "subtitle": "Paste Markdown or open a .md file and download A4 or Letter PDF pages with searchable text.",
   "stepsTitle": "How to convert Markdown to PDF",
   "steps": [
     {
@@ -37,36 +22,13 @@
       "text": "Look at the preview, then download the PDF. It takes the name of the file you opened, or document.pdf for pasted text."
     }
   ],
-  "handlesTitle": "What Markdown to PDF handles",
-  "handles": [
-    "Files: .md, .markdown and .txt up to 10 MB, or Markdown you type or paste.",
-    "Headings, paragraphs, bold, italic, strikethrough, links and inline code.",
-    "Nested bulleted and numbered lists, tables, code blocks, block quotes and horizontal rules.",
-    "Pictures written into the text itself as data: addresses.",
-    "Pages: A4 or Letter, upright, with 0.75-inch margins."
-  ],
-  "whatHappens": [
-    "Your browser turns the Markdown into a formatted document, lays it out at the width of the page's text area and cuts it into pages between lines, table rows and pictures. Each page is then drawn as a JPEG picture at 200 dots per inch.",
-    "Before a page is drawn, the place of every word on it is measured, and the words are written over the picture as an invisible text layer. That is why search, selection and copy work although the page you see is a picture. Scripts, frames and style sheets written inside the Markdown are removed first, and pictures that point to a web address are dropped, so nothing is requested from the web."
-  ],
   "limits": [
     "Pages are pictures at 200 dpi with their text laid over them: fine for reading and printing, but letters turn soft when you zoom in far.",
     "Links show as blue underlined text and cannot be clicked. There are no page numbers, headers or table of contents.",
     "Pictures from web addresses are left out; only pictures written into the text as data are kept.",
     "Maths formulas and diagram code are not drawn; they stay as the text you typed, and code has no syntax colours.",
-    "A file over 10 MB is not opened; the page shows a message instead."
-  ],
-  "worksBest": [
-    "README files and documentation",
-    "Notes to print or share",
-    "Answers copied from a chatbot",
-    "Reports with tables and code"
-  ],
-  "mayNotKeep": [
-    "Pictures linked from web addresses",
-    "Clickable links",
-    "Page numbers",
-    "Maths and diagrams"
+    "A file over 10 MB is not opened; the page shows a message instead.",
+    "May not keep: Pictures linked from web addresses; Clickable links; Page numbers; Maths and diagrams."
   ],
   "faqTitle": "Markdown to PDF: questions",
   "faq": [
@@ -101,14 +63,7 @@
         "text": "Add page numbers",
         "path": "/add-page-numbers"
       }
-    },
-    {
-      "question": "Does it draw maths formulas or diagrams written as code?",
-      "answer": "No. Formula and diagram code stays on the page as the text you typed. Tables, lists, quotes and code blocks are the parts that get formatted."
-    },
-    {
-      "question": "How long can the Markdown be?",
-      "answer": "A file you open can be up to 10 MB. Every page is drawn as a picture, so a document of hundreds of pages takes a while and needs free memory on a phone."
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

@@ -2,22 +2,7 @@
   "title": "Mute Video – Remove Audio Free, No Upload | OpenAnyDoc",
   "description": "Remove the sound from a video right in your browser. The picture is copied as it is, H.264, HEVC, VP9 or AV1, so its quality stays the same. No upload.",
   "heading": "Remove Sound from a Video",
-  "subtitle": "Take the sound out of a video in one click; nothing is uploaded.",
-  "intro": "Remove background noise, voices or music before you share a clip. It is the quick way to take out music before you post a clip, or the background chatter from a screen recording. The picture is copied without being encoded again, whether it is H.264, HEVC from a recent iPhone, VP9 or AV1, so the result looks exactly like your video and is ready in seconds, even for a long recording.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your video is changed by your own browser and never sent anywhere."
-    },
-    {
-      "title": "Same picture",
-      "text": "H.264, HEVC, VP9 and AV1 pictures are copied as they are, with no loss of quality."
-    },
-    {
-      "title": "Quick",
-      "text": "When the picture is copied, even a long video is done in seconds."
-    }
-  ],
+  "subtitle": "Take the sound out of a video in one click.",
   "stepsTitle": "How to mute a video",
   "steps": [
     {
@@ -32,12 +17,6 @@
       "title": "Download",
       "text": "Play the silent video and download it."
     }
-  ],
-  "handlesTitle": "Videos it can mute",
-  "handles": [
-    "Formats: MP4, WebM, MOV and MKV keep their format; other videos become MP4.",
-    "Picture: copied unchanged, whatever its codec: H.264, HEVC, VP8, VP9, AV1 or ProRes.",
-    "Sound: the sound track is taken out completely, so players show the video as having no sound, not as a silent track."
   ],
   "limits": [
     "The whole sound is removed; to silence only a part, trim the video first.",

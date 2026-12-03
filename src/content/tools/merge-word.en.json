@@ -2,22 +2,7 @@
   "title": "Merge Word Documents – Combine DOCX Files Free | OpenAnyDoc",
   "description": "Combine several Word documents into one .docx in your browser, in the order you add them, each starting on a new page. Free, and nothing is uploaded.",
   "heading": "Merge Word documents",
-  "subtitle": "Combine two or more Word documents into one .docx, in the order you choose, each starting on a new page; nothing is uploaded.",
-  "intro": "Merge DOCX files online without Word: add two or more .docx documents in the order you want them joined and download one Word file. Each document starts on a new page, and its text, tables, pictures, links and numbered lists are kept. The first document sets the look of the whole result: its styles, page size, headers and footers apply to every page. The files are joined in your browser and never leave your device. This tool is in beta.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your documents are joined by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "Your order",
-      "text": "The documents are joined in the order you add them; each one starts on a new page."
-    },
-    {
-      "title": "Still editable",
-      "text": "The result is one ordinary .docx with real text, tables and lists, ready to edit in Word."
-    }
-  ],
+  "subtitle": "Combine two or more Word documents into one .docx, in the order you choose, each starting on a new page.",
   "stepsTitle": "How to merge Word documents",
   "steps": [
     {
@@ -33,27 +18,11 @@
       "text": "Click Merge documents and download the combined Word document."
     }
   ],
-  "handlesTitle": "What Merge Word handles",
-  "handles": [
-    "Files: two or more .docx documents (Word 2007 and later).",
-    "Kept: text, tables, pictures, links, numbered lists, footnotes and endnotes.",
-    "Layout: each document starts on a new page; the first document's styles, page size, headers and footers apply to all.",
-    "Result: one .docx file you can keep editing."
-  ],
   "limits": [
     "The first document's styles, page size, headers and footers apply to the whole result; the later documents' own headers, footers and section settings are not kept.",
     "Comments in the second and later documents may be dropped.",
-    "Old .doc files can't be read; save them as .docx first."
-  ],
-  "worksBest": [
-    "Chapters written as separate files",
-    "Sections from several authors",
-    "Documents made from one template"
-  ],
-  "mayNotKeep": [
-    "Later documents' headers and footers",
-    "Later documents' page size and margins",
-    "Comments in later documents"
+    "Old .doc files can't be read; save them as .docx first.",
+    "May not keep: Later documents' headers and footers; Later documents' page size and margins; Comments in later documents."
   ],
   "faqTitle": "Merge Word documents: questions",
   "faq": [
@@ -74,10 +43,6 @@
       "answer": "Comments in the first document stay; comments in the second and later documents may be dropped."
     },
     {
-      "question": "Does it work with .doc files?",
-      "answer": "No. Old .doc files can't be read; save them as .docx in Word or LibreOffice first."
-    },
-    {
       "question": "Can I split the merged document again?",
       "answer": "Yes. Split Word cuts a document into separate .docx files at its headings or page breaks.",
       "link": {
@@ -93,5 +58,6 @@
         "path": "/merge-pdf"
       }
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

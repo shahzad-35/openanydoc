@@ -2,22 +2,7 @@
   "title": "Read PowerPoint Aloud – Listen to PPTX Slides | OpenAnyDoc",
   "description": "Have a PowerPoint read aloud in your browser: the slide text or the speaker notes, one slide or to the end, with voices from your device. No upload.",
   "heading": "Read a PowerPoint Aloud",
-  "subtitle": "Drop a presentation and press Start reading to hear its slide text or speaker notes; nothing is uploaded.",
-  "intro": "Listen to a presentation instead of reading it. The file opens in the PowerPoint viewer (beta) with the Listen panel ready. Choose what to read, the slide text or the speaker notes, and how far, this slide only or from this slide to the end, then press Start reading. The slide on screen follows the voice. Only voices installed on your device are offered, in English and Arabic, so the words of your slides are not sent to a speech service.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Slides or speaker notes",
-      "text": "Hear what is on the slides, or the notes written under them, which is handy for rehearsing a talk."
-    },
-    {
-      "title": "The slides follow along",
-      "text": "When the reading moves to the next slide, the viewer shows that slide."
-    }
-  ],
+  "subtitle": "Drop a presentation and press Start reading to hear its slide text or speaker notes.",
   "stepsTitle": "How it works: listen to a presentation",
   "steps": [
     {
@@ -32,14 +17,6 @@
       "title": "Press Start reading",
       "text": "Reading starts only when you press the button. Pause, Resume and Stop are next to it."
     }
-  ],
-  "handlesTitle": "What is read aloud from a presentation, and what is not",
-  "handles": [
-    "Files: PowerPoint presentations (.pptx), slide shows (.ppsx), templates (.potx) and macro-enabled presentations (.pptm, macros are never run).",
-    "Read: each slide's title and text, including table cells, or its speaker notes.",
-    "Scope: the slide on screen, or from that slide to the end.",
-    "Voices: the English and Arabic voices installed on your device, at 0.75×, 1×, 1.25× or 1.5×.",
-    "Not read: text inside pictures and charts."
   ],
   "limits": [
     "Reading uses the voices installed on your device. Text in a language with no installed voice is skipped, and only English and Arabic voices are offered.",

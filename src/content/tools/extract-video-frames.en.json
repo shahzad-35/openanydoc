@@ -3,21 +3,6 @@
   "description": "Save the paused frame of a video, a picture every few seconds, or frames spread evenly, as PNG or JPG files. Done in your browser, no upload.",
   "heading": "Extract Frames from a Video",
   "subtitle": "Save the frame you paused on, or many frames as one ZIP of PNG or JPG pictures, without uploading the video.",
-  "intro": "Grab a sharp still for a thumbnail, a slide or a report straight from the video, at the video's own resolution. Pause the player on the moment you want and save that frame, or take a picture every few seconds, or a set number of pictures spread evenly over the whole video for a contact sheet. The page says how many pictures it will make before you start; several come as one ZIP file.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your browser takes the pictures from the video on your device; nothing is uploaded."
-    },
-    {
-      "title": "Full resolution",
-      "text": "Frames are saved at the video's own size, or at a width you choose, as lossless PNG or smaller JPG."
-    },
-    {
-      "title": "One frame or hundreds",
-      "text": "The paused frame, one every few seconds, or a number spread evenly; up to 500 pictures in one ZIP."
-    }
-  ],
   "stepsTitle": "How to extract frames from a video",
   "steps": [
     {
@@ -36,13 +21,6 @@
       "title": "Save and download",
       "text": "Click Save and download one picture, or one ZIP with all of them."
     }
-  ],
-  "handlesTitle": "Videos and picture formats it handles",
-  "handles": [
-    "Videos: MP4, MOV, WebM, MKV and other files your browser can play.",
-    "Pictures: PNG (lossless) or JPG, at the video's size or at most 1920, 1280, 640 or 320 pixels wide.",
-    "Choices: the paused frame, one picture every 1 to 60 seconds, or 1 to 500 pictures spread evenly.",
-    "Names: each picture in the ZIP is named with its number and its time in the video, like clip-0003-2_00s.png."
   ],
   "limits": [
     "At most 500 pictures at a time; choose a longer gap or fewer pictures for long videos.",

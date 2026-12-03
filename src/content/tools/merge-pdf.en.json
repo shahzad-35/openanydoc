@@ -2,41 +2,8 @@
   "title": "Merge PDF Free – Combine PDF Files, No Upload | OpenAnyDoc",
   "description": "Merge PDF files into one for free: set the order, pages are copied as they are and forms stay fillable. No upload, no sign-up and no watermark.",
   "heading": "Merge PDF",
-  "subtitle": "Combine PDF files into one, in the order you choose, with no sign-in; the files stay on your device.",
-  "intro": "The application portal takes one attachment, and you have a CV, a cover letter and three certificates as separate PDFs, or the month's invoices have to reach the accountant as a single file. Merge PDF on OpenAnyDoc joins them in your browser, so statements, contracts and ID scans are not handed to somebody else's server. Add two or more PDFs, drag their cards into order (each card shows the file's first page and its page count) and click Merge PDF. Every page of every file is copied as it is into one new PDF, and you see a preview before you download it.",
-  "features": [
-    {
-      "title": "Order by dragging or by arrows",
-      "text": "Each file is a card showing its first page. Drag the cards with a mouse, or use the arrows under a card on a phone."
-    },
-    {
-      "title": "Pages copied, not re-made",
-      "text": "Text stays selectable, and fonts and pictures are copied without being compressed again."
-    },
-    {
-      "title": "Fillable forms stay fillable",
-      "text": "Form fields come along. When two files use the same field name, the later file's field gets _2 added, so both keep their own values."
-    }
-  ],
+  "subtitle": "Combine PDF files into one, in the order you choose, with no sign-in.",
   "stepsTitle": "How to merge PDF files",
-  "useWhen": [
-    "You have several PDFs and need to send them as one file.",
-    "Scans, invoices or chapters have to go together in a set order."
-  ],
-  "useInstead": [
-    {
-      "text": "You want only some pages of each file, or to mix pages from different files",
-      "path": "/organize-pdf"
-    },
-    {
-      "text": "You want to take a few pages out of one PDF",
-      "path": "/extract-pdf-pages"
-    },
-    {
-      "text": "Your files are photos, not PDFs",
-      "path": "/jpg-to-pdf"
-    }
-  ],
   "steps": [
     {
       "title": "Choose your PDFs",
@@ -54,18 +21,6 @@
       "title": "Check and download",
       "text": "Look through the preview and download the result. It is saved under the first file's name with -merged at the end."
     }
-  ],
-  "handlesTitle": "What Merge PDF handles",
-  "handles": [
-    "Two PDFs or many: there is no fixed cap on files or pages, only your device's memory.",
-    "Mixed page sizes: an A4 report and a landscape slide deck keep their own page sizes and directions in the merged file.",
-    "PDFs that only restrict printing or copying: they are merged, and the merged file has no restrictions.",
-    "Fillable forms: fields stay fillable, and clashing field names are renamed.",
-    "Web links on the pages: they still open."
-  ],
-  "whatHappens": [
-    "A new, empty PDF is made and every page of each file is copied into it in the order of the cards. A page brings its text, fonts, pictures, web links and form fields with it and keeps its own size and rotation. Nothing on a page is drawn again or compressed again.",
-    "What belongs to the whole document and not to a page is not copied: bookmarks, the title and author details, and links that jump to another page. A form field whose name an earlier file already uses is renamed with _2 at the end."
   ],
   "screenshot": {
     "image": "merge-pdf",
@@ -101,20 +56,12 @@
       "answer": "No. Pages are copied as they are: text stays text, and pictures are not compressed again."
     },
     {
-      "question": "Are bookmarks and form fields kept?",
-      "answer": "Form fields are kept and stay fillable; bookmarks are not. Links to websites still open, but links that jump to another page of the document do not."
-    },
-    {
       "question": "Can I merge password-protected PDFs?",
       "answer": "Not one that needs a password to open: remove the password first with Unlock PDF, then merge the copy. A PDF that only blocks printing or copying is merged as it is.",
       "link": {
         "text": "Unlock PDF",
         "path": "/unlock-pdf"
       }
-    },
-    {
-      "question": "Is there a limit on how many PDFs I can merge?",
-      "answer": "No fixed limit on files, pages or size. Everything is held in your device's memory while it works, so that is the real ceiling. A file over 50 MB gets a warning and is still tried."
     },
     {
       "question": "Can I merge only some pages of a PDF?",
@@ -124,5 +71,10 @@
         "path": "/organize-pdf"
       }
     }
+  ],
+  "seeAlso": [
+    "/organize-pdf",
+    "/extract-pdf-pages",
+    "/jpg-to-pdf"
   ]
 }

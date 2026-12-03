@@ -2,22 +2,7 @@
   "title": "Change Case in CSV – UPPER, lower, Capitalize | OpenAnyDoc",
   "description": "Change the text case of a CSV or Excel column in your browser: UPPER, lower or Capitalize Each Word, one column at a time, with Undo. No upload.",
   "heading": "Change Case: UPPER, lower or Capitalized",
-  "subtitle": "Drop a CSV or Excel file and change one column's letter case in a click; nothing is uploaded.",
-  "intro": "Change text case in a CSV file in your browser: a bar above the table lets you pick a column and turn it into UPPER CASE, lower case or Capitalize Each Word. One column changes at a time, Undo puts it back, and download saves the result. Arabic and other scripts without letter case stay as they are. Excel files open their first sheet. Nothing is uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "One column at a time",
-      "text": "Only the column you pick changes, so codes, IDs and other columns stay as they were."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop a CSV or Excel file and change one column's letter case in a click.",
   "stepsTitle": "How it works: change text case in a CSV",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Download",
       "text": "Save the result as CSV, or as Excel, Markdown, HTML or SQL."
     }
-  ],
-  "handlesTitle": "What the case changer handles",
-  "handles": [
-    "Input: CSV files, and Excel .xlsx and .xls files (the first sheet).",
-    "Cases: UPPER CASE, lower case and Capitalize Each Word.",
-    "Scope: one column at a time.",
-    "Scripts without case: Arabic and similar text stays unchanged.",
-    "Undo: restores the column as it was."
   ],
   "limits": [
     "One column at a time.",

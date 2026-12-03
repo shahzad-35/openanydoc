@@ -2,22 +2,7 @@
   "title": "Remove Photo Metadata – Strip GPS & EXIF | OpenAnyDoc",
   "description": "See the GPS location, camera and date hidden in your photos, then download clean copies without them. Upright JPGs keep exact pixels. Free, no upload.",
   "heading": "Remove GPS and EXIF from Photos",
-  "subtitle": "See what your photo reveals, then save a clean copy; nothing is uploaded.",
-  "intro": "Photos from phones carry hidden details: the exact GPS location where they were taken, the phone or camera model, and the date and time. This tool lists what each picture contains, for example \"This photo contains your GPS location\", then saves a clean copy. JPG, PNG and WebP files keep their exact pixels because only the metadata is cut out, apart from a JPG with a sideways orientation tag; each copy is checked again before you get it.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your pictures are read and changed by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "Pixels untouched",
-      "text": "JPG, PNG and WebP are cleaned without being re-saved, so the picture looks exactly the same; only a JPG with a sideways orientation tag is saved again upright."
-    },
-    {
-      "title": "Checked before download",
-      "text": "Each clean copy is read again, and the tool stops if any location, camera or date is still there."
-    }
-  ],
+  "subtitle": "See what your photo reveals, then save a clean copy.",
   "stepsTitle": "How to remove metadata from a photo",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Download clean copies",
       "text": "Click Download clean copies; several photos come as one ZIP."
     }
-  ],
-  "handlesTitle": "What Remove metadata handles",
-  "handles": [
-    "Found and removed: GPS location, camera and lens, date taken, software, author and other EXIF, XMP and IPTC fields.",
-    "JPG: EXIF, XMP, IPTC and comments cut out; the colour profile is kept so colours don't shift.",
-    "PNG and WebP: text, EXIF and XMP chunks removed; pixels unchanged.",
-    "HEIC and TIFF: saved again as a clean JPG; GIF, BMP and SVG as a clean PNG, and AVIF as a clean AVIF."
   ],
   "limits": [
     "A JPG with a sideways orientation tag is saved again upright, so its pixels change slightly.",
@@ -70,10 +48,6 @@
     {
       "question": "Is it really free?",
       "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I remove the location from a photo?",
-      "answer": "Remove the photo's metadata, which is where the GPS location is kept: on iPhone, Options in the share sheet can leave the location out (checked 24 November 2026), and a metadata remover saves a clean copy of any photo. OpenAnyDoc lists what each photo reveals and saves clean copies in your browser, without uploading them."
     }
   ]
 }

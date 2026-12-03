@@ -2,41 +2,8 @@
   "title": "PDF to Word Without Uploading – Editable DOCX | OpenAnyDoc",
   "description": "PDF to Word without uploading: an editable .docx with paragraphs, headings, lists and pictures. Tables become tabbed lines; the file stays on your device.",
   "heading": "PDF to Word Without Uploading",
-  "subtitle": "Turn a PDF into an editable Word document with its paragraphs, headings, lists and pictures; the file stays on your device.",
-  "intro": "You were sent a contract, a CV or a report as a PDF and have to change the wording, and it is not a file you want to hand to a conversion site. OpenAnyDoc converts PDF to Word without uploading it: your browser does the work and gives you a .docx you can edit in Word, Pages, LibreOffice or Google Docs. Lines are joined back into paragraphs, clearly larger text becomes headings, bulleted lines become a list, and pictures are put back where they sat on the page. The result is close to the PDF, not a copy of it: it is meant for editing the text, not for reproducing the design.",
-  "features": [
-    {
-      "title": "Paragraphs, not text boxes",
-      "text": "Lines of the same size that sit close together are joined into one paragraph, so the text reflows when you edit it."
-    },
-    {
-      "title": "Headings and bullets",
-      "text": "Text clearly larger than the body becomes Heading 1, 2 or 3, and lines that start with a bullet become a Word bulleted list. Sizes, bold and italic are kept."
-    },
-    {
-      "title": "Arabic right to left",
-      "text": "Arabic lines are read in reading order and written as right-to-left paragraphs, so they can be edited like any Arabic document."
-    }
-  ],
+  "subtitle": "Turn a PDF into an editable Word document with its paragraphs, headings, lists and pictures.",
   "stepsTitle": "How to convert PDF to Word",
-  "useWhen": [
-    "You need to change the text of a PDF and have no PDF editor.",
-    "You want to reuse its paragraphs, headings and lists in a Word document."
-  ],
-  "useInstead": [
-    {
-      "text": "The PDF is mostly tables",
-      "path": "/pdf-to-excel"
-    },
-    {
-      "text": "It's a scan, and you can't select its text",
-      "path": "/ocr-pdf"
-    },
-    {
-      "text": "You only need the plain text",
-      "path": "/pdf-to-text"
-    }
-  ],
   "steps": [
     {
       "title": "Choose your PDF",
@@ -50,18 +17,6 @@
       "title": "Download",
       "text": "Check the preview, download the .docx file and open it in Word or another word processor."
     }
-  ],
-  "handlesTitle": "What PDF to Word handles",
-  "handles": [
-    "Paragraphs rebuilt from lines, with their font size, bold and italic.",
-    "Headings on three levels from larger text, and bulleted lists.",
-    "Pictures, in the order they sit down the page and indented to where they were.",
-    "Lines with wide gaps, such as a table row or a label and its value: kept apart with tab stops.",
-    "Arabic and English, each paragraph in its own direction; every PDF page starts a new page."
-  ],
-  "whatHappens": [
-    "Your browser reads each page's text with its position, size and font, and the pictures with the place they are drawn in. Text on the same baseline forms a line, and neighbouring lines of the same size and left edge form a paragraph. A new .docx is then written from those blocks, with the page size of the PDF's first page.",
-    "Nothing of the PDF's own drawing is carried over. The text is written in one standard font at its original size, without its colours, and shapes, lines, backgrounds and text turned at an angle are left out. A table is not rebuilt as a Word table: each row becomes a line whose cells are separated by tab stops at their old positions."
   ],
   "screenshot": {
     "image": "pdf-to-word",
@@ -84,10 +39,6 @@
     {
       "question": "How do I convert PDF to Word without uploading the file?",
       "answer": "Choose the PDF on this page, click Convert to Word and download the .docx. The conversion runs in your browser, so the PDF is read on your device and no copy is sent to a server."
-    },
-    {
-      "question": "Will it look exactly like the PDF?",
-      "answer": "No, close but not exact. The text, headings, lists and pictures come through as editable Word content; fonts, colours, shapes and page backgrounds are left out."
     },
     {
       "question": "What happens to tables?",
@@ -120,14 +71,11 @@
         "text": "why PDF text is hard to edit",
         "path": "/cant-edit-text-in-pdf"
       }
-    },
-    {
-      "question": "Is there a page limit?",
-      "answer": "There is no fixed limit. Pages are read one by one and the document is built in memory, so a long PDF with many pictures takes longer and needs more free memory."
-    },
-    {
-      "question": "Does it add a watermark?",
-      "answer": "No. Nothing is added to your pages: no watermark, logo or footer line. There is no account and no paid version."
     }
+  ],
+  "seeAlso": [
+    "/pdf-to-excel",
+    "/ocr-pdf",
+    "/pdf-to-text"
   ]
 }

@@ -2,22 +2,7 @@
   "title": "Add Blank Page to PDF – Matching Page Size | OpenAnyDoc",
   "description": "Add a blank page to a PDF after any page, then move it. It takes the size of the page before it, not a custom one; the file stays on your device.",
   "heading": "Add a Blank Page to a PDF",
-  "subtitle": "Insert empty pages anywhere in a PDF and save a new copy; the file stays on your device.",
-  "intro": "You are printing a report on both sides and chapter 2 has to start on a right-hand page, or the worksheet needs an empty sheet after each question for handwritten answers, or two parts of a file need a separator. To add a blank page to a PDF with OpenAnyDoc, open the file in your browser: each page is a thumbnail, and the first button under it puts an empty page right after it. The new page takes the width and height of the page before it. Move it with the arrows or by dragging, delete it if it landed in the wrong place, and click Save PDF.",
-  "features": [
-    {
-      "title": "Matching size",
-      "text": "A blank page takes the width and height of the page before it as that page is shown, so a landscape page is followed by a landscape blank."
-    },
-    {
-      "title": "Anywhere, the front included",
-      "text": "Blank pages are added after a page and can then be moved, even ahead of page 1."
-    },
-    {
-      "title": "Undo and Redo",
-      "text": "Every added, moved or deleted page can be undone until you save."
-    }
-  ],
+  "subtitle": "Insert empty pages anywhere in a PDF and save a new copy.",
   "stepsTitle": "How to add a blank page to a PDF",
   "steps": [
     {
@@ -36,17 +21,6 @@
       "title": "Save and download",
       "text": "Click Save PDF and download the file. It is saved with -with-blank-pages at the end of its name."
     }
-  ],
-  "handlesTitle": "What Add blank page handles",
-  "handles": [
-    "As many blank pages as you need, after any page, including after another blank page.",
-    "Mixed page sizes: each blank page matches its own neighbour.",
-    "Moving and deleting: any page can be moved or deleted here, not only the blank ones.",
-    "PDFs that only restrict printing or copying: they open here, and the saved copy has no restrictions."
-  ],
-  "whatHappens": [
-    "Save PDF builds a new file: your pages are copied in the order shown, with their text, fonts, pictures, web links, form fields, size and rotation, and an empty page is put at each place you chose. Nothing on your pages is redrawn or compressed again.",
-    "A blank page is empty: it holds no white picture and no text. Bookmarks, the title and author details, and links that jump to another page are not carried into the new file."
   ],
   "limits": [
     "A blank page is always added after a page; to start the file with one, add it after page 1 and move it earlier.",
@@ -72,14 +46,6 @@
     {
       "question": "What size is the blank page?",
       "answer": "It has the same width and height as the page before it. In a file with mixed sizes, each blank page matches its own neighbour."
-    },
-    {
-      "question": "Can I choose a custom size for the blank page?",
-      "answer": "No. The blank page always takes the size of the page it follows; a size can't be typed in."
-    },
-    {
-      "question": "Can I add several blank pages?",
-      "answer": "Yes. Click the button again for each one, after any page, including after another blank page."
     },
     {
       "question": "Can I also rotate or duplicate pages?",

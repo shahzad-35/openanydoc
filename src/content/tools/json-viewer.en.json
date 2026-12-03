@@ -2,22 +2,7 @@
   "title": "JSON Viewer Online – Open, Search, Edit JSON | OpenAnyDoc",
   "description": "JSON viewer online: see any JSON file as a tree you can fold, or as a table, then format it, validate it and fix errors by line. Free, nothing is uploaded.",
   "heading": "JSON Viewer Online, Formatter and Editor",
-  "subtitle": "Paste or drop JSON to see a tree, format it and find errors; nothing is uploaded.",
-  "intro": "A free JSON viewer online: open a JSON file or paste JSON, explore it as a tree, a table or formatted code, validate it and fix errors by line and column, then pretty print and download it. Your JSON never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Free, no daily cap",
-      "text": "No account, no watermark and no daily cap on files."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Paste or drop JSON to see a tree, format it and find errors.",
   "stepsTitle": "How it works: open a JSON file online, format and edit it",
   "steps": [
     {
@@ -35,23 +20,7 @@
     {
       "title": "Format and edit",
       "text": "Type in the text, or use the tree and the inspector. Format with 1, 2, 3, 4 or 8 spaces or a tab, minify, sort keys, and change, add, duplicate, move or delete nodes. Long numbers are kept exactly."
-    },
-    {
-      "title": "Download your JSON",
-      "text": "Use the Download button to save the result. The original file on your device is never changed."
     }
-  ],
-  "handlesTitle": "What the JSON tree viewer handles: files and pasted JSON",
-  "handles": [
-    "Input: .json files, or JSON pasted with Ctrl+V; a list of objects can also be shown as a table.",
-    "Size: up to 10 MB; larger files are refused before they are read. Above 5 million characters the text pane starts closed.",
-    "Numbers: integers longer than JavaScript can hold (beyond 2^53) are kept exactly.",
-    "Errors: the line and column of the problem, and Repair for comments, trailing or missing commas, single quotes and unquoted keys.",
-    "Editing: in the text or the tree; change, add, duplicate, move or delete nodes, format with 1, 2, 3, 4 or 8 spaces or a tab, minify and sort keys, with undo.",
-    "Saving: a .json file in the layout you chose.",
-    "More views and tools: a graph of objects and lists you can pan, zoom and export as PNG or SVG; compare with a second JSON (added, removed and changed keys, key order ignored if you choose); JSON Schema checks with errors linked to the node, and a schema generated from the document; live JSONPath queries with filters and slices; copy a node's path (data.items[3].price).",
-    "Clean-up and conversion: sort keys A–Z or Z–A, remove nulls and empty values, escape or unescape a JSON string, Repair with a preview of the changed lines; convert to YAML, XML, TypeScript interfaces, CSV or Excel.",
-    "Other files: JSON Lines (.jsonl, .ndjson), JSON5, YAML (.yaml, .yml) and GeoJSON (feature count, area and a property table; no map tiles). You can also open a file from an https address: your browser fetches it directly, and sites that block other pages (CORS) are explained."
   ],
   "screenshot": {
     "alt": "The JSON viewer showing the text pane with syntax colours on the left and the tree view with types on the right",
@@ -132,35 +101,7 @@
     },
     {
       "question": "Is there a file size limit?",
-      "answer": "Yes: JSON files up to 10 MB open, and larger files are refused before they are read, because every edit would make the page slow. A file of that size shows its tree in under a second; above 5 million characters the text pane starts closed and opens with \"Show the text\"."
-    },
-    {
-      "question": "Does it work on mobile?",
-      "answer": "Yes. On a phone the JSON page switches to Text, Tree and Inspector tabs instead of side-by-side panes, with the main actions in a bar at the bottom."
-    },
-    {
-      "question": "Does it work offline?",
-      "answer": "Yes. After your first visit, the page and its JSON viewer are kept on your device, so opening and editing files need no network. You can also install OpenAnyDoc as an app with Install app at the bottom of the page (on iPhone and iPad: Share, then Add to Home Screen); on a computer, the installed app opens files straight from your file manager."
-    },
-    {
-      "question": "Can my company host its own copy?",
-      "answer": "Yes. The source code is public on GitHub. Build it and serve the folder it produces from any web server on your network, and the files people open still never leave their devices. Questions: support@openanydoc.com."
-    },
-    {
-      "question": "How do I format, beautify or pretty print JSON online?",
-      "answer": "Open your file and press Format, the JSON beautifier, or choose 1, 2, 3, 4 or 8 spaces or Tab from the menu next to it. The text shows the formatted result and the download uses the same layout."
-    },
-    {
-      "question": "How do I minify JSON?",
-      "answer": "Press Minify. All spaces and line breaks outside strings are removed, which makes the file smaller."
-    },
-    {
-      "question": "Can it validate JSON and show where the error is?",
-      "answer": "When the JSON is not valid, OpenAnyDoc shows what is wrong with the line and column number, and \"Go to error\" selects the place in the text. Repair fixes the usual hand-written mistakes (comments, trailing or missing commas, single quotes, unquoted keys, True, None and NaN) and says what it changed."
-    },
-    {
-      "question": "Can I sort the keys of a JSON object alphabetically?",
-      "answer": "Yes. Press Sort keys: the keys of every object, including the objects nested inside, are put in order from A to Z. Undo takes it back."
+      "answer": "Yes: JSON files up to 10 MB open, and larger files are refused before they are read, because every edit would make the page slow. Above 5 million characters the text pane starts closed and opens with \"Show the text\"."
     },
     {
       "question": "Can I remove personal data from a JSON file?",
@@ -177,10 +118,6 @@
         "text": "how to open a JSON file",
         "path": "/open-json-file"
       }
-    },
-    {
-      "question": "How do I open a JSON file on my phone?",
-      "answer": "A phone opens a .json file in its web browser or in a text-editor app, and on iPhone the Files app previews its text. For a readable tree, open it in OpenAnyDoc in your phone's browser: it shows Text, Tree and Inspector tabs, and the file is never uploaded."
     }
   ]
 }

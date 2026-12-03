@@ -71,24 +71,29 @@ export function useIsMacKeyboard() {
   return useSyncExternalStore(subscribeToNothing, isMacKeyboard, () => false)
 }
 
-// A physical keycap: the symbol large, the key's name small under it (left out when the symbol is the name).
+// A physical keycap: the symbol large, the key's name small under it (left out when the symbol is the name). The symbol of a
+// named key is drawn by CSS (data-symbol), so the page text and screen readers get the name once ("Shift", not "⇧Shift").
 export function Keycap({ keyName, isMac }: { keyName: ShortcutKey; isMac: boolean }) {
   const cap =
     keyName === 'mod'
       ? isMac
         ? { symbol: '⌘', name: 'Cmd' }
-        : { symbol: 'Ctrl', name: 'Control' }
+        : { symbol: 'Ctrl', name: '' }
       : keyName === 'shift'
         ? { symbol: '⇧', name: 'Shift' }
         : keyName === 'enter'
           ? { symbol: '↵', name: 'Enter' }
           : { symbol: keyName.toUpperCase(), name: '' }
+  if (cap.name) {
+    return (
+      <kbd className="keycap" data-symbol={cap.symbol}>
+        <span className="keycap-name">{cap.name}</span>
+      </kbd>
+    )
+  }
   return (
     <kbd className="keycap">
-      <span aria-hidden={cap.name ? true : undefined} className={cap.symbol.length > 1 ? 'keycap-symbol keycap-symbol--text' : 'keycap-symbol'}>
-        {cap.symbol}
-      </span>
-      {cap.name && <span className="keycap-name">{cap.name}</span>}
+      <span className={cap.symbol.length > 1 ? 'keycap-symbol keycap-symbol--text' : 'keycap-symbol'}>{cap.symbol}</span>
     </kbd>
   )
 }
@@ -115,10 +120,10 @@ export default function ShortcutTabs() {
   }
 
   return (
-    <section id="shortcuts" aria-labelledby="shortcuts-heading" className="section-gap">
-      <h2 id="shortcuts-heading" className="type-h2 text-balance">{t('tabs.heading')}</h2>
-      <p className="type-lead mt-3 max-w-[640px] text-ink-soft">{t('tabs.lead')}</p>
-      <div role="tablist" aria-label={t('tabs.heading')} className="mt-8 flex flex-wrap gap-3">
+    <section id="shortcuts" aria-labelledby="shortcuts-heading">
+      <h2 id="shortcuts-heading" className="type-h3">{t('tabs.heading')}</h2>
+      <p className="mt-2 text-ink-soft">{t('tabs.lead')}</p>
+      <div role="tablist" aria-label={t('tabs.heading')} className="mt-4 flex flex-wrap gap-3">
         {shortcutTabs.map((tab, position) => (
           <button
             key={tab.id}

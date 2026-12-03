@@ -2,22 +2,7 @@
   "title": "Find and Replace in Word – Change DOCX Text | OpenAnyDoc",
   "description": "Find a word or phrase in a Word document and replace it everywhere, headers and footnotes included, in your browser. Formatting kept. No upload.",
   "heading": "Find and replace in Word",
-  "subtitle": "Replace a word or phrase everywhere in a Word document, headers and footnotes included, and keep its formatting; nothing is uploaded.",
-  "intro": "Find and replace text in a DOCX file without Word: type what to find and what to put instead, and every match is replaced in the body, tables, headers, footers and footnotes. Turn on match case or whole words only to be precise, and see how many matches there are before you save. The new text keeps the formatting of the start of each match, and everything else in the file stays as it was. The document is edited in your browser and never uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your document is edited by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Everywhere at once",
-      "text": "Body, tables, headers, footers and footnotes are all searched and changed."
-    },
-    {
-      "title": "Check first",
-      "text": "See how many matches there are before you save the changed file."
-    }
-  ],
+  "subtitle": "Replace a word or phrase everywhere in a Word document, headers and footnotes included, and keep its formatting.",
   "stepsTitle": "How to find and replace text in a Word document",
   "steps": [
     {
@@ -37,27 +22,11 @@
       "text": "Click Replace all and download to get the changed Word document."
     }
   ],
-  "handlesTitle": "What Find and Replace handles",
-  "handles": [
-    "Files: .docx documents (Word 2007 and later).",
-    "Where: body text, tables, headers, footers and footnotes.",
-    "Options: match case and whole words only.",
-    "Formatting: the new text takes the formatting of the start of each match; the rest of the file is unchanged."
-  ],
   "limits": [
     "Plain text only: regular expressions and wildcards are not supported.",
     "Text in text boxes may be missed, and a phrase split by a tracked change may not match.",
-    "Old .doc files can't be read; save them as .docx first."
-  ],
-  "worksBest": [
-    "Names and dates in contracts",
-    "Product or company names in reports",
-    "Templates reused for a new client"
-  ],
-  "mayNotKeep": [
-    "Text inside text boxes",
-    "Phrases split by tracked changes",
-    "Mixed formatting inside one match"
+    "Old .doc files can't be read; save them as .docx first.",
+    "May not keep: Text inside text boxes; Phrases split by tracked changes; Mixed formatting inside one match."
   ],
   "faqTitle": "Find and replace in Word: questions",
   "faq": [
@@ -89,5 +58,6 @@
         "path": "/remove-word-comments"
       }
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

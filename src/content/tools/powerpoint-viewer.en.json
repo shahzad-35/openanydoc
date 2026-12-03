@@ -2,22 +2,7 @@
   "title": "PPTX Viewer Online – Slides and Notes (Beta) | OpenAnyDoc",
   "description": "PPTX viewer online: slides, speaker notes, full screen and a presenter view. Beta, so animations do not play; the file stays on your device.",
   "heading": "PPTX Viewer Online (Beta)",
-  "subtitle": "Drop a presentation to flip through its slides, read the notes and present full screen; the file stays on your device.",
-  "intro": "The deck for tomorrow's meeting lands in your inbox as a .pptx, and the laptop you were lent, or the tablet you are travelling with, has no PowerPoint. OpenAnyDoc is a PPTX viewer online that runs in any current browser. Slides are drawn with their text, pictures, tables and shapes; you move with thumbnails or the arrow keys, read the speaker notes under each slide, and present full screen or from a presenter view. The viewer is in beta: animations and transitions are not played and some effects look different, so look through an important deck before you stand up with it.",
-  "features": [
-    {
-      "title": "Speaker notes and a presenter view",
-      "text": "Notes sit under each slide. The presenter view shows the current and next slide, the notes and a timer, while the audience sees only the slide in a second window."
-    },
-    {
-      "title": "Slides out as PNG, PDF or an outline",
-      "text": "Save one slide or all of them as PNG pictures, print one slide per page or save that as PDF, or export the titles, text and notes as Markdown or plain text."
-    },
-    {
-      "title": "Opens with no Wi-Fi in the room",
-      "text": "Once this page has loaded, a presentation opens without a network, so a meeting room with bad Wi-Fi is not a problem."
-    }
-  ],
+  "subtitle": "Drop a presentation to flip through its slides, read the notes and present full screen.",
   "stepsTitle": "How it works: from a .pptx to slides on screen",
   "steps": [
     {
@@ -36,16 +21,6 @@
       "title": "Present or save the slides",
       "text": "Full screen shows only the slide, and Esc leaves it. Present opens the presenter view. Save as PNG, Export outline and Print / Save as PDF take the slides out."
     }
-  ],
-  "handlesTitle": "What the PowerPoint viewer handles (beta)",
-  "handles": [
-    "Files: presentations (.pptx), slide shows (.ppsx), templates (.potx) and macro-enabled presentations (.pptm), whichever app saved them.",
-    "Content: text with its fonts and formatting, pictures, tables with merged cells, basic shapes, lines and arrows, and slide backgrounds.",
-    "Drawn approximately: SmartArt is shown as PowerPoint last drew it, and charts are close but not exact.",
-    "A slide that cannot be drawn shows a note in its place, and the other slides are not affected.",
-    "Presenting: full screen, speaker notes, and a presenter view with the next slide, a timer and a second window for the audience.",
-    "Listening: the slide text or the notes read aloud with the voices installed on your device, for one slide or from the current slide to the end.",
-    "Macros: a .pptm opens like any presentation, with a note that it contains macros. They are never run."
   ],
   "screenshot": {
     "alt": "The PowerPoint viewer showing a title slide with a picture, with slide thumbnails on the side and the previous, next and full screen buttons above it",
@@ -167,10 +142,6 @@
       "answer": "Yes. It runs in Chrome with nothing to install, and you can present from it full screen or with the presenter view."
     },
     {
-      "question": "Why won't my .pptx file open?",
-      "answer": "A presentation that will not open is usually damaged, protected with a password, or an old .ppt file. Download it again, remove the password in PowerPoint, or save the .ppt as .pptx, then try once more."
-    },
-    {
       "question": "Can I edit the slides or only view them?",
       "answer": "Only view them. Separate tools merge, split and watermark a .pptx, and PowerPoint to PDF saves the whole deck as a PDF.",
       "link": {
@@ -179,28 +150,12 @@
       }
     },
     {
-      "question": "Are animations and transitions played?",
-      "answer": "No. Each slide appears as it looks once all its animations have finished, and slides change without a transition. That is the main reason the viewer is still called beta."
-    },
-    {
-      "question": "A slide looks wrong. What can I do?",
-      "answer": "Use Report a slide that looks wrong next to the viewer. It opens an email to us and sends no file, so describe what you see and do not attach confidential slides. To see the slide as designed, open the file in PowerPoint, Keynote or LibreOffice."
-    },
-    {
       "question": "Can I read the speaker notes?",
       "answer": "Yes. Notes are shown under each slide, are included in search and in the exported outline, and appear in the presenter view. The guide read speaker notes without PowerPoint walks through it.",
       "link": {
         "text": "read speaker notes without PowerPoint",
         "path": "/read-speaker-notes-without-powerpoint"
       }
-    },
-    {
-      "question": "Can I present from this viewer?",
-      "answer": "Yes. Full screen shows only the slide and the arrow keys move through the deck. Present opens a presenter view with your notes and a timer and puts the slide in a second window for the audience; if the browser blocks that window, you can present in the same tab."
-    },
-    {
-      "question": "Does it show Arabic slides correctly?",
-      "answer": "Arabic text on a slide is shown right to left, as the file stores it. A font that is not on your device is replaced by a similar one, so lines can break in other places."
     }
   ]
 }

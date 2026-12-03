@@ -2,22 +2,7 @@
   "title": "Compress Video for Email, WhatsApp or Discord | OpenAnyDoc",
   "description": "Compress video for email, WhatsApp or Discord: aim for a size in MB or pick a quality. The size is a goal, not a promise; the file stays on your device.",
   "heading": "Compress a Video",
-  "subtitle": "Make a video smaller by quality or by aiming for a size in MB, with an estimate before you start; the file stays on your device.",
-  "intro": "You filmed a few minutes on your phone and the email comes back, or the chat app says the file is too large to send. OpenAnyDoc lets you compress video for email, WhatsApp or Discord in your browser, so a family clip or a screen recording from work is not handed to an upload site first. Choose a quality from Smallest file to Best picture, or switch to To a file size and type the MB you are aiming for. Lowering the picture to 1080p, 720p or 480p saves the most. Before you start, the page shows the original size next to an estimate of the new one.",
-  "features": [
-    {
-      "title": "Aim for a size",
-      "text": "Type the MB you need and the bitrate is worked out from the video's length. If the number is too low for a watchable picture, the page gives the smallest size it can make."
-    },
-    {
-      "title": "Estimate before you wait",
-      "text": "By quality, the first seconds are compressed as a test and the expected size is shown beside the original."
-    },
-    {
-      "title": "Smaller picture, smaller file",
-      "text": "Bring a 4K or 1080p video down to 1080p, 720p or 480p. The shape of the picture is kept."
-    }
-  ],
+  "subtitle": "Make a video smaller by quality or by aiming for a size in MB, with an estimate before you start.",
   "stepsTitle": "How to compress a video",
   "steps": [
     {
@@ -32,17 +17,6 @@
       "title": "Compress and download",
       "text": "Click Compress video, play the result on the page and download it. It is saved with -compressed at the end of its name."
     }
-  ],
-  "handlesTitle": "Videos it can compress",
-  "handles": [
-    "Quality levels: Smallest file, Small file, Balanced and Best picture.",
-    "A size to aim for: any number of MB that leaves at least about 150 kbps for the picture after 96 kbps is set aside for sound.",
-    "Picture size: keep it, or go down to 1080p, 720p or 480p. Only sizes smaller than the video are offered.",
-    "Formats: MP4, WebM, MOV and MKV keep their format; M4V and 3GP videos become MP4."
-  ],
-  "whatHappens": [
-    "The picture is decoded and encoded again by the video encoders built into your browser, with less data per second and, if you chose one, a smaller picture size. MP4, MOV and MKV files come out with H.264 picture where your browser can make it, and WebM files with VP9.",
-    "When you type a size, the bitrate is worked out from the video's length, aimed slightly under your number, and the video is made in one pass. The finished file is not measured against the target, so it can land a little over or under. By quality, the estimate comes from compressing the first three seconds and scaling that up, so a video whose later scenes are busier can come out larger than the estimate."
   ],
   "comparison": {
     "title": "Compressing a video here and elsewhere",
@@ -130,18 +104,6 @@
     {
       "question": "Why didn't the video get smaller?",
       "answer": "A video that was already compressed hard has little left to give at Balanced or Best picture. The page warns you when the estimate is not below the original. Choose Small file or Smallest file, or lower the picture size."
-    },
-    {
-      "question": "Will the video look worse?",
-      "answer": "Somewhat, yes: a smaller file means the picture is encoded again with less data. At Balanced or Best picture the change is hard to see in most videos; at Smallest file, fast movement and fine detail turn soft. Play the result on the page before you download it."
-    },
-    {
-      "question": "Does it work on a phone?",
-      "answer": "It runs in a phone's browser the same way, as long as the browser has the video encoders it needs. Recent Chrome and Edge read and make the most formats. If your browser can't read or make a codec, the page names it, and a long video may need more memory than a phone has free."
-    },
-    {
-      "question": "Does it add a watermark?",
-      "answer": "No. The video you download has no watermark or logo, whatever its length. There is no account and no paid version."
     }
   ]
 }

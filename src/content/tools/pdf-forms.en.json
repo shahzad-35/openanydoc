@@ -2,22 +2,7 @@
   "title": "PDF Forms – Make a Fillable PDF, No Upload | OpenAnyDoc",
   "description": "Make a PDF fillable in your browser: add text boxes, checkboxes, drop-downs, choice buttons, dates and a signature box, then save. Free, no upload.",
   "heading": "PDF Forms",
-  "subtitle": "Turn any PDF into a fillable form with text boxes, checkboxes, drop-downs and more; nothing is uploaded.",
-  "intro": "Create a fillable PDF form online from a form you already have as a PDF: pick a field type, click or drag where it goes, give it a name and set it up, with choices, a starting value or Required. The saved copy works in Acrobat, Preview, browsers and Fill PDF here. Fields the PDF already has are kept. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Seven field types",
-      "text": "Text, long text, checkbox, drop-down, choice buttons, date and a signature box."
-    },
-    {
-      "title": "Works everywhere",
-      "text": "Standard PDF form fields, filled in by any PDF reader, including Fill PDF on this site."
-    }
-  ],
+  "subtitle": "Turn any PDF into a fillable form with text boxes, checkboxes, drop-downs and more.",
   "stepsTitle": "How to make a fillable PDF",
   "steps": [
     {
@@ -36,13 +21,6 @@
       "title": "Save a copy",
       "text": "Click Save a copy, check the preview and download the fillable PDF."
     }
-  ],
-  "handlesTitle": "What PDF Forms handles",
-  "handles": [
-    "Text and long text boxes, with a starting value.",
-    "Checkboxes, drop-downs and choice buttons, with their choices and a starting choice.",
-    "Date fields set to the yyyy-mm-dd format, and an empty signature box readers can sign in.",
-    "PDFs that already have fields: they are kept, and new names can't clash with them."
   ],
   "limits": [
     "Starting values and drop-down choices can use Latin letters only for now; Arabic can still be typed into the fields when the form is filled.",
@@ -79,10 +57,6 @@
     {
       "question": "Is it really free?",
       "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I make a PDF fillable?",
-      "answer": "Add form fields, such as text boxes, checkboxes and drop-down lists, on top of the PDF's pages and save it as a new copy. OpenAnyDoc's PDF Forms does it in your browser: pick a field type, click or drag where it goes, name it and download the fillable PDF, without uploading the file."
     }
   ]
 }

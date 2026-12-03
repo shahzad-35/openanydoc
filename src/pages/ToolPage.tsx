@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
 import DropPanel from '../components/DropPanel'
 import FormatGuide from '../components/FormatGuide'
+import ShortcutTabs from '../components/home/ShortcutTabs'
 import { Wordmark } from '../components/KitIcon'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import { Notice } from '../components/Messages'
@@ -12,7 +13,7 @@ import ThemeToggle from '../components/ThemeToggle'
 import { downloadTextFile, formatDefinitions } from '../formats/registry'
 import { isolateLeftToRight, localizePath, useT } from '../i18n'
 import { samplesByPage } from '../samples/toolSamples'
-import { pageSeo } from '../seo'
+import { guideAddresses, pageSeo } from '../seo'
 import { findLiveTool, findRelatedPages, hubs, liveTools, toolContent, toolPath } from '../tools/registry'
 import type { Tool } from '../tools/registry'
 import { formatFileSize, useFileIntake } from '../useFileIntake'
@@ -64,15 +65,17 @@ export default function ToolPage({
   const content = toolContent[locale][tool.slug]
   const toolName = pageSeo[locale][toolPath(tool)].linkText ?? content.heading
   usePageHead(address, content.title, content.description)
-  // Every tool works offline (src/sw.ts); a tool whose own features don't say so gets the shared block.
-  const offlineFeature = { title: t('toolPage.offlineFeature.title'), text: t('toolPage.offlineFeature.text') }
-  const features = content.features.some((feature) => feature.title === offlineFeature.title) ? content.features : [...content.features, offlineFeature]
   const hasMounted = useHasMounted()
   const hasToolComponent = toolComponents.has(tool.slug)
   const ToolComponent = toolComponents.get(tool.slug) as NonNullable<ReturnType<typeof toolComponents.get>>
   const toolViewer = findViewerByToolPath(address)
-  // The size limit for the Key facts list: the page's viewer, or the viewer of the first format the tool takes (JSON tools: 10 MB).
+  // The size limit, first in "What it can't do": the page's viewer, or the viewer of the first format the tool takes (JSON tools: 10 MB).
   const maxFileBytes = formatDefinitions.find((definition) => definition.viewerId === (toolViewer ?? findViewerForFileName(`file${tool.inputFormats[0]}`))?.id)?.maxFileBytes
+  const sizeLimitText = tool.needsNoFile ? undefined : maxFileBytes ? t('tools.facts.sizeLimitValue', { size: isolateLeftToRight(`${maxFileBytes / (1024 * 1024)} MB`) }) : t('tools.facts.noSizeLimit')
+  // At most six related tools (pages where another tool fits better first), then up to two guides. The check-file-upload guide is
+  // already linked at the top of the page.
+  const relatedCandidates = [...new Set([...(content.seeAlso ?? []), ...findRelatedPages(tool)])].filter((path) => path !== '/check-file-upload')
+  const relatedPages = [...relatedCandidates.filter((path) => !guideAddresses.includes(path)).slice(0, 6), ...relatedCandidates.filter((path) => guideAddresses.includes(path)).slice(0, 2)]
   const convertTo = toolViewer?.convertTo
   const isMaskTool = toolViewer?.tool === 'mask'
   const aiHub = hubs.find((hub) => hub.category === 'ai')
@@ -228,22 +231,18 @@ export default function ToolPage({
           <PageBreadcrumb address={address} onNavigate={onNavigate} className="mx-auto flex max-w-[640px] justify-center" />
           <div className="mx-auto max-w-[640px] text-center">
             <h1 id="page-heading" className="type-display hero-in text-balance">{content.heading}</h1>
-            {/* The first paragraph names OpenAnyDoc and says the tool is free and uploads nothing, so it answers on its own when quoted.
-                On phones it also carries the "How to check" link and the badge row is hidden, to keep the choose button and samples
-                on the first screen (375 x 667). */}
-            <p id="page-answer" className="type-lead hero-in mt-1 text-ink-soft sm:mt-5">
-              {t('tools.answerLead', { name: toolName })} {content.subtitle}{' '}
-              <PageLink id="page-answer-proof-link" path="/check-file-upload" onNavigate={onNavigate} className="text-base underline underline-offset-2 hover:text-ink sm:hidden">
-                {t('hero.proofLink')}
-              </PageLink>
+            {/* The first paragraph names OpenAnyDoc and says what the tool does, so it answers on its own when quoted. The badge row
+                under it is the page's one privacy line next to the drop zone. */}
+            <p id="page-answer" className="type-lead hero-in mt-1 line-clamp-2 text-ink-soft sm:mt-5 sm:line-clamp-none">
+              {`${t('tools.answerLead', { name: toolName })} ${content.subtitle}`}
             </p>
-            <p id="page-proof" className="hero-in mt-3 hidden flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm sm:flex">
+            <p id="page-proof" className="hero-in mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm sm:mt-3">
               <span id="tool-privacy-badge" className="control-shape inline-flex items-center gap-1.5 bg-surface px-3 py-1 text-xs font-semibold text-ink sm:text-sm">
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 text-accent" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
                 {t('tools.badge')}
-              </span>
+              </span>{' '}
               <PageLink id="page-proof-link" path="/check-file-upload" onNavigate={onNavigate} className="py-0.5 text-ink-soft underline underline-offset-2 hover:text-ink">
                 {t('hero.proofLink')}
               </PageLink>
@@ -410,41 +409,9 @@ export default function ToolPage({
         </section>
 
         <div id="about-content" className="section-gap">
-          {content.intro && <p id="page-intro" className="type-lead mx-auto mb-12 max-w-3xl text-ink-soft">{content.intro}</p>}
-          <section id="tool-facts" aria-labelledby="tool-facts-heading" className="mx-auto mb-12 max-w-3xl rounded-[22px] border-2 border-rule bg-paper-raised p-5">
-            <h2 id="tool-facts-heading" className="type-h3">{t('tools.facts.heading')}</h2>
-            <dl className="mt-3 grid gap-x-6 gap-y-2 text-[15px] sm:grid-cols-[auto_1fr]">
-              <dt className="font-semibold">{t('tools.facts.formats')}</dt>
-              <dd id="tool-facts-formats" className="text-ink-soft">
-                {tool.needsNoFile ? t('tools.facts.noFileNeeded') : `${tool.takesText ? `${t('tools.facts.pastedText')}, ` : ''}${isolateLeftToRight(tool.inputFormats.join(', '))}`}
-              </dd>
-              <dt className="font-semibold">{t('tools.facts.price')}</dt>
-              <dd id="tool-facts-price" className="text-ink-soft">{t('tools.facts.priceValue')}</dd>
-              <dt className="font-semibold">{t('tools.facts.privacy')}</dt>
-              <dd id="tool-facts-privacy" className="text-ink-soft">
-                {t('tools.facts.privacyValue')}{' '}
-                <PageLink id="tool-facts-privacy-link" path="/check-file-upload" onNavigate={onNavigate} className="underline underline-offset-2 hover:text-ink">
-                  {t('hero.proofLink')}
-                </PageLink>
-              </dd>
-              <dt className="font-semibold">{t('tools.facts.sizeLimit')}</dt>
-              <dd id="tool-facts-size" className="text-ink-soft">
-                {maxFileBytes ? t('tools.facts.sizeLimitValue', { size: isolateLeftToRight(`${maxFileBytes / (1024 * 1024)} MB`) }) : t('tools.facts.noSizeLimit')}
-              </dd>
-            </dl>
-          </section>
-          <section id="tool-features" className="mx-auto mb-12 max-w-3xl">
-            <h2 id="tool-features-heading" className="sr-only">{t('tools.featuresHeading', { tool: toolName })}</h2>
-            <ul className={`grid gap-4 ${features.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
-              {features.map((feature, position) => (
-                <li key={feature.title} id={`tool-feature-${position + 1}`} className="rounded-[22px] border-2 border-rule bg-paper-raised p-5">
-                  <h3 className="font-semibold">{feature.title}</h3>
-                  <p className="mt-1 text-[15px] text-ink-soft">{feature.text}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <FormatGuide content={content} toolName={toolName} fileType={toolViewer?.id ?? 'pdf'} relatedPages={findRelatedPages(tool)} onNavigate={onNavigate} />
+          <FormatGuide content={content} toolName={toolName} fileType={toolViewer?.id ?? 'pdf'} sizeLimitText={sizeLimitText} relatedPages={relatedPages} onNavigate={onNavigate}>
+            {tool.slug === 'csv-viewer' && <ShortcutTabs />}
+          </FormatGuide>
         </div>
       </main>
 

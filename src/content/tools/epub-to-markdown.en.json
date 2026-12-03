@@ -2,22 +2,7 @@
   "title": "ePub to Markdown – Convert EPUB to .md Free | OpenAnyDoc",
   "description": "Convert an EPUB book to Markdown in your browser: headings, emphasis, lists, links and tables, ready to paste into an AI chat or notes. Free, no upload.",
   "heading": "ePub to Markdown",
-  "subtitle": "Turn an .epub book into clean Markdown you can paste into an AI chat or your notes; nothing is uploaded.",
-  "intro": "Convert an ePub book to Markdown when you want to quote it in your notes, keep its text in a wiki, or paste a chapter into ChatGPT, Claude or Gemini without the clutter of copied formatting. The chapters come out in reading order: headings become #, ## and ###, bold and italic keep their marks, lists stay lists, links keep their address and tables become Markdown tables. The result appears in a text box with its token count, so you can see how much of a chat it will fill. The book is read by your browser and never uploaded, and nothing is sent to any AI service.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The book is converted by your own browser and never sent to a server or to an AI service."
-    },
-    {
-      "title": "Ready to paste",
-      "text": "Copy the Markdown in one click or download it as a .md file, with its token count beside it."
-    },
-    {
-      "title": "Works offline",
-      "text": "After your first file, the tool keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Turn an .epub book into clean Markdown you can paste into an AI chat or your notes.",
   "stepsTitle": "How it works: convert ePub to Markdown",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Copy or download",
       "text": "Click Copy to paste it into an AI chat or a note, or download the .md file."
     }
-  ],
-  "handlesTitle": "What ePub to Markdown handles",
-  "handles": [
-    "Files: EPUB 2 and EPUB 3 books (.epub) without DRM.",
-    "Headings, bold and italic text, bulleted and numbered lists, links and tables.",
-    "Chapters in the book's reading order.",
-    "Arabic and other right-to-left text, kept in its reading order."
   ],
   "limits": [
     "Pictures are left out; only the text is converted.",

@@ -2,22 +2,7 @@
   "title": "ePub Reader Online – Read EPUB Books Free | OpenAnyDoc",
   "description": "Read EPUB books in your browser: contents, page-by-page view, sepia and dark pages, search, highlights and notes. The book never leaves your device.",
   "heading": "ePub Reader Online",
-  "subtitle": "Drop an .epub book to read it page by page or scrolling, with contents, search and highlights; the file stays on your device.",
-  "intro": "A friend sends you an .epub, or you download a free classic, and the device in front of you has no e-book app: a work laptop, a Chromebook, a borrowed computer. OpenAnyDoc reads the book in the browser you already have. Open the contents, read scrolling or page by page (two pages side by side on a wide screen), and choose the text size, font, line spacing, margins and a light, sepia or dark page. Search the whole book, have it read aloud, bookmark your place, highlight passages and add notes. Your place, bookmarks and highlights stay in this browser, so the book opens where you stopped. Nothing is uploaded.",
-  "features": [
-    {
-      "title": "Reads like a book",
-      "text": "Contents, scrolling or page by page with two pages side by side on a wide screen, and next and previous by arrow keys, a click at the page edge or a swipe."
-    },
-    {
-      "title": "Highlights and notes that stay",
-      "text": "Bookmark a page, highlight text in four colours and write notes. They stay in this browser with your place in the book, and export as Markdown."
-    },
-    {
-      "title": "Private and offline",
-      "text": "The book is unpacked by your browser and never sent anywhere. Once this page has loaded, books open without a network."
-    }
-  ],
+  "subtitle": "Drop an .epub book to read it page by page or scrolling, with contents, search and highlights.",
   "stepsTitle": "How it works: from .epub file to an open book",
   "steps": [
     {
@@ -36,15 +21,6 @@
       "title": "Keep what matters",
       "text": "Bookmark, highlight and add notes, then export them as Markdown. Export the book as text, Markdown, a web page or its pictures."
     }
-  ],
-  "handlesTitle": "What the ePub reader handles",
-  "handles": [
-    "Files: EPUB 2 and EPUB 3 books (.epub) without DRM, with their contents from the book's navigation or its older table of contents.",
-    "Layout: the book's own CSS and embedded fonts, pictures, tables, footnotes as pop-ups, and links between chapters.",
-    "Reading: scrolling or page by page, two pages side by side on wide screens, text size from 80% to 175%, three font choices, line spacing and margins, light, sepia and dark pages, full screen.",
-    "Arabic and other right-to-left books: pages turn in the book's direction, and each paragraph keeps its own direction.",
-    "Notes: bookmarks, highlights in four colours and notes, kept per book in this browser, with your last place; exported as Markdown.",
-    "Exports: plain text, Markdown, a single web page with the pictures written in, and every picture in a ZIP; print or save as PDF."
   ],
   "screenshot": {
     "alt": "The ePub reader showing a book's opening page with its picture, the contents in the side panel and the reading progress at the bottom",
@@ -164,10 +140,6 @@
         "text": "ePub to PDF",
         "path": "/epub-to-pdf"
       }
-    },
-    {
-      "question": "Why does a comic or picture book look different?",
-      "answer": "Fixed-layout books are made for set pages. The reader shows them as flowing text with their pictures, so the page layout can differ from the original."
     }
   ]
 }

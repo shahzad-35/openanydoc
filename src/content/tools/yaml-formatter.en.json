@@ -2,22 +2,7 @@
   "title": "YAML Formatter and Validator Online – Free | OpenAnyDoc",
   "description": "Check YAML and see the first error with its line and column, then reformat it with 2 or 4 spaces and copy or download it. Free, in your browser, no upload.",
   "heading": "YAML Formatter and Validator",
-  "subtitle": "Paste or open a YAML file to find its errors by line and column and reformat it with clean indentation; nothing is uploaded.",
-  "intro": "A free YAML formatter and validator online: paste YAML or open a .yaml or .yml file, press Validate to see the first error with its line and column, and Format to rewrite it with 2 or 4 spaces. A tree shows the data underneath, and Convert to JSON hands it to the JSON tools. The text you paste stays in this tab and is never sent anywhere; nothing is saved on the site, there are no share links and no history. It is free, needs no account and works offline after your first visit.",
-  "features": [
-    {
-      "title": "Errors with line and column",
-      "text": "Validate reads the YAML and points to the exact line and column of each problem, such as a bad indent or a missing colon."
-    },
-    {
-      "title": "Private, free, no account",
-      "text": "Your YAML is read by your own browser and stays in this tab. It is never uploaded or saved, there are no share links or recent files, and there is nothing to sign up for."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, validating and formatting YAML keep working without an internet connection."
-    }
-  ],
+  "subtitle": "Paste or open a YAML file to find its errors by line and column and reformat it with clean indentation.",
   "stepsTitle": "How it works: check and format YAML",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Copy, download or convert",
       "text": "Copy puts the YAML on your clipboard, Download saves a .yaml file, and Convert to JSON opens the same data as JSON."
     }
-  ],
-  "handlesTitle": "What the YAML formatter handles",
-  "handles": [
-    "Input: pasted YAML or a .yaml or .yml file.",
-    "Validation: the first error, with its line and column.",
-    "Format: indentation of 2 or 4 spaces for the whole document.",
-    "Tree: the data shown as foldable keys, lists and values.",
-    "Output: copy to the clipboard, download as .yaml, or convert to JSON."
   ],
   "limits": [
     "Comments are not kept when you press Format; validate without formatting if you need them.",
@@ -75,14 +52,6 @@
     {
       "question": "Is it free, and does it work offline?",
       "answer": "Yes to both. There is no account or limit, and once the page has loaded it keeps working without an internet connection."
-    },
-    {
-      "question": "What is a YAML file?",
-      "answer": "A YAML file (.yaml or .yml) is a plain text file that stores settings and data as key: value lines, with indentation showing what belongs to what; Docker Compose, Kubernetes, GitHub Actions and many apps use it for configuration. Any text editor opens one, and OpenAnyDoc checks and formats it in your browser without uploading it."
-    },
-    {
-      "question": "How do I validate a YAML file?",
-      "answer": "Validate a YAML file by reading it with a YAML parser, which stops at a wrong indent, a tab or a missing colon and reports the line. In OpenAnyDoc, paste the YAML or open the file and press Validate to see the first error with its line and column; the text stays in your browser."
     }
   ]
 }

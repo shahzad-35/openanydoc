@@ -48,6 +48,14 @@ function buildSearchEntries(locale: Locale, translate: (key: MessageKey) => stri
 // The words of a text, for matching: letters and digits in any script, lower case.
 const wordsOf = (text: string) => text.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 
+// Every typed word starts a word of the text (a word of one or two letters, such as "to", must be a whole word). The header search
+// and the All tools page's filter match the same way.
+// oxlint-disable-next-line react/only-export-components
+export function matchesSearchWords(text: string, query: string) {
+  const words = wordsOf(text)
+  return wordsOf(query).every((typedWord) => words.some((word) => (typedWord.length <= 2 ? word === typedWord : word.startsWith(typedWord))))
+}
+
 // A tool still in beta (its English name says so), listed below the finished ones.
 const isBetaPage = (path: string) => findLiveToolPage(path)?.name?.en.includes('(beta)') ?? false
 // The most used tools first (the home page's "Popular tools"), then the rest.
@@ -64,10 +72,6 @@ function findMatchingEntries(entries: SearchEntry[], query: string) {
   const typedWords = wordsOf(query)
   const byGroup = (first: SearchEntry, second: SearchEntry) => searchGroups.indexOf(first.group) - searchGroups.indexOf(second.group)
   if (typedWords.length === 0) return entries.filter((entry) => entry.group === 'pdf' || entry.group === 'viewers' || entry.group === 'convert').sort(byGroup)
-  const matchesTypedWords = (text: string) => {
-    const words = wordsOf(text)
-    return typedWords.every((typedWord) => words.some((word) => (typedWord.length <= 2 ? word === typedWord : word.startsWith(typedWord))))
-  }
   const typedText = typedWords.join(' ')
   const isExactMatch = (entry: SearchEntry) => (wordsOf(entry.name).join(' ') === typedText || entry.path.slice(1).replaceAll('-', ' ') === typedText ? 0 : 1)
   // A word in Latin letters is compared with the address (the same in both languages), any other with the page's name.
@@ -75,7 +79,7 @@ function findMatchingEntries(entries: SearchEntry[], query: string) {
   const startsWithFirstWord = (entry: SearchEntry) => ((isLatinWord ? entry.path.slice(1) : entry.name.toLocaleLowerCase()).startsWith(typedWords[0]) ? 0 : 1)
   const isBeta = (entry: SearchEntry) => (isBetaPage(entry.path) ? 1 : 0)
   return entries
-    .filter((entry) => matchesTypedWords(entry.searchText))
+    .filter((entry) => matchesSearchWords(entry.searchText, query))
     .sort(
       (first, second) =>
         byGroup(first, second) ||

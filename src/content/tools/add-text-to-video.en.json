@@ -2,22 +2,7 @@
   "title": "Add Text to Video – Free Captions, No Upload | OpenAnyDoc",
   "description": "Put a title, caption or note on a video in English or Arabic. Pick size, colour and place, choose when it shows, and save. Free, with no upload.",
   "heading": "Add Text to a Video",
-  "subtitle": "Type your words, place them on the video and save; the video never leaves your device.",
-  "intro": "Add a title to the start of a clip, a caption under a speaker, or a date in a corner. Type one line or several, choose the size and colour, put a dark box behind the words if the picture is busy, and drag the text where you want it or pick one of nine places. Set the time it appears and the time it goes, check it on any frame of the preview, then save a new video with the words drawn into the picture.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your video is read and saved by your own browser and is never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Arabic and English",
-      "text": "Arabic letters join and run right to left, and you can mix Arabic and English lines in one caption."
-    },
-    {
-      "title": "What you see is what you get",
-      "text": "The preview draws the very picture that goes into the video, at the video's own size."
-    }
-  ],
+  "subtitle": "Type your words, place them on the video and save.",
   "stepsTitle": "How to add text to a video",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Save the video",
       "text": "Click Add text and save, then download the new video."
     }
-  ],
-  "handlesTitle": "Videos and text it handles",
-  "handles": [
-    "Text: one line or several, in English, Arabic or both, with each line running in its own direction.",
-    "Look: size from small to large, any colour, and an optional dark box behind the words.",
-    "Place: nine ready places (corners, edges and centre) or anywhere you drag it.",
-    "Time: from the start to the end, or only between two times you type.",
-    "Formats: MP4, MOV, WebM and MKV keep their format; other videos are saved as MP4."
   ],
   "limits": [
     "One text per video; to add a second one, run the saved video through the tool again.",

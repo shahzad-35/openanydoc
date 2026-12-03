@@ -2,28 +2,25 @@
   "title": "JSON Table Viewer Online – JSON Array as Table | OpenAnyDoc",
   "description": "JSON table viewer online: see a JSON array of objects as rows and columns, sort by a column and edit cells in place. Free, nothing is uploaded.",
   "heading": "JSON Table Viewer: See a JSON Array as Rows",
-  "subtitle": "Open or paste JSON to see its first list of objects as a table, one row per object; nothing is uploaded.",
-  "intro": "A free way to read JSON records without scrolling through braces. Choose a .json file, drop it here or paste the text, and the page opens on the Table tab. It finds the first list of objects in the document, at the top or inside another object, and lays it out with one row per object and one column per key. Click a column heading to sort, and type in a cell to change its value; the change goes into the JSON itself. Everything runs in your browser, so the data stays on your device.",
-  "features": [
-    { "title": "Edit cells in place", "text": "Type in a cell and the JSON changes with it. Changed cells are marked, and Undo takes an edit back." },
-    { "title": "Private and free", "text": "Your JSON is read by your own browser and never sent to a server. No account, no watermark." },
-    { "title": "Works offline", "text": "Once this page has loaded, it keeps working without an internet connection." }
-  ],
+  "subtitle": "Open or paste JSON to see its first list of objects as a table, one row per object.",
   "stepsTitle": "How it works: view JSON as a table",
   "steps": [
-    { "title": "Open or paste your JSON", "text": "Choose a .json file, drop it on the page, paste the text into the box, or try one of the two samples." },
-    { "title": "Read the table", "text": "The Table tab shows the list of objects it found and where it sits in the document. Click a column heading to sort by it." },
-    { "title": "Edit a cell", "text": "Double-click a cell, type the new value and press Enter. Numbers, true, false and null stay what they are; text stays text." },
-    { "title": "Download or convert", "text": "Download saves the edited .json file. When the document itself is a list of objects, the Convert menu opens it as CSV or Excel." }
-  ],
-  "handlesTitle": "What the JSON table viewer handles",
-  "handles": [
-    "A list of objects at the top of the document, or the first one found inside it, such as the “orders” list of a response.",
-    "Columns for every key used by the rows, in the order the keys first appear.",
-    "Objects that lack a key leave that cell empty.",
-    "Nested objects and lists inside a row are shown as JSON text in their cell.",
-    "Sorting by any column.",
-    "Editing a cell; edited cells are marked until you download."
+    {
+      "title": "Open or paste your JSON",
+      "text": "Choose a .json file, drop it on the page, paste the text into the box, or try one of the two samples."
+    },
+    {
+      "title": "Read the table",
+      "text": "The Table tab shows the list of objects it found and where it sits in the document. Click a column heading to sort by it."
+    },
+    {
+      "title": "Edit a cell",
+      "text": "Double-click a cell, type the new value and press Enter. Numbers, true, false and null stay what they are; text stays text."
+    },
+    {
+      "title": "Download or convert",
+      "text": "Download saves the edited .json file. When the document itself is a list of objects, the Convert menu opens it as CSV or Excel."
+    }
   ],
   "limits": [
     "Only a list of objects can be a table. For other JSON the Table tab is switched off and the tree is shown.",
@@ -33,12 +30,33 @@
   ],
   "faqTitle": "Questions about viewing JSON as a table",
   "faq": [
-    { "question": "Is my file uploaded?", "answer": "No. Your JSON is read and laid out as a table by your browser, on your device, and is never sent anywhere. Pasted text stays in this tab." },
-    { "question": "Which part of my JSON becomes the table?", "answer": "The first list of objects. If the whole document is such a list, that is the table. Otherwise the page looks inside the top object, level by level, and takes the first list of objects it meets; the line above the table says where it came from." },
-    { "question": "What happens to nested objects in a row?", "answer": "They stay in one cell, written as JSON text. To spread nested keys into their own columns, use the JSON to CSV converter, which flattens them with dots.", "link": { "text": "JSON to CSV converter", "path": "/json-to-csv" } },
-    { "question": "Why is the Table tab greyed out?", "answer": "The document holds no list of objects: for example a single settings object, or a list of plain numbers. Such JSON opens in the tree." },
-    { "question": "Does editing a cell change my JSON?", "answer": "It changes the document open in the page, and the tree and text show the new value at once. Your file on disk is untouched until you download the edited copy." },
-    { "question": "Is there a limit on rows or columns?", "answer": "Files up to 10 MB. The table shows up to 200 columns, found by reading the first 1,000 rows; every row is listed." },
-    { "question": "How do I view a JSON file as a table?", "answer": "Open the .json file in OpenAnyDoc's JSON table viewer. Its first list of objects is shown with a row per object and a column per key, which you can sort and edit in your browser without uploading the file." }
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. Your JSON is read and laid out as a table by your browser, on your device, and is never sent anywhere. Pasted text stays in this tab."
+    },
+    {
+      "question": "Which part of my JSON becomes the table?",
+      "answer": "The first list of objects. If the whole document is such a list, that is the table. Otherwise the page looks inside the top object, level by level, and takes the first list of objects it meets; the line above the table says where it came from."
+    },
+    {
+      "question": "What happens to nested objects in a row?",
+      "answer": "They stay in one cell, written as JSON text. To spread nested keys into their own columns, use the JSON to CSV converter, which flattens them with dots.",
+      "link": {
+        "text": "JSON to CSV converter",
+        "path": "/json-to-csv"
+      }
+    },
+    {
+      "question": "Why is the Table tab greyed out?",
+      "answer": "The document holds no list of objects: for example a single settings object, or a list of plain numbers. Such JSON opens in the tree."
+    },
+    {
+      "question": "Does editing a cell change my JSON?",
+      "answer": "It changes the document open in the page, and the tree and text show the new value at once. Your file on disk is untouched until you download the edited copy."
+    },
+    {
+      "question": "Is there a limit on rows or columns?",
+      "answer": "Files up to 10 MB. The table shows up to 200 columns, found by reading the first 1,000 rows; every row is listed."
+    }
   ]
 }

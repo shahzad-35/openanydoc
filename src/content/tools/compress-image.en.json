@@ -2,22 +2,7 @@
   "title": "Compress Image – JPG, PNG & WebP, No Upload | OpenAnyDoc",
   "description": "Compress JPG, PNG, WebP and AVIF pictures in your browser with a quality slider and a before/after view. Many at once, free, and nothing is uploaded.",
   "heading": "Compress Images Online",
-  "subtitle": "Make pictures smaller with a quality slider and compare before and after; nothing is uploaded.",
-  "intro": "Reduce the file size of JPG, PNG, WebP and AVIF pictures with high-quality encoders that run in your browser. Move the quality slider and the before/after view shows the first picture at that setting with the size saved. Keep each file's format or convert them all, and download one picture or a ZIP of many.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your pictures are read and changed by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "See before you save",
-      "text": "A before/after slider and the size saved for the first picture, updated as you move the quality."
-    },
-    {
-      "title": "Many at once",
-      "text": "Add as many pictures as you like; one result downloads as a picture, several as one ZIP file."
-    }
-  ],
+  "subtitle": "Make pictures smaller with a quality slider and compare before and after.",
   "stepsTitle": "How to compress pictures",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Compress and download",
       "text": "Click Compress pictures and download the result, or a ZIP of all of them."
     }
-  ],
-  "handlesTitle": "What Compress image handles",
-  "handles": [
-    "JPG: a high-quality JPEG encoder, with little visible change at quality 75.",
-    "PNG: lossless optimisation with no quality setting; ordinary 8-bit pictures keep their exact pixels.",
-    "WebP and AVIF: modern formats that are often much smaller than JPG at the same look.",
-    "Batch: every picture in one go, with progress, and the results as one ZIP."
   ],
   "limits": [
     "PNG compression is lossless, so photos saved as PNG shrink less; convert them to JPG or WebP for a bigger saving.",
@@ -74,10 +52,6 @@
     {
       "question": "Is it really free?",
       "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I reduce the file size of a photo?",
-      "answer": "Save it again at a lower quality, or in a smaller format such as WebP or AVIF; at quality 75 the change is hard to see. OpenAnyDoc does this in your browser for JPG, PNG, WebP and more, so the pictures are never uploaded."
     }
   ]
 }

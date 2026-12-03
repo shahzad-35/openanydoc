@@ -2,22 +2,7 @@
   "title": "Watermark Image – Add Text or Logo, No Upload | OpenAnyDoc",
   "description": "Add a text or logo watermark to pictures in your browser, with size, opacity, angle and position, or tiled across. Many at once, and nothing is uploaded.",
   "heading": "Add a Watermark to Images",
-  "subtitle": "Put your name or logo on pictures, once or tiled across; nothing is uploaded.",
-  "intro": "Protect photos before you share them with a text or logo watermark. Type your name or pick a logo (a PNG with transparency works best), then set its size, opacity, angle and one of nine positions, or tile it across the whole picture. The preview shows the first picture, and every picture gets the watermark at the same relative size and place.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your pictures are read and changed by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "Text or logo",
-      "text": "Your name, a copyright line or your logo, in any of nine positions or tiled across."
-    },
-    {
-      "title": "Many at once",
-      "text": "Add as many pictures as you like; one result downloads as a picture, several as one ZIP file."
-    }
-  ],
+  "subtitle": "Put your name or logo on pictures, once or tiled across.",
   "stepsTitle": "How to watermark pictures",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Add and download",
       "text": "Click Add watermark and download the result, or a ZIP of all of them."
     }
-  ],
-  "handlesTitle": "What Watermark image handles",
-  "handles": [
-    "Text: any words, Arabic included, in white, grey, black or red.",
-    "Logo: a PNG, JPG, WebP or SVG picture, transparent parts kept.",
-    "Placement: nine positions or tiled, with opacity and an angle of 0, 45, 90 or -45 degrees.",
-    "Batch: the same watermark at the same relative size on every picture."
   ],
   "limits": [
     "A watermark discourages copying but can't stop it: anyone can crop or paint over it.",

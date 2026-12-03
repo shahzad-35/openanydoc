@@ -44,7 +44,9 @@ export function FormatCapabilities({ idPrefix, viewerId }: { idPrefix: string; v
   if (capabilities.isComingSoon) {
     return <span id={`${idPrefix}-${viewerId}`} className="control-shape inline-block border border-rule px-2 text-xs">{t('formats.comingSoon')}</span>
   }
-  return <span id={`${idPrefix}-${viewerId}`}>{t(capabilities.canEdit ? 'formats.viewAndEdit' : 'formats.viewOnly')}</span>
+  // PDFs are viewed in the viewer and changed with the PDF tools (edit, sign, merge), not in the viewer itself.
+  const labelKey = viewerId === 'pdf' ? 'formats.viewEditSignMerge' : capabilities.canEdit ? 'formats.viewAndEdit' : 'formats.viewOnly'
+  return <span id={`${idPrefix}-${viewerId}`}>{t(labelKey)}</span>
 }
 
 function ExtensionList({ id, className, shownViewers }: { id: string; className: string; shownViewers: Viewer[] }) {
@@ -56,12 +58,17 @@ function ExtensionList({ id, className, shownViewers }: { id: string; className:
             {viewer.label}
             <NewBadge viewerId={viewer.id} />
             <span className="mt-0.5 block text-xs">
+              <span className="sr-only">: </span>
               <FormatCapabilities idPrefix="extension-capabilities" viewerId={viewer.id} />
+              <span className="sr-only">. </span>
             </span>
           </span>
           <span className="flex flex-wrap gap-1.5">
-            {viewer.extensions.map((extension) => (
-              <ExtensionPill key={extension} extension={extension} />
+            {viewer.extensions.map((extension, position) => (
+              <span key={extension}>
+                {position > 0 && <span className="sr-only">, </span>}
+                <ExtensionPill extension={extension} />
+              </span>
             ))}
           </span>
         </li>
@@ -123,7 +130,6 @@ export default function DropPanel({ intake, shownViewers = viewers, currentViewe
           </div>
         )}
         {intake.acceptsPastedText && <p id="paste-hint" className="mt-4 text-sm text-ink-soft">{pasteHint ?? (intake.pastedTextFormats.length === 2 ? t('drop.pasteHint') : t('drop.pasteHintFormat', { format: intake.pastedTextFormats[0] }))}</p>}
-        {showExtensions && <p id="privacy-note" className="mt-1 text-sm text-ink-soft">{t('drop.privacyNote')}</p>}
         {showExtensions && <ExtensionList id="supported-extensions" shownViewers={shownViewers} className={`mx-auto mt-6 grid gap-x-8 gap-y-3 text-start ${shownViewers.length > 1 ? 'max-w-2xl md:grid-cols-2' : 'w-fit max-w-full'}`} />}
 
         <div id="drop-messages" aria-live="polite" className="mt-4 space-y-2">

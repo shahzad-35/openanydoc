@@ -2,22 +2,7 @@
   "title": "PDF to PowerPoint – PDF Pages to PPTX Slides | OpenAnyDoc",
   "description": "Convert a PDF to PowerPoint in your browser: each page becomes a slide that looks exactly like it, or editable text boxes (beta). Nothing is uploaded.",
   "heading": "PDF to PowerPoint",
-  "subtitle": "Turn each page of a PDF into a slide that looks exactly like the page, or into editable text boxes; nothing is uploaded.",
-  "intro": "Convert PDF to PowerPoint online to show a report or handout in a presentation. By default every page becomes one slide holding a picture of the page, so it looks exactly like the PDF. Choose Editable text (beta) instead to get each block of text as an editable text box where it was and each picture where it sat; headings keep their size and lists their bullets, and the layout is approximate. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Looks exactly right",
-      "text": "By default each slide is a picture of its page, so nothing shifts or reflows."
-    },
-    {
-      "title": "Editable text (beta)",
-      "text": "Prefer to edit? Get text boxes you can click into, with the pictures where they were."
-    }
-  ],
+  "subtitle": "Turn each page of a PDF into a slide that looks exactly like the page, or into editable text boxes.",
   "stepsTitle": "How to convert PDF to PowerPoint",
   "steps": [
     {
@@ -36,13 +21,6 @@
       "title": "Download",
       "text": "Download the .pptx file and open it in PowerPoint, Keynote or Google Slides."
     }
-  ],
-  "handlesTitle": "What PDF to PowerPoint handles",
-  "handles": [
-    "One slide per page, the size and shape of the first page.",
-    "Pages as pictures (default): each slide is a picture of its page at 200 dpi, at most 2,000 pixels on the long side, so it looks exactly like the page.",
-    "Editable text (beta): text blocks as text boxes, with size, bold, italic and bullets, and pictures where they were.",
-    "Arabic text boxes, right to left."
   ],
   "limits": [
     "With Pages as pictures, the text on the slides can't be edited.",
@@ -83,10 +61,6 @@
     {
       "question": "Is it really free?",
       "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I convert a PDF to PowerPoint?",
-      "answer": "Turn each PDF page into a slide, then open the .pptx in PowerPoint, Keynote or Google Slides. OpenAnyDoc's PDF to PowerPoint does it in your browser: choose the PDF, keep Pages as pictures for slides that look exactly like the pages or pick Editable text (beta) for text boxes, click Convert to PowerPoint and download, with nothing uploaded."
     }
   ]
 }

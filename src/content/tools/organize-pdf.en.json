@@ -3,21 +3,6 @@
   "description": "Reorder PDF pages by dragging, turn, duplicate or delete them and add blank pages or a second PDF. Bookmarks are not kept; the file stays on your device.",
   "heading": "Reorder PDF pages",
   "subtitle": "Drag pages into order, turn, duplicate or delete them, and add blank pages or another PDF, all on your device.",
-  "intro": "The scan came out with page 7 before page 4 and two pages on their side, or the slide deck needs last quarter's appendix moved to the end. To reorder PDF pages, open the file with OpenAnyDoc and every page appears in one grid in your browser. Drag a page to its new place, or use the buttons under it to move it one step, turn it left or right, duplicate it, add a blank page after it or delete it. Add another PDF puts a second file's pages at the end of the same grid, ready to be moved in between. Undo and Redo step through every change, and nothing is written until you click Save PDF.",
-  "features": [
-    {
-      "title": "Every page has its own buttons",
-      "text": "Move earlier or later, turn left or right, duplicate, add a blank page after, delete."
-    },
-    {
-      "title": "Pages of several PDFs in one grid",
-      "text": "Add another PDF appends its pages, and the caption under each page says which file and page it came from."
-    },
-    {
-      "title": "Undo and Redo",
-      "text": "Every move, turn, added file and deletion is a step you can take back until you save."
-    }
-  ],
   "stepsTitle": "How to reorder PDF pages",
   "steps": [
     {
@@ -36,18 +21,6 @@
       "title": "Save and download",
       "text": "Click Save PDF, check the preview and download. The file is saved with -organized at the end of its name."
     }
-  ],
-  "handlesTitle": "What this page handles",
-  "handles": [
-    "Reordering: drag with a mouse, hold Alt and press the left or right arrow key, or use the move buttons on a touch screen.",
-    "Turning single pages 90 degrees left or right; the turn is added to the rotation the page already has.",
-    "Duplicates and blank pages: a blank page takes the size of the page before it.",
-    "Several PDFs: pages of different sizes keep their own size in the saved file.",
-    "PDFs that only restrict printing or copying: they are organized, and the saved copy has no restrictions."
-  ],
-  "whatHappens": [
-    "Save PDF builds a new file by copying each page in the grid, in the order shown. A page brings its text, fonts, pictures, web links and form fields and keeps its size. A turn is stored as the page's rotation, so nothing on the page is redrawn. A duplicated page is copied twice, and a blank page is an empty page of the size shown.",
-    "Deleted pages are not copied, and what only they used is left out. Bookmarks, the title and author details, and links that jump to another page are not carried over."
   ],
   "limits": [
     "A PDF that needs a password to open can't be organized; remove the password first with Unlock PDF.",
@@ -77,14 +50,6 @@
         "text": "Merge PDF",
         "path": "/merge-pdf"
       }
-    },
-    {
-      "question": "Can I undo a change?",
-      "answer": "Yes. Undo and Redo step through every change to the page list until you save."
-    },
-    {
-      "question": "Do form fields and links survive?",
-      "answer": "Form fields on the pages you keep stay fillable, and web links still open. Bookmarks and links that jump to another page are not kept."
     },
     {
       "question": "Can I organize a password-protected PDF?",

@@ -2,27 +2,21 @@
   "title": "GeoJSON Viewer Online – Features and Bounds | OpenAnyDoc",
   "description": "GeoJSON viewer online: open a .geojson file and see its feature count, geometry types, bounding box and a table of every property. No upload.",
   "heading": "GeoJSON Viewer: Features and Properties",
-  "subtitle": "Open a .geojson file to see its features, geometry types, bounds and properties; nothing is uploaded.",
-  "intro": "A free way to check what is inside a GeoJSON file before you load it into a map or a database. Choose a .geojson or .json file, drop it here or paste the text, and the page opens on the Map data tab: the number of features, how many are points, lines or polygons, the bounding box as west, south, east and north, and one table with a row per feature and a column per property. It does not draw a map, because map tiles would have to come from another server. The file is read in your browser and stays there.",
-  "features": [
-    { "title": "Properties in one table", "text": "Every property name found on any feature becomes a column, with one row per feature." },
-    { "title": "Private and free", "text": "The file is read by your own browser and never sent to a server. No account, no watermark." },
-    { "title": "Works offline", "text": "Once this page has loaded, it keeps working without an internet connection." }
-  ],
+  "subtitle": "Open a .geojson file to see its features, geometry types, bounds and properties.",
   "stepsTitle": "How it works: inspect a GeoJSON file",
   "steps": [
-    { "title": "Open or paste GeoJSON", "text": "Choose a .geojson or .json file, drop it on the page, paste the text into the box, or try one of the two samples." },
-    { "title": "Read the Map data tab", "text": "The first line gives the feature count and the geometry types; the second gives the bounding box. Under them is the table of properties." },
-    { "title": "Look closer in the tree", "text": "The Tree tab shows each feature with its coordinates. Search it, edit a property value there, then download the file." }
-  ],
-  "handlesTitle": "What the GeoJSON viewer handles",
-  "handles": [
-    "A FeatureCollection, or a single Feature, from a .geojson or .json file or pasted text, up to 10 MB.",
-    "Feature count, and a count for each geometry type (Point, LineString, Polygon and the Multi types).",
-    "The bounding box of all coordinates, as west, south, east, north to five decimal places.",
-    "A property table: a column for every property name, a row for each of the first 1,000 features.",
-    "Features with no geometry are counted under “none”.",
-    "The tree, text, table, graph, compare and schema views of the JSON viewer work on the same file."
+    {
+      "title": "Open or paste GeoJSON",
+      "text": "Choose a .geojson or .json file, drop it on the page, paste the text into the box, or try one of the two samples."
+    },
+    {
+      "title": "Read the Map data tab",
+      "text": "The first line gives the feature count and the geometry types; the second gives the bounding box. Under them is the table of properties."
+    },
+    {
+      "title": "Look closer in the tree",
+      "text": "The Tree tab shows each feature with its coordinates. Search it, edit a property value there, then download the file."
+    }
   ],
   "limits": [
     "No map is drawn; the page reports what the file contains.",
@@ -33,12 +27,29 @@
   ],
   "faqTitle": "Questions about viewing GeoJSON",
   "faq": [
-    { "question": "Is my file uploaded?", "answer": "No. The GeoJSON is read and summarised by your browser, on your device, and is never sent anywhere. Because no map tiles are fetched, the page contacts no other site either." },
-    { "question": "Does it show my features on a map?", "answer": "No. It gives the facts about the file: how many features, which geometry types, the bounding box and every property. Drawing a map would mean loading tiles from another server, and this site does not do that." },
-    { "question": "How is the bounding box worked out?", "answer": "From every coordinate pair of every feature: the smallest and largest longitude and latitude, written as west, south, east, north. A file with no coordinates shows no bounding box." },
-    { "question": "My file is GeoJSON but the Map data tab is missing. Why?", "answer": "The tab appears when the top of the file is a FeatureCollection with a features list, or one Feature. A file that starts with a bare geometry or wraps the collection inside another object opens in the tree instead." },
-    { "question": "Can I edit a property?", "answer": "Yes, in the Tree tab or the text pane. The Map data tab rebuilds from the edited file, and Download saves it under the same name." },
-    { "question": "Is there a size limit?", "answer": "Files up to 10 MB, and the property table lists the first 1,000 features. Larger files are refused before they are read." },
-    { "question": "How do I open a GeoJSON file without GIS software?", "answer": "Choose the .geojson file in OpenAnyDoc's GeoJSON viewer. It lists the feature count, geometry types, bounding box and all properties in a table, in your browser, with nothing to install and no upload." }
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. The GeoJSON is read and summarised by your browser, on your device, and is never sent anywhere. Because no map tiles are fetched, the page contacts no other site either."
+    },
+    {
+      "question": "Does it show my features on a map?",
+      "answer": "No. It gives the facts about the file: how many features, which geometry types, the bounding box and every property. Drawing a map would mean loading tiles from another server, and this site does not do that."
+    },
+    {
+      "question": "How is the bounding box worked out?",
+      "answer": "From every coordinate pair of every feature: the smallest and largest longitude and latitude, written as west, south, east, north. A file with no coordinates shows no bounding box."
+    },
+    {
+      "question": "My file is GeoJSON but the Map data tab is missing. Why?",
+      "answer": "The tab appears when the top of the file is a FeatureCollection with a features list, or one Feature. A file that starts with a bare geometry or wraps the collection inside another object opens in the tree instead."
+    },
+    {
+      "question": "Can I edit a property?",
+      "answer": "Yes, in the Tree tab or the text pane. The Map data tab rebuilds from the edited file, and Download saves it under the same name."
+    },
+    {
+      "question": "Is there a size limit?",
+      "answer": "Files up to 10 MB, and the property table lists the first 1,000 features. Larger files are refused before they are read."
+    }
   ]
 }

@@ -2,22 +2,7 @@
   "title": "Extract Images from PowerPoint – No Upload | OpenAnyDoc",
   "description": "Save every picture, video and audio file stored in a PowerPoint presentation at original quality, in one ZIP, right in your browser. No upload.",
   "heading": "Extract images and media from PowerPoint",
-  "subtitle": "Save every picture, video and audio file inside a PowerPoint presentation at its original quality; nothing is uploaded.",
-  "intro": "Get the images out of a PPTX without PowerPoint: choose a presentation and download every picture, video and audio file stored in it, as they were put in. Nothing is re-compressed, so photos keep their full resolution. Several files come in one ZIP; a single file is saved directly. Works with .pptx, .ppsx, .potx and .pptm files. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Original quality",
-      "text": "Files are saved as they are stored in the presentation, never re-compressed."
-    },
-    {
-      "title": "Pictures, video and audio",
-      "text": "Every picture, video and audio file in the presentation, all at once."
-    }
-  ],
+  "subtitle": "Save every picture, video and audio file inside a PowerPoint presentation at its original quality.",
   "stepsTitle": "How to extract images from PowerPoint",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Download",
       "text": "Several files come in one ZIP; a single file is saved directly."
     }
-  ],
-  "handlesTitle": "What Extract PowerPoint media handles",
-  "handles": [
-    "PowerPoint files: .pptx, .ppsx, .potx and .pptm.",
-    "Pictures, saved in the format and size stored in the file.",
-    "Video and audio files embedded in the presentation.",
-    "Result: one ZIP, or the file itself when there is only one."
   ],
   "limits": [
     "Videos linked from the web are not stored in the file, so they can't be saved.",
@@ -78,10 +56,6 @@
         "text": "Remove image metadata",
         "path": "/remove-image-metadata"
       }
-    },
-    {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

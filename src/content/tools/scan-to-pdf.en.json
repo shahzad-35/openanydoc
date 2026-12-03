@@ -2,22 +2,7 @@
   "title": "Scan a Document to PDF with Your Phone | OpenAnyDoc",
   "description": "Scan a document to PDF with your phone: photograph each page, drag four corners to straighten it. Corners are set by hand; the photos stay on your device.",
   "heading": "Scan a document to PDF with your phone",
-  "subtitle": "Photograph the pages, straighten them and save one PDF; the photos stay on your device.",
-  "intro": "The office wants the signed form back today, and the only scanner near you is the phone in your hand. With OpenAnyDoc you can scan a document to PDF with your phone in its own browser, with no scanner app to install and no account to open. Tap Take a photo for each page, or choose photos you already have. Drag the four round handles onto the corners of the paper and the page is straightened as if it had been laid flat. The Document look turns the paper white and the ink dark and evens out shadows. Put the pages in order, pick A4, Letter or the picture's own size, and tap Make PDF.",
-  "features": [
-    {
-      "title": "Straight pages from angled photos",
-      "text": "Four corners per page undo the angle of the photo, so a sheet shot from the side comes out as a rectangle."
-    },
-    {
-      "title": "Three looks",
-      "text": "Document (black and white) whitens the paper and evens out shadows. Grayscale and Original colours are there for photos, stamps and coloured forms."
-    },
-    {
-      "title": "One PDF, in your order",
-      "text": "Move pages earlier or later, turn them, drop a bad shot, then save them all as one PDF."
-    }
-  ],
+  "subtitle": "Photograph the pages, straighten them and save one PDF.",
   "stepsTitle": "How to scan a document to PDF",
   "steps": [
     {
@@ -36,18 +21,6 @@
       "title": "Make the PDF",
       "text": "Put the pages in order, choose the page size, tap Make PDF and download it."
     }
-  ],
-  "handlesTitle": "What Scan to PDF handles",
-  "handles": [
-    "Photos from the phone camera, and JPG, PNG, WebP, HEIC, TIFF and SVG pictures.",
-    "Pages photographed at an angle: straightened from their four corners.",
-    "Shadows and yellowish paper: evened out by the Document look.",
-    "Sideways photos: turned a quarter at a time, page by page.",
-    "Any number of pages, on A4, Letter or a page the size of the picture; only your device's memory sets the ceiling."
-  ],
-  "whatHappens": [
-    "Each photo is read at up to 3,000 pixels on its long side. The area inside your four corners is stretched into a rectangle of at most 2,000 pixels on its long side, the look you chose is applied, and the page is saved as a JPEG.",
-    "The pages go into a new PDF, one picture per page with no margin. On A4 or Letter the sheet is turned upright or sideways to suit each picture, and the picture is centred at its own proportions. The photo's own details, such as where and with which phone it was taken, are not carried into the PDF."
   ],
   "limits": [
     "The corners are set by hand; the page's edges are not found automatically.",
@@ -81,14 +54,6 @@
         "text": "OCR PDF",
         "path": "/ocr-pdf"
       }
-    },
-    {
-      "question": "How sharp is the scan?",
-      "answer": "Each page is saved at up to 2,000 pixels on its long side, about 170 dots per inch on A4. Hold the phone steady and fill the frame with the page: a blurred photo stays blurred."
-    },
-    {
-      "question": "Which look should I choose?",
-      "answer": "Document (black and white) is made for printed and handwritten pages. Grayscale keeps soft pencil and faint stamps, and Original colours keeps photos and coloured forms as they are."
     },
     {
       "question": "Can I add the scan to another PDF?",

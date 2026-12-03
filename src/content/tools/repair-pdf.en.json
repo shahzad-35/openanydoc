@@ -2,22 +2,7 @@
   "title": "Repair Corrupted PDF Online – Rebuild the File | OpenAnyDoc",
   "description": "Repair a corrupted PDF online: the file is rewritten, or each readable page is rebuilt as a picture. Lost pages stay lost; the file stays on your device.",
   "heading": "Repair a Corrupted PDF",
-  "subtitle": "Rebuild a PDF that won't open or shows errors, page by page if needed; the file stays on your device.",
-  "intro": "A download broke off halfway, a USB stick was pulled out too early, or an email attachment now opens with a message that the file is damaged. OpenAnyDoc lets you repair a corrupted PDF online while the work is done by your own browser, so a damaged bank statement or contract is not sent to a repair site. First the file is read leniently and written again with a new index of its parts, which keeps its text and pictures as they are. If that copy still does not open with every page, each page that can still be drawn is rebuilt as a picture. The name of the download tells you which of the two you got.",
-  "features": [
-    {
-      "title": "Two ways to repair",
-      "text": "A rewritten copy that keeps text and pictures as they are when that is possible, and a picture of every readable page when it is not."
-    },
-    {
-      "title": "Checked before you get it",
-      "text": "The rewritten copy is opened again and every page is read. Only a copy that passes is handed to you; otherwise the picture rebuild runs."
-    },
-    {
-      "title": "The file name tells you",
-      "text": "A name ending in -repaired is the rewritten file. -repaired-as-pictures means the pages were rebuilt as pictures, and -some-pages-lost that a page could not be drawn."
-    }
-  ],
+  "subtitle": "Rebuild a PDF that won't open or shows errors, page by page if needed.",
   "stepsTitle": "How to repair a PDF",
   "steps": [
     {
@@ -32,17 +17,6 @@
       "title": "Check and download",
       "text": "The preview shows the repaired copy. Look through it, then download it and read the end of its name."
     }
-  ],
-  "handlesTitle": "What Repair PDF handles",
-  "handles": [
-    "Broken index: a file whose table of parts is wrong or missing is written again with a new one.",
-    "Unreadable objects: a part that can't be read is skipped instead of stopping the repair.",
-    "Cut-off downloads: the pages that can still be drawn are saved, and the name says when some were lost.",
-    "Text on rebuilt pages: kept as an invisible layer, so it can still be searched and copied."
-  ],
-  "whatHappens": [
-    "The first attempt reads the file while skipping the parts that cannot be read, then writes it out again with a fresh index. Text, fonts and pictures are carried over as they are, so this copy is as sharp as the original. It is then opened and every page is read as a check.",
-    "If the check fails, each page is drawn at 200 dots per inch and saved as a JPEG picture, with its words laid over it as invisible text. A page that cannot be drawn is left out."
   ],
   "limits": [
     "A page that is missing from the file can't be brought back.",
@@ -70,10 +44,6 @@
       "answer": "No. Pages that are not in the file, for example after a download that stopped early, can't be rebuilt; the pages that are there are saved."
     },
     {
-      "question": "Why does the name of my repaired file end in -as-pictures?",
-      "answer": "Because the rewritten copy did not pass the check, so each page was drawn and saved as a picture with its text laid over it. Such a copy is less sharp when zoomed far in and has no bookmarks, links or form fields."
-    },
-    {
       "question": "Can I repair a password-protected PDF?",
       "answer": "Not directly, and a PDF that asks for a password is not damaged. If you know the password, remove it with Unlock PDF, which also runs in your browser, then try again if the file still won't open.",
       "link": {
@@ -88,10 +58,6 @@
         "text": "PDF viewer",
         "path": "/pdf-viewer"
       }
-    },
-    {
-      "question": "What does \"too damaged\" mean?",
-      "answer": "It means no page of the file could be read by either repair, so there is nothing to rebuild. Go back to where the file came from and get a fresh copy."
     }
   ]
 }

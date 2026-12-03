@@ -2,22 +2,7 @@
   "title": "XLS Viewer Online – Open Excel 97-2003 Files | OpenAnyDoc",
   "description": "XLS viewer online: open old Excel 97-2003 .xls files without Excel, see every sheet tab, edit cells and formulas and save as .xls again. Free, no upload.",
   "heading": "XLS Viewer Online: Open Excel 97-2003 Files",
-  "subtitle": "Drop an old .xls file to open every sheet and edit it; nothing is uploaded.",
-  "intro": "A free XLS viewer online: open an XLS file online, the older Excel 97-2003 format, without Excel and without an account. See every sheet with its values, formulas, number formats and merged cells, edit it and save it as .xls again. Fonts and colours are not shown for .xls files.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Free, no daily cap",
-      "text": "No account, no watermark and no daily cap on files."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop an old .xls file to open every sheet and edit it.",
   "stepsTitle": "How it works: open an XLS file online",
   "steps": [
     {
@@ -37,14 +22,6 @@
       "text": "The save icon downloads an .xls file again. Keep your original: some parts of an .xls file are not written back (see below)."
     }
   ],
-  "handlesTitle": "What the XLS file viewer handles, and what it does not",
-  "handles": [
-    "Files: .xls (Excel 97 to 2003). Password-protected workbooks cannot be opened.",
-    "Shown: values, formulas with their results, number and date formats, merged cells and every sheet.",
-    "Not shown: fonts, colours, fills and borders. Cell styles are read only from .xlsx and .xlsm files, so the style buttons are off for .xls.",
-    "Kept on save: values, formulas with their results, number formats, merged cells and column widths, as .xls.",
-    "Not kept on save: cell styles, charts, images, pivot tables, conditional formats, data validation, defined names and macros. Keep your original file."
-  ],
   "limits": [
     "Old .xls files open with their values and formulas, but without fonts, colours or fills.",
     "Charts, images, pivot tables and macros are not kept when you save."
@@ -52,12 +29,16 @@
   "faqTitle": "XLS files: questions and answers",
   "faq": [
     {
-      "question": "What is an XLS file?",
-      "answer": "XLS is the workbook format of Excel 97 to 2003, used before .xlsx arrived with Excel 2007. Many old reports, archives and exports from older systems are still .xls files."
+      "question": "Is my file uploaded?",
+      "answer": "No. Your browser reads the .xls workbook itself and draws the sheets on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
+      "link": {
+        "text": "how to check that a website does not upload your file",
+        "path": "/check-file-upload"
+      }
     },
     {
-      "question": "How do I open an XLS file without Excel?",
-      "answer": "An XLS file opens without Excel in Google Sheets, LibreOffice Calc or an XLS viewer in your browser. In OpenAnyDoc it opens with all its sheets, and you can read, edit and save it without installing Excel or creating an account."
+      "question": "What is an XLS file?",
+      "answer": "XLS is the workbook format of Excel 97 to 2003, used before .xlsx arrived with Excel 2007. Many old reports, archives and exports from older systems are still .xls files."
     },
     {
       "question": "Why don't I see the colours and fonts of my .xls file?",
@@ -74,10 +55,6 @@
     {
       "question": "Do the formulas in an XLS file still work?",
       "answer": "Yes. Formulas show their saved results, and after you edit a cell the formulas that depend on it are recalculated, for common functions such as SUM, IF, VLOOKUP and INDEX/MATCH. A formula with a function that is not supported keeps its saved result."
-    },
-    {
-      "question": "How do I open an XLS file on my phone?",
-      "answer": "On a phone, an .xls file opens in Google Sheets or the Microsoft Excel app, and on an iPhone the Files app also shows a preview. OpenAnyDoc opens it in the phone's browser with all its sheets, with nothing to install and no upload."
     }
   ]
 }

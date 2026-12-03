@@ -2,22 +2,7 @@
   "title": "Watermark PDF – Text or Image, No Upload | OpenAnyDoc",
   "description": "Add a text or picture watermark to a PDF in your browser, with opacity, rotation, position and the pages you choose. Free, and nothing is uploaded.",
   "heading": "Watermark PDF",
-  "subtitle": "Put a text or picture watermark on every page, or the pages you choose, with your own opacity and angle; nothing is uploaded.",
-  "intro": "Add a watermark to a PDF online: type text such as CONFIDENTIAL or DRAFT in any language, or use your logo, then set its size, colour, opacity and angle, place it in one of nine positions or repeat it across the page, and choose the pages. A live preview shows the result, and nothing is uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Text or picture",
-      "text": "Type words such as CONFIDENTIAL or DRAFT in any language, or use your logo."
-    },
-    {
-      "title": "Your placement",
-      "text": "Opacity, rotation, one of nine positions or repeated across the page, on all pages or a range."
-    }
-  ],
+  "subtitle": "Put a text or picture watermark on every page, or the pages you choose, with your own opacity and angle.",
   "stepsTitle": "How to add a watermark to a PDF",
   "steps": [
     {
@@ -36,13 +21,6 @@
       "title": "Add and download",
       "text": "Click Add watermark, check the preview and download the PDF."
     }
-  ],
-  "handlesTitle": "What Watermark PDF handles",
-  "handles": [
-    "Text: any words, Arabic included, in grey, red, blue or black.",
-    "Pictures: PNG, JPG or WebP logos, sized as a share of the page width.",
-    "Look: opacity from 10% to 100%, rotation of 0, 45, 90 or -45 degrees.",
-    "Placement: nine positions or tiled, on all pages or a page range."
   ],
   "limits": [
     "The watermark is drawn on top of the page; it can't be placed behind the existing content.",
@@ -78,10 +56,6 @@
     {
       "question": "Is it really free?",
       "answer": "Yes. There is no account, no watermark of ours and no limit on how often you use it."
-    },
-    {
-      "question": "How do I add a watermark to a PDF?",
-      "answer": "Stamp text such as DRAFT or CONFIDENTIAL, or a logo, onto the PDF's pages with a PDF watermark tool and save a copy. In OpenAnyDoc, choose the PDF, type the text or pick a logo, set its size, opacity, angle and pages, and download the result; nothing is uploaded."
     }
   ]
 }

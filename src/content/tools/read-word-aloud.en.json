@@ -3,21 +3,6 @@
   "description": "Have a Word document read aloud in your browser with the voices on your device: English and Arabic, four speeds, pause and resume. No upload.",
   "heading": "Read a Word Document Aloud",
   "subtitle": "Drop a Word file and press Start reading to hear it, paragraph by paragraph, in a voice from your own device.",
-  "intro": "Listen to a Word document instead of reading it. The file opens with the Listen panel ready: choose a voice and a speed, then press Start reading. The document is read one paragraph at a time, the paragraph being read is marked on the page and scrolled into view, and you can pause, resume or stop. Paragraphs with Arabic letters are read with the Arabic voice and the rest with the English voice. Only voices installed on your device are offered, so neither the text nor the sound leaves it.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Voices from your device",
-      "text": "Only voices installed on your device are offered, so no text is sent to a speech service."
-    },
-    {
-      "title": "English and Arabic together",
-      "text": "Each paragraph is read with the voice of its own language, so a mixed document needs no switching."
-    }
-  ],
   "stepsTitle": "How it works: listen to a Word document",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Pause or stop",
       "text": "Pause and Resume keep your place; Stop ends the reading."
     }
-  ],
-  "handlesTitle": "What is read aloud, and what is not",
-  "handles": [
-    "Files: Word documents (.docx), templates (.dotx), macro-enabled documents (.docm, macros are never run) and OpenDocument text (.odt).",
-    "Read: the body's paragraphs, headings, list items and table cells, in order.",
-    "Voices: the English and Arabic voices installed on your device; each paragraph uses the voice of its language.",
-    "Controls: Start reading, Pause, Resume and Stop, at a speed of 0.75×, 1×, 1.25× or 1.5×.",
-    "Not read: headers, footers, comments and text marked as deleted."
   ],
   "limits": [
     "Reading uses the voices installed on your device. Text in a language with no installed voice is skipped, and only English and Arabic voices are offered.",
@@ -75,10 +52,6 @@
     {
       "question": "Can I save the reading as an MP3?",
       "answer": "No. The page speaks through your browser and does not record or save audio."
-    },
-    {
-      "question": "Does it read the whole document or from where I am?",
-      "answer": "It reads the document's paragraphs from the first one. Switch to Reading mode first if you prefer to follow along in a single column."
     }
   ]
 }

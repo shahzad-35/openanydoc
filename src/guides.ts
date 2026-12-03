@@ -164,7 +164,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'Option 1: open it in a big-file viewer in your browser',
           paragraphs: ['The large CSV viewer reads the file on your device, draws only the rows on screen, and never uploads it:'],
           list: [
-            'Drop the file on that page. A 120,000-row file opens in under a second on a laptop; the viewer has no row limit of its own, and a file over 50 MB shows a warning first because the limit is your device\'s memory, not the tool.',
+            'Drop the file on that page. The viewer has no row limit of its own, and a file over 50 MB shows a warning first because the limit is your device\'s memory, not the tool.',
             'Search, filter and sort as usual: a filter runs over every row, and a column profile shows blanks, distinct values and a chart.',
             'Keep only the rows you need: choose "Download options" in the More menu and tick "only the shown rows". The result is a CSV Excel opens without complaint.',
           ],
@@ -938,7 +938,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'Very large text files',
           paragraphs: [
             'Log files and data exports can run to hundreds of megabytes. Simple editors load the whole file at once and can become slow or stop responding with very large ones.',
-            'The TXT editor has been tested with a 46 MB file, whose first lines appear in under half a second. Files over 50 MB show a warning first, and a file of more than about 2 million characters opens in a fast read view that draws only the lines on screen, while search and the other tools still work on the whole text. Beyond that, the limit is your device\'s memory. If the file is really a table of values separated by commas, the large CSV viewer is the better fit.',
+            'Files over 50 MB show a warning first, and a file of more than about 2 million characters opens in a fast read view that draws only the lines on screen, while search and the other tools still work on the whole text. Beyond that, the limit is your device\'s memory. If the file is really a table of values separated by commas, the large CSV viewer is the better fit.',
           ],
           links: [{ text: 'TXT editor', path: '/txt-viewer' }, { text: 'large CSV viewer', path: '/large-csv-viewer' }],
         },
@@ -985,7 +985,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         },
         {
           heading: 'Files too big for Excel',
-          paragraphs: ['An Excel sheet stops at 1,048,576 rows. The large CSV viewer has no row limit of its own: a 120,000-row file opens in under a second on a laptop, and the real limit is your device\'s memory, with a warning above 50 MB. Why Excel cuts the file short, and other ways around it, are explained in how to open a large CSV file.'],
+          paragraphs: ['An Excel sheet stops at 1,048,576 rows. The large CSV viewer has no row limit of its own: the real limit is your device\'s memory, with a warning above 50 MB. Why Excel cuts the file short, and other ways around it, are explained in how to open a large CSV file.'],
           links: [{ text: 'large CSV viewer', path: '/large-csv-viewer' }, { text: 'how to open a large CSV file', path: '/csv-too-big-for-excel' }],
         },
         {
@@ -2004,7 +2004,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
             'Skip it for configuration files, deeply nested documents and lists whose items all differ; minify the JSON instead with Minify JSON.',
             'Skip it for small data. Saving 50 tokens is not worth explaining a new format to the chat.',
           ],
-          links: [{ text: 'Minify JSON', path: '/json-minify' }],
+          links: [{ text: 'Minify JSON', path: '/json-formatter' }],
         },
         {
           heading: 'Measure your own data',
@@ -3771,7 +3771,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         {
           heading: 'What OpenAnyDoc does with a large CSV',
           paragraphs: [
-            'Drop the file on the large CSV viewer and your browser reads it on your device; nothing is sent to a server. The rows are read in the background and arrive in batches of 10,000, and only the rows on screen, plus a few around them, are drawn, so scrolling stays smooth. In OpenAnyDoc\'s own test, a 120,000-row file with 8 columns opened in about half a second on a laptop.',
+            'Drop the file on the large CSV viewer and your browser reads it on your device; nothing is sent to a server. The rows are read in the background and arrive in batches of 10,000, and only the rows on screen, plus a few around them, are drawn, so scrolling stays smooth.',
             'With the file open you can search every column, filter, sort by several columns, see group-by totals and run SQL queries on the table. To get a file a spreadsheet can take, keep only the filtered rows with Download options in the More menu, or cut the file into parts with Split CSV, each part starting with the header row.',
           ],
           links: [{ text: 'large CSV viewer', path: '/large-csv-viewer' }, { text: 'Split CSV', path: '/split-csv' }],
@@ -3967,7 +3967,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'For finance teams',
           paragraphs: ['Exports from banking, accounting and payment systems are large and sensitive. What helps:'],
           list: [
-            'Open a large CSV or Excel export without Excel: a 120,000-row CSV opens in under a second on a laptop, and codes with leading zeros stay as they are.',
+            'Open a large CSV or Excel export without Excel: there is no row limit of its own, and codes with leading zeros stay as they are.',
             'See what changed between two versions of a statement or contract with Compare PDF.',
             'Lock a PDF with a password and AES-256 encryption before you email it, with Protect PDF.',
             'Mask account holders\' details before a file goes to a supplier or into a chatbot.',
@@ -4422,7 +4422,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'الخيار الأول: افتحه في عارض للملفات الكبيرة في متصفحك',
           paragraphs: ['يقرأ عارض ملفات CSV الكبيرة الملف على جهازك، ويرسم الصفوف الظاهرة على الشاشة فقط، ولا يرفعه أبدًا:'],
           list: [
-            'أفلت الملف على تلك الصفحة. يُفتح ملف من 120,000 صف في أقل من ثانية على حاسوب محمول؛ وليس للعارض حد صفوف خاص به، ويعرض الملف الذي يتجاوز 50 ميغابايت تحذيرًا أولًا لأن الحد هو ذاكرة جهازك لا الأداة.',
+            'أفلت الملف على تلك الصفحة. ليس للعارض حد صفوف خاص به، ويعرض الملف الذي يتجاوز 50 ميغابايت تحذيرًا أولًا لأن الحد هو ذاكرة جهازك لا الأداة.',
             'ابحث وصفِّ ورتّب كالمعتاد: تعمل التصفية على كل الصفوف، ويعرض ملخص العمود الخلايا الفارغة والقيم المختلفة ومخططًا.',
             'أبقِ الصفوف التي تحتاجها فقط: اختر «خيارات التنزيل» من قائمة «المزيد» وعلّم على «الصفوف الظاهرة فقط». والنتيجة ملف CSV يفتحه Excel بلا اعتراض.',
           ],
@@ -5195,7 +5195,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'الملفات النصية الكبيرة جدًا',
           paragraphs: [
             'قد تبلغ ملفات السجلات وتصديرات البيانات مئات الميغابايت. والمحررات البسيطة تحمّل الملف كله دفعة واحدة، فقد تبطئ أو تتوقف عن الاستجابة مع الملفات الكبيرة جدًا.',
-            'جُرّب محرر TXT على ملف حجمه 46 ميغابايت ظهرت أسطره الأولى في أقل من نصف ثانية. والملفات التي تتجاوز 50 ميغابايت يظهر قبلها تنبيه، والملف الذي يزيد على مليوني حرف تقريبًا يُفتح في عرض قراءة سريع لا يرسم إلا الأسطر الظاهرة على الشاشة، بينما يعمل البحث وباقي الأدوات على النص كله. وما بعد ذلك تحدده ذاكرة جهازك. وإن كان الملف في الحقيقة جدول قيم مفصولة بفواصل، فعارض ملفات CSV الكبيرة أنسب له.',
+            'الملفات التي تتجاوز 50 ميغابايت يظهر قبلها تنبيه، والملف الذي يزيد على مليوني حرف تقريبًا يُفتح في عرض قراءة سريع لا يرسم إلا الأسطر الظاهرة على الشاشة، بينما يعمل البحث وباقي الأدوات على النص كله. وما بعد ذلك تحدده ذاكرة جهازك. وإن كان الملف في الحقيقة جدول قيم مفصولة بفواصل، فعارض ملفات CSV الكبيرة أنسب له.',
           ],
           links: [{ text: 'محرر TXT', path: '/txt-viewer' }, { text: 'عارض ملفات CSV الكبيرة', path: '/large-csv-viewer' }],
         },
@@ -5242,7 +5242,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         },
         {
           heading: 'ملفات أكبر من أن يفتحها اكسل',
-          paragraphs: ['تتوقف ورقة اكسل عند 1,048,576 صفًا. أما عارض ملفات CSV الكبيرة فلا حد للصفوف فيه: يُفتح ملف من 120,000 صف في أقل من ثانية على حاسوب محمول، والحد الحقيقي هو ذاكرة جهازك، مع تنبيه فوق 50 ميغابايت. ولماذا يقطع اكسل الملف، وما الطرق الأخرى لتجاوز ذلك، تجده في دليل كيف تفتح ملف CSV كبيرًا.'],
+          paragraphs: ['تتوقف ورقة اكسل عند 1,048,576 صفًا. أما عارض ملفات CSV الكبيرة فلا حد للصفوف فيه: الحد الحقيقي هو ذاكرة جهازك، مع تنبيه فوق 50 ميغابايت. ولماذا يقطع اكسل الملف، وما الطرق الأخرى لتجاوز ذلك، تجده في دليل كيف تفتح ملف CSV كبيرًا.'],
           links: [{ text: 'عارض ملفات CSV الكبيرة', path: '/large-csv-viewer' }, { text: 'كيف تفتح ملف CSV كبيرًا', path: '/csv-too-big-for-excel' }],
         },
         {
@@ -6261,7 +6261,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
             'تجاوزها لملفات الإعدادات والمستندات المتداخلة بعمق والقوائم التي تختلف عناصرها كلها، واضغط جيسون بدلًا من ذلك بأداة ضغط JSON.',
             'تجاوزها للبيانات الصغيرة. توفير 50 رمزًا لا يستحق شرح صيغة جديدة للمحادثة.',
           ],
-          links: [{ text: 'ضغط JSON', path: '/json-minify' }],
+          links: [{ text: 'ضغط JSON', path: '/json-formatter' }],
         },
         {
           heading: 'قِس بياناتك أنت',
@@ -8026,7 +8026,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
         {
           heading: 'ما يفعله OpenAnyDoc بملف CSV كبير',
           paragraphs: [
-            'أفلت الملف على عارض ملفات CSV الكبيرة فيقرؤه متصفحك على جهازك؛ ولا يُرسَل شيء إلى خادم. تُقرأ الصفوف في الخلفية وتصل على دفعات من 10,000 صف، ولا يُرسم إلا الصفوف الظاهرة على الشاشة وبضعة صفوف حولها، فيبقى التمرير سلسًا. وفي اختبار OpenAnyDoc نفسه فُتح ملف من 120,000 صف و8 أعمدة في نحو نصف ثانية على حاسوب محمول.',
+            'أفلت الملف على عارض ملفات CSV الكبيرة فيقرؤه متصفحك على جهازك؛ ولا يُرسَل شيء إلى خادم. تُقرأ الصفوف في الخلفية وتصل على دفعات من 10,000 صف، ولا يُرسم إلا الصفوف الظاهرة على الشاشة وبضعة صفوف حولها، فيبقى التمرير سلسًا.',
             'وبعد فتح الملف يمكنك البحث في كل الأعمدة والتصفية والترتيب حسب عدة أعمدة ورؤية المجاميع حسب عمود وتشغيل استعلامات SQL على الجدول. وللحصول على ملف يتسع له برنامج جداول البيانات، أبقِ الصفوف المصفّاة فقط من «خيارات التنزيل» في قائمة «المزيد»، أو قسّم الملف أجزاءً بأداة تقسيم CSV، ويبدأ كل جزء بصف العناوين.',
           ],
           links: [{ text: 'عارض ملفات CSV الكبيرة', path: '/large-csv-viewer' }, { text: 'تقسيم CSV', path: '/split-csv' }],
@@ -8222,7 +8222,7 @@ export const guidePages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'للفرق المالية',
           paragraphs: ['الملفات المصدَّرة من أنظمة البنوك والمحاسبة والمدفوعات كبيرة وحساسة. ما يساعد:'],
           list: [
-            'افتح ملف CSV كبيرًا أو ملف Excel مصدَّرًا دون برنامج Excel: يُفتح ملف CSV من 120,000 صف في أقل من ثانية على حاسوب محمول، وتبقى الأكواد التي تبدأ بأصفار كما هي.',
+            'افتح ملف CSV كبيرًا أو ملف Excel مصدَّرًا دون برنامج Excel: لا حد للصفوف خاص بالعارض، وتبقى الأكواد التي تبدأ بأصفار كما هي.',
             'اعرف ما تغيّر بين نسختين من كشف حساب أو عقد باستخدام مقارنة PDF.',
             'اقفل ملف PDF بكلمة مرور وتشفير AES-256 قبل إرساله بالبريد، باستخدام حماية PDF.',
             'أخفِ بيانات أصحاب الحسابات قبل أن يذهب الملف إلى مورّد أو إلى روبوت محادثة.',

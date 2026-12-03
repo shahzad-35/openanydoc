@@ -755,6 +755,14 @@ html[lang="ar"] .type-h2 {
   line-height: 1;
 }
 
+.keycap[data-symbol]::before {
+  content: attr(data-symbol);
+  content: attr(data-symbol) / "";
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
 .keycap-symbol--text {
   font-size: 16px;
 }
@@ -790,7 +798,8 @@ html[lang="ar"] .type-h2 {
   border-color: var(--ink-3);
 }
 
-.format-tab[aria-selected="true"] {
+.format-tab[aria-selected="true"],
+.format-tab[aria-pressed="true"] {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--paper-raised);

@@ -2,22 +2,7 @@
   "title": "Trim Video – Cut the Start and End, No Upload | OpenAnyDoc",
   "description": "Cut the start or end off a video: play it, mark the start and end, and save just that part. Works in your browser with nothing uploaded.",
   "heading": "Trim a Video",
-  "subtitle": "Keep only the part of a video you want by marking where it starts and ends; nothing is uploaded.",
-  "intro": "Remove the shaky start of a recording or the long wait at the end. Play the video, pause where the part you want begins and click Set start here, then do the same for the end. You can also type the times, like 0:12.5. The page shows how long the new video will be before you save it.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your video is cut by your own browser and never sent to a server."
-    },
-    {
-      "title": "Mark while you watch",
-      "text": "Set the start and end from the player's current position, or type exact times."
-    },
-    {
-      "title": "Same format",
-      "text": "MP4 stays MP4 and WebM stays WebM, ready to share."
-    }
-  ],
+  "subtitle": "Keep only the part of a video you want by marking where it starts and ends.",
   "stepsTitle": "How to trim a video",
   "steps": [
     {
@@ -32,12 +17,6 @@
       "title": "Trim and download",
       "text": "Click Trim video, check the result and download it."
     }
-  ],
-  "handlesTitle": "Videos it can trim",
-  "handles": [
-    "Start and end: set from the player or typed as minutes and seconds, to a tenth of a second.",
-    "Sound: kept, cut at the same points as the picture. If your browser can't read it, the page tells you the result has no sound.",
-    "Formats: MP4, WebM, MOV and MKV keep their format; M4V and 3GP videos become MP4."
   ],
   "limits": [
     "Only the first chosen video is trimmed.",
@@ -73,10 +52,6 @@
         "text": "Video converter",
         "path": "/video-converter"
       }
-    },
-    {
-      "question": "Does it add a watermark?",
-      "answer": "No. The video you download has no watermark or logo, whatever its length. There is no account and no paid version."
     }
   ]
 }

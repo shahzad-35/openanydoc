@@ -2,22 +2,7 @@
   "title": "Image Metadata Viewer – EXIF & GPS, No Upload | OpenAnyDoc",
   "description": "Open a photo and read what it carries: camera, lens, date taken, software, author and GPS position. It is read in your browser; nothing is uploaded.",
   "heading": "Image Metadata Viewer",
-  "subtitle": "Open a photo to read its camera, date and GPS details in the panel that opens with it; nothing is uploaded.",
-  "intro": "A photo file holds more than the picture. Cameras and phones write the device, the lens, the moment it was taken and often the exact place into the file, and editing apps add their own name. This page opens the picture with its details panel showing, on a phone as well, so you can check what a photo says before you send or post it. It only reads: the file is not changed.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The photo is read by your own browser and never sent to a server."
-    },
-    {
-      "title": "Details panel open",
-      "text": "The panel with the photo's details is showing as soon as the picture opens, on a computer and on a phone."
-    },
-    {
-      "title": "Location warning",
-      "text": "A photo with a GPS position gets a clear notice with its coordinates and a map link."
-    }
-  ],
+  "subtitle": "Open a photo to read its camera, date and GPS details in the panel that opens with it.",
   "stepsTitle": "How it works: reading a photo's metadata",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Check the location",
       "text": "If the photo holds a GPS position, the panel shows the coordinates and a link to see the place on a map."
     }
-  ],
-  "handlesTitle": "What the metadata viewer shows",
-  "handles": [
-    "Picture: width and height in pixels, and the file size.",
-    "Camera data (EXIF): camera make and model, lens, the date and time taken, and the software that saved the file.",
-    "Author: the artist or creator name from the EXIF, IPTC or XMP data.",
-    "Location: latitude, longitude and, when stored, altitude in metres, with a link to OpenStreetMap."
   ],
   "limits": [
     "Only the fields listed above are shown; exposure settings such as aperture, shutter speed and ISO are not listed.",

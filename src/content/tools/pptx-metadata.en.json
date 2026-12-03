@@ -3,21 +3,6 @@
   "description": "See a PowerPoint file's author, company, dates and revision in your browser, then remove them in one click and download a clean copy. No upload.",
   "heading": "View and remove PowerPoint metadata",
   "subtitle": "See who wrote and last changed a presentation, then remove that in one click.",
-  "intro": "Check PPTX properties without PowerPoint: choose a presentation to see its title, subject, author, last modified by, created and modified dates, revision number, application and company. One click removes them, with any custom properties, and downloads a clean copy; the slides are not touched. Works with .pptx, .ppsx, .potx and .pptm files. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Every property shown",
-      "text": "Author, last modified by, company, dates, revision and more, before you share the file."
-    },
-    {
-      "title": "One-click clean copy",
-      "text": "Remove the properties, custom ones included, and download a copy with the slides unchanged."
-    }
-  ],
   "stepsTitle": "How to remove metadata from PowerPoint",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Remove and download",
       "text": "Remove them in one click and download the clean copy."
     }
-  ],
-  "handlesTitle": "What PowerPoint metadata handles",
-  "handles": [
-    "PowerPoint files: .pptx, .ppsx, .potx and .pptm.",
-    "Properties: title, subject, author, last modified by, created and modified dates, revision, application and company.",
-    "Custom properties, removed with the rest.",
-    "Result: a clean copy with the slides unchanged."
   ],
   "limits": [
     "Names of the people who wrote comments are not removed.",
@@ -74,10 +52,6 @@
     {
       "question": "Are my slides changed?",
       "answer": "No. Only the document properties are removed; every slide, note and picture stays as it was."
-    },
-    {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

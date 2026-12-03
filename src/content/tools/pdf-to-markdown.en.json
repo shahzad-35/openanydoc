@@ -2,22 +2,7 @@
   "title": "PDF to Markdown – Convert PDF to .md, No Upload | OpenAnyDoc",
   "description": "Convert a PDF to Markdown in your browser: headings, lists, paragraphs and simple tables, ready to paste into an AI chat. Free, nothing is uploaded.",
   "heading": "PDF to Markdown",
-  "subtitle": "Turn a PDF into clean Markdown with headings, lists and tables to paste into an AI chat; no upload.",
-  "intro": "Convert a PDF to Markdown when you want to paste it into ChatGPT, Claude or Gemini, a wiki or your notes with its structure intact. The largest font sizes above the body text become #, ## and ### headings, lines that start with a bullet or a number become lists, the lines of a paragraph are joined into one, and rows of text spaced into columns become Markdown tables. Arabic text keeps its reading order. The result appears in a text box with its token count, ready to copy or download as .md, .txt or .html. The file is read by your browser and never uploaded, and nothing is sent to any AI service.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your PDF is converted by your own browser and never sent to a server or to an AI service."
-    },
-    {
-      "title": "Structure kept",
-      "text": "Headings, bulleted and numbered lists, paragraphs and simple tables come out as Markdown, with the token count shown."
-    },
-    {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Turn a PDF into clean Markdown with headings, lists and tables to paste into an AI chat.",
   "stepsTitle": "How it works: convert PDF to Markdown",
   "steps": [
     {
@@ -32,15 +17,6 @@
       "title": "Copy or download",
       "text": "Click Copy to paste it into an AI chat or a note, or download it as .md, .txt or .html."
     }
-  ],
-  "handlesTitle": "What PDF to Markdown handles",
-  "handles": [
-    "Headings: the largest font sizes above the body text become #, ## and ###.",
-    "Lists: lines starting with •, -, * or 1. become bulleted or numbered list items.",
-    "Tables: three or more lines in a row with the same number of columns become a Markdown table.",
-    "Paragraphs: the lines of one paragraph are joined into one.",
-    "Downloads: .md, .txt or .html, with Copy for pasting.",
-    "Arabic: words come out in reading order."
   ],
   "limits": [
     "Scanned PDFs hold pictures of pages and have no text; run OCR PDF first.",
@@ -79,20 +55,12 @@
       }
     },
     {
-      "question": "Why is the text of a two-column page out of order?",
-      "answer": "Pages laid out in columns are read line by line, and some PDFs store their text in an order that mixes the columns. Check the reading order before you paste, and move the parts that are out of place."
-    },
-    {
       "question": "I only need plain text. Is there a simpler tool?",
       "answer": "Yes. PDF to text saves every line as a plain .txt file.",
       "link": {
         "text": "PDF to text",
         "path": "/pdf-to-text"
       }
-    },
-    {
-      "question": "How do I convert a PDF to Markdown?",
-      "answer": "Turn the PDF's text into Markdown, with headings, lists and tables marked, so it keeps its structure when pasted into an AI chat, a wiki or your notes. OpenAnyDoc's PDF to Markdown does it in your browser: open the PDF, then copy the Markdown or download it as .md; nothing is uploaded or sent to an AI service."
     }
   ]
 }

@@ -2,22 +2,7 @@
   "title": "PowerPoint to Video – PPTX Slides to MP4 Free | OpenAnyDoc",
   "description": "Turn a PowerPoint deck into an MP4 or WebM video in your browser: each slide shown for the seconds you choose, in 1080p or 720p. Nothing is uploaded.",
   "heading": "Convert PowerPoint to Video",
-  "subtitle": "Turn your PowerPoint slides into an MP4 or WebM video, each slide on screen for the seconds you choose; nothing is uploaded.",
-  "intro": "Convert PPTX to MP4 without PowerPoint: each slide is drawn the way this site's PowerPoint viewer (beta) shows it, then held on screen for 1 to 30 seconds in a 1080p or 720p video. A 12-slide deck at 5 seconds a slide gives a one-minute video. Slides don't move, so a low frame rate keeps the file small and the video is made quickly. Handy for a looping screen in a lobby, a slide show for social media, or a deck someone can watch on a phone. Works with .pptx, .ppsx, .potx and .pptm files, and the video is made with the encoders built into your browser.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your deck is drawn and turned into a video by your own browser and never sent to a server."
-    },
-    {
-      "title": "Your timing",
-      "text": "Choose how long each slide stays on screen, from 1 to 30 seconds, and which slides to include."
-    },
-    {
-      "title": "MP4 or WebM",
-      "text": "Full HD 1080p or 720p, in the slide's own shape, ready to play almost anywhere."
-    }
-  ],
+  "subtitle": "Turn your PowerPoint slides into an MP4 or WebM video, each slide on screen for the seconds you choose.",
   "stepsTitle": "How to turn PowerPoint into a video",
   "steps": [
     {
@@ -36,13 +21,6 @@
       "title": "Download",
       "text": "Play the video on the page and download it."
     }
-  ],
-  "handlesTitle": "Presentations it converts",
-  "handles": [
-    "PowerPoint files: .pptx, .ppsx, .potx and .pptm.",
-    "Text, shapes, tables and pictures saved in the file.",
-    "Widescreen 16:9 and standard 4:3 slides, the video in the slide's shape.",
-    "Output: MP4 or WebM, 1920 or 1280 pixels wide, with no sound."
   ],
   "limits": [
     "Animations, slide transitions, embedded videos and audio are not included: each slide is a still picture.",
@@ -75,10 +53,6 @@
     {
       "question": "Why is the frame rate so low?",
       "answer": "Slides don't move, so a low frame rate keeps the file small and makes the video quickly; it looks the same as a higher one."
-    },
-    {
-      "question": "Which browsers can make the video?",
-      "answer": "Recent Chrome and Edge make both MP4 and WebM; other browsers may make only one. If yours can't make the chosen format, the page says so and you can pick the other."
     },
     {
       "question": "Can I get pictures or a PDF instead?",

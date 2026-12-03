@@ -3,21 +3,6 @@
   "description": "Blur a fixed part of a video: a number plate, a screen, a name tag or a logo. Draw boxes, pick the strength and save. Free, with no upload.",
   "heading": "Blur Part of a Video",
   "subtitle": "Draw a box over what should not be seen and save a blurred copy, without uploading the video.",
-  "intro": "Hide something that stays in one place in the shot: a parked car's number plate, a computer screen, a whiteboard, a name badge or a house number. Draw one box or several on the paused video, move and resize them, see the blur on the preview, then choose how strong it is and whether it covers the whole video or only part of it. The boxes stay where you draw them, so this suits a still camera; for faces in a photo, Blur faces finds them on its own.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The video is blurred by your own browser and never sent to a server, which matters most for the things you want hidden."
-    },
-    {
-      "title": "Several boxes",
-      "text": "Blur as many parts as you need at once, each one moved and resized on the preview."
-    },
-    {
-      "title": "Only when needed",
-      "text": "Blur the whole video, or only between two times, such as the seconds a screen is in view."
-    }
-  ],
   "stepsTitle": "How to blur part of a video",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Save the video",
       "text": "Click Blur and save, then download the new video."
     }
-  ],
-  "handlesTitle": "What you can blur",
-  "handles": [
-    "Boxes: as many as you like, drawn with the mouse or a finger, or added and moved with the keyboard.",
-    "Strength: light, medium or strong; strong leaves no readable letters.",
-    "Time: the whole video, or only between two times you type.",
-    "Formats: MP4, MOV, WebM and MKV keep their format; other videos are saved as MP4.",
-    "Sound: kept when your browser can read it. If it can't, the page tells you the result has no sound."
   ],
   "limits": [
     "Boxes stay where you draw them: they do not follow a face or a car that moves.",

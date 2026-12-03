@@ -2,22 +2,7 @@
   "title": "ePub to Text – Extract EPUB Text, No Upload | OpenAnyDoc",
   "description": "Take the text out of an EPUB book in your browser: every chapter as plain text, paragraph by paragraph, to copy or save as .txt. Free; nothing is uploaded.",
   "heading": "ePub to Text",
-  "subtitle": "Get the plain text of an .epub book, paragraph by paragraph, to copy or save as .txt; the file stays on your device.",
-  "intro": "Extract the text of an ePub book when you need it without any formatting: to count its words, search it in a text editor, feed it to another tool or read it on a device that shows only plain text. Every chapter comes out in reading order, one paragraph after another with a blank line between them. Copy it in one click or save it as a .txt file. The book is read by your browser and never uploaded.",
-  "features": [
-    {
-      "title": "Just the words",
-      "text": "Paragraphs, headings, list items and table cells as plain text, in the book's reading order."
-    },
-    {
-      "title": "Copy or save",
-      "text": "Copy the text in one click or download it as a UTF-8 .txt file that opens anywhere."
-    },
-    {
-      "title": "Private",
-      "text": "The book is read by your own browser and never sent to a server."
-    }
-  ],
+  "subtitle": "Get the plain text of an .epub book, paragraph by paragraph, to copy or save as .txt.",
   "stepsTitle": "How it works: ePub to text",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Copy or download",
       "text": "Click Copy, or download the .txt file."
     }
-  ],
-  "handlesTitle": "What ePub to text handles",
-  "handles": [
-    "Files: EPUB 2 and EPUB 3 books (.epub) without DRM.",
-    "Headings, paragraphs, list items, table cells and quotations, one per paragraph.",
-    "Arabic and other right-to-left text, kept in its reading order.",
-    "Output: UTF-8 plain text (.txt)."
   ],
   "limits": [
     "Bold, italics, links and pictures are dropped; for structure, use ePub to Markdown.",

@@ -13,8 +13,6 @@ export function PrivacySection() {
     <div id="privacy-section">
       <h2 id="privacy-heading" className="type-h3">{t('about.privacyHeading')}</h2>
       <p id="privacy-text" className="mt-2">{t('about.privacyText')}</p>
-      <h3 id="new-features-heading" className="mt-4 font-semibold">{t('privacy.newFeaturesHeading')}</h3>
-      <p id="new-features-text" className="mt-1">{t('privacy.newFeaturesText')}</p>
     </div>
   )
 }

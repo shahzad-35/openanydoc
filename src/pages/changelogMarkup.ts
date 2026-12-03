@@ -108,16 +108,16 @@ export const SEARCH_ICON_PATH = 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z
 export const footerClasses = {
   footer: 'mt-16 border-t border-line bg-surface-2',
   inner: 'mx-auto max-w-[1120px] px-5 pt-12 pb-6',
-  columns: 'grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-x-10',
+  columns: 'grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-x-10',
   brand: 'col-span-2 md:col-span-1',
   brandMark: 'flex items-center',
   brandText: 'mt-4 max-w-[36ch] text-[15px] leading-relaxed text-ink-soft',
+  // The repository link under the brand text: the licence and the code, one click from every page.
+  openSource: 'mt-2 max-w-[36ch]',
   heading: 'font-[family-name:var(--font-display)] text-[17px] font-medium text-ink',
   list: 'mt-4 space-y-1',
   item: 'flex items-center gap-2',
   link: 'inline-flex min-h-8 items-center text-[15px] text-ink-soft underline-offset-4 transition-colors duration-150 hover:text-accent hover:underline pointer-coarse:min-h-11',
-  // The viewers column takes the whole width on a phone, so a viewer's name and its New badge stay on one line.
-  viewersColumn: 'col-span-2 md:col-span-1',
   bottom: 'mt-10 border-t border-line pt-5',
   disclaimer: 'text-[13px] leading-relaxed text-ink-soft',
   socialList: 'mt-5 flex items-center gap-2',

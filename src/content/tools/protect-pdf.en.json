@@ -2,22 +2,7 @@
   "title": "Protect PDF – Add a Password Free, No Upload | OpenAnyDoc",
   "description": "Password-protect a PDF in your browser with AES-256 encryption, and choose whether people may print, copy or change it. Free, nothing is uploaded.",
   "heading": "Protect PDF",
-  "subtitle": "Lock a PDF with a password and AES-256 encryption, and decide what people may do with it; nothing is uploaded.",
-  "intro": "Add a password to a PDF online without sending it anywhere: the file is encrypted with AES-256 right in your browser. Anyone who opens the copy needs the password, and you can ask PDF readers to block printing, copying or changes. Your file and your password never leave your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file and your password are handled by your own browser and never sent to a server."
-    },
-    {
-      "title": "Strong encryption",
-      "text": "AES-256, the strongest encryption PDF readers support, applied in your browser."
-    },
-    {
-      "title": "Permissions",
-      "text": "Allow or block printing, copying text and pictures, and changes."
-    }
-  ],
+  "subtitle": "Lock a PDF with a password and AES-256 encryption, and decide what people may do with it.",
   "stepsTitle": "How to password-protect a PDF",
   "steps": [
     {
@@ -36,12 +21,6 @@
       "title": "Protect and download",
       "text": "Click Protect PDF and download the locked copy."
     }
-  ],
-  "handlesTitle": "What Protect PDF handles",
-  "handles": [
-    "AES-256 encryption with a password to open.",
-    "Printing, copying and changes allowed or blocked, with a permissions password.",
-    "Any PDF that opens without a password, including one that only restricts printing or copying; text, pictures, links and form fields stay as they are."
   ],
   "limits": [
     "A forgotten password can't be recovered, here or anywhere else.",
@@ -77,10 +56,6 @@
     {
       "question": "Is it really free?",
       "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I put a password on a PDF?",
-      "answer": "Encrypt the PDF with a password, so anyone who opens it must type the password first; Preview on a Mac can do it when exporting. OpenAnyDoc's Protect PDF does it in your browser with AES-256: choose the PDF, type the password twice and download the locked copy, and neither the file nor the password is uploaded."
     }
   ]
 }

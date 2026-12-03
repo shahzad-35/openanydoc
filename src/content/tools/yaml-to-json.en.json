@@ -2,22 +2,7 @@
   "title": "YAML to JSON – Read YAML Config Files as JSON | OpenAnyDoc",
   "description": "Convert a YAML or YML file to JSON in your browser, then browse it as a tree, validate it and download the .json. Nothing is uploaded.",
   "heading": "YAML to JSON Converter",
-  "subtitle": "Open a .yaml or .yml file, or paste YAML, and it opens as JSON you can browse, check and download; nothing is uploaded.",
-  "intro": "Read a YAML config as JSON: open a .yaml or .yml file, drop it or paste the text, and it is read in your browser and opened in the JSON viewer. There you see it as a collapsible tree or as formatted text, check it, search it and download it as a .json file. Anchors and aliases are written out as the values they point to, so the JSON holds everything the YAML meant. It is a quick way to see what a Helm values file, a CI workflow or an OpenAPI spec really contains.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your YAML is read by your own browser and never sent to a server, so configs with secrets stay on your device."
-    },
-    {
-      "title": "A full JSON viewer",
-      "text": "The result opens as a tree and as text, with search, validation and the other JSON tools."
-    },
-    {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Open a .yaml or .yml file, or paste YAML, and it opens as JSON you can browse, check and download.",
   "stepsTitle": "How it works: convert YAML to JSON",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Download the JSON",
       "text": "Download saves a .json file with the YAML file's name. The site keeps no copy, so download what you need."
     }
-  ],
-  "handlesTitle": "What the YAML to JSON converter handles",
-  "handles": [
-    ".yaml and .yml files, a drop, the paste box or a sample, up to 10 MB.",
-    "Mappings become objects and sequences become arrays, in the order they were written.",
-    "Anchors (&), aliases (*) and merge keys (<<) are resolved into plain values.",
-    "Multi-line strings with | and > become ordinary JSON strings with \\n where the lines break.",
-    "Numbers, booleans and null become JSON numbers, true/false and null; quoted values stay strings."
   ],
   "limits": [
     "Comments are not kept, because JSON has no place for them.",
@@ -80,10 +57,6 @@
         "text": "JSON to YAML",
         "path": "/json-to-yaml"
       }
-    },
-    {
-      "question": "How do I convert a YAML file to JSON?",
-      "answer": "Convert YAML to JSON by reading the YAML into data and writing the same data as JSON, where indentation becomes braces and brackets and comments are dropped. In OpenAnyDoc, open, drop or paste the .yaml or .yml file and the JSON opens in the JSON viewer to check and download; the file is read in your browser and never uploaded."
     }
   ]
 }

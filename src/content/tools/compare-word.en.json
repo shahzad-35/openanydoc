@@ -2,22 +2,7 @@
   "title": "Compare Word Documents – Find Changes in DOCX | OpenAnyDoc",
   "description": "Compare two versions of a Word document word by word in your browser: additions in green, deletions struck through in red. Free, nothing uploaded.",
   "heading": "Compare Word documents",
-  "subtitle": "See every word added or removed between two versions of a Word document, marked on the page; nothing is uploaded.",
-  "intro": "Compare two DOCX files online, such as two drafts of a contract, a CV or a report: choose the old version and the new one, and the text is compared word by word. Added words are shown in green and removed words struck through in red, in the document's own reading order, Arabic included. Download the differences as a Word report to send or keep. Both files stay on your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Both documents are compared by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "Word by word",
-      "text": "Every added word is shown in green and every removed word struck through in red."
-    },
-    {
-      "title": "Word report",
-      "text": "Download the differences as a Word document to share or keep."
-    }
-  ],
+  "subtitle": "See every word added or removed between two versions of a Word document, marked on the page.",
   "stepsTitle": "How to compare two Word documents",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Read the changes",
       "text": "Click Compare: additions show in green and deletions in red; download the report if you need it."
     }
-  ],
-  "handlesTitle": "What Compare Word handles",
-  "handles": [
-    "Files: two .docx documents (Word 2007 and later), an old and a new version.",
-    "Text: compared word by word, Arabic and English.",
-    "Display: additions in green, deletions struck through in red.",
-    "Result: a Word report of the differences."
   ],
   "limits": [
     "Only the text is compared: changes to formatting alone, such as bold or a new font, are not detected.",

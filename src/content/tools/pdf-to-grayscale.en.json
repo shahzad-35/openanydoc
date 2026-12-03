@@ -2,22 +2,7 @@
   "title": "PDF to Grayscale – Black-and-White Printing | OpenAnyDoc",
   "description": "PDF to grayscale for black-and-white printing: each page becomes a grey picture with its text kept. Links and forms go; the file stays on your device.",
   "heading": "PDF to grayscale",
-  "subtitle": "Turn every page of a PDF grey, with its text still selectable and searchable; the file stays on your device.",
-  "intro": "The print shop charges more for colour pages, the office printer has only black toner, or a form has to be handed in without colour. OpenAnyDoc converts a PDF to grayscale in your browser, so a payslip or a signed contract is not sent to a server just to lose its colour. Every page is drawn again as a grey picture at 200 dots per inch, and its text is kept as an invisible layer on top, so you can still select, copy and search it. The tool is in beta and the pages become pictures, so look at the preview before you print.",
-  "features": [
-    {
-      "title": "Every colour becomes a grey",
-      "text": "Photos, charts, highlights and coloured text are turned into shades of grey by their brightness, so a light yellow stays lighter than a dark blue."
-    },
-    {
-      "title": "Text still searchable",
-      "text": "An invisible text layer keeps the words selectable and searchable, except text set at an angle."
-    },
-    {
-      "title": "Check before you print",
-      "text": "The preview shows the grey copy before you download it, so you can see whether pale colours are still readable."
-    }
-  ],
+  "subtitle": "Turn every page of a PDF grey, with its text still selectable and searchable.",
   "stepsTitle": "How to convert a PDF to grayscale",
   "steps": [
     {
@@ -33,34 +18,13 @@
       "text": "Check the preview and download the grey copy, whose name ends in -grayscale."
     }
   ],
-  "handlesTitle": "What PDF to Grayscale handles",
-  "handles": [
-    "Every page of the file, drawn as a grey picture at 200 dots per inch.",
-    "Colour scans, photos, charts and highlighted text.",
-    "The page's text, kept as an invisible layer you can select, copy and search.",
-    "Arabic and English text alike."
-  ],
-  "whatHappens": [
-    "Each page is drawn at 200 dots per inch, every dot is replaced by a grey of the same brightness, and the page is saved as a JPEG picture. The words of the page are then laid over the picture as invisible text.",
-    "The copy is a new file made of those pictures. Links, form fields and bookmarks are not carried over, and its size can be larger or smaller than the original, depending on what the pages held."
-  ],
   "limits": [
     "This tool is in beta.",
     "Pages become pictures, so links, form fields and bookmarks are not kept, and zooming far in is less sharp.",
     "All pages are converted; there is no choice of pages.",
     "The file can grow or shrink, depending on what the pages hold.",
-    "One PDF at a time, and a PDF that needs a password to open can't be read; remove the password first."
-  ],
-  "worksBest": [
-    "Documents to print in black and white",
-    "Colour scans and handouts",
-    "Copies to share without colour"
-  ],
-  "mayNotKeep": [
-    "Links and bookmarks",
-    "Form fields",
-    "Sharp lines when zoomed far in",
-    "The original file size"
+    "One PDF at a time, and a PDF that needs a password to open can't be read; remove the password first.",
+    "May not keep: Links and bookmarks; Form fields; Sharp lines when zoomed far in; The original file size."
   ],
   "faqTitle": "PDF to Grayscale: questions",
   "faq": [
@@ -81,10 +45,6 @@
       "answer": "Yes. Each page keeps its text as an invisible layer over the grey picture, so you can select, copy and search it. Text set at an angle is the exception."
     },
     {
-      "question": "Why are my links and form fields gone?",
-      "answer": "Each page is rebuilt as a picture, so links, form fields and bookmarks are not carried into the grey copy. Keep the original if you need them."
-    },
-    {
       "question": "Will the file be smaller?",
       "answer": "Not always. The grey copy can be larger or smaller than the original, depending on what the pages hold. To make a PDF smaller, use Compress PDF.",
       "link": {
@@ -100,5 +60,6 @@
         "path": "/split-pdf"
       }
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

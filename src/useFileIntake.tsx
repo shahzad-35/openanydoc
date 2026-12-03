@@ -3,6 +3,7 @@ import type { DragEvent } from 'react'
 import { isolateLeftToRight, translate, useT } from './i18n'
 import type { Locale } from './i18n'
 import { findFormatForFileName } from './formats/registry'
+import { VIDEO_FILES } from './tools/registry'
 import { findViewerForFileName } from './viewers'
 import type { Viewer } from './viewers'
 import { findReleasedFormat, getFormatCapabilities, getReleasedFormats } from './whatsNew'
@@ -95,6 +96,8 @@ type FileIntakeOptions = {
   acceptsComingSoonFormats?: boolean
   // The size limit of the viewer the page opens, for a file whose own format has none: XML on XML to JSON becomes a JSON document.
   pageMaxFileBytes?: number
+  // The home page hands a video to the video player unread (a video can be gigabytes; the player reads it itself).
+  onVideoFile?: (file: File) => void
 }
 
 // A file whose type another viewer opens: shown as an offer to open it there instead of as an error.
@@ -112,7 +115,7 @@ export function getLargeFileWarning(file: File, locale: Locale) {
 }
 
 // Everything a drop zone needs, with no markup of its own, so each layout can build its own UI.
-export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = true, handoffFile = null, onHandoffConsumed, allowsSeveralFiles = false, acceptsComingSoonFormats = false, pageMaxFileBytes }: FileIntakeOptions) {
+export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = true, handoffFile = null, onHandoffConsumed, allowsSeveralFiles = false, acceptsComingSoonFormats = false, pageMaxFileBytes, onVideoFile }: FileIntakeOptions) {
   const { locale, t } = useT()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   // The grey line under an error toast, for the rejection that can say what to do instead.
@@ -163,6 +166,11 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
     if (file.name.toLowerCase().endsWith('.ppt')) {
       setErrorMessage(t('intake.legacyPowerPoint'))
       setErrorDetail(t('intake.legacyPowerPointDetail'))
+      return
+    }
+
+    if (onVideoFile && VIDEO_FILES.some((extension) => file.name.toLowerCase().endsWith(extension))) {
+      onVideoFile(file)
       return
     }
 
@@ -278,7 +286,8 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
 
   // The file chooser offers only the formats that open today; a dropped coming-soon file still gets its "coming soon" message.
   const releasedExtensions = new Set(getReleasedFormats().flatMap(({ viewer }) => viewer.extensions))
-  const choosableExtensions = acceptsComingSoonFormats ? acceptedExtensions : acceptedExtensions.filter((extension) => releasedExtensions.has(extension))
+  // Videos have no viewer format; a page that hands them to the video player (home) offers them in the picker too.
+  const choosableExtensions = acceptsComingSoonFormats ? acceptedExtensions : acceptedExtensions.filter((extension) => releasedExtensions.has(extension) || (onVideoFile && VIDEO_FILES.includes(extension)))
   // .doc and .ppt stay choosable wherever .docx and .pptx are, so an old Office file gets its own message.
   const pickerExtensions = [...choosableExtensions, ...(choosableExtensions.includes('.docx') ? ['.doc'] : []), ...(choosableExtensions.includes('.pptx') ? ['.ppt'] : [])]
   const fileInput = (

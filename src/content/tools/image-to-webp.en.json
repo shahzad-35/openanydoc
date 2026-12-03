@@ -2,22 +2,7 @@
   "title": "Convert Images to WebP – Smaller Pictures | OpenAnyDoc",
   "description": "Convert JPG, PNG, HEIC and other pictures to WebP in your browser for smaller, faster web pages, with a quality slider. Many at once, nothing uploaded.",
   "heading": "Convert Images to WebP",
-  "subtitle": "Make pictures for your website smaller with WebP; nothing is uploaded.",
-  "intro": "WebP pictures are often a quarter to a third smaller than JPG at the same look, and keep transparency like PNG, so pages load faster. Convert your JPG, PNG, HEIC, TIFF or SVG pictures to WebP in your browser, choose the quality, and download one file or a ZIP ready to upload to your site.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your pictures are read and changed by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "Smaller pages",
-      "text": "WebP is supported by every current browser and is usually much smaller than JPG and PNG."
-    },
-    {
-      "title": "Many at once",
-      "text": "Add as many pictures as you like; one result downloads as a picture, several as one ZIP file."
-    }
-  ],
+  "subtitle": "Make pictures for your website smaller with WebP.",
   "stepsTitle": "How to convert pictures to WebP",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Convert and download",
       "text": "Click Convert and download the WebP, or a ZIP of all of them."
     }
-  ],
-  "handlesTitle": "What Image to WebP handles",
-  "handles": [
-    "From: JPG, PNG, AVIF, GIF, BMP, TIFF, SVG and HEIC.",
-    "Encoding: done on your device, at the quality you choose.",
-    "Transparency: kept.",
-    "Batch: many site pictures at once, downloaded in one ZIP."
   ],
   "limits": [
     "Animated GIFs become a still WebP of their first frame.",

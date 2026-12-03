@@ -16,7 +16,7 @@ import { faqItems } from '../src/content.ts'
 import { guidePages } from '../src/guides.ts'
 import { CONTACT_EMAIL, infoPages } from '../src/legalContent.ts'
 import { BREADCRUMB_CHEVRON_PATH, CHECK_ICON_PATH, MOON_ICON_PATH, SEARCH_ICON_PATH, SOCIAL_ICON_PATHS, breadcrumbClasses, headerRowBreak, changelogClasses, changelogIds, footerClasses, legalFooterLinks, navClasses, searchBoxFormats, themeToggleClasses } from '../src/pages/changelogMarkup.ts'
-import { ALL_PROFILE_URLS, AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SOCIAL_PROFILES, X_HANDLE, SITE_ORIGIN, getShareImage, guideAddresses, setToolPageWords, openGraphLocales, pageSeo } from '../src/seo.ts'
+import { ALL_PROFILE_URLS, AUTHOR_NAME, REPOSITORY_URL, SITE_DESCRIPTION, SITE_NAME, SOCIAL_PROFILES, X_HANDLE, SITE_ORIGIN, getShareImage, guideAddresses, setToolPageWords, openGraphLocales, pageSeo } from '../src/seo.ts'
 import { findBreadcrumbParent, findViewerByToolPath, landingPages, mimeTypeByExtension, screenshotAddress, viewers } from '../src/viewers.ts'
 import { ALL_TOOLS_PATH, findLiveHub, findLiveToolPage, hubs, liveHubs, liveTools, toolContent, toolPath } from '../src/tools/registry.ts'
 const projectRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -85,10 +85,6 @@ function renderChangelogFooter(locale) {
   const f = footerClasses
   const link = (id, address, label) => `<a id="${id}" href="${localizePath(locale, address)}" class="${f.link}">${label}</a>`
   const item = (content) => `<li class="${f.item}">${content}</li>`
-  const viewerItems = viewers
-    .filter((viewer) => viewer.toolPath)
-    .map((viewer) => item(link(`footer-link-${viewer.id}`, viewer.toolPath, t('viewer.name', { format: viewer.label }))))
-    .join('')
   const moreItems =
     [ALL_TOOLS_PATH, '/data-tools', '/pdf-tools', '/image-tools', '/video-tools', '/office-tools', '/ai-tools', '/guides'].map((address) => item(link(`footer-link-${address.slice(1)}`, address, escapeHtml(pageSeo[locale][address].linkText)))).join('') +
     item(link('footer-link-all-types', '/', t('footer.allTypes')))
@@ -106,8 +102,8 @@ function renderChangelogFooter(locale) {
   return (
     `<footer id="site-footer" class="${f.footer}"><div class="${f.inner}"><div class="${f.columns}">` +
     `<div class="${f.brand}"><p class="${f.brandMark}">${wordmark}</p><p class="${f.brandText}">${t('footer.text')}</p>` +
+    `<p class="${f.openSource}"><a id="footer-link-github" href="${REPOSITORY_URL}" target="_blank" rel="noopener" class="${f.link}">${t('footer.openSource')}</a></p>` +
     `<nav id="footer-social" aria-label="${t('footer.follow')}"><ul class="${f.socialList}">${socialItems}</ul></nav></div>` +
-    column('footer-viewers', 'footer.viewers', viewerItems, f.viewersColumn) +
     column('footer-more', 'about.moreFileTools', moreItems) +
     column('footer-legal', 'footer.legal', legalItems) +
     `</div><div class="${f.bottom}"><p id="footer-disclaimer" class="${f.disclaimer}">${t('legal.disclaimer')}</p></div></div></footer>`
@@ -453,8 +449,7 @@ function renderSeoPage(locale, address, rootMarkup, shellOptions) {
     })
   }
   // Every tool page (src/pages/ToolPage.tsx): its application. The feature list holds true features only: a format's features from
-  // src/viewers.ts (a landing page adds its own name first); a tool for several formats (Mask data) or without a viewer lists its
-  // "What it handles" lines, or else its feature block titles. No ratings.
+  // src/viewers.ts (a landing page adds its own name first); a tool without a viewer has none. No ratings.
   if (toolPage) {
     const viewerFeatures = viewer?.featureKeys && !viewer.tool ? [...(landingPages.some((page) => page.path === address) ? [seo.linkText] : []), ...viewer.featureKeys.map((key) => translate(locale, key))] : undefined
     structuredData.push({
@@ -468,7 +463,7 @@ function renderSeoPage(locale, address, rootMarkup, shellOptions) {
       operatingSystem: 'Any (web browser)',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      featureList: viewerFeatures ?? content.handles ?? content.features.map((feature) => feature.title),
+      ...(viewerFeatures && { featureList: viewerFeatures }),
       ...(content.screenshot && { screenshot: `${SITE_ORIGIN}${screenshotAddress(content.screenshot.image ?? viewer.id, locale)}` }),
       dateModified: PAGE_DATE_MARK,
       isPartOf: { '@id': websiteId },

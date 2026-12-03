@@ -2,22 +2,7 @@
   "title": "PowerPoint to Markdown – Convert PPTX to .md | OpenAnyDoc",
   "description": "Turn PowerPoint slides into a Markdown outline: slide titles, bullet points and speaker notes, ready to paste into an AI chat. Free, nothing uploaded.",
   "heading": "PowerPoint to Markdown",
-  "subtitle": "Turn a slide deck into a Markdown outline with titles, bullets and notes; nothing is uploaded.",
-  "intro": "Convert a PowerPoint deck to Markdown when you want to paste its words into ChatGPT, Claude or Gemini to summarise, rewrite or check them. Open a .pptx, .ppsx, .potx or .pptm file and it becomes an outline: the deck's name as # heading, each slide as ## Slide N with its title, the slide's text as bullet points, and the speaker notes as a quote under the slide. The outline appears in a text box with its token count. The file is read by your browser and never uploaded, and nothing is sent to any AI service.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your slides are read by your own browser and never sent to a server or to an AI service."
-    },
-    {
-      "title": "Notes included",
-      "text": "Speaker notes come out as a quote under their slide, so the full talk goes with the slides."
-    },
-    {
-      "title": "Works offline",
-      "text": "After your first file, the tool keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Turn a slide deck into a Markdown outline with titles, bullets and notes.",
   "stepsTitle": "How it works: convert PowerPoint to Markdown",
   "steps": [
     {
@@ -32,14 +17,6 @@
       "title": "Copy or download",
       "text": "Click Copy to paste the outline into an AI chat or a document, or download the .md file."
     }
-  ],
-  "handlesTitle": "What PowerPoint to Markdown handles",
-  "handles": [
-    "Files: .pptx, .ppsx, .potx and .pptm.",
-    "Structure: # for the deck's name, ## Slide N: title for each slide.",
-    "Slide text: the words in text boxes and placeholders, as bullet points.",
-    "Speaker notes: written as a > quote under their slide.",
-    "Arabic and other right-to-left text, kept in its reading order."
   ],
   "limits": [
     "Pictures, charts, SmartArt and the slide layout are left out; only the words are kept.",
@@ -79,10 +56,6 @@
         "text": "Mask data",
         "path": "/mask-data"
       }
-    },
-    {
-      "question": "How do I get the text out of a PowerPoint file?",
-      "answer": "Copy the text from each slide by hand, or turn the whole deck into an outline at once with a PowerPoint to Markdown converter. OpenAnyDoc does it in your browser, with slide titles, bullet points and speaker notes, ready to copy or download as .md, and nothing is uploaded."
     }
   ]
 }

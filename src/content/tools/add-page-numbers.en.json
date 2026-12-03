@@ -2,22 +2,7 @@
   "title": "Add Page Numbers to PDF – Free, No Upload | OpenAnyDoc",
   "description": "Add page numbers to a PDF in your browser: 1, 1 / N or Page 1 of N, Western or Arabic-Indic digits, any position. Free, and nothing is uploaded.",
   "heading": "Add Page Numbers to PDF",
-  "subtitle": "Number the pages of a PDF as 1, 1 / N or Page 1 of N, in Western or Arabic-Indic digits; nothing is uploaded.",
-  "intro": "Add page numbers to a PDF online: choose where they go, the first number and the format, 1, 1 / N or Page 1 of N, in Western or Arabic-Indic digits, and skip the cover page if you like. A live preview shows the result before you save, and the PDF is numbered in your browser, so nothing is uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The numbers are drawn on your PDF by your own browser. The file is never sent to a server."
-    },
-    {
-      "title": "Free, no daily cap",
-      "text": "No account, no watermark and no cap on pages or files."
-    },
-    {
-      "title": "Works offline",
-      "text": "After you have used it once, numbering keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Number the pages of a PDF as 1, 1 / N or Page 1 of N, in Western or Arabic-Indic digits.",
   "stepsTitle": "How to add page numbers to a PDF",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Add numbers and download",
       "text": "Click Add page numbers, then download the numbered PDF. Nothing leaves your device."
     }
-  ],
-  "handlesTitle": "What Add page numbers handles",
-  "handles": [
-    "Position: top or bottom; left, centre or right.",
-    "Format: 1, 1 / N, or Page 1 of N in the page's language.",
-    "Digits: Western (1 2 3) or Arabic-Indic (١ ٢ ٣), and a small, medium or large size.",
-    "Pages: every page, or all but the first."
   ],
   "limits": [
     "PDFs that need a password to open can't be numbered; remove the password first.",
@@ -74,10 +52,6 @@
     {
       "question": "Is it really free?",
       "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I add page numbers to a PDF?",
-      "answer": "Choose the PDF, pick where the numbers go and how they look, then click Add page numbers and download the numbered file. OpenAnyDoc does this in your browser, so the PDF is never uploaded, and the preview shows the numbers before you save."
     }
   ]
 }

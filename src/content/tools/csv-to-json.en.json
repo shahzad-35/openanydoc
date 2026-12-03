@@ -2,22 +2,7 @@
   "title": "CSV to JSON Converter Online – Free, No Upload | OpenAnyDoc",
   "description": "CSV to JSON converter: turn a CSV file into a JSON array of objects keyed by the header row, with leading zeros and long IDs kept as text. No upload.",
   "heading": "CSV to JSON Converter Online",
-  "subtitle": "Drop a CSV file and it opens as JSON, ready to format and download; nothing is uploaded.",
-  "intro": "Convert CSV to JSON in your browser: drop or paste a CSV or TSV file and it opens in the JSON viewer as an array of objects, one per row, with the header row as keys. The delimiter and encoding are detected for you. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Free, no daily cap",
-      "text": "No account, no watermark and no daily cap on files."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop a CSV file and it opens as JSON, ready to format and download.",
   "stepsTitle": "How it works: convert CSV to JSON",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Copy or download",
       "text": "Copy formatted or minified JSON to your clipboard, or download a .json file with the CSV's name."
     }
-  ],
-  "handlesTitle": "What the CSV to JSON converter handles",
-  "handles": [
-    "Files: .csv, .tsv and .tab, or CSV text you paste; comma, semicolon, tab and pipe delimiters.",
-    "Shape: an array of objects keyed by the header row, one object per row.",
-    "Numbers: plain numbers such as 42 or 3.5 become JSON numbers; values with a leading zero, such as 007, values that start with +, and IDs over 15 digits stay strings.",
-    "Keys: an empty header cell becomes its column letter, and a repeated header gets _2, _3.",
-    "Text: UTF-8 and other common encodings, Arabic included, written as UTF-8 JSON."
   ],
   "limits": [
     "Each row becomes an object keyed by the header row, so the first row should hold the column names.",
@@ -74,10 +51,6 @@
     {
       "question": "Is the CSV uploaded?",
       "answer": "No. Your browser reads the CSV and writes the JSON on your device; nothing is sent to a server."
-    },
-    {
-      "question": "How do I convert a CSV file to JSON?",
-      "answer": "Open or paste the CSV and each row becomes a JSON object keyed by the header row; copy the JSON or download it as a .json file. OpenAnyDoc converts it in your browser, without uploading the file."
     }
   ]
 }

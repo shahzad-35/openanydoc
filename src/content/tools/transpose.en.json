@@ -2,22 +2,7 @@
   "title": "Transpose CSV Online – Swap Rows and Columns | OpenAnyDoc",
   "description": "Transpose a CSV or Excel file in your browser: rows become columns and columns become rows, for the whole table or only the filtered rows. No upload.",
   "heading": "Transpose CSV: Swap Rows and Columns",
-  "subtitle": "Drop a CSV or Excel file and flip its rows and columns in one step; nothing is uploaded.",
-  "intro": "Transpose a CSV file in your browser: the file opens with the transpose dialog, and one click turns its rows into columns and its columns into rows. Transpose the whole table, or only the rows your filters show. Undo puts it back, and download saves the result. Excel files open their first sheet. Nothing is uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Filtered rows only",
-      "text": "Transpose just the rows your filters show, or the whole table."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop a CSV or Excel file and flip its rows and columns in one step.",
   "stepsTitle": "How it works: transpose a CSV file",
   "steps": [
     {
@@ -37,26 +22,11 @@
       "text": "Save the result as CSV, or as Excel, Markdown, HTML or SQL."
     }
   ],
-  "example": {
-    "title": "Example: quarters as rows instead of columns",
-    "scenario": "A summary sheet has the quarters across the top, but the chart or import tool wants one row per quarter.",
-    "beforeLabel": "quarterly.csv",
-    "before": "metric,Q1,Q2,Q3,Q4\nRevenue,120,135,128,160\nCosts,80,82,85,90\nCustomers,410,455,470,520",
-    "afterLabel": "After Transpose",
-    "after": "metric,Revenue,Costs,Customers\nQ1,120,80,410\nQ2,135,82,455\nQ3,128,85,470\nQ4,160,90,520"
-  },
   "screenshot": {
     "alt": "The CSV viewer after Transpose: the quarters Q1 to Q4 are now rows and Revenue, Costs and Customers are columns",
     "caption": "Rows become columns and the header row becomes the first column; one undo step.",
     "image": "transpose"
   },
-  "handlesTitle": "What the transpose tool handles",
-  "handles": [
-    "Input: CSV files, and Excel .xlsx and .xls files (the first sheet).",
-    "Transpose: rows become columns and columns become rows.",
-    "Scope: the whole table, or only the filtered rows.",
-    "Undo: restores the table as it was."
-  ],
   "limits": [
     "Excel files: only the first sheet is opened.",
     "The result is plain data; formulas and formatting from an Excel file are not carried over."

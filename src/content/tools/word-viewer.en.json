@@ -2,41 +2,8 @@
   "title": "DOCX Viewer Online – Pages, Tracked Changes | OpenAnyDoc",
   "description": "DOCX viewer online: .docx, .dotx, .docm and .odt show as pages with tables and tracked changes. View only, no old .doc; the file stays on your device.",
   "heading": "DOCX Viewer Online",
-  "subtitle": "Drop a Word document to read it as pages, search it and print it; the file stays on your device.",
-  "intro": "Someone emails you a .docx and the computer in front of you has no Word: a Chromebook, a work PC that blocks installs, or just your phone. OpenAnyDoc is a DOCX viewer online: it opens the document in the browser you already have. The document is laid out as pages with its fonts, tables, pictures, headers and footers, Arabic paragraphs run right to left, and comments and tracked changes sit in the margin. Search it, jump from heading to heading, then print it or save it as PDF. It is a viewer: nothing in the document can be changed here.",
-  "features": [
-    {
-      "title": "Real pages, not a strip of text",
-      "text": "The document keeps its page size, margins and page breaks, with each page's header, footer and page number, and its footnotes and endnotes."
-    },
-    {
-      "title": "Comments and tracked changes",
-      "text": "Review marks appear in the margin with their authors, there is a list of all of them, and one switch hides them when you only want the text."
-    },
-    {
-      "title": "Opens with no connection",
-      "text": "Once this page has loaded, a document opens without a network, which helps on a train or behind an office firewall."
-    }
-  ],
+  "subtitle": "Drop a Word document to read it as pages, search it and print it.",
   "stepsTitle": "How it works: from attachment to readable pages",
-  "useWhen": [
-    "You got a .docx and don't have Word, for example on a phone or a shared computer.",
-    "You need to read, search or print a document without changing it."
-  ],
-  "useInstead": [
-    {
-      "text": "You need to change a word or phrase throughout the document",
-      "path": "/word-find-replace"
-    },
-    {
-      "text": "You need a PDF of it",
-      "path": "/word-to-pdf"
-    },
-    {
-      "text": "You want to combine several documents into one",
-      "path": "/merge-word"
-    }
-  ],
   "steps": [
     {
       "title": "Drop the .docx on the page",
@@ -54,16 +21,6 @@
       "title": "Print it or take the text out",
       "text": "Print / Save as PDF opens your browser's print dialog with the document's pages only. Export as gives plain text, Markdown, a web page or all the pictures in a ZIP."
     }
-  ],
-  "handlesTitle": "What the Word viewer handles",
-  "handles": [
-    "Files: Word documents (.docx), templates (.dotx), macro-enabled documents (.docm) and OpenDocument text (.odt), whichever app saved them.",
-    "Layout: page size and margins, page breaks, headers and footers with page numbers, footnotes and endnotes.",
-    "Content: fonts and text formatting, tables with borders, shading and merged cells, pictures, and bullet and numbered lists.",
-    "Review: comments and tracked changes in the margin, read only, plus word, character and page counts, reading time, and the author and dates saved in the file.",
-    "Reading: a reading mode with a narrower column, larger text and light, sepia or dark pages, and read aloud with the voices installed on your device.",
-    "Arabic: right-to-left paragraphs and tables, with Arabic and English mixed in one line.",
-    "Macros: a .docm opens like any document, with a note that it contains macros. They are never run."
   ],
   "screenshot": {
     "alt": "The Word viewer showing a document as a page with a table, a list and a picture, and the zoom and print buttons above it",
@@ -189,32 +146,17 @@
       "answer": "The usual causes are a download that stopped halfway, a password on the document, or a file that is really an old .doc with a new name. Download it again, remove the password in Word, or save a .doc as .docx, then try once more."
     },
     {
-      "question": "Can I open an old .doc file?",
-      "answer": "No. A .doc file gets a message instead of pages, because the old format is not read here. Open it in Word, Pages or LibreOffice, save it as a Word document (.docx) and open that file."
-    },
-    {
       "question": "Can I edit it or only view it?",
       "answer": "Only view it. To change the words, use Find and replace in Word, which saves a new .docx; other tools merge, split and watermark Word files.",
       "link": {
         "text": "Find and replace in Word",
         "path": "/word-find-replace"
       }
-    },
-    {
-      "question": "How do I save a Word document as PDF from here?",
-      "answer": "Click Print / Save as PDF and choose Save as PDF as the printer in your browser's print dialog. Only the document's pages are printed, without the page around them."
-    },
-    {
-      "question": "Does it show Arabic Word documents correctly?",
-      "answer": "Yes. Right-to-left paragraphs read from the right, right-to-left tables keep their columns in order, and English words and numbers inside Arabic sentences stay in place. If the document's Arabic font is not on your device, a similar one is used."
-    },
-    {
-      "question": "Why does my document look a little different from Word?",
-      "answer": "The pages are drawn by your browser, not by Word. A font missing from your device is swapped for a similar one, which can move line breaks, and charts, text boxes and some shapes may be simplified."
-    },
-    {
-      "question": "Is there a file size limit?",
-      "answer": "There is no fixed limit, except that a document that unpacks to more than 1 GB is refused. Files over 50 MB show a warning first, and long documents with many pictures take longer to lay out."
     }
+  ],
+  "seeAlso": [
+    "/word-find-replace",
+    "/word-to-pdf",
+    "/merge-word"
   ]
 }

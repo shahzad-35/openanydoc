@@ -2,22 +2,7 @@
   "title": "Base64 Encode and Decode Online – Text, Files | OpenAnyDoc",
   "description": "Encode text or a file, such as an image or PDF, to Base64, or decode Base64 back to text or a file. UTF-8 safe, with a URL-safe option. No upload.",
   "heading": "Base64 Encoder and Decoder",
-  "subtitle": "Type or paste text and press Encode to turn it into Base64, or Decode to turn Base64 back into text; nothing is uploaded.",
-  "intro": "A free Base64 encoder and decoder online: type or paste text and press Encode or Decode, or drop a file, such as an image, PDF or ZIP, to get its Base64. Text is read as UTF-8, so Arabic, accents and emoji come back exactly, and the URL-safe option writes - and _ instead of + and / with no = padding. The text you paste stays in this tab and is never sent anywhere; nothing is saved on the site, there are no share links and no history. It is free, needs no account and works offline after your first visit.",
-  "features": [
-    {
-      "title": "Text and files",
-      "text": "Encode or decode text in any language, or drop a file up to 10 MB to get its Base64. Decoded data that isn't text can be downloaded as a file."
-    },
-    {
-      "title": "Private, free, no account",
-      "text": "Encoding and decoding run in your own browser and your text stays in this tab. Nothing is uploaded or saved, there are no share links or history, and there is nothing to sign up for."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, encoding and decoding keep working without an internet connection."
-    }
-  ],
+  "subtitle": "Type or paste text and press Encode to turn it into Base64, or Decode to turn Base64 back into text.",
   "stepsTitle": "How it works: encode or decode Base64",
   "steps": [
     {
@@ -33,27 +18,11 @@
       "text": "Copy the result to your clipboard. If decoded data is not text, such as a picture, download it as a file instead."
     }
   ],
-  "example": {
-    "title": "Example: text with Arabic and an emoji in Base64",
-    "scenario": "A developer needs to put a short message into a header or a data field that only accepts plain ASCII characters.",
-    "beforeLabel": "Text to encode",
-    "before": "Hello from OpenAnyDoc! مرحبا بكم 👋",
-    "afterLabel": "Base64",
-    "after": "SGVsbG8gZnJvbSBPcGVuQW55RG9jISDZhdix2K3YqNinINio2YPZhSDwn5GLCg=="
-  },
   "screenshot": {
     "alt": "The Base64 tool with a greeting in English and Arabic in the text box and its Base64 encoding below",
     "caption": "Text is read as UTF-8, so Arabic letters and emoji survive the round trip.",
     "image": "base64-encode-decode"
   },
-  "handlesTitle": "What the Base64 tool handles",
-  "handles": [
-    "Text: read and written as UTF-8, so Arabic, accented letters and emoji round-trip exactly.",
-    "Files: .txt, .json, .xml, .csv, .yaml, .yml, .html, .svg, .png, .jpg, .jpeg, .gif, .webp, .pdf, .zip and .bin files up to 10 MB, opened or dropped, turned into Base64.",
-    "URL-safe Base64: - and _ instead of + and /, with no = padding; both forms are decoded.",
-    "Binary results: decoded bytes that are not text can be downloaded as a file.",
-    "Errors: Base64 with invalid characters or a broken length is reported, not silently decoded."
-  ],
   "limits": [
     "Files up to 10 MB.",
     "Base64 is an encoding, not encryption: anyone can decode it, so it does not protect secrets.",
@@ -84,10 +53,6 @@
     {
       "question": "How large a file can I encode?",
       "answer": "Up to 10 MB. Base64 is about a third larger than the original, so bigger files would make the page slow."
-    },
-    {
-      "question": "How do I decode a Base64 string?",
-      "answer": "Paste the Base64 text and press Decode: the original text appears, or a file to download when the data is a picture or another file. OpenAnyDoc decodes it in your browser, so the string never leaves your device."
     }
   ]
 }

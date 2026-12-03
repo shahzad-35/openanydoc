@@ -2,22 +2,7 @@
   "title": "SVG to PNG – Convert SVG at Any Size, No Upload | OpenAnyDoc",
   "description": "Convert SVG logos, icons and drawings to PNG in your browser at 1000, 2000 or 4000 px, with transparency kept. Many at once, free, and nothing is uploaded.",
   "heading": "Convert SVG to PNG",
-  "subtitle": "Turn SVG drawings into sharp PNG pictures at the size you need; nothing is uploaded.",
-  "intro": "SVG logos and icons stay sharp at any size, but many apps, slides and social sites only accept pictures. Convert them to PNG at 1000, 2000 or 4000 pixels on the long side, with the transparent background kept. Your browser draws each SVG, so the result matches what you see on the page.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your pictures are read and changed by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "Sharp at any size",
-      "text": "Pick 1000, 2000 or 4000 px; the drawing is rendered at that size, not stretched."
-    },
-    {
-      "title": "Many at once",
-      "text": "Add as many pictures as you like; one result downloads as a picture, several as one ZIP file."
-    }
-  ],
+  "subtitle": "Turn SVG drawings into sharp PNG pictures at the size you need.",
   "stepsTitle": "How to convert SVG to PNG",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Convert and download",
       "text": "Click Convert and download the PNG, or a ZIP of all of them."
     }
-  ],
-  "handlesTitle": "What SVG to PNG handles",
-  "handles": [
-    "Files: SVG logos, icons, charts and drawings.",
-    "Size: 1000, 2000 or 4000 px on the long side, the shape kept.",
-    "Transparency: kept in the PNG.",
-    "Batch: many drawings in one ZIP."
   ],
   "limits": [
     "Fonts the SVG names but doesn't include are drawn with a fallback font.",
@@ -74,10 +52,6 @@
     {
       "question": "What is an SVG file?",
       "answer": "An SVG file is a picture described as shapes, lines and text in code, so it stays sharp at any size; logos and icons are often SVG files. Every web browser opens one, but many apps, slides and social sites accept only pictures such as PNG, which is when converting helps."
-    },
-    {
-      "question": "How do I convert an SVG to PNG?",
-      "answer": "Open the SVG in a design app or a converter and export it as PNG at the size you need. In OpenAnyDoc, choose the SVG files, pick 1000, 2000 or 4000 pixels and download the PNGs with their transparent background; your browser draws them and nothing is uploaded."
     }
   ]
 }
