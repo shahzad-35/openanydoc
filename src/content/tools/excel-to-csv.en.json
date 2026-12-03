@@ -2,22 +2,7 @@
   "title": "Excel to CSV Converter Online – Free, No Upload | OpenAnyDoc",
   "description": "Excel to CSV converter online: turn the first sheet of an XLSX, XLS or ODS file into a UTF-8 CSV that keeps Arabic text intact. No upload.",
   "heading": "Excel to CSV Converter Online",
-  "subtitle": "Drop an Excel file and it opens as a CSV, ready to edit and download; nothing is uploaded.",
-  "intro": "Convert Excel to CSV in your browser: drop an XLSX, XLS or ODS file and its first sheet opens as a CSV in the CSV viewer, where you can edit it, pick another delimiter and download it. Arabic text gets the UTF-8 marker Excel needs. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Free, no daily cap",
-      "text": "No account, no watermark and no daily cap on files."
-    },
-    {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop an Excel file and it opens as a CSV, ready to edit and download.",
   "stepsTitle": "How it works: convert Excel to CSV",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Download",
       "text": "Download saves the CSV. For a semicolon, tab or pipe instead of a comma, choose Download options in the More menu."
     }
-  ],
-  "handlesTitle": "What the Excel to CSV converter handles",
-  "handles": [
-    "Files: .xlsx, .xls, .xlsm and .ods workbooks.",
-    "Values: each cell as its number format shows it, so dates, percentages and currencies keep their format, and formulas give their saved result. A number in the General format is written in full, so 123456789012 stays 123456789012 and long decimals keep their digits, up to the 15 significant digits Excel stores.",
-    "Sheets: the first sheet; for another, open the workbook in the Excel viewer, pick the sheet and use Convert.",
-    "Encoding: UTF-8, with the byte order mark Excel needs for Arabic and other non-Latin text whenever the sheet has any.",
-    "Delimiters: a comma, or a semicolon, tab or pipe from the CSV viewer's Download options."
   ],
   "limits": [
     "CSV holds values only: formulas, formatting, charts and images are not kept.",
@@ -78,10 +55,6 @@
     {
       "question": "Are formulas kept in the CSV?",
       "answer": "No. CSV holds text only, so each formula is written as the result saved in the workbook. Keep the Excel file if you still need the formulas."
-    },
-    {
-      "question": "Are dates and numbers written the way Excel shows them?",
-      "answer": "Yes. Each cell is written as the text its number format gives, so a date keeps its date format and a price keeps its currency sign, instead of becoming the number Excel stores behind it. A number in the General format is written in full, even when a narrow column shows it as 1.23457E+11, so 123456789012 stays 123456789012."
     },
     {
       "question": "Is my workbook uploaded to convert it?",

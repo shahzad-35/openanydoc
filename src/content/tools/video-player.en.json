@@ -2,22 +2,7 @@
   "title": "Video Player Online – MP4, WebM, MOV & MKV | OpenAnyDoc",
   "description": "Play a video file in your browser and see its codec, resolution, frame rate, bitrate and sound details. Save any frame as a PNG. Free, nothing uploaded.",
   "heading": "Online Video Player with Codec Details",
-  "subtitle": "Drop a video to play it and see what codec, size and sound it uses; nothing is uploaded.",
-  "intro": "Play a clip from your phone, camera or a download without installing a player, and find out what is inside the file: the container, the video and audio codecs with their exact codec strings, the picture size, rotation, frame rate, bitrates, sample rate and channels. The page also tells you whether this browser can play the picture and the sound, which explains why a file shows a black screen or plays silently. Slow it down to 0.5× or speed it up to 2×, loop it, and save the frame you are watching as a PNG picture.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The video is played and read by your own browser and is never sent to a server, so a private clip stays on your device."
-    },
-    {
-      "title": "Every detail",
-      "text": "Codec names with their codec strings, picture size, rotation, frame rate, bitrates, sample rate and channels in one table."
-    },
-    {
-      "title": "Save a frame",
-      "text": "Pause on the moment you want and save it as a full-size PNG picture, ready to share or put in a document."
-    }
-  ],
+  "subtitle": "Drop a video to play it and see what codec, size and sound it uses.",
   "stepsTitle": "How to play a video and see its details",
   "steps": [
     {
@@ -36,13 +21,6 @@
       "title": "Save a frame",
       "text": "Pause where you like and click Save this frame to download it as a PNG."
     }
-  ],
-  "handlesTitle": "What the video player handles",
-  "handles": [
-    "Files: MP4, M4V, MOV, WebM, MKV and 3GP.",
-    "Video codecs your browser plays, usually H.264, VP8, VP9 and AV1, and H.265 (HEVC) on many computers and phones.",
-    "Sound: AAC, Opus, MP3, Vorbis, FLAC and PCM, with the sample rate and the number of channels.",
-    "Details are read from the file even when the browser can't play its picture, so you can see why."
   ],
   "limits": [
     "A video plays only if your browser has a decoder for its codec; the page says so when it doesn't.",

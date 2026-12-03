@@ -2,42 +2,8 @@
   "title": "CSV Viewer Online – Leading Zeros & Arabic Kept | OpenAnyDoc",
   "description": "CSV viewer online: separator detected, leading zeros kept, Arabic read right to left. Values only, no formulas; the file stays on your device.",
   "heading": "CSV Viewer Online",
-  "subtitle": "Drop a CSV file to view, search, sort and edit it; the file stays on your device.",
-  "intro": "A bank, a shop system or a database hands you an export as .csv, and you need to read it without a spreadsheet program rewriting what is inside. OpenAnyDoc is a CSV viewer online that shows the file as a table in your browser. The separator and the encoding are detected, every cell is kept as text exactly as written, so leading zeros and long ID numbers stay, and Arabic shows right to left. A 120,000-row file opened in about half a second in our test. Search, filter, sort and edit, then download a CSV with the same separator.",
-  "features": [
-    {
-      "title": "Separator and encoding detected",
-      "text": "Comma, semicolon, tab or pipe is found for you, and so is the encoding, including Windows-1256 for older Arabic files. Both can be changed by hand in the status bar."
-    },
-    {
-      "title": "Cells kept exactly as written",
-      "text": "Nothing is turned into a number or a date. A postcode like 00123 and a 20-digit ID look the same going out as they did coming in."
-    },
-    {
-      "title": "Filter, clean up and query",
-      "text": "A filter row under the headers, clean-up tools for duplicates, spaces and case, group-by totals, and SQL queries over the table."
-    }
-  ],
+  "subtitle": "Drop a CSV file to view, search, sort and edit it.",
   "stepsTitle": "How it works: from a raw export to a clean table",
-  "useWhen": [
-    "You got a .csv export and don't have Excel, or Excel shows it garbled.",
-    "You need to check, search or fix a few values before you send the file on.",
-    "Arabic text and leading zeros must stay exactly as they are in the file."
-  ],
-  "useInstead": [
-    {
-      "text": "The file has more rows than Excel can open",
-      "path": "/large-csv-viewer"
-    },
-    {
-      "text": "It's an Excel workbook with several sheets or formulas",
-      "path": "/excel-viewer"
-    },
-    {
-      "text": "You want to hide names, emails or ID numbers before sharing it",
-      "path": "/mask-data"
-    }
-  ],
   "steps": [
     {
       "title": "Drop the file on the page",
@@ -55,21 +21,6 @@
       "title": "Download the CSV",
       "text": "Download saves every row with the file's own delimiter. Download options in the More menu change the delimiter, quotes or line endings, or keep only the filtered rows."
     }
-  ],
-  "handlesTitle": "What the CSV viewer handles",
-  "handles": [
-    "Files: .csv, .tsv and .tab, with comma, semicolon, tab or pipe as the separator.",
-    "Encodings: UTF-8 with or without a byte order mark, UTF-16, Windows-1256 for older Arabic files and Windows-1252 for older Western European ones.",
-    "Size: no row limit of its own, because only the rows on screen are drawn.",
-    "Editing: cells, rows and columns, paste from a spreadsheet, find and replace, and clean-up tools: change case, trim spaces, fill down blanks, split or merge columns, remove duplicate rows, transpose.",
-    "Analysis: a column profile (blanks, distinct values, numbers and a chart), a health check for mixed types and repeated rows, group-by totals, and a bar, line or pie chart of the rows shown.",
-    "SQL: SELECT, WHERE, GROUP BY, ORDER BY, JOIN and aggregates run over the table in your browser, and the result downloads as a file.",
-    "Other formats out: Excel (.xlsx), a Markdown or HTML table, SQL INSERT statements, or a ZIP of smaller CSV files split from a large one.",
-    "Parquet: a .parquet file opens as a read-only table and can be saved as CSV."
-  ],
-  "whatHappens": [
-    "Opening reads the file as text and splits it into rows and cells. No cell is converted to a number or a date, which is why leading zeros and long numbers survive.",
-    "Download writes a new UTF-8 CSV from the table, with the file's own delimiter unless you pick another. A byte order mark is put at the start when the file had one or when any cell holds non-English letters, so the program that opens it next does not have to guess the encoding. The file you opened is not touched."
   ],
   "screenshot": {
     "alt": "The CSV viewer showing a table with the delimiter and encoding in the status bar, a column profile and the search box",
@@ -198,28 +149,12 @@
       }
     },
     {
-      "question": "Can I open a .csv file on my iPhone or Android phone?",
-      "answer": "Yes. The page has its own phone layout, with the tools in a menu and the table scrolling sideways, so you can read and edit a CSV in the phone's browser."
-    },
-    {
-      "question": "Can I edit it or only view it?",
-      "answer": "You can edit it. Change cells, add or delete rows and columns, find and replace or clean up the data, then click Download for a CSV with the file's own delimiter."
-    },
-    {
       "question": "Does it keep leading zeros and long numbers?",
       "answer": "Yes. Every cell is read as text exactly as written, so a postcode like 00123 and a long ID number are not turned into numbers or shortened, on screen or in the download. Why Excel drops them is explained in why Excel removes leading zeros from a CSV.",
       "link": {
         "text": "why Excel removes leading zeros from a CSV",
         "path": "/csv-leading-zeros-excel"
       }
-    },
-    {
-      "question": "Is there a file size or row limit?",
-      "answer": "There is no fixed limit; your device's memory decides. A 120,000-row file opened in about half a second in our test, because only the rows on screen are drawn. Files over 50 MB show a warning and still open if memory allows."
-    },
-    {
-      "question": "How do I remove duplicate rows from a CSV file?",
-      "answer": "Open Clean up, choose Remove duplicate rows and pick the columns that must match for two rows to count as the same. The first copy of each row is kept."
     },
     {
       "question": "How do I hide names, emails or IDs in a CSV before I share it?",
@@ -229,5 +164,10 @@
         "path": "/mask-data"
       }
     }
+  ],
+  "seeAlso": [
+    "/large-csv-viewer",
+    "/excel-viewer",
+    "/mask-data"
   ]
 }

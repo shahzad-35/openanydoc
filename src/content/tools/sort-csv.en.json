@@ -2,22 +2,7 @@
   "title": "Sort CSV Online – Sort Rows by Any Column | OpenAnyDoc",
   "description": "Sort a CSV or Excel file in your browser by one column or several, ascending or descending, then write the new row order to the file. No upload.",
   "heading": "Sort CSV: Order the Rows by Any Column",
-  "subtitle": "Drop a CSV or Excel file, sort it by one or more columns and download it in the new order; nothing is uploaded.",
-  "intro": "Sort a CSV file in your browser: the file opens with the Sort panel, where you pick a column, switch its direction and add more columns to break ties. Number columns sort by value and text columns alphabetically. The sort is a view until you press Apply to file, which writes the new row order into the file you download. Undo puts the old order back. Excel files open their first sheet. Nothing is uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Several sort levels",
-      "text": "Sort by one column, then by another for the rows that tie; rows that still tie keep their file order."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop a CSV or Excel file, sort it by one or more columns and download it in the new order.",
   "stepsTitle": "How it works: sort a CSV file",
   "steps": [
     {
@@ -36,15 +21,6 @@
       "title": "Download",
       "text": "Save the result as CSV, or as Excel, Markdown, HTML or SQL."
     }
-  ],
-  "handlesTitle": "What the CSV sorter handles",
-  "handles": [
-    "Input: CSV and TSV files, and Excel .xlsx and .xls files (the first sheet).",
-    "Numbers: sorted by value, low to high or high to low.",
-    "Text: sorted alphabetically without regard to upper or lower case; digits inside text sort by number, so item2 comes before item10.",
-    "Several columns: each added column orders the rows that tie on the ones before it.",
-    "Empty cells: placed after the filled ones in ascending order.",
-    "Header row: stays on top."
   ],
   "limits": [
     "Dates sort in date order only when written year first (2026-03-09); other date styles sort as text.",
@@ -77,10 +53,6 @@
     {
       "question": "Does the header row move?",
       "answer": "No. The header row stays on top and only the data rows are reordered."
-    },
-    {
-      "question": "How do I sort a CSV file without Excel?",
-      "answer": "Open it in a browser-based CSV viewer. In OpenAnyDoc, drop the file, pick the columns to sort by, press Apply to file and download; the rows are sorted in your browser and nothing is uploaded."
     }
   ]
 }

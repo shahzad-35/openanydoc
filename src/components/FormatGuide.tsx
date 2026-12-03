@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import type { ReactNode } from 'react'
 import { useT } from '../i18n'
 import { CONTACT_EMAIL } from '../legalContent'
 import { pageSeo } from '../seo'
@@ -23,42 +23,15 @@ function withPageLink(item: ToolQuestion, onNavigate: (path: string) => void) {
   )
 }
 
-// The text of a tool page under the tool: numbered steps ("How it works"), a worked example (input and output), the screenshot, what it handles, a comparison
-// table, what it can't do, the questions and answers, related pages, then the privacy note. Read from the tool's
+// The text of a tool page under the tool: numbered steps ("How it works") with the screenshot and video, what it can't do, a comparison
+// table, the questions and answers, related pages, then the privacy note. Read from the tool's
 // src/content/tools/<slug>.<locale>.json, which the build also uses for the page's static HTML and FAQ data. `fileType` colours the
 // step numbers (data-file-type in index.css).
-export default function FormatGuide({ content, toolName, fileType, relatedPages, onNavigate }: { content: ToolContent; toolName: string; fileType: Viewer['id']; relatedPages: string[]; onNavigate: (path: string) => void }) {
+// `children` is drawn after the steps (the CSV viewer page's keyboard shortcuts).
+export default function FormatGuide({ content, toolName, fileType, sizeLimitText, relatedPages, onNavigate, children }: { content: ToolContent; toolName: string; fileType: Viewer['id']; sizeLimitText?: string; relatedPages: string[]; onNavigate: (path: string) => void; children?: ReactNode }) {
   const { locale, t } = useT()
   return (
     <div id="format-guide" data-file-type={fileType} className="mx-auto max-w-3xl space-y-12">
-      {(content.useWhen || content.useInstead) && (
-        <section id="use-when-section">
-          <h2 id="use-when-heading" className="type-h3">{t('tools.useWhenHeading', { tool: toolName })}</h2>
-          {content.useWhen && (
-            <ul id="use-when-list" className="mt-4 list-disc space-y-2 ps-6">
-              {content.useWhen.map((situation, position) => (
-                <li key={situation} id={`use-when-item-${position + 1}`}>{situation}</li>
-              ))}
-            </ul>
-          )}
-          {content.useInstead && (
-            <>
-              <h3 id="use-instead-heading" className="mt-6 font-semibold">{t('tools.useInsteadHeading')}</h3>
-              <ul id="use-instead-list" className="mt-2 list-disc space-y-2 ps-6">
-                {/* A page not built yet (a tool that is not live) has no words, so its line is left out. */}
-                {content.useInstead.filter((item) => pageSeo[locale][item.path]).map((item) => (
-                  <li key={item.path} id={`use-instead-item-${item.path.slice(1)}`}>
-                    {item.text}:{' '}
-                    <PageLink id={`use-instead-link-${item.path.slice(1)}`} path={item.path} onNavigate={onNavigate} className="font-medium underline underline-offset-2 hover:text-accent">
-                      {pageSeo[locale][item.path].linkText ?? pageSeo[locale][item.path].heading}
-                    </PageLink>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </section>
-      )}
       <section id="how-to-section">
         <h2 id="how-to-heading" className="type-h3">{content.stepsTitle ?? t('tools.howToHeading', { tool: content.heading })}</h2>
         <ol id="how-to-steps" className="mt-4 space-y-5">
@@ -75,31 +48,6 @@ export default function FormatGuide({ content, toolName, fileType, relatedPages,
           ))}
         </ol>
       </section>
-      {content.example && (
-        <section id="tool-example">
-          <h2 id="tool-example-heading" className="type-h3">{content.example.title}</h2>
-          <p id="tool-example-scenario" className="mt-2 text-ink-soft">{content.example.scenario}</p>
-          <div className="mt-4 grid items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-            {[
-              { id: 'tool-example-before', label: content.example.beforeLabel, text: content.example.before },
-              { id: 'tool-example-after', label: content.example.afterLabel, text: content.example.after },
-            ].map((pane, position) => (
-              <Fragment key={pane.id}>
-                {/* Points from the input to the output: down when the panes stack on a phone, toward the reading direction beside them. */}
-                {position === 1 && (
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="mx-auto size-7 rotate-90 text-ink-soft sm:rotate-0 sm:rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 12h15M13 6l6 6-6 6" />
-                  </svg>
-                )}
-                <figure id={pane.id} className="flex h-full min-w-0 flex-col overflow-hidden rounded-[22px] border-2 border-rule bg-paper-raised">
-                  <figcaption className="border-b border-rule px-4 py-2 text-sm font-semibold">{pane.label}</figcaption>
-                  <pre dir="ltr" className="max-h-72 flex-1 overflow-auto px-4 py-3 text-start font-mono text-[13px] leading-relaxed">{pane.text}</pre>
-                </figure>
-              </Fragment>
-            ))}
-          </div>
-        </section>
-      )}
       {content.screenshot && (
         <figure id="viewer-screenshot" className="overflow-hidden rounded-[22px] border-2 border-rule bg-paper-raised">
           <img src={screenshotAddress(content.screenshot.image ?? fileType, locale)} width="1200" height="750" loading="lazy" decoding="async" alt={content.screenshot.alt} className="block h-auto w-full" />
@@ -125,24 +73,25 @@ export default function FormatGuide({ content, toolName, fileType, relatedPages,
           </figcaption>
         </figure>
       )}
-      {content.handles && (
-        <section id="handles-section">
-          <h2 id="handles-heading" className="type-h3">{content.handlesTitle}</h2>
-          <ul id="handles-list" className="mt-4 list-disc space-y-2 ps-6">
-            {content.handles.map((item, position) => (
-              <li key={item} id={`handles-item-${position + 1}`}>{item}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {content.whatHappens && (
-        <section id="what-happens-section">
-          <h2 id="what-happens-heading" className="type-h3">{t('tools.whatHappensHeading')}</h2>
-          {content.whatHappens.map((paragraph, position) => (
-            <p key={paragraph} id={`what-happens-paragraph-${position + 1}`} className="mt-4">{paragraph}</p>
+      {children}
+      <section id="tool-limits-section">
+        <h2 id="tool-limits-heading" className="type-h3">{t('tools.limitsHeading', { tool: toolName })}</h2>
+        <ul id="tool-limits-list" className="mt-4 list-disc space-y-2 ps-6">
+          {(sizeLimitText ? [sizeLimitText, ...content.limits] : content.limits).map((limit, position) => (
+            <li key={limit} id={`tool-limit-${position + 1}`}>{limit}</li>
           ))}
-        </section>
-      )}
+        </ul>
+        {/* The site has no server: a report is an email the visitor writes, with the file only if they choose to attach it. */}
+        {content.reportsBadConversions && (
+          <a
+            id="report-bad-conversion-link"
+            href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t('tools.reportBadConversion.subject', { tool: toolName }))}&body=${encodeURIComponent(t('tools.reportBadConversion.body'))}`}
+            className="mt-4 inline-flex min-h-11 items-center font-medium underline underline-offset-2 hover:text-accent"
+          >
+            {t('tools.reportBadConversion')}
+          </a>
+        )}
+      </section>
       {content.comparison && (
         <section id="comparison-section">
           <h2 id="comparison-heading" className="type-h3">{content.comparison.title}</h2>
@@ -170,44 +119,6 @@ export default function FormatGuide({ content, toolName, fileType, relatedPages,
           </div>
         </section>
       )}
-      {content.worksBest && content.mayNotKeep && (
-        <section id="conversion-fit-section">
-          <div className="grid gap-8 sm:grid-cols-2">
-            <div>
-              <h2 id="works-best-heading" className="type-h3">{t('tools.worksBestHeading')}</h2>
-              <ul id="works-best-list" className="mt-4 list-disc space-y-2 ps-6">
-                {content.worksBest.map((item, position) => (
-                  <li key={item} id={`works-best-${position + 1}`}>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 id="may-not-keep-heading" className="type-h3">{t('tools.mayNotKeepHeading')}</h2>
-              <ul id="may-not-keep-list" className="mt-4 list-disc space-y-2 ps-6">
-                {content.mayNotKeep.map((item, position) => (
-                  <li key={item} id={`may-not-keep-${position + 1}`}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          {/* The site has no server: a report is an email the visitor writes, with the file only if they choose to attach it. */}
-          <a
-            id="report-bad-conversion-link"
-            href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t('tools.reportBadConversion.subject', { tool: toolName }))}&body=${encodeURIComponent(t('tools.reportBadConversion.body'))}`}
-            className="mt-4 inline-flex min-h-11 items-center font-medium underline underline-offset-2 hover:text-accent"
-          >
-            {t('tools.reportBadConversion')}
-          </a>
-        </section>
-      )}
-      <section id="tool-limits-section">
-        <h2 id="tool-limits-heading" className="type-h3">{t('tools.limitsHeading', { tool: toolName })}</h2>
-        <ul id="tool-limits-list" className="mt-4 list-disc space-y-2 ps-6">
-          {content.limits.map((limit, position) => (
-            <li key={limit} id={`tool-limit-${position + 1}`}>{limit}</li>
-          ))}
-        </ul>
-      </section>
       <section id="format-faq-section">
         <h2 id="format-faq-heading" className="type-h3">{content.faqTitle ?? t('tools.faqHeading')}</h2>
         <dl id="format-faq-list" className="rule-list mt-2">

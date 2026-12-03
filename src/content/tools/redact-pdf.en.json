@@ -2,22 +2,7 @@
   "title": "Redact PDF – Black Out Text for Good, No Upload | OpenAnyDoc",
   "description": "Redact a PDF in your browser: black out names, numbers or any area, and the text under each box is removed from the file, not just covered. No upload.",
   "heading": "Redact PDF",
-  "subtitle": "Black out names, numbers or whole areas, and what is under each box is removed from the file; nothing is uploaded.",
-  "intro": "Redact a PDF online before you share it: draw black boxes over anything private, or type a name or number and mark every place it appears. Each page with a box is rebuilt as a picture with the boxes filled in and an invisible layer of the rest of its text, so the words, pictures and links under the boxes are gone from the new file while everything else can still be selected and searched. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Really removed",
-      "text": "A redacted page is rebuilt from a picture of it, so nothing under a box can be copied or searched; the rest of its text stays selectable."
-    },
-    {
-      "title": "Find and mark",
-      "text": "Type a word or number once and every match on every page gets a box; check them, then save."
-    }
-  ],
+  "subtitle": "Black out names, numbers or whole areas, and what is under each box is removed from the file.",
   "stepsTitle": "How to redact a PDF",
   "steps": [
     {
@@ -36,12 +21,6 @@
       "title": "Redact and download",
       "text": "Click Redact and save, check the preview and download the redacted copy."
     }
-  ],
-  "handlesTitle": "What Redact PDF handles",
-  "handles": [
-    "Text: what a box covers is removed; the page's other text stays selectable and searchable through an invisible layer.",
-    "Pictures and links: whatever lies under a box, and links on that page, are gone too.",
-    "Search: matches are found in the text of every page, upper or lower case."
   ],
   "limits": [
     "Pages with a box become pictures with an invisible text layer: their text can be selected and searched but not edited, and zooming in is less sharp. Pages without a box are copied as they are.",
@@ -79,10 +58,6 @@
     {
       "question": "Is it really free?",
       "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I black out text in a PDF permanently?",
-      "answer": "Use true redaction, which removes the words under each black box from the file; a black shape drawn on top leaves the text there to copy. OpenAnyDoc's Redact PDF rebuilds each marked page as a picture with the words under the boxes gone, in your browser, without uploading the file."
     }
   ]
 }

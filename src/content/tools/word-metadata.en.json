@@ -2,22 +2,7 @@
   "title": "Word Metadata – View and Remove DOCX Author | OpenAnyDoc",
   "description": "See the author, company, dates and revision hidden in a Word document, then download a clean copy without them. Text untouched. Free, no upload.",
   "heading": "View and remove Word metadata",
-  "subtitle": "See who wrote, edited and saved a Word document, then remove it in one click; nothing is uploaded.",
-  "intro": "A DOCX file carries details that don't show on the page: title, subject, author, the last person who saved it, created and modified dates, revision number, the application, company and manager. This page lists them, and one click removes them, custom properties included, and downloads a clean copy. The text and layout are not touched. The file is read and cleaned in your browser and never uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your document is read by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "See before you share",
-      "text": "Author, company, dates and revision are listed before anything changes."
-    },
-    {
-      "title": "Text untouched",
-      "text": "Only the properties are removed; the text and layout stay exactly as they were."
-    }
-  ],
+  "subtitle": "See who wrote, edited and saved a Word document, then remove it in one click.",
   "stepsTitle": "How to remove metadata from a Word document",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Remove and download",
       "text": "Click Remove and download to get the clean copy."
     }
-  ],
-  "handlesTitle": "What Word metadata handles",
-  "handles": [
-    "Files: .docx documents (Word 2007 and later).",
-    "Shown: title, subject, author, last modified by, created and modified dates, revision, application, company and manager.",
-    "Removed: all of the above, and custom properties.",
-    "Kept: the text and layout, unchanged."
   ],
   "limits": [
     "Names on comments and tracked changes are not removed here; use Remove Word comments for those.",

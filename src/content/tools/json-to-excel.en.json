@@ -2,28 +2,25 @@
   "title": "JSON to Excel Converter Online – JSON to XLSX | OpenAnyDoc",
   "description": "JSON to Excel converter online: turn a JSON array of objects into an .xlsx workbook with a bold header row and nested keys as columns. No upload.",
   "heading": "JSON to Excel Converter: JSON to an XLSX Sheet",
-  "subtitle": "Drop a JSON file and it opens as an Excel workbook, one row per object; nothing is uploaded.",
-  "intro": "Convert JSON to Excel in your browser. Drop or paste a JSON array of objects and the page builds a real .xlsx workbook and opens it in the Excel viewer: one row per object, a bold header row made from the keys, and columns sized to their contents. Nested objects become columns such as customer.city, and lists become items.0, items.1. Values that are plain numbers are written as number cells, so Excel can add them up. Look the sheet over, edit it if you like and download the .xlsx file. Nothing is uploaded.",
-  "features": [
-    { "title": "A real .xlsx workbook", "text": "One sheet named after your file, with a bold header row and each column as wide as its longest value, up to 60 characters." },
-    { "title": "Private and free", "text": "Your JSON is converted by your own browser and never sent to a server. No account, no watermark." },
-    { "title": "Works offline", "text": "After you have used it once, it keeps working without an internet connection." }
-  ],
+  "subtitle": "Drop a JSON file and it opens as an Excel workbook, one row per object.",
   "stepsTitle": "How it works: convert JSON to Excel",
   "steps": [
-    { "title": "Open or paste your JSON", "text": "Drop a .json file, choose it or paste the text. It should be an array of objects, or a single object." },
-    { "title": "It opens as a workbook", "text": "Each object becomes a row in the Excel viewer. Nested objects are flattened with dots (customer.city) and lists with their position (items.0.sku)." },
-    { "title": "Check and edit it", "text": "Look the sheet over and edit cells in the Excel viewer before you save." },
-    { "title": "Download the .xlsx", "text": "Download saves an .xlsx file with the JSON file's name, which Excel, Numbers and Google Sheets open." }
-  ],
-  "handlesTitle": "What the JSON to Excel converter handles",
-  "handles": [
-    "Input: a JSON array of objects, or one object, from a .json file or pasted text, up to 10 MB.",
-    "Columns: every key that appears in any object, in the order they first appear; missing values are left empty.",
-    "Nested data: objects flattened into dot-notation columns such as customer.city; lists into items.0, items.1.",
-    "Numbers: plain numbers of up to 15 digits become number cells.",
-    "Long IDs: numbers with more digits than Excel can hold are written as text, digit for digit.",
-    "Layout: a bold header row, column widths fitted to the contents, one sheet named after the file."
+    {
+      "title": "Open or paste your JSON",
+      "text": "Drop a .json file, choose it or paste the text. It should be an array of objects, or a single object."
+    },
+    {
+      "title": "It opens as a workbook",
+      "text": "Each object becomes a row in the Excel viewer. Nested objects are flattened with dots (customer.city) and lists with their position (items.0.sku)."
+    },
+    {
+      "title": "Check and edit it",
+      "text": "Look the sheet over and edit cells in the Excel viewer before you save."
+    },
+    {
+      "title": "Download the .xlsx",
+      "text": "Download saves an .xlsx file with the JSON file's name, which Excel, Numbers and Google Sheets open."
+    }
   ],
   "limits": [
     "The top of the JSON must be a list of objects or one object. A list held inside an object is not picked out: the whole object becomes a single row.",
@@ -34,12 +31,33 @@
   ],
   "faqTitle": "JSON to Excel: questions and answers",
   "faq": [
-    { "question": "Is my file uploaded?", "answer": "No. The JSON is parsed and the workbook is built by your browser, on your device. Nothing is sent to a server, and pasted text stays in this tab." },
-    { "question": "What JSON can become an Excel sheet?", "answer": "An array of objects, which gives one row per object, or a single object, which gives one row. A list of plain values or a number on its own is not a table, so the page says so instead of making a file." },
-    { "question": "How are nested objects and arrays written?", "answer": "Each nested key is joined to its parent with a dot, so {\"customer\": {\"city\": \"Lyon\"}} fills a column named customer.city. Array items get their position: items.0.sku, items.1.sku. An empty object or list is written as {} or []." },
-    { "question": "Are numbers kept as numbers in Excel?", "answer": "Yes, when they are plain numbers of up to 15 digits: they become number cells you can sum and chart. Longer numbers, such as 19-digit IDs, are written as text so that no digit is rounded." },
-    { "question": "My records sit inside a key such as \"data\". What do I do?", "answer": "The converter reads the top of the document only, so open the file in the JSON viewer first, copy the list out of that key and paste it here.", "link": { "text": "JSON viewer", "path": "/json-viewer" } },
-    { "question": "Is there a size limit?", "answer": "JSON files up to 10 MB. Very wide data makes many columns, because every nested key and list position gets its own." },
-    { "question": "How do I convert a JSON file to Excel?", "answer": "Open the .json file in OpenAnyDoc's JSON to Excel converter. Each object becomes a row and each key a column, with nested keys joined by dots; download the result as an .xlsx file. The conversion runs in your browser without an upload." }
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. The JSON is parsed and the workbook is built by your browser, on your device. Nothing is sent to a server, and pasted text stays in this tab."
+    },
+    {
+      "question": "What JSON can become an Excel sheet?",
+      "answer": "An array of objects, which gives one row per object, or a single object, which gives one row. A list of plain values or a number on its own is not a table, so the page says so instead of making a file."
+    },
+    {
+      "question": "How are nested objects and arrays written?",
+      "answer": "Each nested key is joined to its parent with a dot, so {\"customer\": {\"city\": \"Lyon\"}} fills a column named customer.city. Array items get their position: items.0.sku, items.1.sku. An empty object or list is written as {} or []."
+    },
+    {
+      "question": "Are numbers kept as numbers in Excel?",
+      "answer": "Yes, when they are plain numbers of up to 15 digits: they become number cells you can sum and chart. Longer numbers, such as 19-digit IDs, are written as text so that no digit is rounded."
+    },
+    {
+      "question": "My records sit inside a key such as \"data\". What do I do?",
+      "answer": "The converter reads the top of the document only, so open the file in the JSON viewer first, copy the list out of that key and paste it here.",
+      "link": {
+        "text": "JSON viewer",
+        "path": "/json-viewer"
+      }
+    },
+    {
+      "question": "Is there a size limit?",
+      "answer": "JSON files up to 10 MB. Very wide data makes many columns, because every nested key and list position gets its own."
+    }
   ]
 }

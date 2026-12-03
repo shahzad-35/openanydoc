@@ -2,22 +2,7 @@
   "title": "Translate Document – 39 Languages, On Device | OpenAnyDoc",
   "description": "Translate a PDF, Word or text file into Arabic, English and 37 other languages with the AI built into Chrome, on your device. Download text or Word.",
   "heading": "Translate a document on your device",
-  "subtitle": "Translate a PDF, Word or text file into 39 languages with desktop Chrome's built-in translator; nothing is uploaded.",
-  "intro": "Translate the text of a PDF, Word document or text file into another language without sending it anywhere. The document's language is detected, you choose the language to translate into (Arabic, English, French, Spanish, Hindi, Turkish and more), and the translator built into desktop Chrome does the work on your computer. Download the translation as plain text, Markdown or a Word document. To keep a PDF's page layout, English to Arabic and back, use Translate PDF instead, which works in any browser.",
-  "features": [
-    {
-      "title": "Runs on your device",
-      "text": "The translator built into Chrome works on your computer; the document is never sent to a server or a translation service."
-    },
-    {
-      "title": "39 languages",
-      "text": "Arabic, English, French, Spanish, German, Hindi, Turkish, Chinese and more, in any direction Chrome supports."
-    },
-    {
-      "title": "Text, Markdown or Word",
-      "text": "Download the translation as .txt, .md or a .docx document, right to left for Arabic and Hebrew."
-    }
-  ],
+  "subtitle": "Translate a PDF, Word or text file into 39 languages with desktop Chrome's built-in translator.",
   "stepsTitle": "How it works: translate a document on your device",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Download",
       "text": "Copy the translation or download it as text, Markdown or Word."
     }
-  ],
-  "handlesTitle": "What Translate document handles",
-  "handles": [
-    "Files: PDF, Word (.docx, .dotx, .docm), TXT and Markdown.",
-    "Languages: the 39 that Chrome's translator supports, Arabic included; Urdu is not among them.",
-    "The text is translated line by line, so headings, lists and paragraphs stay in their order.",
-    "Downloads: plain text (.txt), Markdown (.md) and Word (.docx)."
   ],
   "limits": [
     "Works only in a recent desktop Chrome with its on-device translator; not on phones or in other browsers.",

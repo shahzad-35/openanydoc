@@ -2,41 +2,8 @@
   "title": "JSON Formatter Online – Beautify, Pretty Print | OpenAnyDoc",
   "description": "JSON formatter online: pretty print JSON with 2 or 4 spaces or a tab, minify it to one line or sort its keys, keeping long numbers exact. Free, no upload.",
   "heading": "JSON Formatter Online: Beautify and Minify JSON",
-  "subtitle": "Paste or drop JSON and press Format to make it readable; nothing is uploaded.",
-  "intro": "A free JSON formatter online: paste JSON or open a .json file, press Format to pretty print it with the indentation you choose, or Minify to put it on one line. The JSON beautifier keeps long numbers exactly and runs in your browser, so nothing is uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Free, no daily cap",
-      "text": "No account, no watermark and no daily cap on files."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Paste or drop JSON and press Format to make it readable.",
   "stepsTitle": "How it works: format JSON in a few steps",
-  "useWhen": [
-    "You have minified JSON on one long line and need to read it.",
-    "The JSON holds keys or tokens, so you don't want to paste it into a site that uploads it."
-  ],
-  "useInstead": [
-    {
-      "text": "The JSON won't format and you need to know where the error is",
-      "path": "/json-validator"
-    },
-    {
-      "text": "You need it as small as possible",
-      "path": "/json-minify"
-    },
-    {
-      "text": "You want to explore a large file as a tree",
-      "path": "/json-viewer"
-    }
-  ],
   "steps": [
     {
       "title": "Paste or open your JSON",
@@ -54,14 +21,6 @@
       "title": "Copy or download",
       "text": "Copy formatted or Copy minified puts the result on your clipboard; Download saves a .json file in the layout you chose."
     }
-  ],
-  "handlesTitle": "What the JSON beautifier handles",
-  "handles": [
-    "Indentation: 1, 2, 3, 4 or 8 spaces, or a tab.",
-    "Minify: one line, with the size before and after.",
-    "Sort keys: A to Z in every object, nested ones included, as one undo step.",
-    "Long numbers: integers beyond 2^53 are written back exactly as they were, not rounded.",
-    "Input: pasted JSON or a .json file up to 10 MB."
   ],
   "screenshot": {
     "image": "json-formatter",
@@ -95,10 +54,6 @@
       "answer": "No. The JSON is formatted inside your browser and is not uploaded or stored anywhere, so API keys, tokens and internal settings stay on your device."
     },
     {
-      "question": "How large a JSON file can I format?",
-      "answer": "Up to 10 MB. Larger files are refused before they are read, because every action on them would be slow."
-    },
-    {
       "question": "How do I pretty print a JSON file?",
       "answer": "Paste the JSON into OpenAnyDoc's JSON formatter, or drop the .json file, and press Format to put each key and value on its own indented line. The JSON is formatted in your browser and not uploaded. To read a file without changing it, see how to open a JSON file.",
       "link": {
@@ -106,5 +61,9 @@
         "path": "/open-json-file"
       }
     }
+  ],
+  "seeAlso": [
+    "/json-validator",
+    "/json-viewer"
   ]
 }

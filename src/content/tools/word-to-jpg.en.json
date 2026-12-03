@@ -2,22 +2,7 @@
   "title": "Word to JPG – Save DOCX Pages as Images Free | OpenAnyDoc",
   "description": "Save each page of a Word document as a JPG image in your browser, with Word's page size, headers and pictures. Several pages in a ZIP. No upload.",
   "heading": "Word to JPG",
-  "subtitle": "Turn each page of a Word document into a JPG picture, several at once in a ZIP; nothing is uploaded.",
-  "intro": "Convert DOCX to JPG online without Word: each page of the document becomes its own picture, taken from the layout this site's Word viewer draws, so the page keeps Word's size and the breaks Word saved, along with its header, footer, tables and images. Pages are drawn at 200 dpi on white and saved as JPG; a one-page document gives a single .jpg, and a longer one gives a ZIP with the pages numbered in order. Use a page as a picture in a chat, on a slide or on a website. Works with .docx, .dotx, .docm and OpenDocument .odt files. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The pages are turned into pictures on your device, and the document is not sent to any server."
-    },
-    {
-      "title": "One picture per page",
-      "text": "Each page Word marked becomes its own JPG, the same shape as the page, with its header, footer, tables and images in place."
-    },
-    {
-      "title": "Numbered in order",
-      "text": "Several pages come in one ZIP, named name-page-01.jpg, name-page-02.jpg and so on."
-    }
-  ],
+  "subtitle": "Turn each page of a Word document into a JPG picture, several at once in a ZIP.",
   "stepsTitle": "How to convert Word to JPG",
   "steps": [
     {
@@ -33,30 +18,12 @@
       "text": "Check the preview and download the JPG, or the ZIP with every page."
     }
   ],
-  "handlesTitle": "What Word to JPG handles",
-  "handles": [
-    "Input: Word documents and templates (.docx, .dotx, .docm) and OpenDocument text (.odt).",
-    "What is drawn on the page: headers and footers, tables, lists and images.",
-    "Arabic pages drawn right to left and English pages left to right, as the viewer shows them.",
-    "A page longer than Word's page size goes on to the next picture, cut between lines; an .odt file is cut into A4-shaped pictures.",
-    "Output: one .jpg for a single page, a ZIP for several."
-  ],
   "limits": [
     "Each picture shows the page as this site's Word viewer lays it out, which can differ a little from Word; a font missing from your browser is drawn in a stand-in font.",
     "The pictures hold no text: words in a JPG can't be selected or searched.",
     "There is no setting for picture size or quality: pages always come out at 200 dpi and 90% JPG quality.",
-    "The older .doc format is not supported; open it in Word or LibreOffice and save it as .docx."
-  ],
-  "worksBest": [
-    "One-page letters, flyers and certificates",
-    "CVs and forms to share as pictures",
-    "Pages to add to slides or a website"
-  ],
-  "mayNotKeep": [
-    "Fonts missing from your browser",
-    "Selectable and searchable text",
-    "Comments and tracked changes",
-    "Exact line breaks in complex layouts"
+    "The older .doc format is not supported; open it in Word or LibreOffice and save it as .docx.",
+    "May not keep: Fonts missing from your browser; Selectable and searchable text; Comments and tracked changes; Exact line breaks in complex layouts."
   ],
   "faqTitle": "Word to JPG: questions",
   "faq": [
@@ -95,10 +62,7 @@
     {
       "question": "Can I convert an old .doc file?",
       "answer": "Not here. The older .doc format can't be opened; save the file as .docx in Word or LibreOffice, then convert that."
-    },
-    {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

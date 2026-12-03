@@ -4,7 +4,7 @@ import { isolateLeftToRight, useT } from '../../i18n'
 import type { MessageKey } from '../../i18n'
 import { pageSeo } from '../../seo'
 import { LARGE_FILE_WARNING_BYTES } from '../../useFileIntake'
-import { ALL_TOOLS_PATH, findLiveTool, findToolIcon, liveTools, toolPath } from '../../tools/registry'
+import { ALL_TOOLS_PATH, findLiveTool, findToolIcon, liveTools, toolPath, VIDEO_FILES } from '../../tools/registry'
 import { viewers } from '../../viewers'
 import type { Viewer } from '../../viewers'
 import { getReleasedFormats } from '../../whatsNew'
@@ -51,27 +51,28 @@ export function GoalCards({ onNavigate }: { onNavigate: (path: string) => void }
   )
 }
 
-// Four numbers, all read from the code: live tools, live formats, their extensions, and the bytes that leave the device.
+// Three numbers, all read from the code: live tools, the extensions they open, and the bytes that leave the device.
 export function StatsRow() {
   const { t } = useT()
   const releasedFormats = getReleasedFormats()
-  const extensions = releasedFormats.flatMap(({ viewer }) => viewer.extensions)
+  const extensions = [...releasedFormats.flatMap(({ viewer }) => viewer.extensions), ...VIDEO_FILES]
   const stats = [
     { id: 'tools', value: liveTools.length, title: t('stats.tools.title'), text: t('stats.tools.text') },
-    { id: 'types', value: releasedFormats.length, title: t('stats.types.title'), text: t('stats.types.text') },
     { id: 'extensions', value: extensions.length, title: t('stats.extensions.title'), text: extensions.join('  '), isCode: true },
-    { id: 'bytes', value: 0, title: t('stats.bytes.title'), text: t('stats.bytes.text') },
+    { id: 'bytes', value: 0, title: t('stats.bytes.title'), text: '' },
   ]
   return (
     <section id="stats" aria-label={t('stats.label')} className="section-gap">
-      <ul className="grid gap-10 sm:grid-cols-2">
+      <ul className="grid gap-10 sm:grid-cols-3">
         {stats.map((stat) => (
           <li key={stat.id} id={`stat-${stat.id}`}>
             <p className="stat-number">{stat.value}</p>
             <h2 className="type-h3 mt-3">{stat.title}</h2>
-            <p dir={stat.isCode ? 'ltr' : undefined} className={`mt-1 text-ink-soft ${stat.isCode ? 'font-mono text-[15px] text-start' : ''}`}>
-              {stat.text}
-            </p>
+            {stat.text && (
+              <p dir={stat.isCode ? 'ltr' : undefined} className={`mt-1 text-ink-soft ${stat.isCode ? 'font-mono text-[15px] text-start' : ''}`}>
+                {stat.text}
+              </p>
+            )}
           </li>
         ))}
       </ul>
@@ -133,9 +134,12 @@ export function FormatGrid({ onNavigate }: { onNavigate: (path: string) => void 
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2 sm:justify-end">
-                      {viewer.extensions.map((extension) => (
-                        <span key={extension} dir="ltr" className="chip">
-                          {extension}
+                      {viewer.extensions.map((extension, position) => (
+                        <span key={extension}>
+                          {position > 0 && <span className="sr-only">, </span>}
+                          <span dir="ltr" className="chip">
+                            {extension}
+                          </span>
                         </span>
                       ))}
                     </div>
@@ -195,6 +199,16 @@ function VideoFormatCard({ onNavigate }: { onNavigate: (path: string) => void })
           </li>
         ))}
       </ul>
+      <div id="extension-row-video" className="mt-5 flex flex-wrap gap-2">
+        {VIDEO_FILES.map((extension, position) => (
+          <span key={extension}>
+            {position > 0 && <span className="sr-only">, </span>}
+            <span dir="ltr" className="chip">
+              {extension}
+            </span>
+          </span>
+        ))}
+      </div>
       <p className="mt-5 text-sm text-ink-soft">{t('formats.note.video')}</p>
     </div>
   )
@@ -228,6 +242,17 @@ export function PrivacyContrast() {
 }
 
 // The home page's questions, as a quiet list (the build writes them as FAQPage data too, so they stay on the page).
+function withFormatsLink(answer: string, linkText: string) {
+  const [before, after] = answer.split(linkText)
+  return (
+    <>
+      {before}
+      <a id="faq-formats-link" href="#formats" className="underline underline-offset-2 hover:text-ink">{linkText}</a>
+      {after}
+    </>
+  )
+}
+
 export function FaqSection() {
   const { locale, t } = useT()
   return (
@@ -237,46 +262,10 @@ export function FaqSection() {
         {faqItems[locale].map((item, position) => (
           <div key={item.question} id={`faq-item-${position + 1}`} className="border-b border-line py-5">
             <dt className="text-lg font-semibold">{item.question}</dt>
-            <dd className="mt-2 text-ink-soft">{item.answer}</dd>
+            <dd className="mt-2 text-ink-soft">{item.formatsLink ? withFormatsLink(item.answer, item.formatsLink) : item.answer}</dd>
           </div>
         ))}
       </dl>
-    </section>
-  )
-}
-
-const ctaItemKeys = ['cta.item1', 'cta.item2', 'cta.item3'] as const
-
-export function ClosingCta({ onOpenFile }: { onOpenFile: () => void }) {
-  const { t } = useT()
-  return (
-    <section id="closing-cta" aria-labelledby="cta-heading" className="section-gap text-center">
-      <h2 id="cta-heading" className="type-h2 text-balance">{t('cta.heading')}</h2>
-      <ul className="mx-auto mt-6 flex w-fit max-w-[640px] flex-col gap-3 text-start">
-        {ctaItemKeys.map((key) => (
-          <li key={key} className="flex items-center gap-3 text-lg">
-            <KitIcon name="check" size={22} className="shrink-0 text-(--ok-base) dark:text-(--ok)" />
-            {t(key)}
-          </li>
-        ))}
-      </ul>
-      <button id="cta-open-file-button" type="button" onClick={onOpenFile} className="btn btn--primary btn--hero press mt-8">
-        {t('nav.openFile')}
-      </button>
-      <p className="mt-4 text-sm text-ink-soft">{t('cta.finePrint')}</p>
-    </section>
-  )
-}
-
-// How the hero demo is used with a mouse, a keyboard and touch, and that it is simulated.
-export function DemoNote() {
-  const { t } = useT()
-  return (
-    <section id="demo-note" aria-labelledby="demo-note-heading" className="mx-auto max-w-[1120px] px-5 pb-10 text-sm text-ink-soft">
-      <h2 id="demo-note-heading" className="font-semibold text-ink">{t('demoNote.heading')}</h2>
-      <p className="mt-2 max-w-[760px]">{t('demoNote.text')}</p>
-      <p className="mt-2 font-semibold">{t('demoNote.simulated')}</p>
-      <p className="mt-1 max-w-[760px]">{t('demoNote.simulatedScope')}</p>
     </section>
   )
 }

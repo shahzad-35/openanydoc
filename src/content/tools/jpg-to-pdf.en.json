@@ -2,22 +2,7 @@
   "title": "JPG to PDF – Photos, Scans and HEIC in One PDF | OpenAnyDoc",
   "description": "JPG to PDF for photos and scans, with PNG, WebP, TIFF, SVG and HEIC, in the order you set. The PDF is pictures, not text; the files stay on your device.",
   "heading": "JPG to PDF",
-  "subtitle": "Turn photos and pictures into one PDF, or one PDF each, with the page size and margin you choose; the files stay on your device.",
-  "intro": "You photographed six receipts for an expense claim, or the pages of a signed form, and the portal accepts one PDF, not a handful of pictures. OpenAnyDoc's JPG to PDF tool puts them into one file in your browser: add the pictures, drag them into order, choose A4, Letter or a page the same size as each picture, and pick a margin. PNG, WebP, TIFF, SVG and iPhone HEIC pictures go in beside JPG. An upright JPG is placed in the PDF exactly as it is, without being compressed again.",
-  "features": [
-    {
-      "title": "JPGs go in untouched",
-      "text": "An upright JPG is stored in the PDF with its own data, and a PNG keeps every pixel. Only a photo turned by its EXIF data is redrawn upright first."
-    },
-    {
-      "title": "Order by dragging",
-      "text": "Drag the pictures, or use the arrows on each one, until the pages are in the order you want. Add more pictures or remove one at any time."
-    },
-    {
-      "title": "One PDF, or one each",
-      "text": "Tick One PDF per picture (ZIP) to get a separate PDF for every picture, packed in one ZIP file."
-    }
-  ],
+  "subtitle": "Turn photos and pictures into one PDF, or one PDF each, with the page size and margin you choose.",
   "stepsTitle": "How to convert JPG to PDF",
   "steps": [
     {
@@ -32,18 +17,6 @@
       "title": "Make the PDF",
       "text": "Click Make PDF, check the preview and download one PDF, or a ZIP with one PDF per picture."
     }
-  ],
-  "handlesTitle": "What JPG to PDF handles",
-  "handles": [
-    "Pictures: JPG, PNG, WebP, TIFF, SVG, HEIC and HEIF, several at once.",
-    "Page size: A4, Letter or Same as the picture, in portrait, landscape or following each picture.",
-    "Margin: None, Small or Large, with the picture centred and its proportions kept.",
-    "Phone photos turned by their EXIF data: drawn upright.",
-    "Output: one PDF, or a ZIP with one PDF per picture."
-  ],
-  "whatHappens": [
-    "An upright JPG is placed in the PDF with its own data, so the photo is not compressed a second time, and a PNG is stored without loss. A JPG that its EXIF data turns sideways and a HEIC photo are drawn upright and saved again as JPEG at high quality, which is a new compression. WebP, TIFF and SVG pictures are drawn once and stored without loss.",
-    "Each picture gets its own page and is scaled to fit inside the margin. The PDF holds pictures only: there is no text layer, so the words on a photographed page cannot be searched until OCR is run on the result."
   ],
   "limits": [
     "The PDF is made of pictures, so its text can't be searched or copied until you run OCR PDF on it.",
@@ -67,20 +40,12 @@
       "answer": "Yes for upright JPG and PNG pictures: they go into the PDF without being compressed again. A JPG turned by its EXIF data and a HEIC photo are redrawn upright and saved once more as JPEG at high quality."
     },
     {
-      "question": "Can I add iPhone HEIC photos?",
-      "answer": "Yes. Your browser reads them itself where it can; where it can't, a HEIC decoder loads the first time you add one, and the photo is still read on your device. A photo that can't be decoded is marked so you can save it as JPG first."
-    },
-    {
       "question": "Does it work on a phone?",
       "answer": "Yes, it runs in the phone's browser and you choose the pictures from the phone. For the iPhone's own steps, see the guide to putting photos into one PDF.",
       "link": {
         "text": "putting photos into one PDF",
         "path": "/photos-to-one-pdf"
       }
-    },
-    {
-      "question": "Can I make one PDF per picture?",
-      "answer": "Yes. Tick One PDF per picture (ZIP) and you get a ZIP with a PDF for each picture, named after it."
     },
     {
       "question": "Can I search the text in the PDF?",

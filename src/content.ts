@@ -9,7 +9,7 @@ export const features: Record<Locale, string[]> = {
   en: [
     'CSV, Excel (XLSX, XLS, XLSM, ODS), JSON, TXT, Word (DOCX) and PowerPoint (PPTX, in beta) files open in your browser today, and so do PDF files.',
     'Edit as well as view, with undo and redo, then download the file in its own format.',
-    'Large files: a 120,000-row CSV opens in under a second on a laptop, and files over 50 MB show a warning.',
+    'Large files: CSV has no row limit of its own, and files over 50 MB show a warning.',
     'Arabic and right-to-left text is shown correctly (UTF-8, UTF-16 and Windows-1256), and the whole site is in English and Arabic.',
     'Works in a phone browser, in light and dark themes, with keyboard-friendly controls.',
     'Mask sensitive data (names, emails, phone numbers, IDs, IBANs, card numbers) before you share a file, with an optional private key to restore it.',
@@ -17,7 +17,7 @@ export const features: Record<Locale, string[]> = {
   ar: [
     'تُفتح ملفات CSV وExcel (XLSX وXLS وXLSM وODS) وJSON وTXT وWord (DOCX) وPowerPoint (PPTX، نسخة تجريبية) في متصفحك اليوم، وكذلك ملفات PDF.',
     'عرض وتعديل معًا، مع التراجع والإعادة، ثم تنزيل الملف بصيغته نفسها.',
-    'الملفات الكبيرة: يُفتح ملف CSV من 120,000 صف في أقل من ثانية على حاسوب محمول، وتظهر رسالة تحذير للملفات الأكبر من 50 ميغابايت.',
+    'الملفات الكبيرة: ليس لملفات CSV حد صفوف خاص بها، وتظهر رسالة تحذير للملفات الأكبر من 50 ميغابايت.',
     'يُعرض النص العربي من اليمين إلى اليسار بشكل صحيح (UTF-8 وUTF-16 وWindows-1256)، والموقع كله بالعربية والإنجليزية.',
     'يعمل في متصفح الجوال، بمظهر فاتح وآخر داكن، مع عناصر تحكم تعمل بلوحة المفاتيح.',
     'أخفِ البيانات الحساسة (الأسماء والبريد وأرقام الهواتف والهويات والآيبان والبطاقات) قبل مشاركة الملف، مع مفتاح خاص اختياري لاستعادتها.',
@@ -52,7 +52,8 @@ export const toolCards: Record<Locale, { path: string; linkText: string; text: s
   ],
 }
 
-export const faqItems: Record<Locale, { question: string; answer: string }[]> = {
+// `formatsLink`: the phrase in the answer that links to the home page's formats section.
+export const faqItems: Record<Locale, { question: string; answer: string; formatsLink?: string }[]> = {
   en: [
     {
       question: 'Is OpenAnyDoc really free?',
@@ -64,17 +65,18 @@ export const faqItems: Record<Locale, { question: string; answer: string }[]> = 
     },
     {
       question: 'Which file types can I open?',
-      answer: 'CSV and tab-separated tables (.csv, .tsv, .tab), plain text (.txt), JSON (.json), Excel (.xlsx, .xls, .xlsm, .ods), Word documents (.docx, .dotx, .docm, .odt), PowerPoint presentations (.pptx, .ppsx, .potx, .pptm, in beta), PDF files (.pdf), pictures (.jpg, .png, .webp, .avif, .gif, .bmp, .heic, .tif, .svg) and videos (.mp4, .mov, .webm, .mkv and more; what plays depends on your browser). Old .doc and .ppt files are not supported.',
+      answer: 'Tables, text, JSON, Office documents, PDFs, ePub books, pictures and videos: the supported formats list below names every extension. Old .doc and .ppt files are not supported.',
+      formatsLink: 'supported formats list',
     },
     {
       question: 'Can I edit my file and save the changes?',
       answer:
-        'Yes, for CSV, TXT, JSON and Excel files: make your changes, with undo and redo, and download a copy in the same format. The file on your device is never changed and edits are not kept anywhere else, so download before you leave. Excel files keep formulas, number formats and merged cells; charts, images and macros are not kept.',
+        'Yes. CSV, TXT, JSON and Excel files open in an editor: make your changes, with undo and redo, and download a copy in the same format (Excel files keep formulas, number formats and merged cells; charts, images and macros are not kept). PDFs can be edited, signed, filled in and merged with the PDF tools, and pictures cropped, resized and retouched with the image tools. Word and PowerPoint files open to read; the Office tools merge, split and watermark them. The file on your device is never changed, so download your copy before you leave.',
     },
     {
       question: 'How big can a file be?',
       answer:
-        "There is no fixed limit for CSV and TXT, and an Excel file is refused only when it unpacks to more than 1 GB; otherwise it depends on your browser's memory. Files over 50 MB show a warning, and OpenAnyDoc still tries to open them. JSON files are the exception: they open up to 10 MB. A 120,000-row CSV file opens in under a second on a laptop, and a 46 MB text file has been tested.",
+        "There is no fixed limit for CSV and TXT, and an Excel file is refused only when it unpacks to more than 1 GB; otherwise it depends on your browser's memory. Files over 50 MB show a warning, and OpenAnyDoc still tries to open them. JSON files are the exception: they open up to 10 MB.",
     },
     {
       question: 'Does it handle Arabic and other Unicode text?',
@@ -98,17 +100,18 @@ export const faqItems: Record<Locale, { question: string; answer: string }[]> = 
     },
     {
       question: 'ما أنواع الملفات التي يمكنني فتحها؟',
-      answer: 'جداول CSV والجداول المفصولة بعلامة جدولة (.csv و.tsv و.tab)، والنصوص العادية (.txt)، وJSON (.json)، وExcel (.xlsx و.xls و.xlsm و.ods)، ومستندات Word ‏(.docx و.dotx و.docm و.odt)، وعروض PowerPoint ‏(.pptx و.ppsx و.potx و.pptm، نسخة تجريبية)، وملفات PDF ‏(.pdf)، والصور (.jpg و.png و.webp و.avif و.gif و.bmp و.heic و.tif و.svg)، والفيديو (.mp4 و.mov و.webm و.mkv وغيرها؛ ويعتمد التشغيل على متصفحك). أما ملفات .doc و.ppt القديمة فغير مدعومة.',
+      answer: 'الجداول والنصوص وJSON ومستندات Office وملفات PDF وكتب ePub والصور والفيديو: تذكر قائمة الصيغ المدعومة أدناه كل امتداد. أما ملفات .doc و.ppt القديمة فغير مدعومة.',
+      formatsLink: 'قائمة الصيغ المدعومة',
     },
     {
       question: 'هل يمكنني تحرير ملفي وحفظ التغييرات؟',
       answer:
-        'نعم، لملفات CSV وTXT وJSON وExcel: أجرِ تغييراتك مع التراجع والإعادة، ثم نزّل نسخة بالصيغة نفسها. الملف الموجود على جهازك لا يتغير أبدًا، والتعديلات لا تُحفظ في مكان آخر، فنزّل نسختك قبل أن تغادر. تحتفظ ملفات Excel بصيغها وتنسيقات الأرقام والخلايا المدمجة؛ أما المخططات والصور وحزم الماكرو فلا تُحفظ.',
+        'نعم. تُفتح ملفات CSV وTXT وJSON وExcel في محرر: أجرِ تغييراتك مع التراجع والإعادة، ثم نزّل نسخة بالصيغة نفسها (تحتفظ ملفات Excel بصيغها وتنسيقات الأرقام والخلايا المدمجة؛ أما المخططات والصور وحزم الماكرو فلا تُحفظ). ويمكن تحرير ملفات PDF وتوقيعها وتعبئتها ودمجها بأدوات PDF، وقص الصور وتغيير حجمها وتحسينها بأدوات الصور. وتُفتح ملفات Word وPowerPoint للقراءة، وتدمجها أدوات Office وتقسّمها وتضيف إليها علامة مائية. الملف الموجود على جهازك لا يتغير أبدًا، فنزّل نسختك قبل أن تغادر.',
     },
     {
       question: 'ما أكبر حجم يمكن فتحه؟',
       answer:
-        'لا يوجد حد ثابت لملفات CSV وTXT، ولا يُرفض ملف Excel إلا إذا تجاوز حجمه بعد فك ضغطه 1 غيغابايت؛ وفيما عدا ذلك يعتمد الأمر على ذاكرة متصفحك. تظهر رسالة تحذير للملفات التي يزيد حجمها على 50 ميغابايت، ويحاول OpenAnyDoc فتحها مع ذلك. والاستثناء ملفات JSON: تُفتح حتى 10 ميغابايت. يُفتح ملف CSV من 120,000 صف في أقل من ثانية على حاسوب محمول، وقد جُرّب ملف نصي بحجم 46 ميغابايت.',
+        'لا يوجد حد ثابت لملفات CSV وTXT، ولا يُرفض ملف Excel إلا إذا تجاوز حجمه بعد فك ضغطه 1 غيغابايت؛ وفيما عدا ذلك يعتمد الأمر على ذاكرة متصفحك. تظهر رسالة تحذير للملفات التي يزيد حجمها على 50 ميغابايت، ويحاول OpenAnyDoc فتحها مع ذلك. والاستثناء ملفات JSON: تُفتح حتى 10 ميغابايت.',
     },
     {
       question: 'هل يدعم النص العربي ونصوص Unicode الأخرى؟',

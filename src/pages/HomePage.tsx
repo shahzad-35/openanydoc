@@ -6,16 +6,20 @@ import SiteFooter, { PageLink } from '../components/SiteFooter'
 import SiteNav from '../components/SiteNav'
 import WhatsNewBanner from '../components/WhatsNewBanner'
 import DemoStage from '../components/home/DemoStage'
-import { ClosingCta, DemoNote, FaqSection, FormatGrid, GoalCards, PrivacyContrast, StatsRow } from '../components/home/HomeSections'
+import { FaqSection, FormatGrid, GoalCards, PrivacyContrast, StatsRow } from '../components/home/HomeSections'
 import { Wordmark } from '../components/KitIcon'
-import ShortcutTabs, { useIsMacKeyboard } from '../components/home/ShortcutTabs'
+import { useIsMacKeyboard } from '../components/home/ShortcutTabs'
 import { LOCALES, localizePath, useT } from '../i18n'
-import { SITE_ORIGIN, getShareImage, openGraphLocales, pageSeo } from '../seo'
+import { REPOSITORY_URL, SITE_ORIGIN, getShareImage, openGraphLocales, pageSeo } from '../seo'
 import { useFileIntake } from '../useFileIntake'
+import { VIDEO_FILES } from '../tools/registry'
 import { supportedExtensions, viewers } from '../viewers'
 import { ALL_TOOLS_PATH, findLiveTool, findToolIcon, popularToolSlugs, toolPath } from '../tools/registry'
 import type { MessageKey } from '../i18n'
 import { headerRowBreak } from './changelogMarkup'
+
+// The three most common jobs under the drop box: open a CSV or Excel file, compress or merge a PDF, view a Word document.
+const heroQuickLinkPaths = ['/csv-viewer', '/excel-viewer', '/compress-pdf', '/merge-pdf', '/word-viewer']
 
 function setMetaTag(keyAttribute: 'name' | 'property', key: string, content: string) {
   let tag = document.head.querySelector(`meta[${keyAttribute}="${key}"]`)
@@ -87,7 +91,13 @@ export default function HomePage({
 }) {
   const { locale, t } = useT()
   const isMac = useIsMacKeyboard()
-  const intake = useFileIntake({ acceptedExtensions: supportedExtensions, onFileLoaded, handoffFile, onHandoffConsumed })
+  const intake = useFileIntake({
+    acceptedExtensions: [...supportedExtensions, ...VIDEO_FILES],
+    onFileLoaded,
+    handoffFile,
+    onHandoffConsumed,
+    onVideoFile: (file) => onOpenInViewer(file, localizePath(locale, '/video-player')),
+  })
   const seo = pageSeo[locale]['/']
   usePageHead('/', seo.title, seo.description)
 
@@ -128,7 +138,16 @@ export default function HomePage({
           <div className="mx-auto max-w-[640px] text-center">
             <h1 id="page-heading" className="type-display hero-in text-balance">{seo.heading}</h1>
             <p id="page-intro" className="type-lead hero-in mt-5 text-ink-soft">{seo.intro}</p>
-            <p id="hero-fine-print" className="hero-in mt-3 text-sm font-semibold text-ink-soft">{t('hero.finePrint')}</p>
+            {/* Under the headline's promise ("upload nothing"): how to check it, and the licence, a click away. */}
+            <p id="hero-fine-print" className="hero-in mt-3 text-sm font-semibold text-ink-soft">
+              <PageLink id="hero-proof-link" path="/check-file-upload" onNavigate={onNavigate} className="underline underline-offset-2 hover:text-ink">
+                {t('hero.proofLink')}
+              </PageLink>
+              <span aria-hidden="true"> · </span>
+              <a id="hero-github-link" href={REPOSITORY_URL} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-ink">
+                {t('hero.openSource')}
+              </a>
+            </p>
             <div className="hero-in mt-8">
               <DropPanel
                 intake={intake}
@@ -139,6 +158,17 @@ export default function HomePage({
                 pasteHint={t('hero.pasteHint', { shortcut: isMac ? '⌘' : 'Ctrl' })}
               />
             </div>
+            <nav id="hero-quick-links" aria-label={t('hero.quickLinks')} className="hero-in mt-5">
+              <ul className="flex flex-wrap justify-center gap-2">
+                {heroQuickLinkPaths.map((path) => (
+                  <li key={path}>
+                    <PageLink id={`hero-quick-link-${path.slice(1)}`} path={path} onNavigate={onNavigate} className="pill-link border-2 border-line text-sm">
+                      {pageSeo[locale][path].linkText}
+                    </PageLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
           <div className="mt-12 md:mt-16">
             <DemoStage />
@@ -174,14 +204,11 @@ export default function HomePage({
         </section>
 
         <StatsRow />
-        <ShortcutTabs />
         <FormatGrid onNavigate={onNavigate} />
         <PrivacyContrast />
         <FaqSection />
-        <ClosingCta onOpenFile={intake.openFilePicker} />
       </main>
 
-      <DemoNote />
       <SiteFooter currentPath="/" onNavigate={onNavigate} />
     </div>
   )

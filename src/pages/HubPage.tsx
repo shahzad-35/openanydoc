@@ -1,23 +1,24 @@
+import { useState } from 'react'
 import { Wordmark } from '../components/KitIcon'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import SiteFooter, { PageBreadcrumb, PageLink } from '../components/SiteFooter'
-import SiteNav from '../components/SiteNav'
+import SiteNav, { matchesSearchWords } from '../components/SiteNav'
 import ThemeToggle from '../components/ThemeToggle'
 import { useT } from '../i18n'
 import type { MessageKey } from '../i18n'
 import { guideAddresses, pageSeo } from '../seo'
 import { ALL_TOOLS_PATH, findToolIcon, liveHubs, liveTools, toolPath } from '../tools/registry'
-import type { Hub } from '../tools/registry'
-import { headerRowBreak } from './changelogMarkup'
+import type { Hub, Tool } from '../tools/registry'
+import { SEARCH_ICON_PATH, headerRowBreak } from './changelogMarkup'
 import { usePageHead } from './HomePage'
 
 // A grid of one hub's live tools, under one heading per task group (Organize, Convert ...). /all-tools leaves out the tools a hub
-// borrows from another category (`sharedTools`), so each tool is listed once there.
-function HubToolGroups({ hub, groupHeadingLevel, showsSharedTools, onNavigate }: { hub: Hub; groupHeadingLevel: 'h2' | 'h3'; showsSharedTools: boolean; onNavigate: (path: string) => void }) {
+// borrows from another category (`sharedTools`), so each tool is listed once there, and passes `isToolShown` for its filter.
+function HubToolGroups({ hub, groupHeadingLevel, showsSharedTools, isToolShown = () => true, onNavigate }: { hub: Hub; groupHeadingLevel: 'h2' | 'h3'; showsSharedTools: boolean; isToolShown?: (tool: Tool) => boolean; onNavigate: (path: string) => void }) {
   const { locale, t } = useT()
   const GroupHeading = groupHeadingLevel
   return hub.groups.map((group) => {
-    const groupTools = liveTools.filter((tool) => (tool.category === hub.category && tool.group === group) || (showsSharedTools && hub.sharedTools?.[group]?.includes(tool.slug)))
+    const groupTools = liveTools.filter((tool) => ((tool.category === hub.category && tool.group === group) || (showsSharedTools && hub.sharedTools?.[group]?.includes(tool.slug))) && isToolShown(tool))
     if (groupTools.length === 0) return null
     return (
       <section key={group} id={`hub-group-${hub.category}-${group.toLowerCase()}`} className="mt-8">
@@ -54,6 +55,15 @@ export default function HubPage({ hub, onNavigate }: { hub?: Hub; onNavigate: (p
   usePageHead(address, seo.title, seo.description)
   // A hub lists its own guides; All tools lists every guide (and the index), so each guide is one click from the tool list.
   const hubGuideAddresses = hub ? hub.guides : ['/guides', ...guideAddresses]
+  // All tools only: a search box and one chip per hub filter the list on the page (the server's HTML lists every tool).
+  const [toolQuery, setToolQuery] = useState('')
+  const [chosenCategory, setChosenCategory] = useState<Hub['category'] | null>(null)
+  const isToolShown = (tool: Tool) =>
+    (chosenCategory === null || tool.category === chosenCategory) &&
+    matchesSearchWords(`${pageSeo[locale][toolPath(tool)].linkText} ${t(`nav.note.${tool.slug}` as MessageKey)} ${tool.slug.replaceAll('-', ' ')} ${tool.inputFormats.join(' ')}`, toolQuery)
+  const shownHubs = liveHubs.filter((liveHub) => liveTools.some((tool) => tool.category === liveHub.category && isToolShown(tool)))
+  const shownToolCount = liveTools.filter((tool) => liveHubs.some((liveHub) => liveHub.category === tool.category) && isToolShown(tool)).length
+  const shownGuideAddresses = hub ? hubGuideAddresses : chosenCategory === null ? hubGuideAddresses.filter((guideAddress) => matchesSearchWords(pageSeo[locale][guideAddress].linkText ?? pageSeo[locale][guideAddress].heading, toolQuery)) : []
 
   return (
     <div id="hub-page" className="toy-page min-h-dvh text-[17px] leading-normal text-ink">
@@ -84,25 +94,60 @@ export default function HubPage({ hub, onNavigate }: { hub?: Hub; onNavigate: (p
           <h1 id="page-heading" className="type-display text-balance">{seo.heading}</h1>
           <p id="page-intro" className="type-lead mt-4 text-ink-soft">{seo.intro}</p>
         </div>
+        {!hub && (
+          <div id="all-tools-filter" className="mx-auto max-w-3xl">
+            <div className="site-search-input-row flex h-12 items-center gap-2.5 rounded-2xl bg-surface ps-3.5 pe-3">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[18px] flex-none text-ink-soft" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d={SEARCH_ICON_PATH} />
+              </svg>
+              <input
+                id="all-tools-search"
+                type="search"
+                aria-label={t('allTools.searchLabel')}
+                aria-controls="all-tools-list"
+                placeholder={t('allTools.searchPlaceholder')}
+                autoComplete="off"
+                value={toolQuery}
+                onChange={(event) => setToolQuery(event.target.value)}
+                className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none"
+              />
+            </div>
+            <div id="all-tools-categories" role="group" aria-label={t('allTools.filterLabel')} className="mt-4 flex flex-wrap justify-center gap-2">
+              <button id="all-tools-filter-all" type="button" aria-pressed={chosenCategory === null} onClick={() => setChosenCategory(null)} className="format-tab">
+                {t('allTools.filterAll')}
+              </button>
+              {liveHubs.map((liveHub) => (
+                <button key={liveHub.category} id={`all-tools-filter-${liveHub.category}`} type="button" aria-pressed={chosenCategory === liveHub.category} onClick={() => setChosenCategory(liveHub.category)} className="format-tab">
+                  {pageSeo[locale][liveHub.path].linkText}
+                </button>
+              ))}
+            </div>
+            <p id="all-tools-result-count" aria-live="polite" className="mt-3 text-center text-sm text-ink-soft">
+              {shownToolCount === 0 ? t('allTools.noResults') : t('allTools.resultCount', { count: shownToolCount })}
+            </p>
+          </div>
+        )}
         {hub ? (
           <HubToolGroups hub={hub} groupHeadingLevel="h2" showsSharedTools onNavigate={onNavigate} />
         ) : (
-          liveHubs.map((liveHub) => (
+          <div id="all-tools-list">
+          {shownHubs.map((liveHub) => (
             <section key={liveHub.category} id={`hub-section-${liveHub.category}`} className="mt-12">
               <h2 className="type-h2">
                 <PageLink id={`hub-link-${liveHub.category}`} path={liveHub.path} onNavigate={onNavigate} className="hover:text-accent">
                   {pageSeo[locale][liveHub.path].heading}
                 </PageLink>
               </h2>
-              <HubToolGroups hub={liveHub} groupHeadingLevel="h3" showsSharedTools={false} onNavigate={onNavigate} />
+              <HubToolGroups hub={liveHub} groupHeadingLevel="h3" showsSharedTools={false} isToolShown={isToolShown} onNavigate={onNavigate} />
             </section>
-          ))
+          ))}
+          </div>
         )}
-        {hubGuideAddresses.length > 0 && (
+        {shownGuideAddresses.length > 0 && (
           <section id="hub-guides" className="mt-12">
             <h2 id="hub-guides-heading" className="type-h3">{t('tools.hub.guidesHeading')}</h2>
             <ul id="hub-guides-list" className="mt-4 flex flex-wrap gap-3">
-              {hubGuideAddresses.map((guideAddress) => (
+              {shownGuideAddresses.map((guideAddress) => (
                 <li key={guideAddress}>
                   <PageLink
                     id={`hub-guide-link-${guideAddress.slice(1)}`}

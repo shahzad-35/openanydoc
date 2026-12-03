@@ -445,17 +445,16 @@ export const ImageToWebp = (props: ToolProps) => <ConvertImage {...props} target
 
 // ---------------------------------------------------------------- Rotate and flip
 
-// `flipsOnly` is the Flip image page: only the two mirror buttons, starting on a left-to-right mirror.
-export function RotateImage({ files, onFilesChange, onResult, flipsOnly = false }: ToolProps & { flipsOnly?: boolean }) {
+export function RotateImage({ files, onFilesChange, onResult }: ToolProps) {
   const { t } = useT()
   const readByFile = useReadImages(files)
   const pictures = readablePictures(files, readByFile)
   const [quarterTurns, setQuarterTurns] = useState<0 | 1 | 2 | 3>(0)
-  const [flipHorizontal, setFlipHorizontal] = useState(flipsOnly)
+  const [flipHorizontal, setFlipHorizontal] = useState(false)
   const [flipVertical, setFlipVertical] = useState(false)
   const [quality, setQuality] = useState(92)
-  const idPrefix = flipsOnly ? 'flip-image' : 'rotate-image'
-  const resultSuffix = flipsOnly ? 'flipped' : 'rotated'
+  const idPrefix = 'rotate-image'
+  const resultSuffix = 'rotated'
   const previewRef = useRef<HTMLImageElement>(null)
   const batch = useBatch(onResult)
   const first = pictures[0]
@@ -486,7 +485,7 @@ export function RotateImage({ files, onFilesChange, onResult, flipsOnly = false 
   return (
     <div id={`${idPrefix}-tool`} className="space-y-5 text-start">
       <div className="flex flex-wrap justify-center gap-2">
-        {buttons.filter(([id]) => !flipsOnly || id.startsWith('flip')).map(([id, labelKey, onClick, isPressed]) => (
+        {buttons.map(([id, labelKey, onClick, isPressed]) => (
           <button key={id} id={`image-${id}-button`} type="button" aria-pressed={id.startsWith('flip') ? isPressed : undefined} onClick={onClick} className="btn btn--quiet btn--compact press aria-pressed:bg-accent/20">
             {t(labelKey)}
           </button>
@@ -509,7 +508,6 @@ export function RotateImage({ files, onFilesChange, onResult, flipsOnly = false 
   )
 }
 
-export const FlipImage = (props: ToolProps) => <RotateImage {...props} flipsOnly />
 
 // ---------------------------------------------------------------- Watermark
 

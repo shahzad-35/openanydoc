@@ -2,22 +2,7 @@
   "title": "Rotate Image – Turn & Flip Free, No Upload | OpenAnyDoc",
   "description": "Rotate pictures 90 degrees left or right, turn them upside down, or flip them as a mirror image, right in your browser. Many at once, with no upload.",
   "heading": "Rotate and Flip Images Online",
-  "subtitle": "Turn pictures left, right or upside down, or mirror them; nothing is uploaded.",
-  "intro": "Rotate a picture that came out sideways, or flip a selfie that is mirrored. Turn it 90 degrees left or right or 180 degrees, flip it horizontally or vertically, and see the result in the preview before you save. Photos that a phone stored sideways with an orientation tag are drawn upright first, so the new file looks the same in every app.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your pictures are read and changed by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "Upright everywhere",
-      "text": "The turn is saved in the pixels, so the picture looks the same in every app and website."
-    },
-    {
-      "title": "Many at once",
-      "text": "Add as many pictures as you like; one result downloads as a picture, several as one ZIP file."
-    }
-  ],
+  "subtitle": "Turn pictures left, right or upside down, or mirror them.",
   "stepsTitle": "How to rotate a picture",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Save and download",
       "text": "Click Save pictures and download the result, or a ZIP of all of them."
     }
-  ],
-  "handlesTitle": "What Rotate image handles",
-  "handles": [
-    "Turns: 90 degrees left, 90 degrees right and 180 degrees, as many times as you like.",
-    "Flips: horizontal (mirror) and vertical.",
-    "Phone photos: the EXIF orientation is applied first, then removed, so nothing turns twice.",
-    "Formats: each picture keeps its format; HEIC and TIFF are saved as JPG, and SVG, GIF and BMP as PNG."
   ],
   "limits": [
     "Pictures turn in steps of 90 degrees; there is no free angle.",

@@ -2,22 +2,7 @@
   "title": "Webcam Recorder – Record from Your Camera Free | OpenAnyDoc",
   "description": "Record a video from your webcam and microphone in your browser, with a live mirrored preview. Choose the camera, pause and save; nothing is uploaded.",
   "heading": "Record a Video with Your Webcam",
-  "subtitle": "Record yourself with your camera and microphone and save the video; nothing is uploaded.",
-  "intro": "Record a video message, a short introduction or a practice run of a talk straight from your camera. Pick the camera and microphone you want, look at the live preview, which is mirrored like a mirror unless you turn that off, and pause whenever you need to. When you stop, the camera turns off and the video plays on the page so you can check it before you download it.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The video is recorded by your own browser and stays on this device until you download it. Nothing is sent to a server."
-    },
-    {
-      "title": "Your camera, your microphone",
-      "text": "Choose between built-in and external cameras and microphones, or record with no sound at all."
-    },
-    {
-      "title": "Camera off when you stop",
-      "text": "The camera and microphone are switched off as soon as you stop or leave the page."
-    }
-  ],
+  "subtitle": "Record yourself with your camera and microphone and save the video.",
   "stepsTitle": "How to record a webcam video",
   "steps": [
     {
@@ -36,13 +21,6 @@
       "title": "Check and download",
       "text": "Play the video on the page and download it as an MP4 or WebM file."
     }
-  ],
-  "handlesTitle": "What the webcam recorder handles",
-  "handles": [
-    "Cameras: the built-in camera, a USB webcam or another camera your browser can see.",
-    "Sound: any microphone your browser can see, or no microphone.",
-    "Format: MP4 (H.264) where your browser can make it, otherwise WebM (VP9 or VP8); the page tells you which.",
-    "Preview: live and mirrored like a mirror; the saved video is not mirrored, so text behind you reads the right way."
   ],
   "limits": [
     "Your browser must be allowed to use the camera. If you refused once, allow it again in the site settings next to the address bar.",

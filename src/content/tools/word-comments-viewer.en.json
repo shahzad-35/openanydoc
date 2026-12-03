@@ -2,22 +2,7 @@
   "title": "Word Comments Viewer – Read DOCX Comments | OpenAnyDoc",
   "description": "See every comment and tracked change in a Word document as one list with author and date. Click one to find it in the page. Free, no upload.",
   "heading": "Word Comments Viewer",
-  "subtitle": "Drop a Word file to read its comments and tracked changes in one list; nothing is uploaded.",
-  "intro": "Read the review marks in a Word document without Word. The file opens with the Comments panel showing every comment, insertion and deletion in the order they appear, with who made it and when. Click an item to go to its place on the page. On a wide screen the same notes also sit in the margin beside the text, and a switch hides them when you want a clean read. This page only shows the comments; nothing in the file is changed, and it is never uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Comments and changes together",
-      "text": "Comments, inserted text and deleted text are in one list, each labelled with its kind, author and date."
-    },
-    {
-      "title": "Nothing is changed",
-      "text": "The page only reads the review marks. Your file is left exactly as it was."
-    }
-  ],
+  "subtitle": "Drop a Word file to read its comments and tracked changes in one list.",
   "stepsTitle": "How it works: read the comments in a Word file",
   "steps": [
     {
@@ -32,14 +17,6 @@
       "title": "Find it in the text",
       "text": "Click an item to scroll to its place in the document, which is briefly highlighted."
     }
-  ],
-  "handlesTitle": "What the comments viewer shows, and what it does not",
-  "handles": [
-    "Files: Word documents (.docx), templates (.dotx) and macro-enabled documents (.docm, macros are never run).",
-    "Listed: comments, inserted text and deleted text, in document order.",
-    "For each item: its kind, the author, the date and the text.",
-    "On the page: a click goes to the item's place; on a wide screen the notes also sit in the margin, and a switch hides them.",
-    "Not included: replying to, resolving, adding or deleting comments, and comments in .odt files."
   ],
   "limits": [
     "Read only: you cannot reply to, resolve, add or delete comments here. To clear them from a file, use Remove comments from Word.",

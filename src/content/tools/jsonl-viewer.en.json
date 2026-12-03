@@ -2,42 +2,31 @@
   "title": "JSONL Viewer Online – JSON Lines & NDJSON | OpenAnyDoc",
   "description": "JSONL viewer online: open .jsonl and .ndjson files as a list you can search, edit and see as a table, then save as JSON Lines again. No upload.",
   "heading": "JSONL Viewer: Open JSON Lines and NDJSON Files",
-  "subtitle": "Open a .jsonl or .ndjson file and every line becomes one item of a list you can read, search and edit; nothing is uploaded.",
-  "intro": "A free viewer for JSON Lines: choose a .jsonl or .ndjson file, drop it here or paste the lines. Each line is read as one JSON value and the lines are shown together as a list, in a tree beside the text. When the lines are objects, the Table tab shows one row per line and one column per key. Edit a value and Download writes JSON Lines again, one item per line. The file is read by your browser and stays on your device.",
-  "features": [
-    { "title": "Saved as JSON Lines again", "text": "Download writes one item per line with no indentation, under the file's own name." },
-    { "title": "Private and free", "text": "The file is read by your own browser and never sent to a server. No account, no watermark." },
-    { "title": "Works offline", "text": "Once this page has loaded, it keeps working without an internet connection." }
-  ],
+  "subtitle": "Open a .jsonl or .ndjson file and every line becomes one item of a list you can read, search and edit.",
   "stepsTitle": "How it works: open a JSON Lines file",
   "steps": [
-    { "title": "Open or paste the lines", "text": "Choose a .jsonl or .ndjson file, drop it on the page, paste the lines into the box, or try one of the two samples." },
-    { "title": "Read it as a list", "text": "Every line is one item. Expand items in the tree, search keys and values, or switch to the Table tab when the lines are objects." },
-    { "title": "Edit if you need to", "text": "Change a value in the tree, the table or the text. Undo takes any change back." },
-    { "title": "Download", "text": "Download saves JSON Lines again. The Convert menu turns the list into CSV, Excel, YAML or XML instead." }
+    {
+      "title": "Open or paste the lines",
+      "text": "Choose a .jsonl or .ndjson file, drop it on the page, paste the lines into the box, or try one of the two samples."
+    },
+    {
+      "title": "Read it as a list",
+      "text": "Every line is one item. Expand items in the tree, search keys and values, or switch to the Table tab when the lines are objects."
+    },
+    {
+      "title": "Edit if you need to",
+      "text": "Change a value in the tree, the table or the text. Undo takes any change back."
+    },
+    {
+      "title": "Download",
+      "text": "Download saves JSON Lines again. The Convert menu turns the list into CSV, Excel, YAML or XML instead."
+    }
   ],
-  "example": {
-    "title": "Example: a log file, one event per line",
-    "scenario": "A service writes its log as JSON Lines. Someone needs to read the events as one list, search them and see each field, without a script.",
-    "beforeLabel": "events.jsonl (first 3 lines)",
-    "before": "{\"time\":\"2026-05-04T08:15:02Z\",\"level\":\"info\",\"service\":\"checkout\",\"message\":\"Order placed\",\"orderId\":1001}\n{\"time\":\"2026-05-04T08:15:09Z\",\"level\":\"warn\",\"service\":\"payments\",\"message\":\"Retrying card check\",\"orderId\":1001,\"attempt\":2}\n{\"time\":\"2026-05-04T08:15:11Z\",\"level\":\"info\",\"service\":\"payments\",\"message\":\"Payment accepted\",\"orderId\":1001}",
-    "afterLabel": "How it opens: one list item per line",
-    "after": "[\n  {\"time\":\"2026-05-04T08:15:02Z\",\"level\":\"info\",\"service\":\"checkout\",\"message\":\"Order placed\",\"orderId\":1001},\n  {\"time\":\"2026-05-04T08:15:09Z\",\"level\":\"warn\",\"service\":\"payments\",\"message\":\"Retrying card check\",\"orderId\":1001,\"attempt\":2},\n  {\"time\":\"2026-05-04T08:15:11Z\",\"level\":\"info\",\"service\":\"payments\",\"message\":\"Payment accepted\",\"orderId\":1001}\n]"
-  },
   "screenshot": {
     "alt": "The JSON viewer with a JSON Lines log shown as a list on the left and the first events expanded in the tree on the right",
     "caption": "Each line of the .jsonl file becomes one item of a list; Download saves JSON Lines again.",
     "image": "jsonl-viewer"
   },
-  "handlesTitle": "What the JSONL viewer handles",
-  "handles": [
-    "Files ending in .jsonl or .ndjson, and pasted lines, up to 10 MB.",
-    "One JSON value per line: objects, lists, text, numbers, true, false or null.",
-    "Blank lines are skipped.",
-    "A line that is not valid JSON stops the read, and the message names that line's number.",
-    "Long numbers keep every digit, because each line is kept as it was written.",
-    "Download writes one item per line; keys keep their written order."
-  ],
   "limits": [
     "Files up to 10 MB; the whole file is read at once, not streamed.",
     "Each line must be a complete JSON value. A record spread over several lines is not read as JSON Lines.",
@@ -45,12 +34,33 @@
   ],
   "faqTitle": "Questions about JSON Lines files",
   "faq": [
-    { "question": "Is my file uploaded?", "answer": "No. The .jsonl or .ndjson file is read by your browser, on your device, and is never sent anywhere. Pasted lines stay in this tab. Your browser's network panel shows no upload." },
-    { "question": "What is the difference between .jsonl and .ndjson?", "answer": "Only the name. Both hold one JSON value per line, and this page reads both the same way.", "link": { "text": "JSON value per line", "path": "/json-vs-json-lines" } },
-    { "question": "Why does the text pane show square brackets my file does not have?", "answer": "The lines are shown together as one JSON list, so the tree, the table and the search all work on them. Your file is not changed, and Download writes plain JSON Lines again, without the brackets." },
-    { "question": "One of my lines is broken. What happens?", "answer": "The file is not opened as a list. The page shows the parser's message and the number of the first line that could not be read, so you can fix that line and open the file again." },
-    { "question": "Can I turn JSON Lines into a normal JSON file or a spreadsheet?", "answer": "Yes. Copy the text pane for a JSON list, or use the Convert menu: a list of objects opens as CSV or as an Excel workbook, with nested keys as columns." },
-    { "question": "Is there a size limit?", "answer": "Files up to 10 MB. Larger files are refused before they are read, because the whole file is held in the browser tab." },
-    { "question": "How do I open a JSONL file?", "answer": "Choose the .jsonl or .ndjson file in OpenAnyDoc's JSONL viewer or drop it on the page. Each line is shown as one item of a list, as a tree or as a table, and the file stays in your browser." }
+    {
+      "question": "Is my file uploaded?",
+      "answer": "No. The .jsonl or .ndjson file is read by your browser, on your device, and is never sent anywhere. Pasted lines stay in this tab. Your browser's network panel shows no upload."
+    },
+    {
+      "question": "What is the difference between .jsonl and .ndjson?",
+      "answer": "Only the name. Both hold one JSON value per line, and this page reads both the same way.",
+      "link": {
+        "text": "JSON value per line",
+        "path": "/json-vs-json-lines"
+      }
+    },
+    {
+      "question": "Why does the text pane show square brackets my file does not have?",
+      "answer": "The lines are shown together as one JSON list, so the tree, the table and the search all work on them. Your file is not changed, and Download writes plain JSON Lines again, without the brackets."
+    },
+    {
+      "question": "One of my lines is broken. What happens?",
+      "answer": "The file is not opened as a list. The page shows the parser's message and the number of the first line that could not be read, so you can fix that line and open the file again."
+    },
+    {
+      "question": "Can I turn JSON Lines into a normal JSON file or a spreadsheet?",
+      "answer": "Yes. Copy the text pane for a JSON list, or use the Convert menu: a list of objects opens as CSV or as an Excel workbook, with nested keys as columns."
+    },
+    {
+      "question": "Is there a size limit?",
+      "answer": "Files up to 10 MB. Larger files are refused before they are read, because the whole file is held in the browser tab."
+    }
   ]
 }

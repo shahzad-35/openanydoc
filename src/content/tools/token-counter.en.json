@@ -2,22 +2,7 @@
   "title": "Token Counter – Count Tokens in Files and Text | OpenAnyDoc",
   "description": "Count the tokens, words and characters in a PDF, Word, PowerPoint, Excel, CSV or JSON file, or in pasted text, before you paste it into an AI chat.",
   "heading": "Token Counter",
-  "subtitle": "See how many tokens a file or text uses before you paste it into an AI chat; nothing is uploaded.",
-  "intro": "Check whether a document will fit in an AI chat before you paste it into ChatGPT, Claude or Gemini. Drop a PDF, Word, PowerPoint, Excel, CSV, JSON, TXT or Markdown file, or paste text, and see its tokens, words and characters. Files are first turned into text the way the AI-ready converters do it: a PDF's or Word document's text, a deck's slide outline, tables as Markdown. Tokens are counted with a standard tokenizer, the same one ChatGPT's recent models use; other models split text their own way, so for them the count is an estimate. Everything is counted in your browser and nothing is uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Files and pasted text are counted by your own browser and never sent to a server or to an AI service."
-    },
-    {
-      "title": "Any document",
-      "text": "PDF, Word, PowerPoint, Excel, CSV, JSON, TXT and Markdown are counted as the text you would actually paste."
-    },
-    {
-      "title": "Works offline",
-      "text": "After you have counted once, pasted text is counted without an internet connection; files need it the first time you open each kind."
-    }
-  ],
+  "subtitle": "See how many tokens a file or text uses before you paste it into an AI chat.",
   "stepsTitle": "How it works: count tokens in a file or text",
   "steps": [
     {
@@ -32,14 +17,6 @@
       "title": "Decide what to paste",
       "text": "If the text is too long for your chat, split it or keep only the parts you need."
     }
-  ],
-  "handlesTitle": "What the token counter handles",
-  "handles": [
-    "Files: PDF, Word (.docx), PowerPoint (.pptx), Excel, CSV, JSON, TXT and Markdown.",
-    "Pasted text in any language, Arabic included.",
-    "Counts: tokens, words and characters.",
-    "Tokenizer: a standard tokenizer, the same one ChatGPT's recent models use.",
-    "Tables from Excel and CSV are counted as Markdown tables, the form they take when pasted."
   ],
   "limits": [
     "Counts for Claude, Gemini and other models are estimates, because each model uses its own tokenizer.",
@@ -79,10 +56,6 @@
         "text": "JSON to TOON",
         "path": "/json-to-toon"
       }
-    },
-    {
-      "question": "How do I count the tokens in a PDF or Word file?",
-      "answer": "Turn the file into plain text and run it through a tokenizer, the tool an AI model uses to split text into tokens. In OpenAnyDoc, drop the PDF, Word or other file and its tokens, words and characters appear at once, counted in your browser without uploading the file."
     }
   ]
 }

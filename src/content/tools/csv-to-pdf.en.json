@@ -2,22 +2,7 @@
   "title": "CSV to PDF – Print a CSV as a Fitted Table | OpenAnyDoc",
   "description": "CSV to PDF as a printable table: bold header row, A4 or Letter, upright or landscape. Wide tables continue on more pages; the file stays on your device.",
   "heading": "CSV to PDF",
-  "subtitle": "Turn a CSV file into a PDF table with a bold header row, fitted to the page width; the file stays on your device.",
-  "intro": "A report tool or a bank export gave you a .csv file, and the person who needs it wants a page they can read or print, not rows of commas. OpenAnyDoc converts CSV to PDF in the browser, without opening a spreadsheet program to set print areas first. The file becomes one table: the first row in bold on a grey background, the delimiter worked out from the file, and the whole table scaled to the width of an A4 or Letter page. Long tables run over as many pages as they need, cut between rows.",
-  "features": [
-    {
-      "title": "Fitted to the page width",
-      "text": "The table is scaled down to fit, to half size at most. Columns that still do not fit continue on further pages, cut at column edges."
-    },
-    {
-      "title": "Upright or landscape",
-      "text": "Choose the orientation yourself, or leave the first option and the page turns to landscape when the table is too wide for an upright page."
-    },
-    {
-      "title": "Arabic tables right to left",
-      "text": "When more cells hold Arabic than Latin letters, the table runs right to left and sits against the right margin."
-    }
-  ],
+  "subtitle": "Turn a CSV file into a PDF table with a bold header row, fitted to the page width.",
   "stepsTitle": "How to convert CSV to PDF",
   "steps": [
     {
@@ -33,34 +18,13 @@
       "text": "Click Convert to PDF, check the preview and download the PDF, which keeps the file's name."
     }
   ],
-  "handlesTitle": "What CSV to PDF handles",
-  "handles": [
-    "Files: .csv and .tsv, with commas, semicolons, tabs or pipes as the delimiter, found automatically.",
-    "Header: the first row, bold on a grey background.",
-    "Page: A4 or Letter; Portrait, Landscape or chosen for you; gridlines on or off.",
-    "Empty lines in the file are skipped.",
-    "Arabic tables right to left, English tables left to right."
-  ],
-  "whatHappens": [
-    "Your browser reads the file as text, splits it into rows and cells and builds one table from them. The table is measured, scaled to the page width and cut into pages between rows, and between columns when it is still too wide.",
-    "Each page is drawn as a JPEG picture at 200 dots per inch, with the words written over it as an invisible text layer. So the cells can be searched, selected and copied in a PDF reader, although the table you see is a picture."
-  ],
   "limits": [
     "The file is read as UTF-8; a CSV saved in another encoding may show wrong letters.",
     "The header row is on the first page only; it is not repeated at the top of later pages.",
     "Cells are printed as the file has them: no number or date formats are applied and no totals are added.",
     "One file at a time. A CSV with thousands of rows makes many pages, and each page takes time to draw.",
-    "Pages are pictures at 200 dpi with their text laid over them, so letters turn soft when you zoom in far."
-  ],
-  "worksBest": [
-    "Exports to print or attach to an email",
-    "Contact lists, inventories and price lists",
-    "Tables of a few hundred rows"
-  ],
-  "mayNotKeep": [
-    "Text saved in encodings other than UTF-8",
-    "Wide tables on one page",
-    "Number formats from a spreadsheet"
+    "Pages are pictures at 200 dpi with their text laid over them, so letters turn soft when you zoom in far.",
+    "May not keep: Text saved in encodings other than UTF-8; Wide tables on one page; Number formats from a spreadsheet."
   ],
   "faqTitle": "CSV to PDF: questions",
   "faq": [
@@ -91,14 +55,7 @@
         "text": "CSV viewer",
         "path": "/csv-viewer"
       }
-    },
-    {
-      "question": "Can I search the text of the PDF?",
-      "answer": "Yes. Every cell's words lie over the page as an invisible text layer, so they can be found, selected and copied, Arabic included."
-    },
-    {
-      "question": "Is there a row limit?",
-      "answer": "There is no fixed limit, but this page is made for tables you would print: a few hundred rows work well. Many thousands of rows make a very long PDF and take a while, because each page is drawn as a picture."
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

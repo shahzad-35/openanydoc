@@ -2,22 +2,7 @@
   "title": "PDF to Excel – Convert PDF Tables to XLSX Free | OpenAnyDoc",
   "description": "Convert PDF tables to an Excel spreadsheet in your browser: one sheet per page, text in columns goes into cells, numbers stay numbers. No upload.",
   "heading": "PDF to Excel",
-  "subtitle": "Get the tables of a PDF into an Excel spreadsheet, one sheet per page, with numbers you can add up; nothing is uploaded.",
-  "intro": "Convert PDF to Excel online for invoices, statements and reports: each page becomes a sheet, every line of the page a row, and text that sits in columns goes into separate cells, lined up across the page. Numbers like 1,240 or (35.00) become real numbers you can sum and sort. Arabic pages give right-to-left sheets. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Cells, not text",
-      "text": "Columns of the page become columns of the sheet, row by row."
-    },
-    {
-      "title": "Real numbers",
-      "text": "Thousands separators and brackets are read, so totals and sorting work at once."
-    }
-  ],
+  "subtitle": "Get the tables of a PDF into an Excel spreadsheet, one sheet per page, with numbers you can add up.",
   "stepsTitle": "How to convert PDF to Excel",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Download",
       "text": "Download the .xlsx file and open it in Excel, Numbers or Google Sheets."
     }
-  ],
-  "handlesTitle": "What PDF to Excel handles",
-  "handles": [
-    "Tables laid out in columns, row by row.",
-    "Numbers with thousands separators, decimals and negative numbers in brackets.",
-    "Bold rows, such as headings and totals.",
-    "Arabic pages, as right-to-left sheets."
   ],
   "limits": [
     "Columns are found from where text starts; cells that span several columns or wrap onto two lines may land in the wrong cell.",
@@ -75,10 +53,6 @@
     {
       "question": "Is it really free?",
       "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I convert a PDF to Excel without uploading it?",
-      "answer": "Use a converter that runs on your own device: OpenAnyDoc turns a PDF into an Excel .xlsx file in your web browser, so the file is never uploaded. Choose the PDF, click Convert to Excel and download the file; each page becomes a sheet and text in columns goes into separate cells."
     }
   ]
 }

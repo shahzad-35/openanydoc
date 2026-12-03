@@ -2,22 +2,7 @@
   "title": "Parquet Viewer Online – Open Parquet Files | OpenAnyDoc",
   "description": "Parquet viewer online: open a .parquet file as a table in your browser, then search, filter and sort it and save it as CSV or Excel. No upload.",
   "heading": "Parquet Viewer Online: Open .parquet Files",
-  "subtitle": "Drop a Parquet file to read it as a table, then filter, sort and save it as CSV or Excel; nothing is uploaded.",
-  "intro": "A free Parquet viewer online: open a .parquet file and read it as a table, with its column names as the header row. Search, filter and sort the rows, look at a column's profile, then download the table as CSV, Excel, Markdown, HTML or SQL. Parquet is read only: the page does not write Parquet files. The file is read in your browser and never uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Nothing to install",
-      "text": "No Python, no database and no command line: the file opens as a table in this browser tab."
-    },
-    {
-      "title": "Parquet to CSV or Excel",
-      "text": "Download the table, or only the rows your filters show, as CSV or Excel."
-    }
-  ],
+  "subtitle": "Drop a Parquet file to read it as a table, then filter, sort and save it as CSV or Excel.",
   "stepsTitle": "How it works: open a Parquet file online",
   "steps": [
     {
@@ -32,15 +17,6 @@
       "title": "Save it in another format",
       "text": "Press Download to save the table as CSV, or pick Excel, Markdown, HTML or SQL in the download options."
     }
-  ],
-  "handlesTitle": "What the Parquet viewer handles",
-  "handles": [
-    "Files: .parquet.",
-    "Columns: the top-level column names become the header row.",
-    "Values: numbers and text as they are; dates and timestamps as ISO text such as 2026-03-09T00:00:00.000Z; missing values as empty cells.",
-    "Nested columns: lists and structs are shown as JSON text in one cell.",
-    "Compression: uncompressed, Snappy, Gzip, Zstandard, Brotli and LZ4 files.",
-    "Saving: CSV, Excel, Markdown, HTML or SQL."
   ],
   "limits": [
     "Read only: the table cannot be saved as a Parquet file again.",
@@ -72,10 +48,6 @@
     {
       "question": "How large a Parquet file can I open?",
       "answer": "There is no fixed size limit, but the whole file is read into your device's memory, so a very large file may not open on a phone or an older computer."
-    },
-    {
-      "question": "How do I open a Parquet file without Python?",
-      "answer": "A browser-based Parquet viewer reads the file without any code. In OpenAnyDoc, drop the .parquet file on the page: it opens as a table you can search, filter and sort, and nothing is uploaded."
     }
   ]
 }

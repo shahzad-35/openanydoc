@@ -2,22 +2,7 @@
   "title": "PowerPoint to PDF – One Page per PPTX Slide | OpenAnyDoc",
   "description": "PowerPoint to PDF for .pptx, .ppsx and .pptm files: one page per slide, text searchable. Notes and animations are dropped; the file stays on your device.",
   "heading": "PowerPoint to PDF",
-  "subtitle": "Save a PowerPoint presentation as a PDF, one page per slide, with text you can still select and search; the file stays on your device.",
-  "intro": "The lecturer wants the slides handed in as a PDF, or a deck has to be emailed to people who should read it, not edit it, and PowerPoint is not on the device you have. OpenAnyDoc converts PowerPoint to PDF in your browser: each slide is drawn the way this site's PowerPoint viewer (beta) shows it and saved as one PDF page in the slide's own shape, 16:9 or 4:3. Every page carries an invisible copy of its text, so the PDF can be searched and copied, Arabic included. It takes .pptx, .ppsx, .potx and .pptm files.",
-  "features": [
-    {
-      "title": "Slide shape kept",
-      "text": "One page per slide, in the slide's own shape: widescreen 16:9 or standard 4:3."
-    },
-    {
-      "title": "Searchable PDF",
-      "text": "Each page carries its slide's text, so it can be selected, searched and copied in a PDF reader."
-    },
-    {
-      "title": "Nothing fetched from the web",
-      "text": "Pictures saved inside the file are drawn. Media that a slide only links to on the web is not requested."
-    }
-  ],
+  "subtitle": "Save a PowerPoint presentation as a PDF, one page per slide, with text you can still select and search.",
   "stepsTitle": "How to convert PowerPoint to PDF",
   "steps": [
     {
@@ -33,35 +18,13 @@
       "text": "The preview shows the first pages; download the PDF, which keeps the name of the presentation."
     }
   ],
-  "handlesTitle": "What PowerPoint to PDF handles",
-  "handles": [
-    "PowerPoint files: .pptx, .ppsx, .potx and .pptm.",
-    "Text, shapes, tables and pictures saved in the file.",
-    "Widescreen 16:9 and standard 4:3 slides, each page in the slide's shape.",
-    "Arabic and English text, selectable and searchable in the PDF.",
-    ".pptm files: converted like .pptx, and their macros are never run."
-  ],
-  "whatHappens": [
-    "Each slide is drawn off screen at its own size, the same way the PowerPoint viewer here draws it, then captured as a JPEG picture at 200 dots per inch. The words on the slide are measured where they sit and laid over the picture as invisible text.",
-    "So the PDF is one picture per slide with a text layer. Animations, transitions, video, audio and speaker notes have no place in it, and links on a slide are not clickable."
-  ],
   "limits": [
     "The slides follow this site's PowerPoint viewer, which is in beta and close to PowerPoint but not identical; fonts your browser doesn't have are replaced.",
     "Animations, transitions, video, audio and speaker notes are not kept, and pictures linked from the web are not fetched.",
     "Pages are pictures at 200 dpi with their text laid over them, so zooming far in is less sharp and links are not clickable.",
     "Old .ppt files are not accepted; save them as .pptx first.",
-    "One presentation at a time, and a password-protected presentation can't be converted."
-  ],
-  "worksBest": [
-    "Lecture slides and handouts",
-    "Pitch decks and reports to share",
-    "Slides with text, pictures and simple shapes"
-  ],
-  "mayNotKeep": [
-    "Animations and slide transitions",
-    "Video, audio and speaker notes",
-    "SmartArt and charts drawn differently",
-    "Fonts your browser doesn't have"
+    "One presentation at a time, and a password-protected presentation can't be converted.",
+    "May not keep: Animations and slide transitions; Video, audio and speaker notes; SmartArt and charts drawn differently; Fonts your browser doesn't have."
   ],
   "faqTitle": "PowerPoint to PDF: questions",
   "faq": [
@@ -100,10 +63,7 @@
         "text": "Merge PDF",
         "path": "/merge-pdf"
       }
-    },
-    {
-      "question": "Does it open old .ppt files?",
-      "answer": "No. Old .ppt files are not accepted; save the presentation as .pptx first, then convert it."
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

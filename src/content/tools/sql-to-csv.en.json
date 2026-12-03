@@ -2,22 +2,7 @@
   "title": "SQL to CSV Converter – INSERT Statements to CSV | OpenAnyDoc",
   "description": "Convert a SQL dump to CSV in your browser: CREATE TABLE and INSERT statements run in a SQL engine on your device, and the biggest table becomes a CSV.",
   "heading": "SQL to CSV Converter: INSERT Rows to a Table",
-  "subtitle": "Drop a .sql file or paste SQL and its largest table opens as CSV; nothing is uploaded.",
-  "intro": "Convert SQL to CSV in your browser: drop a .sql file or paste CREATE TABLE and INSERT statements, and they run in a SQL engine inside this page. The table with the most rows opens in the CSV viewer to check, edit and download. MySQL dumps are tidied first: backtick quotes, ENGINE= and AUTO_INCREMENT. Nothing is uploaded, and no database server is involved.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "MySQL dumps tidied",
-      "text": "Backtick quotes, ENGINE= and AUTO_INCREMENT are adjusted before the statements run."
-    },
-    {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop a .sql file or paste SQL and its largest table opens as CSV.",
   "stepsTitle": "How it works: convert SQL to CSV",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Download",
       "text": "Download saves a .csv file; the viewer can also save it as Excel, Markdown, HTML or SQL."
     }
-  ],
-  "handlesTitle": "What the SQL to CSV converter handles",
-  "handles": [
-    "Input: a .sql file or pasted SQL.",
-    "Statements: CREATE TABLE and INSERT, run by a SQL engine in your browser.",
-    "MySQL dumps: backtick quotes, ENGINE= and AUTO_INCREMENT tidied first.",
-    "Several tables: the one with the most rows becomes the CSV.",
-    "Output: a table in the CSV viewer, saved as CSV, Excel, Markdown, HTML or SQL."
   ],
   "limits": [
     "Stored procedures, PostgreSQL COPY ... FROM stdin blocks and other dialect-specific syntax are not supported; an error is shown.",
@@ -74,10 +51,6 @@
     {
       "question": "What happens when a statement fails?",
       "answer": "The page shows the error instead of a table. Stored procedures and other syntax specific to one database are the usual cause."
-    },
-    {
-      "question": "How do I convert a SQL file to CSV?",
-      "answer": "Run the SQL file's CREATE TABLE and INSERT statements in a database, then export the table as CSV. OpenAnyDoc does both in your browser: open the .sql file or paste the statements, and the table with the most rows opens in the CSV viewer, ready to download, with no database server and no upload."
     }
   ]
 }

@@ -4,7 +4,7 @@
 // 2026-10-17): keep every sentence true to what the site does, and change them only together with the code they describe.
 
 import { LISTING_PROFILES, REPOSITORY_URL, SITE_DESCRIPTION, SOCIAL_PROFILES } from './seo.ts'
-import { liveTools } from './tools/registry.ts'
+import { liveTools, VIDEO_FILES } from './tools/registry.ts'
 import { viewers } from './viewers.ts'
 
 type Locale = 'en' | 'ar'
@@ -19,7 +19,9 @@ export const CONTACT_EMAIL = 'support@openanydoc.com'
 
 // The facts table on About, read from the code so it stays true: every extension the viewers open, and the number of live tools.
 const viewerExtensions = viewers.flatMap((viewer) => viewer.extensions).join(', ')
-const LICENSE_URL = `${REPOSITORY_URL}/blob/main/LICENSE`
+const videoExtensions = VIDEO_FILES.join(', ')
+// HEAD, not a branch name: the repository's default branch is master.
+const LICENSE_URL = `${REPOSITORY_URL}/blob/HEAD/LICENSE`
 
 // `links`: phrases of this section's text that become links to other pages (each page linked once per page, its id is made from the path).
 export type InfoSection = { heading: string; paragraphs: string[]; code?: string; list?: string[]; table?: { columns: string[]; rows: string[][] }; links?: { text: string; path: string }[] }
@@ -46,7 +48,7 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
               ['What it is', SITE_DESCRIPTION.en],
               ['Who builds it', 'The OpenAnyDoc team.'],
               ['Live tools', `${liveTools.length} free tools, listed on the all tools page.`],
-              ['File formats', `${viewerExtensions}, plus video files (.mp4, .mov, .webm, .mkv and more).`],
+              ['File formats', `${viewerExtensions}, plus video files (${videoExtensions}).`],
               ['Languages', 'English and Arabic, with Arabic text in files shown right to left.'],
               ['Price', 'Free, with no account, no ads and no task limit.'],
               ['Privacy method', "Files are processed in your browser. The site's security policy only lets its code contact openanydoc.com, which you can confirm with the network-panel guide."],
@@ -60,13 +62,15 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'Who makes it',
           paragraphs: [
             'OpenAnyDoc is built and run by the OpenAnyDoc team. It started with a simple observation: people at work keep pasting customer files into online tools that upload them, because opening a CSV or a workbook without the right software is harder than it should be.',
-            'Every viewer here is tested against synthetic files before it ships: a 120,000-row CSV, Arabic text saved as Windows-1256, a 100,000-row workbook, JSON files at the 10 MB limit.',
+            'Every viewer here is tested against synthetic files before it ships, such as Arabic text saved as Windows-1256 and JSON files at the 10 MB limit.',
           ],
         },
         {
-          heading: 'Why it exists',
+          // A note from the people who build it, signed by the team (no person is named on the site). Draft text: replace with the story.
+          heading: 'Why we built it',
           paragraphs: [
-            'Opening a file should not mean installing software or uploading a private document to someone else\'s server. OpenAnyDoc exists so that anyone can open common files quickly in a browser, while the file stays on their own device.',
+            'Opening a file should not mean installing software or uploading a private document to someone else\'s server. We built OpenAnyDoc so that anyone can open common files quickly in a browser, while the file stays on their own device.',
+            'The OpenAnyDoc team',
           ],
         },
         {
@@ -225,7 +229,7 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
               ['ما هو', SITE_DESCRIPTION.ar],
               ['من يبنيه', 'فريق OpenAnyDoc.'],
               ['الأدوات المتاحة', `${liveTools.length} أداة مجانية، تجدها في صفحة كل الأدوات.`],
-              ['صيغ الملفات', `\u2066${viewerExtensions}\u2069، إضافة إلى ملفات الفيديو (\u2066.mp4, .mov, .webm, .mkv\u2069 وغيرها).`],
+              ['صيغ الملفات', `\u2066${viewerExtensions}\u2069، إضافة إلى ملفات الفيديو (\u2066${videoExtensions}\u2069).`],
               ['اللغات', 'العربية والإنجليزية، ويُعرض النص العربي داخل الملفات من اليمين إلى اليسار.'],
               ['السعر', 'مجاني، بلا حساب ولا إعلانات ولا حد للمهام.'],
               ['طريقة حماية الخصوصية', 'تُعالَج الملفات في متصفحك. ولا تسمح سياسة أمان الموقع لكوده إلا بالاتصال بـ openanydoc.com، ويمكنك التأكد من ذلك بدليل لوحة الشبكة.'],
@@ -239,13 +243,14 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
           heading: 'من يقف وراءه',
           paragraphs: [
             'يبني OpenAnyDoc ويديره فريق OpenAnyDoc. بدأت الفكرة من ملاحظة بسيطة: كثيرون في العمل يلصقون ملفات العملاء في أدوات على الإنترنت ترفعها إلى خوادمها، لأن فتح ملف CSV أو مصنف من دون البرنامج المناسب أصعب مما ينبغي.',
-            'كل عارض هنا يُختبر على ملفات اصطناعية قبل نشره: ملف CSV من 120,000 صف، ونص عربي محفوظ بترميز Windows-1256، ومصنف من 100,000 صف، وملفات JSON عند حد 10 ميغابايت.',
+            'كل عارض هنا يُختبر على ملفات اصطناعية قبل نشره، مثل نص عربي محفوظ بترميز Windows-1256 وملفات JSON عند حد 10 ميغابايت.',
           ],
         },
         {
-          heading: 'لماذا وُجد',
+          heading: 'لماذا بنيناه',
           paragraphs: [
-            'فتح ملف لا ينبغي أن يتطلب تثبيت برنامج أو رفع مستند خاص إلى خادم شخص آخر. وُجد OpenAnyDoc ليفتح أي شخص الملفات الشائعة بسرعة في متصفحه، ويبقى الملف على جهازه.',
+            'فتح ملف لا ينبغي أن يتطلب تثبيت برنامج أو رفع مستند خاص إلى خادم شخص آخر. بنينا OpenAnyDoc ليفتح أي شخص الملفات الشائعة بسرعة في متصفحه، ويبقى الملف على جهازه.',
+            'فريق OpenAnyDoc',
           ],
         },
         {

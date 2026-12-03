@@ -2,22 +2,7 @@
   "title": "JWT Decoder Online – Decode JSON Web Tokens | OpenAnyDoc",
   "description": "Paste a JWT to read its header and payload as JSON and see when it expires in your own time zone. The token never leaves this tab. Free, no sign-up.",
   "heading": "JWT Decoder: Read a JSON Web Token",
-  "subtitle": "Paste a JSON Web Token to see its header, payload and expiry in plain words; the token is never sent anywhere.",
-  "intro": "A free JWT decoder online: paste a JSON Web Token and its header and payload appear as formatted JSON, with the algorithm (alg) shown and the exp, iat and nbf claims turned into dates in your time zone, such as \"expired\" or \"valid for another 2 hours\". Decoding needs no key, so the token is never sent to a server; the signature is shown but not verified. The text you paste stays in this tab; nothing is saved on the site, there are no share links and no history. It is free, needs no account and works offline after your first visit.",
-  "features": [
-    {
-      "title": "Claims in plain words",
-      "text": "exp, iat and nbf are shown as dates in your time zone, with whether the token has expired or how long it is still valid. The algorithm is shown beside the header."
-    },
-    {
-      "title": "Private, free, no account",
-      "text": "The token is decoded by your own browser and stays in this tab. It is never sent to any server or saved, there are no share links or history, and there is nothing to sign up for."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, decoding keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Paste a JSON Web Token to see its header, payload and expiry in plain words.",
   "stepsTitle": "How it works: decode a JWT",
   "steps": [
     {
@@ -33,27 +18,11 @@
       "text": "exp, iat and nbf are shown as dates and times in your time zone, with \"expired\" or how long the token is still valid."
     }
   ],
-  "example": {
-    "title": "Example: whose token is this, and is it still valid?",
-    "scenario": "A developer is looking into a failed sign-in and has copied the token the app sent. They need to see which user and role it carries and when it expires, without sending it to a website.",
-    "beforeLabel": "The token, as copied",
-    "before": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MTAyIiwibmFtZSI6IlNhcmEgSy4iLCJyb2xlIjoiZWRpdG9yIiwiaWF0IjoxNzY3MjI1NjAwLCJleHAiOjE3NjcyMjkyMDB9.c2FtcGxlLXNpZ25hdHVyZS1ub3QtcmVhbA",
-    "afterLabel": "Its payload (exp and iat are also shown as dates)",
-    "after": "{\n  \"sub\": \"4102\",\n  \"name\": \"Sara K.\",\n  \"role\": \"editor\",\n  \"iat\": 1767225600,\n  \"exp\": 1767229200\n}"
-  },
   "screenshot": {
     "alt": "The JWT decoder showing a pasted token, the note that it expired, its expiry and issue dates, and its header as formatted JSON",
     "caption": "A sample token decoded: the expiry in plain words, the dates, then the header and payload.",
     "image": "jwt-decoder"
   },
-  "handlesTitle": "What the JWT decoder handles",
-  "handles": [
-    "Tokens: signed JWTs (JWS) with three parts, with or without a signature.",
-    "Header and payload: decoded from Base64URL and shown as formatted JSON.",
-    "Dates: exp, iat and nbf shown in your time zone, with expired or the time left.",
-    "Algorithm: the alg value from the header, such as HS256 or RS256.",
-    "Signature: shown as it is, never checked."
-  ],
   "limits": [
     "The signature is not verified; a decoded token is not proof that it is genuine.",
     "Encrypted tokens (JWE, with five parts) can't be decoded, because they need the key.",
@@ -84,10 +53,6 @@
     {
       "question": "Is it free, and does it work offline?",
       "answer": "Yes to both. There is no account or limit, and once the page has loaded it keeps working without an internet connection."
-    },
-    {
-      "question": "How do I decode a JWT token?",
-      "answer": "A JWT is decoded by splitting it at the dots and Base64URL-decoding the first two parts, the header and the payload, which are plain JSON; no key is needed. The OpenAnyDoc JWT decoder does this in your browser as you paste the token, shows both parts as formatted JSON and turns exp, iat and nbf into dates, without sending the token anywhere."
     }
   ]
 }

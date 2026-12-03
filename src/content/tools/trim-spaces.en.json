@@ -2,22 +2,7 @@
   "title": "Trim Spaces in CSV – Remove Extra Spaces, Free | OpenAnyDoc",
   "description": "Trim spaces in a CSV or Excel file in your browser: remove leading, trailing and doubled spaces from one column or every cell, with Undo. No upload.",
   "heading": "Trim Spaces: Remove Extra Spaces from Cells",
-  "subtitle": "Drop a CSV or Excel file and clear the stray spaces from one column or from every cell; nothing is uploaded.",
-  "intro": "Trim spaces in a CSV file in your browser: a bar above the table lets you pick a column and trim it, or trim every cell of the file in one click. Spaces at the start and end of a cell are removed, and a run of spaces inside it becomes a single space. Undo puts the cells back, and download saves the result. Excel files open their first sheet. Nothing is uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "One column or every cell",
-      "text": "Trim only the column you pick, or all the cells of the file at once."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop a CSV or Excel file and clear the stray spaces from one column or from every cell.",
   "stepsTitle": "How it works: trim spaces in a CSV",
   "steps": [
     {
@@ -36,15 +21,6 @@
       "title": "Download",
       "text": "Save the result as CSV, or as Excel, Markdown, HTML or SQL."
     }
-  ],
-  "handlesTitle": "What the space trimmer handles",
-  "handles": [
-    "Input: CSV and TSV files, and Excel .xlsx and .xls files (the first sheet).",
-    "Start and end: spaces and tabs before and after a cell's text are removed.",
-    "Inside: two or more spaces in a row become one.",
-    "Trim spaces: the chosen column, in the rows now shown.",
-    "Trim all cells: every column and every row of the file.",
-    "Undo: restores the cells as they were."
   ],
   "limits": [
     "A line break or a tab inside a cell is also replaced by a single space.",
@@ -76,10 +52,6 @@
     {
       "question": "Can I undo it?",
       "answer": "Yes. Undo puts the cells back as they were."
-    },
-    {
-      "question": "Why do spaces in a CSV cause problems?",
-      "answer": "A value with a trailing space does not match the same value without it, so lookups, joins and duplicate checks miss rows. Trimming the cells first makes the values match again; OpenAnyDoc does it in your browser without uploading the file."
     }
   ]
 }

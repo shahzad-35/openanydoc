@@ -2,22 +2,7 @@
   "title": "Meme Generator – Arabic & English Captions | OpenAnyDoc",
   "description": "Make a meme in your browser: top and bottom captions in bold outlined letters, and Arabic written right to left in an Arabic font. Free, no upload.",
   "heading": "Meme Generator",
-  "subtitle": "Add top and bottom captions to any picture, in English or Arabic; nothing is uploaded.",
-  "intro": "Make a meme from your own picture or one of the two sample templates. Type the top and bottom captions and they appear in the classic style, white letters with a black outline, sized and wrapped to the picture. Arabic captions are drawn with an Arabic font and written right to left automatically, and the meme saves as JPG or PNG at full size.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your pictures are read and changed by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "Arabic that joins",
-      "text": "Arabic captions use an Arabic font, joined and right to left, without any setting."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once you have used the tool, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Add top and bottom captions to any picture, in English or Arabic.",
   "stepsTitle": "How to make a meme",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Save the meme",
       "text": "Choose JPG or PNG and click Save meme."
     }
-  ],
-  "handlesTitle": "What the meme generator handles",
-  "handles": [
-    "Captions: top and bottom, wrapped to fit, in capital letters or as typed.",
-    "Fonts: Anton for Latin letters, Baloo Bhaijaan 2 for Arabic.",
-    "Pictures: JPG, PNG, WebP, HEIC and the other picture formats.",
-    "Output: JPG or PNG at the picture's full size."
   ],
   "limits": [
     "One picture at a time.",

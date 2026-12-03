@@ -3,21 +3,6 @@
   "description": "Add an MP3, WAV or other sound to a video in your browser. Repeat it if it is shorter, cut where the video ends. No upload and no watermark.",
   "heading": "Add Audio to a Video",
   "subtitle": "Choose a video and a sound file, and save the video with that sound in place of its own.",
-  "intro": "Put music under a slideshow, a voice-over on a screen recording, or a new soundtrack on a clip with noisy sound. Choose the video and the sound file together or one after the other; the page tells which is which. A short sound can repeat until the video ends, and a long one stops where the video stops.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The video and the sound are joined by your own browser; neither is uploaded."
-    },
-    {
-      "title": "Fits the video",
-      "text": "A short sound repeats if you want, and a long one is cut where the video ends."
-    },
-    {
-      "title": "Picture copied when it can be",
-      "text": "H.264, HEVC, VP9 and AV1 pictures are copied as they are; only the sound is new."
-    }
-  ],
   "stepsTitle": "How to add audio to a video",
   "steps": [
     {
@@ -36,12 +21,6 @@
       "title": "Add and download",
       "text": "Click Add the sound, play the result and download it."
     }
-  ],
-  "handlesTitle": "Videos and sounds it handles",
-  "handles": [
-    "Videos: MP4, MOV, WebM, MKV and others your browser can play.",
-    "Sounds: MP3, M4A, WAV, OGG and AAC.",
-    "Length: the result is as long as the video; the sound repeats or is cut to fit."
   ],
   "limits": [
     "The new sound replaces the video’s own sound; the two are not mixed.",

@@ -2,37 +2,8 @@
   "title": "Anonymize CSV Online – Mask Personal Data | OpenAnyDoc",
   "description": "Anonymize CSV online: find names, emails, phone numbers, IDs, IBANs and cards in CSV, Excel or JSON files and replace them with tokens. Free, no upload.",
   "heading": "Mask Sensitive Data in CSV, Excel and JSON Files",
-  "subtitle": "Drop a file to find the personal data in it and mask it before you share it; nothing is uploaded.",
-  "intro": "Find personal data in a CSV, Excel, JSON or text file and mask it in your browser before you share it: replace values with consistent tokens, hide all but the last characters, or remove the field. A private key file can put the values back later. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Free, no daily cap",
-      "text": "No account, no watermark and no daily cap on files."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop a file to find the personal data in it and mask it before you share it.",
   "stepsTitle": "How it works: mask sensitive data",
-  "useWhen": [
-    "You need to share a CSV, Excel, JSON or text file that holds names, emails or ID numbers.",
-    "You want to paste data into a chatbot without the personal details in it."
-  ],
-  "useInstead": [
-    {
-      "text": "You need realistic fake data to start from",
-      "path": "/test-data-generator"
-    },
-    {
-      "text": "The personal data is in a PDF",
-      "path": "/redact-pdf"
-    }
-  ],
   "steps": [
     {
       "title": "Choose your file",
@@ -51,28 +22,11 @@
       "text": "Save the masked copy as CSV, Excel or JSON (a text file stays .txt). If you ticked the key option, also save the private key and keep it apart from the file."
     }
   ],
-  "example": {
-    "title": "Example: share a customer list without the customers",
-    "scenario": "A team needs to send a customer file to a supplier or paste it into an AI chat, but names and contact details must not leave. The same person keeps the same token in every row.",
-    "beforeLabel": "people.csv (three of its columns)",
-    "before": "full_name,email,city\nSara Example,sara@example.com,Riyadh\nOmar Sample,omar@example.org,Jeddah",
-    "afterLabel": "Masked with tokens",
-    "after": "full_name,email,city\nNAME-000001,EMAIL-000001,Riyadh\nNAME-000002,EMAIL-000002,Jeddah"
-  },
   "screenshot": {
     "alt": "The Mask data preview: every personal column replaced by tokens such as NAME-000001 and EMAIL-000001, the city column left as it is",
     "caption": "The preview step: found columns replaced with tokens before anything is downloaded.",
     "image": "mask-data"
   },
-  "handlesTitle": "What the data masking tool handles",
-  "handles": [
-    "Files: CSV and TSV, Excel workbooks with every sheet (.xlsx, .xls, .xlsm, .ods), JSON with nested objects and lists, and plain text (.txt).",
-    "Detection: names in English and Arabic, emails, phone numbers, Saudi national ID and Iqama numbers, IBANs and card numbers (checked with their checksums), addresses and dates of birth.",
-    "Masking: the same value always gets the same token, such as EMAIL-000001, in every field and inside free text such as notes.",
-    "Partial masks keep the last four characters (****1234), an email its first letter and domain, a date its year.",
-    "Restore: a masked file and its private key put the tokens back, including inside free text.",
-    "In the viewers: a Mask button in the CSV, Excel and JSON viewers masks the open file, edits included, without leaving it."
-  ],
   "video": {
     "file": "mask-personal-data-before-sharing",
     "title": "Mask personal data in a spreadsheet before you share it",
@@ -108,14 +62,6 @@
       "answer": "It lists each token with the value it replaced, so the masked file can be turned back later. Keep it to yourself: never send it with the masked file, because anyone with both can undo the masking. Only tokens can be put back; a partly hidden or removed field can't, so choose tokens for any field you may need again."
     },
     {
-      "question": "How do I anonymize a CSV or Excel file before sharing it?",
-      "answer": "Replace the personal values, such as names, emails, phone numbers and ID numbers, with tokens or partial masks, or remove those columns, then share the copy and keep the original. OpenAnyDoc's Mask data scans a CSV, Excel, JSON or text file in your browser, ticks the columns that look sensitive and saves the masked copy, without uploading the file."
-    },
-    {
-      "question": "How does the scan decide a column is sensitive?",
-      "answer": "It reads the column or key name in English and Arabic and checks the values: emails by their shape, IBANs, card numbers and national IDs by their checksums, phone numbers by their length and prefix. Each finding shows its reason and how sure the scan is."
-    },
-    {
       "question": "Will the masked file be completely anonymous?",
       "answer": "Not necessarily. The scan can miss values, and other columns together (a job title, a city, a date) can still point to a person. Check the preview and the downloaded file before you share it; the guide to anonymizing a file before sharing lists what to look for.",
       "link": {
@@ -131,5 +77,9 @@
         "path": "/check-file-upload"
       }
     }
+  ],
+  "seeAlso": [
+    "/test-data-generator",
+    "/redact-pdf"
   ]
 }

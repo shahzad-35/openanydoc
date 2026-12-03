@@ -2,22 +2,7 @@
   "title": "Watermark PowerPoint – CONFIDENTIAL on Slides | OpenAnyDoc",
   "description": "Add a CONFIDENTIAL, DRAFT or custom text watermark to every PowerPoint slide in your browser: diagonal or straight, see-through. Free, no upload.",
   "heading": "Add a watermark to PowerPoint",
-  "subtitle": "Put a text watermark such as CONFIDENTIAL or DRAFT on every slide of a PowerPoint presentation; nothing is uploaded.",
-  "intro": "Watermark a PPTX without PowerPoint: type CONFIDENTIAL, DRAFT or your own words, choose diagonal or horizontal and a colour, and the text is laid semi-transparent on top of every slide, hidden slides included. It is an ordinary text box on each slide, so it can still be moved or deleted in PowerPoint. Works with .pptx, .ppsx and .potx files. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Your text, your colour",
-      "text": "CONFIDENTIAL, DRAFT or your own words, diagonal or horizontal, in the colour you choose."
-    },
-    {
-      "title": "Every slide",
-      "text": "The watermark goes on every slide, hidden slides included."
-    }
-  ],
+  "subtitle": "Put a text watermark such as CONFIDENTIAL or DRAFT on every slide of a PowerPoint presentation.",
   "stepsTitle": "How to add a watermark to PowerPoint",
   "steps": [
     {
@@ -37,27 +22,11 @@
       "text": "Add the watermark and download the presentation."
     }
   ],
-  "handlesTitle": "What Watermark PowerPoint handles",
-  "handles": [
-    "PowerPoint files: .pptx, .ppsx and .potx.",
-    "Text: CONFIDENTIAL, DRAFT or your own words.",
-    "Look: diagonal or horizontal, semi-transparent, in the colour you pick.",
-    "Every slide, hidden slides included."
-  ],
   "limits": [
     "A picture or logo can't be used as a watermark; only text.",
     "The watermark is an ordinary text box, so anyone with the file can move or delete it in PowerPoint.",
-    "Old .ppt files can't be read; save them as .pptx first."
-  ],
-  "worksBest": [
-    "Draft decks sent for review",
-    "Confidential slides shared outside the team",
-    "Training material marked as a sample"
-  ],
-  "mayNotKeep": [
-    "Picture or logo watermarks",
-    "A watermark that can't be removed",
-    "Old .ppt presentations"
+    "Old .ppt files can't be read; save them as .pptx first.",
+    "May not keep: Picture or logo watermarks; A watermark that can't be removed; Old .ppt presentations."
   ],
   "faqTitle": "Watermark PowerPoint: questions",
   "faq": [
@@ -88,10 +57,7 @@
         "text": "PowerPoint to PDF",
         "path": "/pptx-to-pdf"
       }
-    },
-    {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

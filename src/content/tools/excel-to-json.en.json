@@ -2,22 +2,7 @@
   "title": "Excel to JSON Converter Online – XLSX to JSON | OpenAnyDoc",
   "description": "Excel to JSON converter online: turn the first sheet of an XLSX, XLS or ODS file into a JSON array of objects keyed by the header row. No upload.",
   "heading": "Excel to JSON Converter Online",
-  "subtitle": "Drop an Excel file and it opens as JSON, ready to format and download; nothing is uploaded.",
-  "intro": "Convert Excel to JSON in your browser: drop a workbook and its first sheet opens in the JSON viewer as an array of objects, one per row, with the header row as keys. Numbers stay numbers and dates become ISO text. Format, copy or download it there. Nothing is uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Free, no daily cap",
-      "text": "No account, no watermark and no daily cap on files."
-    },
-    {
-      "title": "Works offline",
-      "text": "After you have used it once, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop an Excel file and it opens as JSON, ready to format and download.",
   "stepsTitle": "How it works: convert Excel to JSON",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Copy or download",
       "text": "Copy formatted or minified JSON to your clipboard, or download a .json file."
     }
-  ],
-  "handlesTitle": "What the Excel to JSON converter handles",
-  "handles": [
-    "Files: .xlsx, .xls, .xlsm and .ods workbooks; the first sheet, or any sheet through Convert in the Excel viewer.",
-    "Shape: an array of objects, one per row, keyed by the header row.",
-    "Types: numbers and true/false stay numbers and booleans, dates become ISO 8601 text, empty cells become null.",
-    "Keys: an empty header cell becomes its column letter (C), and a repeated header gets _2, _3.",
-    "Output: indented with 2 spaces; minify or re-indent it in the JSON viewer."
   ],
   "limits": [
     "Formulas become their values; formatting, charts and images are not kept.",
@@ -78,10 +55,6 @@
     {
       "question": "Is my spreadsheet sent anywhere?",
       "answer": "No. Your browser reads the workbook and writes the JSON on your device; nothing is uploaded."
-    },
-    {
-      "question": "How do I convert an Excel file to JSON?",
-      "answer": "Open the .xlsx, .xls, .xlsm or .ods file and its first sheet becomes a JSON array with one object per row, keyed by the header row; copy it or download a .json file. OpenAnyDoc converts it in your browser, so the workbook is never uploaded."
     }
   ]
 }

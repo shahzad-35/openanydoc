@@ -2,22 +2,7 @@
   "title": "PNG to JPG – Convert & Shrink PNG, No Upload | OpenAnyDoc",
   "description": "Convert PNG pictures and screenshots to smaller JPG files in your browser, with a quality slider and white behind transparency. Free, with no upload.",
   "heading": "Convert PNG to JPG",
-  "subtitle": "Turn large PNG pictures into smaller JPG files; nothing is uploaded.",
-  "intro": "PNG photos and screenshots can be several times larger than they need to be. Converting them to JPG usually makes them much smaller, which helps when an email, form or website limits the file size. Choose the quality, add as many as you like, and transparent parts are filled with white.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your pictures are read and changed by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "Much smaller files",
-      "text": "Photos saved as PNG usually become several times smaller as JPG."
-    },
-    {
-      "title": "Many at once",
-      "text": "Add as many pictures as you like; one result downloads as a picture, several as one ZIP file."
-    }
-  ],
+  "subtitle": "Turn large PNG pictures into smaller JPG files.",
   "stepsTitle": "How to convert PNG to JPG",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Convert and download",
       "text": "Click Convert and download the JPG, or a ZIP of all of them."
     }
-  ],
-  "handlesTitle": "What PNG to JPG handles",
-  "handles": [
-    "Files: PNG pictures of any size your device can open.",
-    "Transparency: filled with white, because JPG has none.",
-    "Output: JPG at the quality you choose.",
-    "Batch: many pictures in one ZIP."
   ],
   "limits": [
     "Screenshots with small text can show soft edges in JPG; keep them as PNG or use a quality of 90 or more.",

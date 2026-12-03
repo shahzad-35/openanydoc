@@ -2,22 +2,7 @@
   "title": "Compare Excel Files – Find Differences | OpenAnyDoc",
   "description": "Compare two Excel workbooks in your browser: rows matched by an ID column, with added, removed and changed cells listed. Free, nothing is uploaded.",
   "heading": "Compare two Excel files",
-  "subtitle": "See which rows were added, removed or changed between an old and a new Excel sheet, matched by an ID column; nothing is uploaded.",
-  "intro": "Compare Excel files online without uploading them: choose the old and the new workbook, pick the sheet to compare in each and a key column such as an ID, and see every added row, removed row and changed cell, with its old and new value. Rows are paired by their key, so a sorted file doesn't show false changes. Download the differences as a CSV for your records or a report.",
-  "features": [
-    {
-      "title": "Matched by key",
-      "text": "Rows are paired by a key column such as an ID, wherever they sit in the sheet."
-    },
-    {
-      "title": "Old and new values",
-      "text": "Every changed cell shows its old value and its new value."
-    },
-    {
-      "title": "Private",
-      "text": "Both workbooks are compared by your own browser and never sent to a server, so nobody else sees them."
-    }
-  ],
+  "subtitle": "See which rows were added, removed or changed between an old and a new Excel sheet, matched by an ID column.",
   "stepsTitle": "How to compare two Excel files",
   "steps": [
     {
@@ -36,12 +21,6 @@
       "title": "Download the differences",
       "text": "Save the differences as a CSV file."
     }
-  ],
-  "handlesTitle": "What Compare Excel handles",
-  "handles": [
-    "Two workbooks, old and new, with the sheet of each chosen by you.",
-    "Added rows, removed rows and changed cells, paired by the key column in any order.",
-    "A CSV of the differences to download."
   ],
   "limits": [
     "The values shown in cells are compared, not formatting or formulas.",
@@ -65,10 +44,6 @@
     {
       "question": "Does the order of the rows matter?",
       "answer": "No. Rows are paired by their key, so a sheet that was sorted differently shows only the real changes."
-    },
-    {
-      "question": "Are changes in formatting or formulas found?",
-      "answer": "No. The values the cells show are compared, so a new colour or a rewritten formula with the same result is not listed. Rows without a key value can't be matched."
     },
     {
       "question": "Can I save the differences?",

@@ -3,21 +3,6 @@
   "description": "Join two or more video clips into one MP4 or WebM in your browser. Put them in order, pick the size, keep the sound. Nothing is uploaded.",
   "heading": "Merge Videos into One",
   "subtitle": "Put your clips in order and join them into one MP4 or WebM video, right in your browser.",
-  "intro": "Join phone clips, screen recordings or parts of a longer film into one video. Drag the clips into the order you want, choose the picture size, and merge. Clips of a different shape get black bars instead of being stretched or cut, and the sound of every clip plays with its picture.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your clips are joined by your own browser and never sent to a server."
-    },
-    {
-      "title": "Any mix of clips",
-      "text": "MP4, MOV, WebM and MKV clips of different sizes join into one video with black bars where the shapes differ."
-    },
-    {
-      "title": "Your order",
-      "text": "Drag the clips or use the arrows to set the order before you merge."
-    }
-  ],
   "stepsTitle": "How to merge videos",
   "steps": [
     {
@@ -36,13 +21,6 @@
       "title": "Merge and download",
       "text": "Click Merge videos, watch the result and download it."
     }
-  ],
-  "handlesTitle": "Videos it can merge",
-  "handles": [
-    "Input: MP4, MOV, WebM, MKV, M4V and other videos your browser can play.",
-    "Output: MP4 (H.264) or WebM (VP9 or VP8), whichever your browser can make.",
-    "Size: the first clip’s size, 1080p or 720p, following the first clip’s orientation.",
-    "Sound: kept by default; a clip without sound, or with sound your browser can't read, plays silence for its length, and the page says so for the second."
   ],
   "limits": [
     "Every clip is encoded again.",

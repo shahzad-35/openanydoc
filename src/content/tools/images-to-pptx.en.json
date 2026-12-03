@@ -2,22 +2,7 @@
   "title": "Images to PPTX – PowerPoint Slides from Photos | OpenAnyDoc",
   "description": "Turn JPG, PNG, WebP, HEIC and other pictures into an editable PowerPoint file in your browser: one picture per slide, 16:9 or 4:3. Free, no upload.",
   "heading": "Images to PowerPoint",
-  "subtitle": "Put your photos and pictures into an editable PowerPoint file, one per slide, in the order you choose; nothing is uploaded.",
-  "intro": "Convert JPG to PPTX online for a photo slideshow, a portfolio or scanned pages: add your pictures, drag them into order, choose widescreen 16:9 or standard 4:3 slides, and download a .pptx with one picture per slide, as large as fits and centred. Each picture can still be moved or resized in PowerPoint, Keynote, Google Slides or LibreOffice. JPG and PNG photos go in as they are, without being compressed again. Your files never leave your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Editable slides",
-      "text": "A real .pptx file: every picture can be moved, resized or replaced in any presentation app."
-    },
-    {
-      "title": "Your order",
-      "text": "Drag pictures into order, move them earlier or later, or remove one before you make the file."
-    }
-  ],
+  "subtitle": "Put your photos and pictures into an editable PowerPoint file, one per slide, in the order you choose.",
   "stepsTitle": "How to turn images into a PowerPoint",
   "steps": [
     {
@@ -37,27 +22,11 @@
       "text": "Click Make PowerPoint and download the .pptx."
     }
   ],
-  "handlesTitle": "What Images to PowerPoint handles",
-  "handles": [
-    "Pictures: JPG, PNG, WebP, TIFF, SVG and HEIC.",
-    "Slides: Widescreen 16:9 or Standard 4:3.",
-    "One picture per slide, as large as fits and centred.",
-    "Output: an editable .pptx file."
-  ],
   "limits": [
     "No text, titles or captions are added; type them in your presentation app afterwards.",
     "Every picture gets a slide of its own; several pictures on one slide aren't supported.",
-    "A HEIC photo that can't be decoded is marked and left out; turn it into a JPG first."
-  ],
-  "worksBest": [
-    "Photo slideshows and albums",
-    "Portfolios and product pictures",
-    "Scanned pages or screenshots to present"
-  ],
-  "mayNotKeep": [
-    "Titles, captions and text",
-    "Several pictures on one slide",
-    "HEIC photos that can't be decoded"
+    "A HEIC photo that can't be decoded is marked and left out; turn it into a JPG first.",
+    "May not keep: Titles, captions and text; Several pictures on one slide; HEIC photos that can't be decoded."
   ],
   "faqTitle": "Images to PowerPoint: questions",
   "faq": [
@@ -100,10 +69,7 @@
         "text": "JPG to PDF",
         "path": "/jpg-to-pdf"
       }
-    },
-    {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

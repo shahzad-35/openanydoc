@@ -3,21 +3,6 @@
   "description": "Repeat a video 2 to 20 times, or until it lasts the number of seconds you choose, in your browser. Sound included and nothing is uploaded.",
   "heading": "Loop a Video",
   "subtitle": "Play a clip several times in a row, or until it reaches the length you need, and save it as one video.",
-  "intro": "Make a short clip long enough for a background, a status, a shop screen or a presentation. Choose how many times it plays, or type the length you need in seconds and the page works out the repeats and cuts the last one to fit exactly.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The loop is made by your own browser; your video never leaves your device."
-    },
-    {
-      "title": "Exact length",
-      "text": "Ask for 30 seconds and get 30 seconds: the last repeat is cut to fit."
-    },
-    {
-      "title": "Sound included",
-      "text": "The clip’s sound repeats with its picture."
-    }
-  ],
   "stepsTitle": "How to loop a video",
   "steps": [
     {
@@ -32,12 +17,6 @@
       "title": "Loop and download",
       "text": "Click Loop video, check the result and download it."
     }
-  ],
-  "handlesTitle": "Videos it can loop",
-  "handles": [
-    "Repeats: 2 to 20, or as many as a length of up to 10 minutes needs.",
-    "Formats: MP4, WebM, MOV and MKV keep their format; other videos become MP4.",
-    "Picture: the same size and frame rate as your clip."
   ],
   "limits": [
     "With Until it lasts, the result is at most 10 minutes long; with A number of times, it repeats at most 20 times.",
@@ -69,10 +48,6 @@
     {
       "question": "Is it free?",
       "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "Does looping lower the quality?",
-      "answer": "The loop is encoded again at a high quality, at your clip's size and frame rate, so each repeat looks very close to the original."
     }
   ]
 }

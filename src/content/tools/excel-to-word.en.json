@@ -2,22 +2,7 @@
   "title": "Excel to Word – Turn a Sheet Into a DOCX Table | OpenAnyDoc",
   "description": "Convert an Excel sheet to a Word table in your browser: bold header row, numbers and dates as Excel shows them, ready to edit. Free, no upload.",
   "heading": "Excel to Word",
-  "subtitle": "Turn one Excel sheet into a table you can edit in a Word document, in your browser; nothing is uploaded.",
-  "intro": "Convert Excel to Word when a price list, a schedule or a summary table has to go into a report or a letter: the sheet you choose becomes a table in a .docx file, with a bold header row and each cell's text as Excel shows it, dates and numbers included. A wide table gets a landscape page, and an Arabic sheet is laid out right to left. Edit the table in Word like any other. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "An editable table",
-      "text": "The sheet becomes a real Word table, so you can change text, add rows and restyle it in Word."
-    },
-    {
-      "title": "Values as Excel shows them",
-      "text": "Dates and numbers keep the look they have in the sheet, not raw values."
-    },
-    {
-      "title": "Private",
-      "text": "Your file is converted by your own browser and never sent to a server, so nobody else sees it."
-    }
-  ],
+  "subtitle": "Turn one Excel sheet into a table you can edit in a Word document, in your browser.",
   "stepsTitle": "How to convert Excel to Word",
   "steps": [
     {
@@ -33,28 +18,11 @@
       "text": "Click Convert to Word and download the Word document."
     }
   ],
-  "handlesTitle": "What Excel to Word handles",
-  "handles": [
-    "One chosen sheet, written as a Word table with a bold header row.",
-    "Each cell's text as Excel shows it, dates and numbers included.",
-    "A landscape page when the table is wide.",
-    "Arabic sheets, laid out right to left."
-  ],
   "limits": [
     "Cell colours and merged cells are not carried over.",
     "Charts are not included, and formulas become the text they show.",
-    "Very wide sheets get narrow columns."
-  ],
-  "worksBest": [
-    "Price lists and summary tables for a report",
-    "Schedules and lists for a letter or an annex",
-    "Arabic sheets, right to left"
-  ],
-  "mayNotKeep": [
-    "Cell colours",
-    "Merged cells",
-    "Charts",
-    "Formulas (their shown values are kept)"
+    "Very wide sheets get narrow columns.",
+    "May not keep: Cell colours; Merged cells; Charts; Formulas (their shown values are kept)."
   ],
   "faqTitle": "Excel to Word: questions",
   "faq": [
@@ -85,10 +53,7 @@
     {
       "question": "What happens to a very wide sheet?",
       "answer": "The page turns to landscape, and the columns get narrower to fit. A very wide sheet ends up with narrow columns."
-    },
-    {
-      "question": "Does it work with Arabic sheets?",
-      "answer": "Yes. An Arabic sheet becomes a right-to-left table in the Word document."
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

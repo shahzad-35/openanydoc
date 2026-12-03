@@ -2,22 +2,7 @@
   "title": "Image to Text – Copy Text from a Photo, Free | OpenAnyDoc",
   "description": "Copy the text out of a photo, scan or screenshot in your browser: English and Arabic, one picture or many. Free, nothing is uploaded.",
   "heading": "Image to text",
-  "subtitle": "Get the text out of a photo, scan or screenshot, in English or Arabic; nothing is uploaded.",
-  "intro": "Turn an image into text without sending it anywhere: text recognition (OCR) runs in your browser and reads the words in a photo of a page, a scan, a receipt or a screenshot. Copy the text, or download it as a .txt or Markdown file. Choose several pictures and they are read one after another into one text, with each file's name as a heading. The first time, the text reader (about 7 MB) is loaded from this site and kept by your browser, so later it works offline.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The picture is read on your device; it never goes to a server."
-    },
-    {
-      "title": "English and Arabic",
-      "text": "English, Arabic, or both in the same picture."
-    },
-    {
-      "title": "Many pictures at once",
-      "text": "Read a whole set of photos or screenshots into one text."
-    }
-  ],
+  "subtitle": "Get the text out of a photo, scan or screenshot, in English or Arabic.",
   "stepsTitle": "How to copy text from an image",
   "steps": [
     {
@@ -36,13 +21,6 @@
       "title": "Copy or download",
       "text": "Copy the text, or download it as .txt or .md."
     }
-  ],
-  "handlesTitle": "What Image to text handles",
-  "handles": [
-    "JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG and iPhone HEIC pictures.",
-    "Photos of printed pages, scans, receipts and screenshots.",
-    "English and Arabic, alone or together.",
-    "Several pictures in one go, with a heading per file."
   ],
   "limits": [
     "Text recognition makes mistakes, more so on blurry, small, curved or handwritten text; check what matters.",

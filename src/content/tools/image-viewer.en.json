@@ -2,22 +2,7 @@
   "title": "Image Viewer – Open HEIC, WebP, AVIF and TIFF | OpenAnyDoc",
   "description": "Image viewer for JPG, PNG, WebP, AVIF, HEIC, TIFF and SVG, with zoom, camera, date and GPS data. A GIF shows one frame; the file stays on your device.",
   "heading": "Image Viewer: Open HEIC, WebP and TIFF",
-  "subtitle": "Drop a picture to zoom in and see the details it carries; the file stays on your device.",
-  "intro": "A photo comes off an iPhone as .heic, a picture saved from a website turns out to be .webp or .avif, a scan arrives as .tiff, and the photo app on your computer will not show it. OpenAnyDoc is an image viewer that opens all of these in the browser, next to JPG, PNG, GIF, BMP and SVG. Zoom from 10% to 800%, see transparent areas on a checkerboard, and open the details panel: pixel size, camera, lens and date taken, and a warning when the photo carries a GPS location. It shows pictures and does not change them.",
-  "features": [
-    {
-      "title": "Formats your photo app may refuse",
-      "text": "HEIC and HEIF from phones, WebP and AVIF from websites, TIFF from scanners and SVG drawings open the same way as a JPG."
-    },
-    {
-      "title": "See what a photo gives away",
-      "text": "Camera, lens, date taken, software and author are read from the file, and a notice tells you when it holds your GPS position."
-    },
-    {
-      "title": "Hand the picture on",
-      "text": "Compress, Resize, Remove metadata and Make a PDF take the open picture straight to that tool, so you do not choose the file again."
-    }
-  ],
+  "subtitle": "Drop a picture to zoom in and see the details it carries.",
   "stepsTitle": "How it works: from an odd file type to a picture on screen",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Take the next step",
       "text": "Compress it, resize it, remove its metadata or turn it into a PDF from the buttons above the picture."
     }
-  ],
-  "handlesTitle": "What the image viewer handles",
-  "handles": [
-    "Formats: JPG, PNG, WebP, AVIF, GIF (first frame), BMP, HEIC and HEIF, TIFF (first page) and SVG.",
-    "View: zoom from 10% to 800%, fit to window or actual size, and a checkerboard behind transparent areas.",
-    "Details: size in pixels, file size, camera, lens, date taken, software and author.",
-    "Location: the GPS position a photo carries, with a link to OpenStreetMap that is followed only if you click it.",
-    "Download: the picture as it is, unchanged."
   ],
   "comparison": {
     "title": "Ways to open a picture, compared",
@@ -133,24 +110,12 @@
       }
     },
     {
-      "question": "Can I edit a picture in the image viewer or only view it?",
-      "answer": "Only view it. The buttons above the picture pass it to Compress, Resize, Remove metadata or Make a PDF without choosing the file again."
-    },
-    {
       "question": "How do I turn a HEIC photo into a JPG?",
       "answer": "Use the HEIC to JPG converter, which also runs on your device and takes several photos at once.",
       "link": {
         "text": "HEIC to JPG converter",
         "path": "/heic-to-jpg"
       }
-    },
-    {
-      "question": "Why does an animated GIF not move?",
-      "answer": "The viewer shows one frame of an animation, the first. The same goes for a TIFF with several pages: you see page one."
-    },
-    {
-      "question": "Is there a maximum picture size?",
-      "answer": "No fixed one. A picture is decoded into memory at its full pixel size, so the limit is your device's memory, and files over 50 MB show a warning first."
     }
   ]
 }

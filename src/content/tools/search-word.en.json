@@ -2,22 +2,7 @@
   "title": "Search Word Document – Find Text, No Upload | OpenAnyDoc",
   "description": "Search a Word document in your browser: every match highlighted, a match count, next and previous, match case and whole words. Free, no upload.",
   "heading": "Search a Word Document",
-  "subtitle": "Drop a Word file and type a word to see every match highlighted and counted; nothing is uploaded.",
-  "intro": "Find a word or phrase in a Word document without Word. The file opens with the Search panel ready and the cursor in its box: type, and every match in the text is highlighted, with a count such as 3 of 12. Enter goes to the next match and Shift+Enter to the previous one. Options match letter case or whole words only. The search only finds: the document is not changed. To change text, use Find and replace in Word.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Every match highlighted",
-      "text": "All matches are marked in the text at once, and the current one stands out as you step through them."
-    },
-    {
-      "title": "Words split by formatting",
-      "text": "A word is found even when the file stores it in several pieces, as Word often does after edits."
-    }
-  ],
+  "subtitle": "Drop a Word file and type a word to see every match highlighted and counted.",
   "stepsTitle": "How it works: search inside a Word file",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Narrow it",
       "text": "Tick Match case or Whole words only when a short word matches too much."
     }
-  ],
-  "handlesTitle": "What the document search covers, and what it does not",
-  "handles": [
-    "Files: Word documents (.docx), templates (.dotx), macro-enabled documents (.docm, macros are never run) and OpenDocument text (.odt).",
-    "Searched: the body text, including tables and lists, in the pages or in Reading mode.",
-    "Options: Match case and Whole words only.",
-    "Results: every match highlighted, a count with your position, and next and previous.",
-    "Not included: headers, footers and comment text, wildcards, regular expressions and replacing."
   ],
   "limits": [
     "The body text is searched: headers, footers and comment text are not.",
@@ -75,10 +52,6 @@
     {
       "question": "Is the search case-sensitive?",
       "answer": "Not unless you tick Match case. By default, \"report\" also finds \"Report\"."
-    },
-    {
-      "question": "Is my document changed by the highlights?",
-      "answer": "No. The highlights are drawn over the page by your browser; the file itself is untouched."
     }
   ]
 }

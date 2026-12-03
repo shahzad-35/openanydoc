@@ -2,22 +2,7 @@
   "title": "Extract Images from Word – All DOCX Pictures | OpenAnyDoc",
   "description": "Save every picture in a Word document at its original quality and format, JPG, PNG, GIF and more, several in one ZIP, in your browser. Free, no upload.",
   "heading": "Extract images from Word",
-  "subtitle": "Save every picture in a Word document at its original quality, several pictures in one ZIP; nothing is uploaded.",
-  "intro": "Extract images from a DOCX file without opening Word: every picture stored in the document is saved as a file of its own, in its original format (JPG, PNG, GIF, EMF and others) and at its original quality, because nothing is re-compressed. Several pictures come in one ZIP; a single picture downloads on its own. The file is read in your browser and never uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your document is read by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Original quality",
-      "text": "Pictures are saved exactly as they are stored; nothing is re-compressed."
-    },
-    {
-      "title": "All at once",
-      "text": "Every picture in the document comes in one ZIP, or on its own when there is only one."
-    }
-  ],
+  "subtitle": "Save every picture in a Word document at its original quality, several pictures in one ZIP.",
   "stepsTitle": "How to extract images from a Word document",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Download",
       "text": "Download the ZIP with every picture, or the single picture."
     }
-  ],
-  "handlesTitle": "What Extract images handles",
-  "handles": [
-    "Files: .docx documents (Word 2007 and later).",
-    "Pictures: every picture stored in the document.",
-    "Formats: kept as stored, such as JPG, PNG, GIF and EMF.",
-    "Result: one ZIP (a single picture on its own); nothing re-compressed."
   ],
   "limits": [
     "Pictures linked from the web are not stored in the file, so they can't be extracted.",

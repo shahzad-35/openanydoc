@@ -2,22 +2,7 @@
   "title": "URL Encode and Decode Online – Percent-Encoding | OpenAnyDoc",
   "description": "Percent-encode text for a query value or a whole URL, or decode %20 and friends back to readable text. UTF-8 safe. Free, in your browser, no upload.",
   "heading": "URL Encoder and Decoder",
-  "subtitle": "Paste text or a link and press Encode to percent-encode it, or Decode to turn %XX sequences back into readable text; nothing is uploaded.",
-  "intro": "A free URL encoder and decoder online: paste text or a link, choose Part of a URL or Whole URL, and press Encode or Decode. Part of a URL encodes every reserved character, for a value in a query string; Whole URL keeps : / ? & = # so the address still works. Text is read as UTF-8, and broken % sequences are reported. The text you paste stays in this tab and is never sent anywhere; nothing is saved on the site, there are no share links and no history. It is free, needs no account and works offline after your first visit.",
-  "features": [
-    {
-      "title": "Two encoding modes",
-      "text": "Part of a URL encodes everything except letters, digits and - _ . ! ~ * ' ( ), for a query value. Whole URL leaves the characters that hold an address together."
-    },
-    {
-      "title": "Private, free, no account",
-      "text": "Encoding and decoding run in your own browser and your text stays in this tab. Nothing is uploaded or saved, there are no share links or history, and there is nothing to sign up for."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, encoding and decoding keep working without an internet connection."
-    }
-  ],
+  "subtitle": "Paste text or a link and press Encode to percent-encode it, or Decode to turn %XX sequences back into readable text.",
   "stepsTitle": "How it works: encode or decode a URL",
   "steps": [
     {
@@ -33,27 +18,11 @@
       "text": "Press Encode or Decode and copy the result. If the text holds a broken % sequence, the page says so instead of guessing."
     }
   ],
-  "example": {
-    "title": "Example: make a copied link readable",
-    "scenario": "Someone copied a search link from the address bar and it is full of %D9%85 sequences. They want to see what the link actually asks for.",
-    "beforeLabel": "Encoded link",
-    "before": "https://example.com/search?q=%D9%85%D9%84%D9%81%20csv&sort=newest&page=2",
-    "afterLabel": "Decoded",
-    "after": "https://example.com/search?q=ملف csv&sort=newest&page=2"
-  },
   "screenshot": {
     "alt": "The URL tool in Decode mode with a percent-encoded search link above and the same link with readable Arabic text below",
     "caption": "Decode turns %XX sequences back into letters; Whole URL keeps : / ? & = # so the link still works.",
     "image": "url-encode-decode"
   },
-  "handlesTitle": "What the URL encoder handles",
-  "handles": [
-    "Part of a URL: every reserved character encoded, the same as encodeURIComponent.",
-    "Whole URL: : / ? & = # and the other address characters kept, the same as encodeURI.",
-    "Spaces: encoded as %20.",
-    "Text: read as UTF-8, so Arabic letters and emoji become their %XX bytes and decode back exactly.",
-    "Errors: invalid percent sequences, such as %G1 or a lone %, are reported."
-  ],
   "limits": [
     "Spaces become %20; the + form used by some web forms is not offered.",
     "Decode does not turn + into a space, because in a URL a + is a plus sign.",
@@ -84,10 +53,6 @@
     {
       "question": "Is it free, and does it work offline?",
       "answer": "Yes to both. There is no account or limit, and once the page has loaded it keeps working without an internet connection."
-    },
-    {
-      "question": "How do I decode a URL?",
-      "answer": "Decode a URL by turning each %XX sequence back into the character it stands for, so %20 becomes a space and %D8%A7 becomes the Arabic letter ا. In OpenAnyDoc, paste the link and press Decode; the text stays in your browser and is never sent anywhere."
     }
   ]
 }

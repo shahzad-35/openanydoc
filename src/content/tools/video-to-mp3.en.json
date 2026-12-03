@@ -2,22 +2,7 @@
   "title": "Video to MP3 – Pull the Audio Out of a Video | OpenAnyDoc",
   "description": "Video to MP3 from MP4, MOV, WebM or MKV at 128 to 320 kbps, or M4A, WAV and OGG, with an optional trim. One file at a time; the file stays on your device.",
   "heading": "Convert Video to MP3",
-  "subtitle": "Save the sound of an MP4, MOV, WebM or MKV video as an MP3 file; the video never leaves your device.",
-  "intro": "You recorded a lecture, a meeting or a voice note as a video and only need the sound, or you want one song out of a concert clip. OpenAnyDoc turns video to MP3 in your browser, so a private recording is not sent to a converter site on the way. Pick MP3 at 128, 192, 256 or 320 kbps, or M4A, WAV or OGG, and tick the box if you want only the part between two times. The player shows the video's length and its sound format before you start.",
-  "features": [
-    {
-      "title": "MP3 at 128 to 320 kbps",
-      "text": "Four bitrates: smaller files for speech, larger ones for music. 192 kbps is the starting choice."
-    },
-    {
-      "title": "M4A without re-encoding",
-      "text": "If the video's sound is AAC, as in most phone videos, choosing M4A copies it out unchanged."
-    },
-    {
-      "title": "Only the part you need",
-      "text": "Type a start and an end to keep one song or one answer instead of the whole soundtrack."
-    }
-  ],
+  "subtitle": "Save the sound of an MP4, MOV, WebM or MKV video as an MP3 file.",
   "stepsTitle": "How to convert a video to MP3",
   "steps": [
     {
@@ -32,17 +17,6 @@
       "title": "Save and download",
       "text": "Click Save as MP3, listen to the result on the page and download it."
     }
-  ],
-  "handlesTitle": "Videos it turns into MP3",
-  "handles": [
-    "Videos: MP4, MOV, WebM, MKV, M4V and 3GP files whose sound your browser can read.",
-    "Audio out: MP3 (128, 192, 256 or 320 kbps), M4A (AAC), WAV and OGG (Opus).",
-    "Part of the sound: a start and an end time, typed as minutes and seconds.",
-    "Names: holiday.mp4 becomes holiday.mp3."
-  ],
-  "whatHappens": [
-    "The picture is dropped and only the sound track is read. For MP3, the sound is always decoded and encoded again at the bitrate you choose, 192 kbps unless you change it.",
-    "The other formats can skip that step. M4A keeps AAC sound exactly as it is in the video and OGG keeps Opus sound the same way; sound in any other format is encoded to AAC or Opus. WAV stores the sound uncompressed, which makes the largest file."
   ],
   "comparison": {
     "title": "Getting the audio out of a video here and elsewhere",
@@ -126,14 +100,6 @@
     {
       "question": "Why does it say the video has no sound?",
       "answer": "The file has no sound track at all, which happens with screen recordings made without a microphone and clips saved muted. There is nothing to extract from it."
-    },
-    {
-      "question": "Can I convert several videos to MP3 at once?",
-      "answer": "No, video to MP3 works on one file at a time. Choose the next video when the first download is done."
-    },
-    {
-      "question": "Which browsers and phones does it work in?",
-      "answer": "Recent Chrome and Edge read and make the most formats, on a computer or a phone; Safari and Firefox work with most videos. If your browser can't read a video's sound format, the page names it and says what to try instead."
     }
   ]
 }

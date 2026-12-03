@@ -2,22 +2,7 @@
   "title": "Excel Formula List – Every Formula in a File | OpenAnyDoc",
   "description": "List every formula in an Excel workbook with its sheet, cell and current value. Filter by function and click to jump to the cell. Free, no upload.",
   "heading": "Excel Formula List: Every Formula in a Workbook",
-  "subtitle": "Drop an Excel file to list every formula on every sheet with its cell and value; nothing is uploaded.",
-  "intro": "See all the formulas in an Excel workbook in one list. The file opens in the Excel viewer with the Formulas panel already open: each formula is shown with its sheet, its cell address and the value it gives now. Type a function name such as SUM or VLOOKUP to filter the list, tick This sheet only to narrow it, and click a formula to go to its cell. Formulas on hidden sheets are listed too and marked as hidden. The file is read in your browser and never uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Every sheet in one list",
-      "text": "One list covers the whole workbook, hidden sheets included, so you do not click through the tabs to find a formula."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop an Excel file to list every formula on every sheet with its cell and value.",
   "stepsTitle": "How it works: list the formulas in a workbook",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Go to a cell",
       "text": "Click a formula to select its cell in the grid, on whichever sheet it is."
     }
-  ],
-  "handlesTitle": "What the formula list shows, and what it does not",
-  "handles": [
-    "Files: Excel workbooks (.xlsx, .xlsm), older .xls files and OpenDocument spreadsheets (.ods).",
-    "Listed for each formula: its sheet and cell address, the formula as written, and its current value.",
-    "Scope: every sheet, hidden sheets included, or only the sheet that is open.",
-    "Filter: any part of the formula's text, such as a function name; letter case is ignored.",
-    "Not included: an export of the list, and more than 2,000 formulas listed at a time."
   ],
   "limits": [
     "The first 2,000 formulas are listed; the count above the list is the full total, and the filter narrows it.",

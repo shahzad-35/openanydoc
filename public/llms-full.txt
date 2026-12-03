@@ -25,7 +25,7 @@ What it handles:
 - Which formats? Tables and text: .csv, .tsv, .tab, .parquet, .xlsx, .xls, .xlsm, .ods, .json, .jsonl and .txt. Documents: .docx, .dotx, .docm, .odt, .pptx, .ppsx, .potx, .pptm and .pdf. Pictures: .jpg, .png, .webp, .avif, .gif, .bmp, .heic, .tif and .svg. Videos: .mp4, .mov, .webm, .mkv, .m4v and .3gp (which ones play depends on the codecs in the browser). Word and PowerPoint files can be viewed, converted (to PDF, JPG and Markdown, and PowerPoint to video), merged, split, watermarked, compared and cleaned of metadata. Not old .doc or .ppt files.
 - Word to PDF? Yes: Word to PDF (https://www.openanydoc.com/en/word-to-pdf) saves .docx, .dotx, .docm and .odt documents as PDF pages at 200 dpi with searchable text, Arabic included, in the browser. Old .doc files: save them as .docx first.
 - Compress a PDF? Yes: Compress PDF (https://www.openanydoc.com/en/compress-pdf) re-saves the pictures inside as JPEG at quality 85, 70 or 50 (High quality, Balanced, Smallest), recompresses the rest without loss and removes unused objects; it shows the size before and after, and if the copy isn't smaller you keep the original. Picture resolution is not lowered.
-- How big a file? CSV has no fixed limit (a 120,000-row file opens in under a second; a warning above 50 MB). JSON up to 10 MB. Excel cell styles are read for files up to 8 MB.
+- How big a file? CSV has no fixed limit (a warning above 50 MB). JSON up to 10 MB. Excel cell styles are read for files up to 8 MB.
 - Arabic? The whole interface is in Arabic too (https://www.openanydoc.com/ar). CSV files in Windows-1256 are detected, and downloads add a UTF-8 byte order mark so Excel shows Arabic correctly.
 - Offline? Yes. The browser keeps each page and tool once you have used it (a service worker), so it works again with no network; a tool you have only looked at, without opening a file, may still need the network the first time. It can be installed as an app (Chrome, Edge, Android; Add to Home Screen on iPhone and iPad), which opens files from the desktop and takes files shared on Android.
 - Does it change my original file? No. Edits stay in the page's memory until you download a copy.
@@ -87,9 +87,7 @@ What it handles:
 - [CSV to JSON converter](https://www.openanydoc.com/en/csv-to-json): opens in the JSON viewer as an array of objects keyed by the header row
 - [JSON to CSV converter](https://www.openanydoc.com/en/json-to-csv): opens in the CSV viewer, nested objects flattened into dot-notation columns
 - [JSON escape, unescape and stringify](https://www.openanydoc.com/en/json-escape): turns a JSON document into one escaped string (quotes, backslashes, line breaks), unescapes a string from a log or an API response back into readable JSON, or copies the document as one quoted line for source code (the old /json-escape-unescape address redirects here)
-- [JSON minifier](https://www.openanydoc.com/en/json-minify): one click to one line, with the bytes saved shown; Format puts the indentation back
 - [Sort JSON keys](https://www.openanydoc.com/en/json-sort): object keys A–Z or Z–A on every level, natural number order, arrays keep their order
-- [JSON tree viewer](https://www.openanydoc.com/en/json-tree-viewer): collapsible tree opened two levels deep, search, copy a node's path
 - [JSON graph](https://www.openanydoc.com/en/json-graph): the document as connected boxes (up to 1,500), export as PNG or SVG
 - [Compare JSON](https://www.openanydoc.com/en/json-compare): differences by key and path against a second document, key order ignored by default
 - [JSON Schema generator and validator](https://www.openanydoc.com/en/json-schema): writes a draft 2020-12 schema from a document, or validates against a pasted schema
@@ -110,7 +108,7 @@ What it handles:
 - [Base64 encode / decode](https://www.openanydoc.com/en/base64-encode-decode): UTF-8 text or a file (TXT, JSON, XML, CSV, YAML, HTML, SVG, PNG, JPG, GIF, WebP, PDF, ZIP or BIN) to Base64 and back, URL-safe option
 - [URL encode / decode](https://www.openanydoc.com/en/url-encode-decode): a part of a URL or a whole URL, percent-encoded or decoded
 - [JWT decoder](https://www.openanydoc.com/en/jwt-decoder): header and payload as JSON, exp/iat/nbf as dates with "expired" or "valid for"; the signature is never verified and the token never sent
-- CSV and Excel to text, shown at once to copy or download: SQL INSERT ([CSV](https://www.openanydoc.com/en/csv-to-sql), [Excel](https://www.openanydoc.com/en/excel-to-sql)), XML ([CSV](https://www.openanydoc.com/en/csv-to-xml), [Excel](https://www.openanydoc.com/en/excel-to-xml)), YAML ([CSV](https://www.openanydoc.com/en/csv-to-yaml), [Excel](https://www.openanydoc.com/en/excel-to-yaml)), Markdown table ([CSV](https://www.openanydoc.com/en/csv-to-markdown), [Excel](https://www.openanydoc.com/en/excel-to-markdown)), HTML table ([CSV](https://www.openanydoc.com/en/csv-to-html), [Excel](https://www.openanydoc.com/en/excel-to-html)), LaTeX tabular ([CSV](https://www.openanydoc.com/en/csv-to-latex), [Excel](https://www.openanydoc.com/en/excel-to-latex)), fixed-width text ([CSV](https://www.openanydoc.com/en/csv-to-fixed-width), [Excel](https://www.openanydoc.com/en/excel-to-fixed-width)); an Excel sheet at a time, cells as Excel shows them
+- CSV or Excel to text, shown at once to copy or download, each page taking a CSV file or an Excel workbook: [SQL INSERT](https://www.openanydoc.com/en/csv-to-sql), [XML](https://www.openanydoc.com/en/csv-to-xml), [YAML](https://www.openanydoc.com/en/csv-to-yaml), Markdown table ([CSV](https://www.openanydoc.com/en/csv-to-markdown), [Excel](https://www.openanydoc.com/en/excel-to-markdown)), [HTML table](https://www.openanydoc.com/en/csv-to-html), [LaTeX tabular](https://www.openanydoc.com/en/csv-to-latex), [fixed-width text](https://www.openanydoc.com/en/csv-to-fixed-width); an Excel sheet at a time, cells as Excel shows them
 - To CSV, opened in the CSV viewer: [XML to CSV](https://www.openanydoc.com/en/xml-to-csv) (the first list of repeated elements), [YAML to CSV](https://www.openanydoc.com/en/yaml-to-csv), [HTML table to CSV](https://www.openanydoc.com/en/html-table-to-csv) (the largest table, spans repeated), [SQL to CSV](https://www.openanydoc.com/en/sql-to-csv) (CREATE TABLE and INSERT run in the browser; MySQL and pg_dump --inserts dumps tidied first)
 - [CSV validator](https://www.openanydoc.com/en/csv-validator): delimiter, encoding, BOM, line endings, rows and columns, every unclosed or undoubled quote with its row, uneven rows, mixed types, spaces and repeated rows
 - [Split CSV](https://www.openanydoc.com/en/split-csv) by rows or by size into a ZIP; [Merge CSV](https://www.openanydoc.com/en/merge-csv) (same column names, any order); [Compare CSV](https://www.openanydoc.com/en/compare-csv) by a key column (added, removed, changed rows)
@@ -172,8 +170,7 @@ What it handles:
 - [Compress image](https://www.openanydoc.com/en/compress-image): JPG, PNG, WebP and AVIF with a quality slider, before/after comparison and size saved
 - [Resize image](https://www.openanydoc.com/en/resize-image): pixels, percent, or Instagram, WhatsApp and passport photo sizes
 - [Crop image](https://www.openanydoc.com/en/crop-image): free, square, 4:3, 3:2, 16:9, 9:16, passport or a transparent circle
-- [Rotate image](https://www.openanydoc.com/en/rotate-image): 90 degrees left or right, 180 degrees, flip horizontally or vertically
-- [Flip image](https://www.openanydoc.com/en/flip-image): mirror pictures horizontally or vertically, several at once, with a preview
+- [Rotate or flip image](https://www.openanydoc.com/en/rotate-image): 90 degrees left or right, 180 degrees, mirror horizontally or vertically, several at once, with a preview
 - [Watermark image](https://www.openanydoc.com/en/watermark-image): text or logo, size, opacity, angle, nine positions or tiled
 - [Remove image metadata](https://www.openanydoc.com/en/remove-image-metadata): shows the GPS location, camera and date, then saves a clean copy (JPG, PNG and WebP pixels unchanged)
 - [Photo editor](https://www.openanydoc.com/en/photo-editor): brightness, contrast, saturation, warmth, seven filters and text, with undo
@@ -430,8 +427,7 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [عارض الصور](https://www.openanydoc.com/ar/image-viewer)
 - [عارض بيانات الصور](https://www.openanydoc.com/ar/image-metadata-viewer)
 - [قص الصورة](https://www.openanydoc.com/ar/crop-image)
-- [تدوير الصورة](https://www.openanydoc.com/ar/rotate-image)
-- [قلب الصورة](https://www.openanydoc.com/ar/flip-image)
+- [تدوير الصورة أو قلبها](https://www.openanydoc.com/ar/rotate-image)
 - [علامة مائية على الصور](https://www.openanydoc.com/ar/watermark-image)
 - [محرر الصور](https://www.openanydoc.com/ar/photo-editor)
 - [تحويل الصور](https://www.openanydoc.com/ar/convert-image)
@@ -445,9 +441,7 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [تنسيق JSON](https://www.openanydoc.com/ar/json-formatter)
 - [التحقق من JSON](https://www.openanydoc.com/ar/json-validator)
 - [تهريب JSON وفكه](https://www.openanydoc.com/ar/json-escape)
-- [تصغير JSON](https://www.openanydoc.com/ar/json-minify)
 - [ترتيب مفاتيح JSON](https://www.openanydoc.com/ar/json-sort)
-- [عارض شجرة JSON](https://www.openanydoc.com/ar/json-tree-viewer)
 - [رسم عقد JSON](https://www.openanydoc.com/ar/json-graph)
 - [مقارنة JSON](https://www.openanydoc.com/ar/json-compare)
 - [مخطط JSON](https://www.openanydoc.com/ar/json-schema)
@@ -469,20 +463,14 @@ Every page has an Arabic version under /ar with the same address, for example:
 - [إزالة القيم الفارغة من JSON](https://www.openanydoc.com/ar/json-remove-empty)
 - [فتح JSON من رابط](https://www.openanydoc.com/ar/open-json-from-url)
 - [تحويل JSON إلى Excel](https://www.openanydoc.com/ar/json-to-excel)
-- [CSV إلى SQL](https://www.openanydoc.com/ar/csv-to-sql)
-- [Excel إلى SQL](https://www.openanydoc.com/ar/excel-to-sql)
-- [CSV إلى XML](https://www.openanydoc.com/ar/csv-to-xml)
-- [Excel إلى XML](https://www.openanydoc.com/ar/excel-to-xml)
-- [CSV إلى YAML](https://www.openanydoc.com/ar/csv-to-yaml)
-- [Excel إلى YAML](https://www.openanydoc.com/ar/excel-to-yaml)
+- [CSV أو Excel إلى SQL](https://www.openanydoc.com/ar/csv-to-sql)
+- [CSV أو Excel إلى XML](https://www.openanydoc.com/ar/csv-to-xml)
+- [CSV أو Excel إلى YAML](https://www.openanydoc.com/ar/csv-to-yaml)
 - [CSV إلى Markdown](https://www.openanydoc.com/ar/csv-to-markdown)
 - [Excel إلى Markdown](https://www.openanydoc.com/ar/excel-to-markdown)
-- [CSV إلى HTML](https://www.openanydoc.com/ar/csv-to-html)
-- [Excel إلى HTML](https://www.openanydoc.com/ar/excel-to-html)
-- [CSV إلى LaTeX](https://www.openanydoc.com/ar/csv-to-latex)
-- [Excel إلى LaTeX](https://www.openanydoc.com/ar/excel-to-latex)
-- [CSV إلى نص بعرض ثابت](https://www.openanydoc.com/ar/csv-to-fixed-width)
-- [Excel إلى نص بعرض ثابت](https://www.openanydoc.com/ar/excel-to-fixed-width)
+- [CSV أو Excel إلى HTML](https://www.openanydoc.com/ar/csv-to-html)
+- [CSV أو Excel إلى LaTeX](https://www.openanydoc.com/ar/csv-to-latex)
+- [CSV أو Excel إلى نص بعرض ثابت](https://www.openanydoc.com/ar/csv-to-fixed-width)
 - [XML إلى CSV](https://www.openanydoc.com/ar/xml-to-csv)
 - [YAML إلى CSV](https://www.openanydoc.com/ar/yaml-to-csv)
 - [جدول HTML إلى CSV](https://www.openanydoc.com/ar/html-table-to-csv)
@@ -561,9 +549,9 @@ Every page has an Arabic version under /ar with the same address, for example:
 
 Measured on OpenAnyDoc's own pages on a laptop (checked 25 November 2026); results depend on the device.
 
-- CSV: a 120,000-row file opens in under a second, because only the rows on screen are drawn. There is no row limit of its own (Excel stops at 1,048,576 rows per sheet).
+- CSV: only the rows on screen are drawn. There is no row limit of its own (Excel stops at 1,048,576 rows per sheet).
 - Excel: a sheet with 100,000 rows opens in about three seconds. Cell styles are read for files up to 8 MB; larger workbooks open as values and formulas.
-- Text: a 46 MB text file shows its first lines in under half a second; above 2 million characters it opens in a fast read view.
+- Text: above 2 million characters a file opens in a fast read view.
 - JSON: files up to 10 MB open; larger files are refused before they are read.
 - CSV, Excel and text files over 50 MB show a warning first and still open if the device has the memory.
 - Upscale image: pictures up to 1,024 pixels on the long side for 2×, 512 for 4×.

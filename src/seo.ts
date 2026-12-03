@@ -47,7 +47,7 @@ export const pageSeo: Record<Locale, Record<string, PageSeo>> = {
       title: 'OpenAnyDoc – Open Any File Online, Free, Nothing Uploaded',
       description: 'OpenAnyDoc is a free online file viewer and editor: open CSV, Excel, JSON, Word, PowerPoint, PDF, image and video files in your browser. Nothing is uploaded.',
       heading: 'OpenAnyDoc: free online file viewer and editor, upload nothing',
-      intro: 'OpenAnyDoc (Open Any Doc) is a free online file viewer and editor. Drop a CSV, Excel, JSON or text file to edit it, view Word, PowerPoint and PDF files, or edit, sign and merge PDFs, right here in your browser, with no upload and no sign-up.',
+      intro: 'Open, edit and convert PDF, Word, Excel, CSV, JSON, image and video files right here in your browser, free and with no sign-up.',
     },
     '/about': {
       title: 'About OpenAnyDoc – Private Online File Viewer',
@@ -499,7 +499,7 @@ export const pageSeo: Record<Locale, Record<string, PageSeo>> = {
       intro: 'Free tools for tables and data files: open CSV, JSON, XML and YAML, convert between more than a dozen formats, clean, compare and query tables, and hide personal data, all in your browser with nothing uploaded.',
       linkText: 'Data tools',
       body: [
-        'Need to open a CSV without Excel? The CSV viewer shows a CSV or TSV file as a table you can sort, filter, search and edit, and the large CSV viewer opens files with more rows than an Excel sheet holds: a 120,000-row file opens in under a second on a laptop. The JSON viewer shows a file as a tree or a table, the XML viewer as a collapsible tree, and the YAML formatter finds errors by line and reformats the file.',
+        'Need to open a CSV without Excel? The CSV viewer shows a CSV or TSV file as a table you can sort, filter, search and edit, and the large CSV viewer opens files with more rows than an Excel sheet holds. The JSON viewer shows a file as a tree or a table, the XML viewer as a collapsible tree, and the YAML formatter finds errors by line and reformats the file.',
         'Need the data in another format? CSV and Excel files convert to JSON, SQL INSERT statements, XML, YAML, Markdown, HTML and LaTeX tables, or fixed-width text, and to each other. JSON converts to CSV with nested objects flattened into columns, to YAML, XML or compact TOON, and to types and classes for TypeScript, Python, Go, Java and C#. XML, YAML, HTML tables and SQL files turn back into CSV.',
         'Need to clean or check a file? The CSV validator reports every problem by row, and the JSON formatter and validator point to the exact line of a syntax error. Remove duplicates drops repeated rows, Change case fixes the letters of a column, Transpose flips rows and columns, Split CSV cuts a big file into smaller ones and Merge CSV joins files with the same header. Compare CSV shows which rows were added, removed or changed, and Change CSV encoding or Change CSV delimiter rewrites a file for the program that will read it.',
         'Need answers from the data? SQL on CSV runs standard queries on a table, Pivot table shows totals by the fields you pick, and Chart maker draws a chart from two columns and saves it as a picture.',
@@ -547,10 +547,10 @@ export const pageSeo: Record<Locale, Record<string, PageSeo>> = {
   },
   ar: {
     '/': {
-      title: 'OpenAnyDoc – عارض ملفات اون لاين مجاني بدون رفع',
+      title: 'OpenAnyDoc – عارض ومحرر ملفات اون لاين مجاني بدون رفع',
       description: 'OpenAnyDoc عارض ملفات اون لاين مجاني: افتح ملفات CSV واكسل وJSON ووورد وبوربوينت وPDF والصور والفيديو في متصفحك وعدّلها، بلا برامج ولا تسجيل، ولا تُرفع ملفاتك.',
       heading: 'OpenAnyDoc: عارض ومحرر ملفات اون لاين مجاني بدون رفع',
-      intro: 'OpenAnyDoc عارض ومحرر ملفات اون لاين مجاني. أفلِت ملف CSV أو Excel أو JSON أو ملفًا نصيًا لتعدّله، أو اعرض ملفات Word وPowerPoint وPDF، أو عدّل ملفات PDF ووقّعها وادمجها، هنا في متصفحك مباشرة، بدون رفع وبدون تسجيل.',
+      intro: 'افتح ملفات PDF وWord وExcel وCSV وJSON والصور والفيديو وعدّلها وحوّلها هنا في متصفحك، مجانًا ودون تسجيل.',
     },
     '/about': {
       title: 'عن OpenAnyDoc – عارض ملفات خاص اون لاين',
@@ -1002,7 +1002,7 @@ export const pageSeo: Record<Locale, Record<string, PageSeo>> = {
       intro: 'أدوات مجانية للجداول وملفات البيانات: افتح CSV وJSON وXML وYAML، وحوّل بين أكثر من اثنتي عشرة صيغة، ونظّف الجداول وقارنها واستعلم عنها، وأخفِ البيانات الشخصية، كل ذلك في متصفحك دون رفع أي شيء.',
       linkText: 'أدوات البيانات',
       body: [
-        'تريد فتح ملف CSV بدون اكسل؟ يعرض عارض CSV ملف CSV أو TSV جدولًا يمكنك ترتيبه وتصفيته والبحث فيه وتعديله، ويفتح عارض ملفات CSV الكبيرة ملفات فيها صفوف أكثر مما تتسع له ورقة اكسل: يُفتح ملف من 120,000 صف في أقل من ثانية على حاسوب محمول. ويعرض عارض JSON الملف شجرةً أو جدولًا، وعارض XML شجرةً قابلة للطي، ويجد منسّق YAML الأخطاء بأرقام أسطرها ويعيد تنسيق الملف.',
+        'تريد فتح ملف CSV بدون اكسل؟ يعرض عارض CSV ملف CSV أو TSV جدولًا يمكنك ترتيبه وتصفيته والبحث فيه وتعديله، ويفتح عارض ملفات CSV الكبيرة ملفات فيها صفوف أكثر مما تتسع له ورقة اكسل. ويعرض عارض JSON الملف شجرةً أو جدولًا، وعارض XML شجرةً قابلة للطي، ويجد منسّق YAML الأخطاء بأرقام أسطرها ويعيد تنسيق الملف.',
         'تحتاج البيانات بصيغة أخرى؟ تتحول ملفات CSV واكسل إلى JSON، وإلى جمل SQL INSERT، وXML وYAML، وجداول Markdown وHTML وLaTeX، ونص بعرض ثابت، وإلى بعضها بعضًا. ويتحول JSON إلى CSV مع تسطيح الكائنات المتداخلة في أعمدة، وإلى YAML أو XML أو TOON المختصرة، وإلى أنواع وأصناف للغات TypeScript وPython وGo وJava وC#. وتعود ملفات XML وYAML وجداول HTML وملفات SQL إلى CSV.',
         'تريد تنظيف ملف أو التحقق منه؟ يقدّم مدقّق CSV تقريرًا بكل مشكلة وصفّها، ويشير منسّق JSON ومدقّقه إلى سطر الخطأ بالضبط. وتحذف أداة إزالة التكرار الصفوف المكررة، وتصلح أداة تغيير حالة الأحرف حروف عمود كامل، وتقلب أداة التبديل الصفوف والأعمدة، ويقسّم «تقسيم CSV» ملفًا كبيرًا إلى ملفات أصغر، ويجمع «دمج CSV» ملفات لها صف العناوين نفسه. وتبيّن «مقارنة CSV» الصفوف المضافة والمحذوفة والمعدّلة، وتعيد أداتا تغيير ترميز CSV وتغيير فاصله كتابة الملف للبرنامج الذي سيقرؤه.',
         'تريد إجابات من البيانات؟ يشغّل «SQL على CSV» استعلامات قياسية على الجدول، ويعرض الجدول المحوري المجاميع حسب الحقول التي تختارها، ويرسم صانع المخططات مخططًا من عمودين ويحفظه صورة.',
@@ -1066,7 +1066,7 @@ for (const locale of ['en', 'ar'] as const) {
 export function setToolPageWords(locale: Locale, slug: string, content: ToolContent) {
   const path = `/${slug}`
   toolContent[locale][slug] = content
-  pageSeo[locale][path] = { title: content.title, description: content.description, heading: content.heading, intro: content.intro ?? content.subtitle, answer: content.subtitle, linkText: pageSeo[locale][path].linkText }
+  pageSeo[locale][path] = { title: content.title, description: content.description, heading: content.heading, intro: content.subtitle, answer: content.subtitle, linkText: pageSeo[locale][path].linkText }
 }
 
 export async function loadToolPageWords(locale: Locale, path: string) {
@@ -1090,8 +1090,9 @@ export const registryPagesWithShareImage = [...liveTools.map(toolPath), ...liveH
 
 export function getShareImage(locale: Locale, address: string) {
   const imageAddress = pagesWithShareImage.includes(address) || registryPagesWithShareImage.includes(address) ? address : '/'
+  const heading = pageSeo[locale][imageAddress].heading
   return {
     path: `/og/${locale}-${imageAddress === '/' ? 'home' : imageAddress.slice(1)}.png`,
-    alt: `${SITE_NAME}: ${pageSeo[locale][imageAddress].heading}`,
+    alt: heading.startsWith(SITE_NAME) ? heading : `${SITE_NAME}: ${heading}`,
   }
 }

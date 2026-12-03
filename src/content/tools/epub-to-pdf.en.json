@@ -2,22 +2,7 @@
   "title": "ePub to PDF Converter – Free, No Upload | OpenAnyDoc",
   "description": "Convert an EPUB book to PDF in your browser: each chapter on new A4 or Letter pages, text you can still select and search. Free, and nothing is uploaded.",
   "heading": "ePub to PDF",
-  "subtitle": "Turn an .epub book into a PDF with selectable text, one chapter after another on A4 or Letter pages; nothing is uploaded.",
-  "intro": "Convert an ePub book to PDF when you need to print it, send it to someone without an e-book app, or read it in a PDF reader. Each chapter of the book starts on a new page and flows onto A4 or Letter pages with its headings, lists, tables and pictures, in a clean layout made for paper. The text in the PDF can still be selected, searched and copied, Arabic included. The whole conversion runs in your browser, so the book never leaves your device.",
-  "features": [
-    {
-      "title": "Text you can still search",
-      "text": "Every page keeps an invisible text layer, so the PDF can be searched, selected and copied like the book."
-    },
-    {
-      "title": "Made for paper",
-      "text": "A4 or Letter pages with print margins, and each chapter starts on a new page."
-    },
-    {
-      "title": "Private",
-      "text": "The book is converted by your own browser and never sent to a server."
-    }
-  ],
+  "subtitle": "Turn an .epub book into a PDF with selectable text, one chapter after another on A4 or Letter pages.",
   "stepsTitle": "How it works: convert ePub to PDF",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Download the PDF",
       "text": "Check the preview, then download the PDF or pass it to the next tool, such as Merge PDF or Add page numbers."
     }
-  ],
-  "handlesTitle": "What ePub to PDF handles",
-  "handles": [
-    "Files: EPUB 2 and EPUB 3 books (.epub) without DRM.",
-    "Content: headings, paragraphs, lists, tables, links and pictures, in the book's reading order.",
-    "Arabic and other right-to-left books, kept in their own direction.",
-    "Pages: A4 or Letter, with each chapter starting on a new page."
   ],
   "limits": [
     "The PDF uses a clean page layout, not the book's own fonts and colours, because e-books size their text for screens.",

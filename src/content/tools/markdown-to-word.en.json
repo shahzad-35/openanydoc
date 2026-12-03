@@ -2,22 +2,7 @@
   "title": "Markdown to Word – Convert .md to DOCX Free | OpenAnyDoc",
   "description": "Convert Markdown to a Word document in your browser: headings, lists, tables, links and code become real Word formatting. Free, no upload.",
   "heading": "Markdown to Word",
-  "subtitle": "Paste Markdown or open a .md file and download an editable Word document with real headings, lists and tables; nothing is uploaded.",
-  "intro": "Convert Markdown to DOCX online: type or paste your text, or open a .md, .markdown or .txt file, and GitHub-style Markdown becomes a Word document. # headings become Word's Heading 1 to 6, so the navigation pane and a table of contents work; bulleted and numbered lists keep their levels, tables become Word tables, links stay clickable, quotes are indented and code is set in a monospaced font on grey. Arabic paragraphs are set right to left. The text is converted in your browser and never uploaded, and nothing is fetched from the web.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your text is converted by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Real Word headings",
-      "text": "Headings become Word's Heading 1 to 6, so the navigation pane and a table of contents work at once."
-    },
-    {
-      "title": "Paste or open",
-      "text": "Paste Markdown straight into the box, or open a .md file to fill it, and edit it before you convert."
-    }
-  ],
+  "subtitle": "Paste Markdown or open a .md file and download an editable Word document with real headings, lists and tables.",
   "stepsTitle": "How to convert Markdown to Word",
   "steps": [
     {
@@ -33,29 +18,12 @@
       "text": "Download the .docx file and edit it in Word, LibreOffice, Google Docs or Pages."
     }
   ],
-  "handlesTitle": "What Markdown to Word handles",
-  "handles": [
-    "Files: .md, .markdown and .txt, or Markdown you type or paste.",
-    "Headings, paragraphs, bold, italic, strikethrough, links and inline code.",
-    "Bulleted and numbered lists with nested levels, tables, code blocks, block quotes and horizontal rules.",
-    "Arabic and English, each paragraph in its own direction."
-  ],
   "limits": [
     "Pictures from web addresses are left out, because nothing is fetched from the web; only pictures written into the text as data are kept.",
     "Only GitHub-style Markdown is read: maths, diagrams and other editor extensions stay as plain text.",
     "The document uses a plain look (Calibri 11); your Markdown editor's theme, fonts and colours are not carried over.",
-    "Files up to 10 MB are opened; a larger file shows a message instead."
-  ],
-  "worksBest": [
-    "README files and notes",
-    "Documentation with headings and tables",
-    "Answers copied from a chatbot",
-    "Meeting notes and outlines"
-  ],
-  "mayNotKeep": [
-    "Pictures linked from web addresses",
-    "Maths and diagrams",
-    "Your editor's theme, fonts and colours"
+    "Files up to 10 MB are opened; a larger file shows a message instead.",
+    "May not keep: Pictures linked from web addresses; Maths and diagrams; Your editor's theme, fonts and colours."
   ],
   "faqTitle": "Markdown to Word: questions",
   "faq": [
@@ -86,10 +54,7 @@
         "text": "Markdown to PDF",
         "path": "/markdown-to-pdf"
       }
-    },
-    {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

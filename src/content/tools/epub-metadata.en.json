@@ -2,22 +2,7 @@
   "title": "Edit ePub Metadata – Title, Author, Cover | OpenAnyDoc",
   "description": "Change an EPUB book's title, author, language, publisher, description and cover in your browser and save a new .epub. Free, and nothing is uploaded.",
   "heading": "Edit ePub Metadata",
-  "subtitle": "Change an .epub book's title, author, language and cover, then save a new copy; the book stays on your device.",
-  "intro": "A book shows up in your library as \"Unknown\", with a missing cover or the wrong author. Open the .epub here to see the details saved in the book, change the title, author, language, publisher and description, add or replace the cover picture, and save a new .epub. Everything else in the book, its chapters, styles and pictures, is kept byte for byte. The editing happens in your browser, so the book is never uploaded.",
-  "features": [
-    {
-      "title": "The details that libraries show",
-      "text": "Title, author, language, publisher and description, plus the cover picture e-book apps use as the thumbnail."
-    },
-    {
-      "title": "Nothing else changes",
-      "text": "Chapters, styles, fonts and pictures are copied as they are; only the package's details are rewritten."
-    },
-    {
-      "title": "Private",
-      "text": "The book is edited by your own browser and never sent to a server."
-    }
-  ],
+  "subtitle": "Change an .epub book's title, author, language and cover, then save a new copy.",
   "stepsTitle": "How it works: edit ePub details",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Save the new ePub",
       "text": "Press Save the new ePub and download the copy, or open it in the ePub reader."
     }
-  ],
-  "handlesTitle": "What the ePub metadata editor handles",
-  "handles": [
-    "Files: EPUB 2 and EPUB 3 books (.epub) without DRM.",
-    "Fields: title, author, language, publisher and description.",
-    "Cover: add or replace it with a JPG or PNG picture; EPUB 2 and EPUB 3 cover markers are both written.",
-    "The saved book keeps the order the standard asks for, so e-book apps accept it."
   ],
   "limits": [
     "Several authors are saved as one author entry, written as you type them.",

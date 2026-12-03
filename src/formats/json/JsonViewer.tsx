@@ -116,8 +116,7 @@ type WorkbenchNotice =
   | { kind: 'done'; title: string; detail: string }
   // Opened from /json-escape: the step that fits what was opened (Unescape for a string, else Escape), and Stringify.
   | { kind: 'escapeMode' }
-  // Opened from /json-minify or /json-sort: that page's step, one click away.
-  | { kind: 'minifyMode' }
+  // Opened from /json-sort: that page's step, one click away.
   | { kind: 'sortMode' }
   | null
 
@@ -132,16 +131,14 @@ function toYamlInput(value: OrderedJsonValue): unknown {
 }
 
 // What each landing page of the JSON viewer (src/viewers.ts, `openedFrom`) opens on: its notice, its tab, an open JSONPath query,
-// or a step taken as soon as the file is read (validate, expand the tree, show a conversion, Repair's preview, the "Remove empty
+// or a step taken as soon as the file is read (validate, show a conversion, Repair's preview, the "Remove empty
 // values" dialog). Keeps each page's mode its own. /jsonl-viewer and /json5-viewer need no row: their files' own format sets the notice.
-type JsonPageMode = { notice?: 'formatterHint' | 'escapeMode' | 'minifyMode' | 'sortMode'; view?: StructureView; query?: string; onOpen?: 'validate' | 'expandTwoLevels' | 'repair' | 'removeEmpties' | TextTarget }
+type JsonPageMode = { notice?: 'formatterHint' | 'escapeMode' | 'sortMode'; view?: StructureView; query?: string; onOpen?: 'validate' | 'repair' | 'removeEmpties' | TextTarget }
 const jsonPageModes: Record<string, JsonPageMode> = {
   '/json-formatter': { notice: 'formatterHint' },
   '/json-validator': { onOpen: 'validate' },
   '/json-escape': { notice: 'escapeMode' },
-  '/json-minify': { notice: 'minifyMode' },
   '/json-sort': { notice: 'sortMode' },
-  '/json-tree-viewer': { onOpen: 'expandTwoLevels' },
   '/json-graph': { view: 'graph' },
   '/json-compare': { view: 'compare' },
   '/json-schema': { view: 'schema' },
@@ -668,7 +665,6 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
     if (pageMode.onOpen === undefined || parseResult === null || hasRunPageStepRef.current) return
     hasRunPageStepRef.current = true
     if (pageMode.onOpen === 'validate') void validateNow()
-    else if (pageMode.onOpen === 'expandTwoLevels') expandToLevel(2)
     else if (pageMode.onOpen === 'repair') repairText()
     else if (pageMode.onOpen === 'removeEmpties') {
       if (parseResult.status === 'ok') setOpenDialog({ kind: 'empties' })
@@ -1184,20 +1180,6 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
               </button>{' '}
               <button className="btn sm" type="button" id="stringify-button" disabled={root === null} onClick={() => void copyAsStringLiteral()}>
                 {t('json.escape.stringifyButton')}
-              </button>
-            </>
-          ),
-        }
-      case 'minifyMode':
-        return {
-          className: 'info',
-          icon: 'sparkle',
-          canUndo: false,
-          content: (
-            <>
-              {t('json.minifyMode.text')}{' '}
-              <button className="btn sm primary" type="button" id="minify-mode-button" disabled={root === null} onClick={() => void minifyDocument()}>
-                {t('json.minifyMode.button')}
               </button>
             </>
           ),

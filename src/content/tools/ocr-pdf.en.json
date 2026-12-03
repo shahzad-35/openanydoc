@@ -2,22 +2,7 @@
   "title": "Make a Scanned PDF Searchable – Free OCR | OpenAnyDoc",
   "description": "Make a scanned PDF searchable, free, with OCR for English, Arabic or both. The first use needs a connection for the reader; the file stays on your device.",
   "heading": "Make a Scanned PDF Searchable",
-  "subtitle": "Turn a scanned PDF into one you can search, select and copy, in English or Arabic; the file stays on your device.",
-  "intro": "The contract came back from the scanner as a PDF of pictures: Ctrl+F finds nothing and no sentence can be copied out. OpenAnyDoc's OCR PDF tool lets you make a scanned PDF searchable for free in your browser, which matters when the scan is an ID, a bank letter or a signed agreement you would rather not hand to a server. Pages that are pictures are read by text recognition on your device, and the words found are laid over each page as invisible text. The pages look exactly as before, but search finds words, text can be copied, and PDF to text or PDF to Word can now read the file. Pick English, Arabic, or Arabic and English for pages that mix the two.",
-  "features": [
-    {
-      "title": "Arabic and English together",
-      "text": "Choose English, Arabic, or Arabic and English for pages that mix both, such as a bilingual contract or form."
-    },
-    {
-      "title": "The scan itself is untouched",
-      "text": "The page pictures are not redrawn or compressed again. An invisible text layer is added to the same pages."
-    },
-    {
-      "title": "Skips pages that have text",
-      "text": "With Leave pages that already have text ticked, a page that already carries text is passed over, so a mixed file is not read twice."
-    }
-  ],
+  "subtitle": "Turn a scanned PDF into one you can search, select and copy, in English or Arabic.",
   "stepsTitle": "How to make a scanned PDF searchable",
   "steps": [
     {
@@ -36,18 +21,6 @@
       "title": "Download",
       "text": "Download the copy, whose name ends in -searchable, and search it in any PDF reader."
     }
-  ],
-  "handlesTitle": "What OCR PDF handles",
-  "handles": [
-    "Scanned pages and phone photos of paper saved as PDF, in English, Arabic or both.",
-    "Mixed files: pages that already have text are left alone unless you untick the box.",
-    "Slightly tilted scans: each word follows the slope of its line.",
-    "Turned and cropped pages: the words are placed as the page is shown.",
-    "Long files: pages are read one at a time on your device."
-  ],
-  "whatHappens": [
-    "Each page without text is drawn at 250 dots per inch and read by an on-device text recognition model. Every word it is reasonably sure of is written into the PDF as invisible text at the place where it sits on the page; words it is unsure of are left out instead of guessed.",
-    "The file you chose is the one that is saved: its pictures, page sizes and existing text stay as they are, and only the text layer is added. The model and the data for the language you choose are read from this site on first use (up to about 7 MB) and then kept by your browser."
   ],
   "limits": [
     "Text recognition makes mistakes, more so on blurry, small or handwritten text. Check the names, numbers and dates that matter.",
@@ -87,20 +60,12 @@
       "answer": "The text reader and the data for the language you choose, up to about 7 MB (English alone is about 6 MB), are read from this site itself the first time. Your browser keeps them, and your PDF is not sent anywhere at any point."
     },
     {
-      "question": "Does it read handwriting?",
-      "answer": "Not reliably. It is made for printed text, and handwriting usually comes out wrong."
-    },
-    {
       "question": "How do I get the text out afterwards?",
       "answer": "Open the searchable PDF in PDF to text, or in PDF to Word when you want to edit it.",
       "link": {
         "text": "PDF to text",
         "path": "/pdf-to-text"
       }
-    },
-    {
-      "question": "Why were no words found on my pages?",
-      "answer": "Usually the language is wrong or the scan is too faint: check the Language of the text choice, or scan again more sharply. If every page already has text, untick Leave pages that already have text to read them again."
     }
   ]
 }

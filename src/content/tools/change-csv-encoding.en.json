@@ -3,21 +3,6 @@
   "description": "Convert a CSV file to UTF-8, UTF-8 with BOM, UTF-16 or Windows-1256 and fix Arabic that shows as question marks in Excel. Free, no upload.",
   "heading": "Change CSV Encoding",
   "subtitle": "Save a CSV as UTF-8 with BOM, UTF-16 or Windows-1256 so Arabic letters show correctly in Excel.",
-  "intro": "Change the encoding of a CSV file online without uploading it. When Arabic text opens in Excel as question marks or gibberish, the file's encoding is usually the cause: the encoding of your file is detected, a preview shows whether the letters read right, and you save a copy as UTF-8 with BOM, which Excel reads correctly, or as UTF-8, UTF-16 LE or Windows-1256 for the system that imports it.",
-  "features": [
-    {
-      "title": "See it before you save",
-      "text": "A preview of the first rows shows whether the letters read right with the encoding you picked."
-    },
-    {
-      "title": "Private",
-      "text": "Your file is converted by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, converting keeps working without an internet connection."
-    }
-  ],
   "stepsTitle": "How it works: change the encoding of a CSV file",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Download",
       "text": "Download the converted copy. The original file on your device is not changed."
     }
-  ],
-  "handlesTitle": "What Change CSV Encoding handles",
-  "handles": [
-    "Reads: UTF-8 with or without a BOM, UTF-16 (found by its byte order mark, or chosen by hand), and, for files that are not valid UTF-8, Windows-1256 for Arabic and Windows-1252 for Western European text.",
-    "Override: choose the input encoding yourself when detection is wrong.",
-    "Writes: UTF-8, UTF-8 with BOM, UTF-16 LE and Windows-1256.",
-    "Preview: the first rows as they will read, before you download.",
-    "Content: cells, delimiters and quotes stay exactly as they are; only the encoding changes."
   ],
   "limits": [
     "Detection covers UTF-8, UTF-16 (only with a byte order mark), Windows-1256 and Windows-1252; for UTF-16 without a byte order mark or another encoding, pick the input encoding by hand.",
@@ -75,10 +52,6 @@
     {
       "question": "Does it change my data?",
       "answer": "No. Cells, delimiters and quotes stay as they are; only the way the letters are stored changes."
-    },
-    {
-      "question": "How do I save a CSV as UTF-8 with BOM so Excel shows Arabic?",
-      "answer": "Open the CSV, check that the letters read correctly in the preview, choose UTF-8 with BOM and download the copy; Excel then opens it with the Arabic intact. OpenAnyDoc converts the file in your browser without uploading it."
     }
   ]
 }

@@ -2,22 +2,7 @@
   "title": "Watermark Word Document – DRAFT or CONFIDENTIAL | OpenAnyDoc",
   "description": "Add a text watermark like CONFIDENTIAL or DRAFT behind every page of a Word document, in your browser. A real Word watermark. Free, no upload.",
   "heading": "Add a watermark to Word",
-  "subtitle": "Put CONFIDENTIAL, DRAFT or your own text behind every page of a Word document; nothing is uploaded.",
-  "intro": "Watermark a DOCX file without Word: keep CONFIDENTIAL or type DRAFT or your own text, choose diagonal or horizontal and a colour, and download. The watermark sits behind the text on every page and is a real Word watermark in the header, so it can be removed later in Word under Design → Watermark. Documents with a different first-page header get it on the first page too. The file is changed in your browser and never uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your document is changed by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "A real Word watermark",
-      "text": "It sits in the header like one made in Word, so it can be removed later in Word."
-    },
-    {
-      "title": "Your text, your look",
-      "text": "CONFIDENTIAL, DRAFT or your own words, diagonal or horizontal, in the colour you choose."
-    }
-  ],
+  "subtitle": "Put CONFIDENTIAL, DRAFT or your own text behind every page of a Word document.",
   "stepsTitle": "How to add a watermark to a Word document",
   "steps": [
     {
@@ -33,27 +18,11 @@
       "text": "Click Add watermark and download the Word document."
     }
   ],
-  "handlesTitle": "What Watermark Word handles",
-  "handles": [
-    "Files: .docx documents (Word 2007 and later).",
-    "Text: CONFIDENTIAL, DRAFT or your own words.",
-    "Look: diagonal or horizontal, in grey, red or blue.",
-    "Pages: every page, including a first page with its own header."
-  ],
   "limits": [
     "Text watermarks only: a picture or logo can't be used as a watermark.",
     "The watermark is in the header, so anyone with Word can remove it under Design → Watermark.",
-    "Old .doc files can't be read; save them as .docx first."
-  ],
-  "worksBest": [
-    "Drafts sent for review",
-    "Confidential reports and contracts",
-    "Sample or copy documents"
-  ],
-  "mayNotKeep": [
-    "Logo or picture watermarks",
-    "A watermark that can't be removed",
-    "Old .doc files"
+    "Old .doc files can't be read; save them as .docx first.",
+    "May not keep: Logo or picture watermarks; A watermark that can't be removed; Old .doc files."
   ],
   "faqTitle": "Watermark Word: questions",
   "faq": [
@@ -81,5 +50,6 @@
       "question": "Does it work with .doc files?",
       "answer": "No. Old .doc files can't be read; save them as .docx in Word or LibreOffice first."
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

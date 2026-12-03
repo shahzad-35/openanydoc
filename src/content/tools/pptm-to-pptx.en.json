@@ -2,22 +2,7 @@
   "title": "PPTM to PPTX – Remove Macros from PowerPoint | OpenAnyDoc",
   "description": "Convert a macro-enabled PPTM to a normal PPTX in your browser: the macros are removed without being run, and the slides stay as they were. No upload.",
   "heading": "PPTM to PPTX",
-  "subtitle": "Remove the macros from a macro-enabled PowerPoint file and save it as a normal .pptx; nothing is uploaded.",
-  "intro": "Convert PPTM to PPTX without PowerPoint: the macros, that is the VBA project and its signature, are taken out of the file and it is saved as a normal .pptx. The macros are never run or read, and the slides, speaker notes and media stay exactly as they were. Macro-enabled templates and shows (.potm, .ppsm) are saved as .pptx too. If a file has no macros, the page says so. Your file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is handled by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Macros never run",
-      "text": "The macros are removed without being run or read."
-    },
-    {
-      "title": "Slides unchanged",
-      "text": "Slides, speaker notes, pictures, video and audio stay exactly as they were."
-    }
-  ],
+  "subtitle": "Remove the macros from a macro-enabled PowerPoint file and save it as a normal .pptx.",
   "stepsTitle": "How to convert PPTM to PPTX",
   "steps": [
     {
@@ -33,27 +18,11 @@
       "text": "Download the normal .pptx file."
     }
   ],
-  "handlesTitle": "What PPTM to PPTX handles",
-  "handles": [
-    "Macro-enabled PowerPoint files: .pptm, .potm and .ppsm.",
-    "Removed: the VBA project and its signature.",
-    "Kept: slides, speaker notes, pictures, video and audio.",
-    "Result: a normal .pptx file, or a note when the file has no macros."
-  ],
   "limits": [
     "Buttons and actions that ran macros will do nothing afterwards.",
     "The macros are removed, not kept or shown; this page can't read or convert them.",
-    "Old .ppt and .pps files can't be read; save them as .pptx first."
-  ],
-  "worksBest": [
-    "Sharing a deck without its macros",
-    "Templates saved as .potm",
-    "Shows saved as .ppsm"
-  ],
-  "mayNotKeep": [
-    "Macros and their code",
-    "The macro signature",
-    "Buttons that ran macros"
+    "Old .ppt and .pps files can't be read; save them as .pptx first.",
+    "May not keep: Macros and their code; The macro signature; Buttons that ran macros."
   ],
   "faqTitle": "PPTM to PPTX: questions",
   "faq": [
@@ -84,10 +53,7 @@
         "text": "PowerPoint viewer",
         "path": "/powerpoint-viewer"
       }
-    },
-    {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

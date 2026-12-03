@@ -2,22 +2,7 @@
   "title": "Remove Duplicate Lines – Keep the First of Each | OpenAnyDoc",
   "description": "Remove duplicate lines from a text file or pasted list: the first of each line stays, in its original order. Or keep only the repeated lines. No upload.",
   "heading": "Remove Duplicate Lines from a Text File or List",
-  "subtitle": "Drop a text file or paste a list, then remove its repeated lines; nothing is uploaded.",
-  "intro": "Remove duplicate lines in your browser. Your .txt file or pasted list opens in the text editor with the Duplicates group marked in the toolbar. Remove duplicate lines keeps the first copy of every line and leaves the order alone; Only duplicate lines does the opposite and shows which lines were repeated. Nothing is removed until you click, every step can be undone, and you download the cleaned list as a text file.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your list is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "The order is kept",
-      "text": "The first copy of each line stays where it was, so the list does not need to be sorted first and is not reordered."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop a text file or paste a list, then remove its repeated lines.",
   "stepsTitle": "How it works: remove repeated lines from text",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Download",
       "text": "The status line shows how many lines are left. Click Download to save them as a .txt file; the file on your device is never changed."
     }
-  ],
-  "handlesTitle": "How duplicate lines are found",
-  "handles": [
-    "Input: plain text .txt files and pasted text, one item per line.",
-    "Remove duplicate lines: the first copy of each line is kept, wherever the other copies are in the text.",
-    "Only duplicate lines: each line that occurs more than once is kept once, in the order it first appears; lines that occur once are removed.",
-    "Ignore case: makes Remove duplicate lines treat capital and small letters as the same.",
-    "A selection: only the lines the selection touches are checked; the rest of the text stays as it is."
   ],
   "limits": [
     "Lines must match exactly: an extra space at the end or a different spelling makes two lines different. Trim the spaces first with the Clean tools.",
@@ -76,10 +53,6 @@
     {
       "question": "Why is a line that looks the same still there?",
       "answer": "It is probably not identical: a space or tab at the end, or a different invisible character, makes it a different line. Trim trailing spaces in the Clean menu, then remove duplicates again."
-    },
-    {
-      "question": "How do I see which lines were repeated?",
-      "answer": "Click Only duplicate lines. The text is replaced by one copy of each line that occurred more than once; Undo brings everything back."
     },
     {
       "question": "How do I remove duplicate rows from a CSV or Excel file?",

@@ -2,22 +2,7 @@
   "title": "Blur Faces in a Photo – Free, No Upload | OpenAnyDoc",
   "description": "Blur or pixelate faces in a photo in your browser: faces are found automatically, and you can add or skip any area. Free, nothing is uploaded.",
   "heading": "Blur faces",
-  "subtitle": "Hide the faces in a photo with blur or large squares, found automatically on your device; nothing is uploaded.",
-  "intro": "Blur faces in a photo before you share it: a small face detector runs in your browser and marks every face it finds. Click a face to leave it clear, drag over anything it missed (a face in the crowd, a name badge, a number plate), choose blur or pixelate and the strength, then save. The first time, the detector (about 5 MB with its runtime) is loaded from this site and kept by your browser.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Faces are found on your device; the photo never goes to a server, which matters most for photos of people."
-    },
-    {
-      "title": "Automatic, then yours",
-      "text": "Faces are marked for you; leave any of them clear or add areas by hand."
-    },
-    {
-      "title": "Blur or pixelate",
-      "text": "A soft blur or large squares, as strong as you need."
-    }
-  ],
+  "subtitle": "Hide the faces in a photo with blur or large squares, found automatically on your device.",
   "stepsTitle": "How to blur faces in a photo",
   "steps": [
     {
@@ -36,13 +21,6 @@
       "title": "Save",
       "text": "Click Hide and download the photo."
     }
-  ],
-  "handlesTitle": "What Blur faces handles",
-  "handles": [
-    "Faces found automatically, small faces in large photos included.",
-    "Any area hidden by hand: badges, number plates, screens.",
-    "Blur or pixelate, at the strength you choose.",
-    "JPG, PNG, WebP and HEIC photos; saved in the same format (HEIC as JPG)."
   ],
   "limits": [
     "Face detection misses some faces (side views, masks, very small or dark faces); check the photo and add areas by hand.",
@@ -78,10 +56,6 @@
     {
       "question": "Is it really free?",
       "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I blur a face in a photo?",
-      "answer": "Open the photo, check that each face is marked, choose blur or pixelate and the strength, then click Hide and download the result. OpenAnyDoc finds the faces in your browser, so the photo is never uploaded, and you can drag a box over any face it missed."
     }
   ]
 }

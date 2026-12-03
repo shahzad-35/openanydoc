@@ -2,22 +2,7 @@
   "title": "HTML to PDF – Saved or Pasted HTML to Pages | OpenAnyDoc",
   "description": "HTML to PDF from an .html file or pasted code: headings, tables and inline styles on A4 or Letter. Style sheets are dropped; the file stays on your device.",
   "heading": "HTML to PDF",
-  "subtitle": "Paste HTML or open an .html file and download A4 or Letter PDF pages with searchable text; the file stays on your device.",
-  "intro": "You have an .html file: an invoice a system exported, a report a script wrote, or an email saved from your mail program. OpenAnyDoc converts HTML to PDF from the file itself or from pasted code, on the page size you choose, when all you need is a document to send or print. Headings, paragraphs, lists, tables with merged cells, links, bold, italic, underline, code and quotes are laid out on A4 or Letter with 0.75-inch margins. The page works on the HTML you give it and never opens a web address.",
-  "features": [
-    {
-      "title": "Inline styles kept",
-      "text": "Colours, fonts and sizes set in an element's own style attribute show in the PDF. That suits HTML written with inline styles, such as many exported invoices and saved emails."
-    },
-    {
-      "title": "Cleaned before it is drawn",
-      "text": "Scripts, frames, forms, style sheets and event handlers are removed first, so nothing in the file runs and nothing is requested."
-    },
-    {
-      "title": "Text you can search",
-      "text": "An invisible text layer sits over every page, so the PDF can be searched, selected and copied in a PDF reader, Arabic included."
-    }
-  ],
+  "subtitle": "Paste HTML or open an .html file and download A4 or Letter PDF pages with searchable text.",
   "stepsTitle": "How to convert HTML to PDF",
   "steps": [
     {
@@ -37,36 +22,13 @@
       "text": "Look at the preview, then download the PDF under the file's name."
     }
   ],
-  "handlesTitle": "What HTML to PDF handles",
-  "handles": [
-    "Files: .html and .htm up to 10 MB, or HTML you paste.",
-    "Headings, paragraphs, lists, links, tables with merged cells, code and quotes.",
-    "Inline style attributes: colours, fonts and sizes set on the elements.",
-    "Pictures embedded in the HTML as data: addresses.",
-    "Arabic and English, each paragraph and table cell in its own direction."
-  ],
-  "whatHappens": [
-    "The HTML is parsed and cleaned: scripts, frames, forms, <style> blocks, linked style sheets and event handlers are removed, and pictures, video and sound that point to a web address are dropped. What is left is laid out at the width of the page's text area and cut into pages between lines, table rows and pictures.",
-    "Each page is drawn as a JPEG picture at 200 dots per inch, and its words are written over the picture as an invisible text layer. The PDF is a printout of the cleaned HTML, not a live copy of a web page."
-  ],
   "limits": [
     "Style sheets (<style> blocks and linked CSS) are removed and only inline style attributes are kept, so a page styled with classes looks plain.",
     "Scripts do not run, so content a page builds with JavaScript is missing.",
     "Pictures from web addresses are left out; only pictures embedded as data are kept.",
     "Pages are pictures at 200 dpi with their text laid over them; links are not clickable and there are no page numbers.",
-    "A file over 10 MB is not opened; the page shows a message instead."
-  ],
-  "worksBest": [
-    "HTML you wrote or exported yourself",
-    "Reports and invoices built with inline styles",
-    "Saved articles and help pages",
-    "Simple pages with headings and tables"
-  ],
-  "mayNotKeep": [
-    "Page styles from style sheets",
-    "Pictures linked from web addresses",
-    "Clickable links",
-    "Content drawn by scripts"
+    "A file over 10 MB is not opened; the page shows a message instead.",
+    "May not keep: Page styles from style sheets; Pictures linked from web addresses; Clickable links; Content drawn by scripts."
   ],
   "faqTitle": "HTML to PDF: questions",
   "faq": [
@@ -91,10 +53,6 @@
       "answer": "The file's scripts, frames, forms and event handlers are removed before anything is drawn, and nothing in it is requested from the web. What you get is a picture of its text and tables with a text layer."
     },
     {
-      "question": "Why are the pictures missing?",
-      "answer": "A picture that points to a web address is dropped, because nothing is fetched. Pictures embedded in the HTML as data: addresses are kept."
-    },
-    {
       "question": "Can I get an editable document instead?",
       "answer": "Yes. HTML to Word makes a .docx with Word's own headings, lists and tables that you can edit.",
       "link": {
@@ -102,5 +60,6 @@
         "path": "/html-to-word"
       }
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

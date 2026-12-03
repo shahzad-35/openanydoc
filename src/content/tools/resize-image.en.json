@@ -2,22 +2,7 @@
   "title": "Resize Image – Pixels, Percent, Passport Size | OpenAnyDoc",
   "description": "Resize pictures in your browser by pixels, by percent or to ready sizes for Instagram, WhatsApp and passport photos. Many at once, free, no upload.",
   "heading": "Resize Images Online",
-  "subtitle": "Change a picture's size in pixels, by percent or to a ready size; nothing is uploaded.",
-  "intro": "Resize pictures to an exact width and height, by a percentage, or to a ready size: Instagram square, portrait and story, a WhatsApp profile photo, or common passport photo sizes at 300 dpi. Keep the aspect ratio on to avoid stretching; ready sizes fill the frame by trimming the edges evenly. Resizing uses the Lanczos filter for sharp results.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your pictures are read and changed by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "Ready sizes",
-      "text": "Instagram, WhatsApp and passport photo sizes in one list, filled without stretching."
-    },
-    {
-      "title": "Many at once",
-      "text": "Add as many pictures as you like; one result downloads as a picture, several as one ZIP file."
-    }
-  ],
+  "subtitle": "Change a picture's size in pixels, by percent or to a ready size.",
   "stepsTitle": "How to resize pictures",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Resize and download",
       "text": "Click Resize pictures and download the result, or a ZIP of all of them."
     }
-  ],
-  "handlesTitle": "What Resize image handles",
-  "handles": [
-    "Pixels: any width and height up to 16,384 px, with the aspect ratio kept or not.",
-    "Percent: from 5% to 200% of each picture's size.",
-    "Social: Instagram 1080 × 1080, 1080 × 1350 and 1080 × 1920; WhatsApp 500 × 500.",
-    "Passport photos at 300 dpi: US 2 × 2 in, UK and EU 35 × 45 mm, Saudi Arabia 4 × 6 cm, India 35 × 45 mm."
   ],
   "limits": [
     "Passport sizes are common sizes, not official checks: confirm the issuing office's current rules for background, head size and print.",
@@ -70,10 +48,6 @@
     {
       "question": "Is it really free?",
       "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I resize a picture?",
-      "answer": "Set a new width and height, or a percentage, in an image app and save a copy: Preview on a Mac can (checked 24 November 2026). OpenAnyDoc resizes one or many pictures in your browser on any device, by pixels, percent or a ready size, without uploading them."
     }
   ]
 }

@@ -2,22 +2,7 @@
   "title": "Upscale Image Online – Enlarge 2× or 4× | OpenAnyDoc",
   "description": "Upscale a picture 2× or 4× in your browser with a model that adds detail instead of blurring it. JPG, PNG, WebP and HEIC. Free, nothing is uploaded.",
   "heading": "Upscale image (beta)",
-  "subtitle": "Make a small picture two or four times larger with sharper detail than a plain resize; nothing is uploaded.",
-  "intro": "Upscale an image online without sending it anywhere: a super-resolution AI model runs in your browser and redraws the picture at twice the size, guessing fine detail where a normal resize only blurs. Choose 4× to run it twice. It works best on small photos, logos and screenshots. The first time, the model (1.4 MB, plus its 4 MB runtime) is loaded from this site and kept by your browser.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The picture is enlarged on your device; it never goes to a server."
-    },
-    {
-      "title": "Sharper than resizing",
-      "text": "Edges and textures are redrawn, not just stretched."
-    },
-    {
-      "title": "2× or 4×",
-      "text": "Twice or four times the width and height."
-    }
-  ],
+  "subtitle": "Make a small picture two or four times larger with sharper detail than a plain resize.",
   "stepsTitle": "How to upscale an image",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Upscale and download",
       "text": "Click Upscale, wait while each part is drawn, and download the result."
     }
-  ],
-  "handlesTitle": "What Upscale image handles",
-  "handles": [
-    "Small photos, logos, icons and screenshots.",
-    "2× in one pass, 4× in two.",
-    "JPG, PNG, WebP and HEIC; saved in the same format (HEIC as JPG).",
-    "Pictures up to 1,024 pixels on the long side for 2×, 512 for 4×."
   ],
   "limits": [
     "It is a small model that runs on your device: it sharpens, but can't invent detail that was never there, and faces or text may look painted.",
@@ -74,10 +52,6 @@
     {
       "question": "Is it really free?",
       "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
-    },
-    {
-      "question": "How do I make a picture bigger without losing quality?",
-      "answer": "Enlarge a small picture with an AI upscaler, which redraws edges and fine detail, instead of a plain resize, which only stretches the pixels and blurs them. In OpenAnyDoc, choose the picture and 2× or 4×; the model runs in your browser and the picture is never uploaded."
     }
   ]
 }

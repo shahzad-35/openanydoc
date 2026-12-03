@@ -2,22 +2,7 @@
   "title": "HTML Table to CSV Converter – Free, No Upload | OpenAnyDoc",
   "description": "Convert an HTML table to CSV in your browser: open an .html file or paste HTML, and its largest table becomes an editable CSV. Scripts never run.",
   "heading": "HTML Table to CSV: Web Tables to a Sheet",
-  "subtitle": "Drop an HTML file or paste HTML and its largest table opens as CSV; nothing is uploaded.",
-  "intro": "Convert an HTML table to CSV in your browser: drop an .html or .htm file, or paste HTML, and the largest table on the page (the one with the most cells) opens in the CSV viewer. Header cells become column names, merged cells are filled in, and links and formatting become plain text. Scripts in the HTML never run, and nothing is uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Merged cells filled",
-      "text": "A cell that spans rows or columns repeats its value in every cell it covers, so the table stays even."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop an HTML file or paste HTML and its largest table opens as CSV.",
   "stepsTitle": "How it works: convert an HTML table to CSV",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Download",
       "text": "Download saves a .csv file; the viewer can also save it as Excel, Markdown, HTML or SQL."
     }
-  ],
-  "handlesTitle": "What the HTML table converter handles",
-  "handles": [
-    "Input: .html and .htm files, or pasted HTML.",
-    "Table: the largest <table> on the page, counted by cells.",
-    "Header: the first row of the table, usually its <th> cells.",
-    "Merged cells: colspan and rowspan repeat the value in each cell they cover.",
-    "Content: links and formatting become plain text, and scripts never run."
   ],
   "limits": [
     "Only one table is converted, the largest; to convert another, paste only that table's HTML.",
@@ -74,10 +51,6 @@
     {
       "question": "Do scripts in the HTML run?",
       "answer": "No. The HTML is read as data to find the table, so no script, style or picture in it is loaded or run."
-    },
-    {
-      "question": "How do I copy a table from a website into a CSV file?",
-      "answer": "Save the web page as an .html file, or copy the table's HTML, and open it in OpenAnyDoc's HTML table to CSV converter; the largest table becomes rows and columns you can download as a .csv file. Excel and Google Sheets open that file, and the HTML is read in your browser without being uploaded."
     }
   ]
 }

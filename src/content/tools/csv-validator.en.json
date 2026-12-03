@@ -2,22 +2,7 @@
   "title": "CSV Validator – Check CSV Files for Errors | OpenAnyDoc",
   "description": "CSV validator: check a CSV file's delimiter, encoding, line endings and row lengths, find unclosed quotes and mixed types, then fix them. No upload.",
   "heading": "CSV Validator: Find and Fix CSV Errors",
-  "subtitle": "Drop a CSV file for a report on its format and every problem by row; nothing is uploaded.",
-  "intro": "Validate a CSV file in your browser: it opens on the Issues panel with a file report (delimiter, encoding, byte order mark, line endings, rows and columns) and every parse problem with its row, such as unclosed quotes or rows with more or fewer fields than the header. Health checks flag mixed types, extra spaces and repeated rows, with one-click fixes. Nothing is uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "One-click fixes",
-      "text": "Trim spaces at either end of cells or remove repeated rows in one click, then download the fixed file."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop a CSV file for a report on its format and every problem by row.",
   "stepsTitle": "How it works: validate a CSV file",
   "steps": [
     {
@@ -37,27 +22,11 @@
       "text": "Edit cells in place, use Trim or Remove for the health checks, then download the fixed file."
     }
   ],
-  "example": {
-    "title": "Example: why this CSV opens wrong",
-    "scenario": "A CSV export opens with rows merged or cut short, and someone needs to find out which line is broken before sending it on.",
-    "beforeLabel": "broken.csv",
-    "before": "id,name,city,amount\n1,Chloé Martin,Lyon,182.50\n2,\"Jonas Weber,Graz,39.90\n3, Inês Costa ,Porto,410.00\n4,Hugo Bernard,Bilbao\n5,Greta Ito,Turin,233.15,extra\n6,Farid Haddad,Leeds,n/a\n6,Farid Haddad,Leeds,n/a",
-    "afterLabel": "The report",
-    "after": "File report: 2 rows × 4 columns · delimiter: Comma · encoding: UTF-8\nRow 3: a quote is opened but never closed\nRow 2 has 2 of 4 fields\nname: 1 cell starts or ends with a space\nNo duplicate rows"
-  },
   "screenshot": {
     "alt": "The CSV viewer with the Issues panel listing a quote that is never closed, a row with missing fields, a cell with a stray space and no duplicate rows",
     "caption": "The report names each problem with its row, with Go to and Trim where a fix exists.",
     "image": "csv-validator"
   },
-  "handlesTitle": "What the CSV validator checks",
-  "handles": [
-    "Delimiter: detected from the file and shown in the report.",
-    "Encoding: UTF-8, UTF-16, or, when the file is not valid UTF-8, Windows-1256 (Arabic) or Windows-1252 (Western European); the byte order mark is reported.",
-    "Line endings: CRLF or LF.",
-    "Parse problems: unclosed quotes, and rows with more or fewer fields than the header, each with its row.",
-    "Health checks: mixed types in a column, spaces at either end of cells, repeated rows."
-  ],
   "limits": [
     "It checks the file's structure and contents, not a schema: there are no rules for required columns or allowed values.",
     "Mixed types are flagged for columns that are mostly numbers or dates with a few other values."
@@ -87,10 +56,6 @@
     {
       "question": "Can I validate a CSV against a schema?",
       "answer": "No. There are no rules for required columns, value formats or allowed values; it checks the file's structure and its contents."
-    },
-    {
-      "question": "How do I check a CSV file for errors?",
-      "answer": "Open the CSV and read its report: the delimiter, encoding and row and column counts, every row that breaks the format, such as one with too many fields, then mixed types, extra spaces and repeated rows. OpenAnyDoc checks it in your browser without uploading it, and you can fix cells in place and download the fixed file."
     }
   ]
 }

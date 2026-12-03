@@ -2,22 +2,7 @@
   "title": "Screen Recorder – Record Your Screen Free | OpenAnyDoc",
   "description": "Record your screen, a window or a browser tab with its sound and your microphone, in your browser. No sign-up, no watermark and nothing uploaded.",
   "heading": "Free Online Screen Recorder",
-  "subtitle": "Record your screen, a window or a tab with sound and save it as a video; nothing is uploaded.",
-  "intro": "Record a bug report, a short tutorial or a walkthrough for a colleague without installing anything. Choose the whole screen, one window or a browser tab, add the tab's sound and your microphone if you want them, and pause whenever you need a break. When you stop, the video plays on the page so you can check it before you download it. If you end sharing from the browser's own bar, the recording stops and is saved the same way.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "The recording is made by your own browser and stays on this device until you download it. Nothing is sent to a server."
-    },
-    {
-      "title": "Sound and voice together",
-      "text": "Record the sound of a tab or the screen and your microphone at the same time, mixed into one sound track."
-    },
-    {
-      "title": "No watermark, no limit",
-      "text": "No account, no logo stamped on the video and no time limit beyond your device's memory."
-    }
-  ],
+  "subtitle": "Record your screen, a window or a tab with sound and save it as a video.",
   "stepsTitle": "How to record your screen",
   "steps": [
     {
@@ -36,13 +21,6 @@
       "title": "Check and download",
       "text": "Play the video on the page and download it as an MP4 or WebM file."
     }
-  ],
-  "handlesTitle": "What the screen recorder handles",
-  "handles": [
-    "Sources: the whole screen, one window or a single browser tab, as your browser offers them.",
-    "Sound: the tab's or the screen's sound, your microphone, or both mixed into one track.",
-    "Format: MP4 (H.264) where your browser can make it, otherwise WebM (VP9 or VP8); the page tells you which before you start.",
-    "Controls: start, pause, resume and stop, with a running timer."
   ],
   "limits": [
     "Screen recording works in desktop browsers. Phones and tablets don't let web pages record the screen; use the system's own screen recorder there.",

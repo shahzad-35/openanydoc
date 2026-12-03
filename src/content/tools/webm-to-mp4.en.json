@@ -2,22 +2,7 @@
   "title": "WebM to MP4 – Convert Screen Recordings Free | OpenAnyDoc",
   "description": "Convert WebM screen recordings and web videos to MP4 with H.264 and AAC, for PowerPoint, iPhone and editors. In your browser, with no upload.",
   "heading": "Convert WebM to MP4",
-  "subtitle": "Make a WebM screen recording or web video into an MP4 that PowerPoint, iPhones and editors accept; nothing is uploaded.",
-  "intro": "Browser screen recorders, meeting tools and many websites save video as WebM. It plays in a browser, but PowerPoint, iMovie, older TVs and some upload forms want MP4. WebM holds VP8, VP9 or AV1 picture and Opus sound, none of which an MP4 player expects, so this page re-encodes a standard WebM (VP8, VP9 or AV1): the picture becomes H.264 and the sound AAC. A screen recording with sharp text keeps it sharp, and the progress bar shows how far along it is.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Screen recordings often show emails, chats and documents. They are converted by your browser and never leave your device."
-    },
-    {
-      "title": "Made for other apps",
-      "text": "The MP4 has H.264 picture and AAC sound, so PowerPoint, iMovie, Premiere and iPhones open it."
-    },
-    {
-      "title": "Same size and timing",
-      "text": "The MP4 keeps the recording's picture size and frame rate, so text, cursor and clicks look as they did."
-    }
-  ],
+  "subtitle": "Make a WebM screen recording or web video into an MP4 that PowerPoint, iPhones and editors accept.",
   "stepsTitle": "How to convert WebM to MP4",
   "steps": [
     {
@@ -32,12 +17,6 @@
       "title": "Download",
       "text": "Play the MP4 on the page to check it, then download it."
     }
-  ],
-  "handlesTitle": "WebM files it converts",
-  "handles": [
-    "WebM from browser screen recorders, meeting and capture tools, and websites.",
-    "VP8, VP9 and AV1 picture, re-encoded to H.264.",
-    "Opus and Vorbis sound, re-encoded to AAC; silent recordings stay silent."
   ],
   "limits": [
     "The picture of a standard WebM (VP8, VP9 or AV1) is re-encoded, so a long recording takes longer than a copy would.",

@@ -2,22 +2,7 @@
   "title": "Extract Pages from a PDF – Save as a New PDF | OpenAnyDoc",
   "description": "Extract pages from a PDF free: click their thumbnails and save one PDF or one PDF per page. They keep the original order; the file stays on your device.",
   "heading": "Extract pages from a PDF for free",
-  "subtitle": "Click the pages you want and save them as a new PDF; the file stays on your device.",
-  "intro": "The bank statement runs to twelve pages and the landlord asked for one. With OpenAnyDoc you can extract pages from a PDF for free, in your browser, on whatever computer you are at, a shared one included, because nothing is installed and the file is not sent anywhere. Every page appears as a numbered thumbnail: click the ones you want, then Extract pages. They are saved as one new PDF, or tick One PDF per page (ZIP) to get each as its own file.",
-  "features": [
-    {
-      "title": "Pick pages by looking at them",
-      "text": "Click thumbnails instead of typing numbers. Shift+click takes a run of pages, and a counter shows how many are selected."
-    },
-    {
-      "title": "One PDF, or one per page",
-      "text": "The selected pages go into a single PDF. Tick One PDF per page (ZIP) for separate files."
-    },
-    {
-      "title": "Only what you picked is inside",
-      "text": "The new PDF is built from the selected pages alone; the text and pictures of the other pages are not in the file."
-    }
-  ],
+  "subtitle": "Click the pages you want and save them as a new PDF.",
   "stepsTitle": "How to extract pages from a PDF",
   "steps": [
     {
@@ -36,18 +21,6 @@
       "title": "Check and download",
       "text": "Check the preview and download. The name carries the pages, such as statement-pages-2,4-6.pdf."
     }
-  ],
-  "handlesTitle": "What Extract PDF pages handles",
-  "handles": [
-    "A single page, a few scattered pages or a long run: Select all and Select none are there too.",
-    "Two kinds of result: one PDF with the chosen pages, or one PDF per page in a ZIP, named statement-page-3.pdf and so on.",
-    "Forms: fields on the extracted pages stay fillable.",
-    "PDFs that only restrict printing or copying: pages are extracted, and the new PDF has no restrictions.",
-    "Large files: there is no fixed size ceiling, only your device's memory. Over 50 MB the page warns you and still tries."
-  ],
-  "whatHappens": [
-    "The selected pages are copied into a new PDF, each with its text, fonts, pictures, web links, form fields, size and rotation. Nothing is compressed again, so the pages look as they did.",
-    "Pages you did not select are not copied, and nothing that only they used ends up in the file. Bookmarks, the title and author details, and links that jump to another page are not carried over."
   ],
   "limits": [
     "Pages come out in the order they have in the original, whatever order you clicked them in. To reorder them, pass the result to Organize PDF.",
@@ -80,14 +53,6 @@
         "text": "Organize PDF",
         "path": "/organize-pdf"
       }
-    },
-    {
-      "question": "Do the other pages stay hidden inside the new file?",
-      "answer": "No. Only the pages you selected are copied, so the rest of the document is not in the new PDF."
-    },
-    {
-      "question": "Will the pages look different after extracting?",
-      "answer": "No. Each page is copied as it is, so text stays sharp and selectable and pictures are not compressed again."
     },
     {
       "question": "Can I extract pages from a password-protected PDF?",

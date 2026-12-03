@@ -2,22 +2,7 @@
   "title": "Word Outline Viewer – See a Document's Headings | OpenAnyDoc",
   "description": "See the outline of a Word document: every heading in a side panel, indented by level. Click a heading to jump to its section. Free, no upload.",
   "heading": "Word Outline: A Document's Headings as a List",
-  "subtitle": "Drop a Word file to see its headings as an outline and jump to any section; nothing is uploaded.",
-  "intro": "Get the structure of a long Word document at a glance. The file opens with the Headings panel beside the pages: every heading is listed in order and indented by its level, like the navigation pane in Word. Click a heading to go to that section, and as you scroll the panel marks the heading you are under. It works for Word files and OpenDocument text, in English and Arabic, and the file never leaves your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Jump to any section",
-      "text": "Click a heading in the outline and the document scrolls to it."
-    },
-    {
-      "title": "Shows where you are",
-      "text": "While you scroll, the outline marks the heading of the section on screen."
-    }
-  ],
+  "subtitle": "Drop a Word file to see its headings as an outline and jump to any section.",
   "stepsTitle": "How it works: see the outline of a Word document",
   "steps": [
     {
@@ -32,14 +17,6 @@
       "title": "Jump to a section",
       "text": "Click a heading to scroll the document to it."
     }
-  ],
-  "handlesTitle": "What the outline shows, and what it does not",
-  "handles": [
-    "Files: Word documents (.docx), templates (.dotx), macro-enabled documents (.docm, macros are never run) and OpenDocument text (.odt).",
-    "Listed: paragraphs with the Title or Heading 1 to 9 styles and styles based on them; in .odt files, the document's headings.",
-    "Shown: the headings in order, indented by level, with how many there are.",
-    "On the page: a click scrolls to the heading, and the heading of the section on screen is marked.",
-    "Not included: moving, renaming or collapsing headings."
   ],
   "limits": [
     "The outline is built from heading styles (Heading 1 to 9 and Title). Text that is only made bold or larger is not listed.",

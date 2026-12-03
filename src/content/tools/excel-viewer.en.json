@@ -2,42 +2,8 @@
   "title": "Excel Viewer Online – Edit Cells and Formulas | OpenAnyDoc",
   "description": "Excel viewer online: .xlsx, .xls and .ods with every sheet, editable cells and live formulas. Charts are not kept on save; the file stays on your device.",
   "heading": "Excel Viewer Online",
-  "subtitle": "Drop a workbook to see every sheet, edit cells and save it in the same format; the file stays on your device.",
-  "intro": "A supplier sends a price list as .xlsx, or an old report turns up as .xls, and the computer you are on has no Excel licence. OpenAnyDoc is an Excel viewer online that opens the workbook in your browser. Every sheet is a tab, with its number formats, merged cells, frozen panes and notes; hidden rows, columns and sheets can be shown. Switch to Edit to change values and formulas, which recalculate as you type, then save the workbook in the format it came in. Charts, pictures and pivot tables are not carried into the saved copy, so keep the original when a file has them.",
-  "features": [
-    {
-      "title": "Formulas that recalculate",
-      "text": "Change a cell and the formulas that depend on it show the new result, for common functions such as SUM, IF, COUNTIF, VLOOKUP and INDEX/MATCH."
-    },
-    {
-      "title": "Saved in the file's own format",
-      "text": "An .xlsx is saved as .xlsx, an .xls as .xls, an .ods as .ods. The file you opened is never overwritten; the save is a new download."
-    },
-    {
-      "title": "Nothing stays hidden",
-      "text": "Show hidden rows, columns and sheets, switch every cell to its formula, or list all formulas in the workbook before you trust its numbers."
-    }
-  ],
+  "subtitle": "Drop a workbook to see every sheet, edit cells and save it in the same format.",
   "stepsTitle": "How it works: open, check, edit and save a workbook",
-  "useWhen": [
-    "Someone sent you an .xlsx and you don't have Excel or Office.",
-    "You need to fix a few cells and send the workbook back in the same format.",
-    "You want to look through every sheet, formulas included, before sharing it."
-  ],
-  "useInstead": [
-    {
-      "text": "The file is a plain .csv export",
-      "path": "/csv-viewer"
-    },
-    {
-      "text": "You need the data as CSV",
-      "path": "/excel-to-csv"
-    },
-    {
-      "text": "A sheet is locked against editing",
-      "path": "/unprotect-excel"
-    }
-  ],
   "steps": [
     {
       "title": "Drop the workbook on the page",
@@ -55,20 +21,6 @@
       "title": "Save the workbook",
       "text": "The save icon downloads the edited workbook in the same format. A note tells you what that format keeps."
     }
-  ],
-  "handlesTitle": "What the Excel viewer handles",
-  "handles": [
-    "Files: .xlsx, .xls (Excel 97 to 2003), .xlsm (macro-enabled) and .ods (OpenDocument), with every sheet.",
-    "Display: number, date, percentage and currency formats, merged cells, frozen panes, notes and links; fonts, colours and fills in .xlsx and .xlsm files up to 8 MB.",
-    "Hidden content: hidden rows and columns with Show hidden rows and columns, and hidden sheets.",
-    "Editing: values and formulas, rows, columns and sheets, merged cells and number formats; in .xlsx files also bold, italic, colours, fills and alignment.",
-    "Checking: column filters and a column profile, Show formulas, search across all sheets, and a comparison of two sheets or two workbooks.",
-    "Output: the workbook in its own format, every sheet as CSV in one ZIP, one file per sheet, or print and save as PDF.",
-    "Macros: an .xlsm opens like any workbook and Workbook info says that it contains macros. They are never run."
-  ],
-  "whatHappens": [
-    "Saving writes a new workbook in the format the file came in: .xlsx, .xls, .xlsm or .ods. Values, formulas with their latest results, number formats, merged cells, column widths and sheet names are written back.",
-    "Fonts, colours, borders and frozen panes are written only to .xlsx files. Charts, pictures, pivot tables, conditional formats, data validation, defined names and macros are not carried into the saved copy, so keep the original when a workbook has any of them."
   ],
   "screenshot": {
     "alt": "The Excel viewer showing a workbook with its sheet tabs, formulas and merged cells, and the formatting toolbar",
@@ -198,26 +150,6 @@
       }
     },
     {
-      "question": "Can I edit it or only view it?",
-      "answer": "You can edit it. Switch to Edit to change values and formulas, insert or delete rows, columns and sheets, merge cells and change number formats, then save the workbook as .xlsx, .xls, .xlsm or .ods, whichever it was."
-    },
-    {
-      "question": "Will I lose formatting when I save the workbook?",
-      "answer": "In an .xlsx file, bold, colours, fonts, borders and alignment are kept along with merged cells, number formats and column widths. In .xls, .ods and .xlsm files the cell styles are not saved. Charts, pictures and macros are not kept in any format."
-    },
-    {
-      "question": "Do formulas recalculate when I edit a cell?",
-      "answer": "Yes. After you change a cell, the formulas that depend on it show the new result. A formula with a function that is not supported keeps the result saved in the file."
-    },
-    {
-      "question": "Can I open an old .xls file or an .ods spreadsheet?",
-      "answer": "Yes. An .xls from Excel 97 to 2003 and an .ods from LibreOffice open the same way and are saved back in their own format. Their fonts and colours are not shown, only values, formulas and number formats."
-    },
-    {
-      "question": "Is there a file size limit?",
-      "answer": "There is no fixed limit, except that a workbook that unpacks to more than 1 GB is refused. In our test a sheet with 100,000 rows opened in about 2.8 seconds on a laptop, and files over 50 MB show a warning first."
-    },
-    {
       "question": "Why does Arabic turn into symbols when a sheet saved as CSV is opened in Excel?",
       "answer": "A CSV is plain text that does not say which encoding it uses, so the program opening it has to guess, and a wrong guess shows Arabic letters as symbols. The guide broken Arabic in a CSV shows how to fix the file.",
       "link": {
@@ -225,5 +157,10 @@
         "path": "/fix-arabic-csv-in-excel"
       }
     }
+  ],
+  "seeAlso": [
+    "/csv-viewer",
+    "/excel-to-csv",
+    "/unprotect-excel"
   ]
 }

@@ -2,22 +2,7 @@
   "title": "Merge Excel Files – Combine XLSX, No Upload | OpenAnyDoc",
   "description": "Merge Excel files into one workbook in your browser: every sheet kept as its own tab, with formulas and formatting from .xlsx. Free, no upload.",
   "heading": "Merge Excel files",
-  "subtitle": "Combine several Excel workbooks into one .xlsx file, every sheet as its own tab, right in your browser; nothing is uploaded.",
-  "intro": "Merge Excel files online for monthly reports, regional sheets or exports from different systems: choose two or more workbooks in the order you want, and every sheet of every file becomes its own sheet in one .xlsx file. From .xlsx and .xlsm files the values, formulas, formatting, column widths and merged cells come along; from .xls, .ods and .csv files the values do. Sheets with the same name get a number so nothing is overwritten. Your files never leave your device.",
-  "features": [
-    {
-      "title": "Every sheet kept",
-      "text": "Each sheet of each file becomes its own sheet in the merged workbook, in the order the files were chosen."
-    },
-    {
-      "title": "Formatting kept",
-      "text": "From .xlsx and .xlsm files, formulas, formatting, column widths and merged cells come along."
-    },
-    {
-      "title": "Private",
-      "text": "Your files are joined by your own browser and never sent to a server, so nobody else sees them."
-    }
-  ],
+  "subtitle": "Combine several Excel workbooks into one .xlsx file, every sheet as its own tab, right in your browser.",
   "stepsTitle": "How to merge Excel files",
   "steps": [
     {
@@ -33,28 +18,11 @@
       "text": "Click Merge and download one .xlsx file with every sheet."
     }
   ],
-  "handlesTitle": "What Merge Excel handles",
-  "handles": [
-    "Files: .xlsx, .xlsm, .xls, .ods and .csv, two or more at a time.",
-    "Values, formulas, formatting, column widths and merged cells from .xlsx and .xlsm files.",
-    "Values from .xls, .ods and .csv files.",
-    "Sheets with the same name, which get a number instead of overwriting each other."
-  ],
   "limits": [
     "Charts, pictures, pivot tables and macros are not carried over.",
     "From .xls, .ods and .csv files the values, formulas, merged cells and column widths are copied, not the formatting.",
-    "Formulas that point to another sheet keep the original sheet name, which may change if that sheet was renamed in the merge."
-  ],
-  "worksBest": [
-    "Monthly or regional reports with the same layout",
-    "Exports from different systems gathered in one file",
-    ".xlsx workbooks with formulas and formatting"
-  ],
-  "mayNotKeep": [
-    "Charts and pictures",
-    "Pivot tables",
-    "Macros",
-    "Formatting from .xls, .ods and .csv files"
+    "Formulas that point to another sheet keep the original sheet name, which may change if that sheet was renamed in the merge.",
+    "May not keep: Charts and pictures; Pivot tables; Macros; Formatting from .xls, .ods and .csv files."
   ],
   "faqTitle": "Merge Excel: questions",
   "faq": [
@@ -85,10 +53,7 @@
         "text": "Merge CSV",
         "path": "/merge-csv"
       }
-    },
-    {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
     }
-  ]
+  ],
+  "reportsBadConversions": true
 }

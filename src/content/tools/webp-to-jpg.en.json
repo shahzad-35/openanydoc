@@ -2,22 +2,7 @@
   "title": "WebP to JPG – Convert WebP Images Free | OpenAnyDoc",
   "description": "Convert WebP pictures saved from websites to JPG in your browser, so they open in every app. Many at once, transparency on white. Free, nothing uploaded.",
   "heading": "Convert WebP to JPG",
-  "subtitle": "Turn WebP pictures from the web into JPG that every app opens; nothing is uploaded.",
-  "intro": "Pictures saved from websites often arrive as WebP, which some photo apps, printers and upload forms still refuse. Convert them to JPG here: choose the quality, add as many as you like, and transparent parts are placed on white. The conversion runs in your browser, so the pictures never leave your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your pictures are read and changed by your own browser and never sent to a server, so nobody else sees them."
-    },
-    {
-      "title": "Opens everywhere",
-      "text": "JPG works in every app, printer and upload form that turns WebP away."
-    },
-    {
-      "title": "Many at once",
-      "text": "Add as many pictures as you like; one result downloads as a picture, several as one ZIP file."
-    }
-  ],
+  "subtitle": "Turn WebP pictures from the web into JPG that every app opens.",
   "stepsTitle": "How to convert WebP to JPG",
   "steps": [
     {
@@ -32,13 +17,6 @@
       "title": "Convert and download",
       "text": "Click Convert and download the JPG, or a ZIP of all of them."
     }
-  ],
-  "handlesTitle": "What WebP to JPG handles",
-  "handles": [
-    "Files: still WebP pictures, lossy or lossless.",
-    "Transparency: placed on a white background, because JPG has none.",
-    "Output: JPG at the quality you choose, at full size.",
-    "Batch: many pictures in one ZIP."
   ],
   "limits": [
     "Animated WebP files become a still picture of their first frame.",
@@ -74,10 +52,6 @@
     {
       "question": "What is a WebP file?",
       "answer": "A WebP file is a picture format made for the web: it is smaller than JPG or PNG at the same look and can keep transparency. Every modern browser opens it, but some photo apps, printers and upload forms do not, which is when converting to JPG helps."
-    },
-    {
-      "question": "How do I convert WebP to JPG?",
-      "answer": "Open the WebP picture in an image app that can export JPEG, such as Preview on a Mac (checked 24 November 2026), and save it as JPG, or use a WebP to JPG converter for many pictures at once. In OpenAnyDoc, choose the WebP files, set the quality and download the JPGs; they are converted in your browser and never uploaded."
     }
   ]
 }

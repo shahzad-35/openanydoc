@@ -2,22 +2,7 @@
   "title": "Search Excel – Find Text Across All Sheets | OpenAnyDoc",
   "description": "Search an Excel workbook across every sheet at once: values or formulas, match case or whole cell, results grouped by sheet. Free, no upload.",
   "heading": "Search Excel: Find Text Across All Sheets",
-  "subtitle": "Drop an Excel file and search every sheet at once, hidden ones too; nothing is uploaded.",
-  "intro": "Search a whole Excel workbook without opening each tab. The file opens with the Search all sheets panel ready: type a word or a number and the matching cells are listed under the name of their sheet, each with its cell address. Options match letter case, match the whole cell only, or look inside formulas as well as the values shown. Click a result to go to that cell. Hidden sheets are searched too. Your file stays on your device.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Grouped by sheet",
-      "text": "Results are listed under each sheet's name with a count, so you see at a glance where a value appears."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop an Excel file and search every sheet at once, hidden ones too.",
   "stepsTitle": "How it works: search every sheet of a workbook",
   "steps": [
     {
@@ -36,14 +21,6 @@
       "title": "Go to a result",
       "text": "Click a result to open its sheet and select the cell."
     }
-  ],
-  "handlesTitle": "What the workbook search covers, and what it does not",
-  "handles": [
-    "Files: Excel workbooks (.xlsx, .xlsm), older .xls files and OpenDocument spreadsheets (.ods).",
-    "Searched: the values the cells show, on every sheet including hidden ones; formulas too when you tick Look in formulas.",
-    "Options: Match case, Whole cell and Look in formulas.",
-    "Results: grouped by sheet with a count, each with its cell address; a click selects the cell.",
-    "Not included: wildcards, regular expressions and replacing."
   ],
   "limits": [
     "The first 1,000 matching cells are listed.",
@@ -75,10 +52,6 @@
     {
       "question": "Can I replace what I find?",
       "answer": "Not from this panel: it only finds. The Excel viewer's Edit mode has its own find and replace."
-    },
-    {
-      "question": "Does it find Arabic text?",
-      "answer": "Yes. Arabic and English are both matched, and Match case only matters for scripts that have capital letters."
     }
   ]
 }

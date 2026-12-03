@@ -2,22 +2,7 @@
   "title": "Pivot Table Online – Summarize CSV or Excel | OpenAnyDoc",
   "description": "Make a pivot table from a CSV or Excel file in your browser: pick a row field, an optional column field and a count, sum or average. No upload.",
   "heading": "Pivot Table Maker: Summarize a CSV Fast",
-  "subtitle": "Drop a CSV or Excel file, pick the fields and see the totals at once; nothing is uploaded.",
-  "intro": "Make a pivot table in your browser: open a CSV or Excel file, choose a row field, optionally a field across the top, and the count, sum or average of a number column. The matrix of totals updates as soon as you change a choice, counts only the rows your filters show, and downloads as CSV. Excel files open their first sheet. Nothing is uploaded.",
-  "features": [
-    {
-      "title": "Private",
-      "text": "Your file is opened by your own browser and never sent to a server, so nobody else sees it."
-    },
-    {
-      "title": "Updates at once",
-      "text": "Change a field or the calculation and the totals are redrawn straight away."
-    },
-    {
-      "title": "Works offline",
-      "text": "Once this page has loaded, it keeps working without an internet connection."
-    }
-  ],
+  "subtitle": "Drop a CSV or Excel file, pick the fields and see the totals at once.",
   "stepsTitle": "How it works: make a pivot table",
   "steps": [
     {
@@ -37,28 +22,11 @@
       "text": "Save the matrix of totals as a CSV file."
     }
   ],
-  "example": {
-    "title": "Example: sales by region and product",
-    "scenario": "A manager has a list of orders and wants one small table: regions down the side, products across the top, the sum of sales in each cell.",
-    "beforeLabel": "orders.csv (first rows), then: Group by region · Sum of amount · Across product",
-    "before": "order_id,region,product,month,quantity,amount\n1001,North,Laptop,2026-01,2,2400\n1002,South,Phone,2026-01,5,3250\n1003,East,Laptop,2026-01,1,1200\n1004,North,Tablet,2026-02,3,1350",
-    "afterLabel": "The pivot table",
-    "after": "region | Laptop | Phone | Tablet\nEast | 1,200.00 | 1,950.00 | 2,700.00\nNorth | 3,600.00 | 1,300.00 | 1,350.00\nSouth | 2,400.00 | 3,250.00 | 450.00\nWest | 3,600.00 | 2,600.00"
-  },
   "screenshot": {
     "alt": "The CSV viewer with an orders table and the Group by panel showing a pivot table of the sum of amount by region and product",
     "caption": "Group by one column, sum another, and spread a third across the top; the totals can be downloaded.",
     "image": "pivot-table"
   },
-  "handlesTitle": "What the pivot table handles",
-  "handles": [
-    "Input: CSV files, and Excel .xlsx and .xls files (the first sheet).",
-    "Rows: one field down the side.",
-    "Columns: an optional field across the top.",
-    "Values: count of rows, or sum or average of a number column.",
-    "Filters: only the filtered rows are counted.",
-    "Download: the pivot as a CSV file."
-  ],
   "limits": [
     "One row field and one column field; no nested levels.",
     "Count, sum and average only.",
@@ -89,10 +57,6 @@
     {
       "question": "How do I save the pivot table?",
       "answer": "Download it as a CSV file, which opens in Excel, Google Sheets or any spreadsheet."
-    },
-    {
-      "question": "How do I make a pivot table without Excel?",
-      "answer": "Google Sheets and LibreOffice Calc both make pivot tables for free, and OpenAnyDoc makes one in your browser from a CSV or Excel file. Choose the row field, an optional column field and a count, sum or average, then download the totals as CSV; nothing is uploaded."
     }
   ]
 }
