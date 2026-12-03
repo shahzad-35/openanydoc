@@ -119,6 +119,17 @@ export function WorkbenchDialog({ id, titleId, isOpen, onClose, children }: { id
     if (!dialog) return
     if (isOpen && !dialog.open) dialog.showModal()
     if (!isOpen && dialog.open) dialog.close()
+    if (!isOpen || document.activeElement !== dialog) return
+    // Content that loads lazily arrives after showModal, which then focuses (and rings) the whole box: move focus to the first
+    // control once it is drawn, as showModal does for content that is already there.
+    const observer = new MutationObserver(() => {
+      const firstControl = dialog.querySelector<HTMLElement>('button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])')
+      if (!firstControl) return
+      if (document.activeElement === dialog) firstControl.focus()
+      observer.disconnect()
+    })
+    observer.observe(dialog, { childList: true, subtree: true })
+    return () => observer.disconnect()
   }, [isOpen])
   return (
     <dialog id={id} ref={dialogRef} aria-labelledby={titleId} onClose={() => isOpen && onClose()}>
@@ -309,6 +320,7 @@ export function ValueBar({ address, onAddressSubmit, columnInfo, value, isDisabl
         autoComplete="off"
         dir="auto"
         disabled={isDisabled}
+        title={isDisabled ? t('disabled.selectCell') : undefined}
         value={value}
         onChange={(event) => onValueChange(event.target.value)}
         onKeyDown={(event) => {

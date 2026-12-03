@@ -502,9 +502,13 @@ export default function EpubViewer({ openedFile, onOpenAnotherFile, onClose, onO
   }
   const printBook = () => window.print()
   const canFullScreen = typeof document !== 'undefined' && document.fullscreenEnabled
-  function toggleFullScreen() {
-    if (document.fullscreenElement) void document.exitFullscreen()
-    else void workbenchRef.current?.requestFullscreen()
+  async function toggleFullScreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen()
+      else await workbenchRef.current?.requestFullscreen()
+    } catch {
+      // Some browsers and app views do not allow full screen; the page simply stays as it is.
+    }
   }
   function jumpToPercent() {
     const fraction = Math.min(100, Math.max(0, Number(goToPercentText) || 0)) / 100
@@ -805,7 +809,7 @@ export default function EpubViewer({ openedFile, onOpenAnotherFile, onClose, onO
         </ModalDialog>
       )}
       {openDialog === 'go-to' && (
-        <ModalDialog id="epub-go-to-dialog" title={t('epub.view.goTo')} inWorkbench onClose={() => setOpenDialog(null)}>
+        <ModalDialog id="epub-go-to-dialog" title={t('epub.view.goToTitle')} inWorkbench onClose={() => setOpenDialog(null)}>
           <form
             onSubmit={(event) => {
               event.preventDefault()

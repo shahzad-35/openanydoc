@@ -448,6 +448,7 @@ function EditBar({ selectedCellLabel, isDisabled, value, onChange, onKeyDown, on
         aria-label={t('excel.toolbar.valueInputLabel')}
         placeholder={t('excel.toolbar.valueInputPlaceholder')}
         disabled={isDisabled}
+        title={isDisabled ? t('disabled.selectCell') : undefined}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={onKeyDown}

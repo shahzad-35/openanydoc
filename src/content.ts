@@ -34,6 +34,8 @@ export const toolCards: Record<Locale, { path: string; linkText: string; text: s
     { path: '/word-viewer', linkText: 'Open Word documents online', text: 'View DOCX files as pages, zoom in, and print or save as PDF.' },
     { path: '/powerpoint-viewer', linkText: 'Open PowerPoint slides online', text: 'Flip through PPTX slides with thumbnails, or present them full screen (beta).' },
     { path: '/epub-viewer', linkText: 'Read ePub books online', text: 'Read EPUB e-books page by page or scrolling, with contents, search, highlights and notes.' },
+    { path: '/pdf-viewer', linkText: 'Open PDF files online', text: 'Read PDFs with thumbnails, zoom and rotation, search them and copy their text.' },
+    { path: '/image-viewer', linkText: 'Open images online', text: 'View JPG, PNG, WebP, HEIC, TIFF and SVG pictures with zoom, and see the camera, date and location a photo carries.' },
     { path: '/mask-data', linkText: 'Mask sensitive data', text: 'Find names, emails, phone numbers, IDs and card numbers in CSV, Excel and JSON files and mask them before you share.' },
   ],
   ar: [
@@ -44,6 +46,8 @@ export const toolCards: Record<Locale, { path: string; linkText: string; text: s
     { path: '/word-viewer', linkText: 'فتح ملف وورد اون لاين', text: 'اعرض ملفات DOCX صفحاتٍ، وكبّرها، واطبعها أو احفظها PDF.' },
     { path: '/powerpoint-viewer', linkText: 'فتح ملف بوربوينت اون لاين', text: 'تصفّح شرائح PPTX بالصور المصغّرة، أو اعرضها بملء الشاشة (نسخة تجريبية).' },
     { path: '/epub-viewer', linkText: 'قراءة كتب ePub اون لاين', text: 'اقرأ كتب EPUB صفحةً صفحة أو بالتمرير، مع الفهرس والبحث والتظليل والملاحظات.' },
+    { path: '/pdf-viewer', linkText: 'فتح ملف PDF اون لاين', text: 'اقرأ ملفات PDF مع الصور المصغّرة والتكبير والتدوير، وابحث فيها وانسخ نصها.' },
+    { path: '/image-viewer', linkText: 'فتح الصور اون لاين', text: 'اعرض صور JPG وPNG وWebP وHEIC وTIFF وSVG مع التكبير، واعرف الكاميرا والتاريخ والموقع المحفوظة في الصورة.' },
     { path: '/mask-data', linkText: 'إخفاء البيانات الحساسة', text: 'اعثر على الأسماء والبريد وأرقام الهواتف والهويات والبطاقات في ملفات CSV وExcel وJSON وأخفِها قبل المشاركة.' },
   ],
 }

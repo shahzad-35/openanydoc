@@ -71,7 +71,9 @@ type CsvGridProps = {
 }
 
 // The filter box's example, by the column's type.
-const FILTER_PLACEHOLDER_KEYS = { text: 'csv.filterRow.placeholderText', number: 'csv.filterRow.placeholderNumber', date: 'csv.filterRow.placeholderDate', bool: 'csv.filterRow.placeholderBool' } as const
+// Short hints that fit a narrow column; the full example is the field's tooltip.
+const FILTER_PLACEHOLDER_KEYS = { text: 'csv.filterRow.placeholderText', number: 'csv.filterRow.shortNumber', date: 'csv.filterRow.shortDate', bool: 'csv.filterRow.shortBool' } as const
+const FILTER_HINT_KEYS = { text: 'csv.filterRow.placeholderText', number: 'csv.filterRow.placeholderNumber', date: 'csv.filterRow.placeholderDate', bool: 'csv.filterRow.placeholderBool' } as const
 
 function FilterIcon() {
   return (
@@ -98,7 +100,7 @@ function MarkedText({ text, searchText }: { text: string; searchText: string }) 
 // and a menu button, a sticky row-number column, frozen first columns, and only the rows on screen.
 export default function CsvGrid(props: CsvGridProps) {
   const { gridRef, label, columns, rowIds, getText, getRowLabel, frozenCount, selection, active, editingCell, searchText, findMatches, findColumnId } = props
-  const { t } = useT()
+  const { locale, t } = useT()
   const scrollRef = useRef<HTMLDivElement>(null)
   const [paneWidthPx, setPaneWidthPx] = useState(0)
   const [dropBeforeColumnId, setDropBeforeColumnId] = useState<number | null>(null)
@@ -267,11 +269,13 @@ export default function CsvGrid(props: CsvGridProps) {
                         <input
                           id={`filter-row-input-${columnPosition}`}
                           type="text"
-                          dir="auto"
+                          // Empty, the field follows the page's language so the hint reads right; typed text follows its own letters.
+                          dir={props.filterRow.getText(column.id) === '' && locale === 'ar' ? 'rtl' : 'auto'}
                           autoComplete="off"
                           spellCheck={false}
                           aria-label={t('csv.filterRow.label', { name: column.name })}
                           placeholder={t(FILTER_PLACEHOLDER_KEYS[column.type])}
+                          title={t(FILTER_HINT_KEYS[column.type])}
                           value={props.filterRow.getText(column.id)}
                           onChange={(event) => props.filterRow?.onChange(column.id, event.target.value)}
                           onBlur={() => props.filterRow?.onBlur(column.id)}

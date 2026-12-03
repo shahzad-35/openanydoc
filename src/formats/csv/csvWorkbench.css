@@ -285,7 +285,7 @@
 #csv-workbench #top-bar{height:50px;gap:6px;padding-inline:10px}
 #csv-workbench .page-title,#csv-workbench .slash,#csv-workbench .privacy-pill,#csv-workbench #undo-button,#csv-workbench #redo-button,#csv-workbench #panel-toggle-button,#csv-workbench .desk-only{display:none!important}
 #csv-workbench .brand-name{display:none}
-#csv-workbench .file-chip{flex:1}
+#csv-workbench .file-chip{flex:0 1 auto}
 #csv-workbench #command-bar{height:auto;padding:8px 10px;gap:6px;overflow:hidden}
 #csv-workbench .file-chip{justify-content:flex-start}
 #csv-workbench #command-bar .cmd-group,#csv-workbench #command-bar .vsep,#csv-workbench #command-bar .spacer{display:none}

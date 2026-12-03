@@ -152,8 +152,9 @@ html[lang="ar"] {
   --danger: #ff8a80;
   --edit-mark: #fbbf24;
 
-  --surface: #1c2130;
-  --surface-2: #171b27;
+  /* Navy like the page (hue 225): a step above --paper-raised for quiet fields and buttons, a step below it for the footer. */
+  --surface: #1a2444;
+  --surface-2: #0e1631;
   --ink-3: #8a93aa;
   --accent-hover: #a5baff;
   --warn-bg: #2a2312;
@@ -362,7 +363,19 @@ html {
   font-size: 13px;
   white-space: nowrap;
 }
-#next-steps #next-steps-list { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; overflow-x: auto; }
+/* When the actions run past the end edge they fade out there, a sign that the row scrolls; the end padding keeps the last action
+   clear of the fade (and of the close button) once the row is scrolled to its end. */
+#next-steps #next-steps-list {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-inline-end: 28px;
+  overflow-x: auto;
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+#next-steps #next-steps-list:dir(rtl) { mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
 #next-steps #next-steps-title { font-weight: 600; color: var(--ink-soft); }
 #next-steps .next-step-button {
   flex-shrink: 0;
@@ -397,6 +410,10 @@ h1[tabindex="-1"]:focus { outline: none; }
 #tool-workspace:focus { outline: none; }
 /* The tool pages' video player shows the site's focus ring, drawn inside it because its rounded card clips anything outside. */
 #tool-video-player:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+/* The header search: its rounded input row shows the focus (an outline on the input itself is a square inside the row). Outside the
+   components layer, or `.toy-page :focus-visible` (unlayered) would win over it. */
+#site-search-input:focus { outline: none; }
+.site-search-input-row:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
 
 /* On touch screens every control can be tapped across at least 44 x 44 px while it keeps its drawn size: an invisible ::before
    (::after is the tooltip) grows the hit area. Where controls sit closer than that, the later one takes the shared edge, so a
@@ -483,6 +500,29 @@ body {
 #site-header.is-scrolled-away,
 #changelog-header.is-scrolled-away {
   transform: translateY(-100%);
+}
+/* Under 360 px the logo, language link and theme button no longer fit on one row and the header took three rows (194 px): a
+   smaller logo, a narrower language pill and a tighter gap keep them on the first row. */
+@media (max-width: 359.98px) {
+  #site-header,
+  #changelog-header {
+    column-gap: 8px;
+  }
+  #site-header .wordmark,
+  #changelog-header .wordmark {
+    font-size: 22px;
+  }
+  #site-header .wordmark-mark,
+  #changelog-header .wordmark-mark {
+    width: 28px;
+    height: 28px;
+    margin-inline-end: 8px;
+    vertical-align: -7px;
+  }
+  #site-header #language-switch-link,
+  #changelog-header #language-switch-link {
+    padding-inline: 10px;
+  }
 }
 
 .toy-page {
@@ -650,10 +690,6 @@ html[lang="ar"] .type-h2 {
   color: var(--paper-raised);
 }
 
-/* The header search: its input row shows the focus (an outline on the input itself would sit inside the row). */
-#site-search-input:focus { outline: none; }
-.site-search-input-row:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
-
 /* Format blocks in the header nav (the MiniFormatIcon blocks of KitIcon.tsx as data URIs: the CSP allows data: images and no
    inline styles, and the static changelog nav must be the same markup as React's). */
 .nav-icon { flex: none; width: 24px; height: 24px; background: center / contain no-repeat; }
@@ -714,7 +750,7 @@ html[lang="ar"] .type-h2 {
 }
 
 .keycap-symbol {
-  font-size: 22px;
+  font-size: 1.4rem;
   font-weight: 600;
   line-height: 1;
 }
@@ -725,7 +761,7 @@ html[lang="ar"] .type-h2 {
 
 .keycap-name {
   margin-top: 3px;
-  font: 600 11px/1 var(--font-body);
+  font: 600 12px/1 var(--font-body);
   color: var(--ink-soft);
 }
 

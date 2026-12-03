@@ -65,7 +65,8 @@ export default function WhatsNewBanner({ onNavigate, onDismiss }: WhatsNewBanner
   const canEditAll = announcedFormats.every(({ definition }) => definition.isEditable)
   const formatLinks = announcedFormats.map(({ viewer }) => (
     <BannerLink key={viewer.id} id={`banner-link-${viewer.id}`} path={localizePath(locale, viewer.toolPath as string)} onNavigate={onNavigate} fileType={viewer.id} className="font-semibold text-(--file-color) underline-offset-2 hover:underline">
-      {viewer.label}
+      {/* "Image" is a word, not a format name: written as one in the sentence ("PDF, image and ePub files"). */}
+      {viewer.id === 'image' ? t('banner.imageFormat') : viewer.label}
     </BannerLink>
   ))
 

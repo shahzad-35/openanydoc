@@ -186,10 +186,10 @@ function VideoFormatCard({ onNavigate }: { onNavigate: (path: string) => void })
         <span aria-hidden="true" className={`nav-icon nav-icon-${findToolIcon(videoPlayer)} shrink-0`} />
         {t('formats.group.video')}
       </h3>
-      <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+      <ul className="mt-5 flex flex-wrap gap-2">
         {['/video-player', '/video-tools'].map((path) => (
           <li key={path}>
-            <PageLink id={`format-video-link-${path.slice(1)}`} path={path} onNavigate={onNavigate} className="font-semibold underline-offset-4 hover:text-accent hover:underline">
+            <PageLink id={`format-video-link-${path.slice(1)}`} path={path} onNavigate={onNavigate} className="pill-link border-2 border-line text-sm">
               {pageSeo[locale][path].linkText}
             </PageLink>
           </li>

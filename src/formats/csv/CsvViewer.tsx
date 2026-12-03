@@ -2069,6 +2069,7 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
   }
 
   function renderFindPopover() {
+    const noFindHitsReason = findHits.length > 0 ? undefined : find.text === '' ? t('disabled.typeToFind') : isFindInvalid ? t('csv.wb.invalidExpression') : t('find.noMatches')
     return (
       <>
         <div className="pop-head">
@@ -2131,10 +2132,10 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
         <div className="pop-actions">
           <span className="small-note">{t('csv.wb.matchesHighlighted')}</span>
           <span className="spacer" />
-          <button className="btn sm outline" id="find-next-button" type="button" disabled={findHits.length === 0} onClick={goToNextFound}>
+          <button className="btn sm outline" id="find-next-button" type="button" disabled={findHits.length === 0} title={noFindHitsReason} onClick={goToNextFound}>
             {t('find.next')}
           </button>
-          <button className="btn sm primary" id="find-replace-all-button" type="button" disabled={findHits.length === 0} onClick={replaceAllFound}>
+          <button className="btn sm primary" id="find-replace-all-button" type="button" disabled={findHits.length === 0} title={noFindHitsReason} onClick={replaceAllFound}>
             {t('find.replaceAll')}
           </button>
         </div>
@@ -2806,6 +2807,7 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
           autoComplete="off"
           dir="auto"
           disabled={!hasActiveCell}
+          title={hasActiveCell ? undefined : t('disabled.selectCell')}
           value={valueDraft ?? activeCellText}
           onChange={(event) => setValueDraft(event.target.value)}
           onKeyDown={(event) => {
@@ -3404,7 +3406,7 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
     return (
       <>
         <div className="dlg-head">
-          <h2 id="download-dialog-title">{t('csv.wb.downloadOptions')}</h2>
+          <h2 id="download-dialog-title">{t('csv.wb.downloadTitle')}</h2>
           <span className="spacer" />
           <button className="btn icon" id="download-dialog-close-button" type="button" aria-label={t('find.close')} onClick={() => setOpenDialog(null)}>
             <Icon name="x" />
@@ -3574,6 +3576,7 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
             id="paste-open-button"
             type="button"
             disabled={pastedText.trim() === ''}
+            title={pastedText.trim() === '' ? t('disabled.pasteText') : undefined}
             onClick={() => {
               setOpenDialog(null)
               onOpenFile(new File([pastedText], 'pasted.csv', { type: 'text/csv' }))

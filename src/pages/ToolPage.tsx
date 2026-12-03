@@ -151,9 +151,12 @@ export default function ToolPage({
     return () => window.removeEventListener('beforeunload', warnBeforeLeaving)
   }, [hasUnsavedEdits, onUnsavedEditsChange])
   useEffect(() => () => onUnsavedEditsChange(false), [onUnsavedEditsChange])
-  // The pressed sample or choose button is gone once a file is chosen: focus moves to the tool instead of the top of the page.
+  // Once a file is chosen, focus moves from the pressed sample or choose button to the tool. The button is either gone or was
+  // switched off while the file was read (which drops focus to the page), depending on timing: both end in the tool.
   useEffect(() => {
-    if (chosenFiles.length > 0 && document.activeElement === document.body) document.getElementById('tool-workspace')?.focus({ preventScroll: true })
+    const focusedElement = document.activeElement
+    const isFocusOnPageOrDropPanel = focusedElement === document.body || Boolean(focusedElement?.closest('#drop-panel'))
+    if (chosenFiles.length > 0 && isFocusOnPageOrDropPanel) document.getElementById('tool-workspace')?.focus({ preventScroll: true })
   }, [chosenFiles.length])
   // "Open from a URL…" is replaced by the address field (a lazy chunk): focus goes to the field once it is drawn.
   useEffect(() => {

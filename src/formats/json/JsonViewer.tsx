@@ -1754,6 +1754,7 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
               aria-controls="indent-button-menu"
               aria-label={t('json.wb.indentation')}
               disabled={!canChangeDocument}
+              title={validationError ? t('disabled.invalidJson') : undefined}
               onClick={() => setOpenMenu(openMenu === 'indent' ? null : 'indent')}
             >
               <span id="indent-label">{t(chosenIndentChoice.labelKey)}</span>
@@ -1909,23 +1910,23 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
                 <SpriteIcon name="file" isSmall />
                 {t('json.url.menu')}
               </button>
-              <button role="menuitem" type="button" id="more-menu-sort-desc" disabled={!canChangeDocument} onClick={() => void sortDocumentKeys('desc')}>
+              <button role="menuitem" type="button" id="more-menu-sort-desc" disabled={!canChangeDocument} title={validationError ? t('disabled.invalidJson') : undefined} onClick={() => void sortDocumentKeys('desc')}>
                 <SpriteIcon name="sort" isSmall />
                 {t('json.sort.desc')}
               </button>
-              <button role="menuitem" type="button" id="more-menu-sort-level" disabled={!canChangeDocument} onClick={() => void sortDocumentKeys('asc', true)}>
+              <button role="menuitem" type="button" id="more-menu-sort-level" disabled={!canChangeDocument} title={validationError ? t('disabled.invalidJson') : undefined} onClick={() => void sortDocumentKeys('asc', true)}>
                 <SpriteIcon name="sort" isSmall />
                 {t('json.sort.levelOnly')}
               </button>
-              <button role="menuitem" type="button" id="more-menu-remove-empties" disabled={!canChangeDocument} onClick={() => (setOpenMenu(null), setOpenDialog({ kind: 'empties' }))}>
+              <button role="menuitem" type="button" id="more-menu-remove-empties" disabled={!canChangeDocument} title={validationError ? t('disabled.invalidJson') : undefined} onClick={() => (setOpenMenu(null), setOpenDialog({ kind: 'empties' }))}>
                 <SpriteIcon name="x" isSmall />
                 {t('json.empties.menu')}
               </button>
-              <button role="menuitem" type="button" id="more-menu-escape" disabled={!canChangeDocument} onClick={() => void escapeDocument()}>
+              <button role="menuitem" type="button" id="more-menu-escape" disabled={!canChangeDocument} title={validationError ? t('disabled.invalidJson') : undefined} onClick={() => void escapeDocument()}>
                 <SpriteIcon name="braces" isSmall />
                 {t('json.escape.menu')}
               </button>
-              <button role="menuitem" type="button" id="more-menu-unescape" disabled={!canChangeDocument} onClick={() => void unescapeDocument()}>
+              <button role="menuitem" type="button" id="more-menu-unescape" disabled={!canChangeDocument} title={validationError ? t('disabled.invalidJson') : undefined} onClick={() => void unescapeDocument()}>
                 <SpriteIcon name="braces" isSmall />
                 {t('json.escape.unescapeMenu')}
               </button>
@@ -2121,23 +2122,23 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
       </footer>
 
       <nav id="mobile-action-bar" aria-label={t('json.wb.actions')}>
-        <button type="button" id="mobile-validate-button" className="accent" disabled={isEmpty} onClick={() => { setMobileTab('text'); void validateNow() }}>
+        <button type="button" id="mobile-validate-button" className="accent" disabled={isEmpty} title={isEmpty ? t('disabled.pasteText') : undefined} onClick={() => { setMobileTab('text'); void validateNow() }}>
           <SpriteIcon name="check" />
           {t('json.toolbar.validate')}
         </button>
-        <button type="button" id="mobile-repair-button" disabled={isEmpty} onClick={() => { setMobileTab('text'); void repairText() }}>
+        <button type="button" id="mobile-repair-button" disabled={isEmpty} title={isEmpty ? t('disabled.pasteText') : undefined} onClick={() => { setMobileTab('text'); void repairText() }}>
           <SpriteIcon name="wrench" />
           {t('json.wb.repair')}
         </button>
-        <button type="button" id="mobile-format-button" disabled={!canChangeDocument} onClick={() => { setMobileTab('text'); void formatDocument(chosenIndent) }}>
+        <button type="button" id="mobile-format-button" disabled={!canChangeDocument} title={validationError ? t('disabled.invalidJson') : undefined} onClick={() => { setMobileTab('text'); void formatDocument(chosenIndent) }}>
           <SpriteIcon name="indent" />
           {t('json.toolbar.format')}
         </button>
-        <button type="button" id="mobile-minify-button" disabled={!canChangeDocument} onClick={() => { setMobileTab('text'); void minifyDocument() }}>
+        <button type="button" id="mobile-minify-button" disabled={!canChangeDocument} title={validationError ? t('disabled.invalidJson') : undefined} onClick={() => { setMobileTab('text'); void minifyDocument() }}>
           <SpriteIcon name="minify" />
           {t('json.toolbar.minifyShort')}
         </button>
-        <button type="button" id="mobile-sort-keys-button" disabled={!canChangeDocument} onClick={() => { setMobileTab('text'); void sortDocumentKeys() }}>
+        <button type="button" id="mobile-sort-keys-button" disabled={!canChangeDocument} title={validationError ? t('disabled.invalidJson') : undefined} onClick={() => { setMobileTab('text'); void sortDocumentKeys() }}>
           <SpriteIcon name="sort" />
           {t('json.toolbar.sortKeysShort')}
         </button>
@@ -2148,7 +2149,7 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
           <div className="jdlg">
             <div className="dlg-head">
               <h2 id="json-dialog-title">
-                {openDialog.kind === 'repair' ? t('json.repair.previewTitle') : openDialog.kind === 'empties' ? t('json.empties.menu') : openDialog.kind === 'url' ? t('json.url.menu') : openDialog.title}
+                {openDialog.kind === 'repair' ? t('json.repair.previewTitle') : openDialog.kind === 'empties' ? t('json.empties.menu') : openDialog.kind === 'url' ? t('json.url.title') : openDialog.title}
               </h2>
               <button className="btn icon sm" type="button" id="json-dialog-close-button" aria-label={t('find.close')} onClick={() => setOpenDialog(null)}>
                 <SpriteIcon name="x" isSmall />

@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 import { faqItems } from '../src/content.ts'
 import { guidePages } from '../src/guides.ts'
 import { CONTACT_EMAIL, infoPages } from '../src/legalContent.ts'
-import { BREADCRUMB_CHEVRON_PATH, CHECK_ICON_PATH, SEARCH_ICON_PATH, SOCIAL_ICON_PATHS, breadcrumbClasses, headerRowBreak, changelogClasses, changelogIds, footerClasses, legalFooterLinks, navClasses, searchBoxFormats } from '../src/pages/changelogMarkup.ts'
+import { BREADCRUMB_CHEVRON_PATH, CHECK_ICON_PATH, MOON_ICON_PATH, SEARCH_ICON_PATH, SOCIAL_ICON_PATHS, breadcrumbClasses, headerRowBreak, changelogClasses, changelogIds, footerClasses, legalFooterLinks, navClasses, searchBoxFormats, themeToggleClasses } from '../src/pages/changelogMarkup.ts'
 import { ALL_PROFILE_URLS, AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SOCIAL_PROFILES, X_HANDLE, SITE_ORIGIN, getShareImage, guideAddresses, setToolPageWords, openGraphLocales, pageSeo } from '../src/seo.ts'
 import { findBreadcrumbParent, findViewerByToolPath, landingPages, mimeTypeByExtension, screenshotAddress, viewers } from '../src/viewers.ts'
 import { ALL_TOOLS_PATH, findLiveHub, findLiveToolPage, hubs, liveHubs, liveTools, toolContent, toolPath } from '../src/tools/registry.ts'
@@ -53,6 +53,29 @@ function renderChangelogNav(locale, { linkToAllTools = false } = {}) {
     ? `<a id="site-search-button" href="${localizePath(locale, '/all-tools')}" class="${n.searchButton.replace('cursor-text ', '')}">${boxContent}</a>`
     : `<button id="site-search-button" type="button" class="${n.searchButton}" aria-haspopup="dialog" aria-expanded="false">${boxContent}</button>`
   return `<nav id="site-nav" aria-label="${label}" class="${n.nav}">${searchBox}</nav>`
+}
+
+// The header's language link and theme button (src/components/ThemeToggle.tsx). On the changelog React redraws the button with its
+// icon; the 404 pages load no app code, so they draw a moon and a sun (CSS shows the one for the theme) and public/theme-toggle.js
+// switches the theme and the button's label.
+function renderHeaderControls(locale, languageLinkAddress, { withThemeIcons = false } = {}) {
+  const t = (key) => escapeHtml(translate(locale, key))
+  const other = otherLocale(locale)
+  const c = changelogClasses
+  const sunRays = Array.from({ length: 8 }, (_, rayIndex) => {
+    const angle = (rayIndex * Math.PI) / 4
+    const point = (radius) => `${(12 + radius * Math.cos(angle)).toFixed(2)} ${(12 + radius * Math.sin(angle)).toFixed(2)}`
+    return `M${point(8)}L${point(11.5)}`
+  }).join('')
+  const icon = (className, content) => `<svg aria-hidden="true" viewBox="0 0 24 24" class="${className}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${content}</svg>`
+  const icons = withThemeIcons
+    ? icon(themeToggleClasses.moonIcon, `<path d="${MOON_ICON_PATH}"></path>`) + icon(themeToggleClasses.sunIcon, `<circle cx="12" cy="12" r="5"></circle><path d="${sunRays}"></path>`)
+    : `<svg aria-hidden="true" viewBox="0 0 24 24" class="${themeToggleClasses.icon}" fill="none"></svg>`
+  const labels = withThemeIcons ? ` data-label-dark="${t('theme.toDark')}" data-label-light="${t('theme.toLight')}"` : ''
+  return (
+    `<div class="${c.headerControls}"><p><a id="${changelogIds.languageLink}" href="${languageLinkAddress}" hreflang="${other}" lang="${other}" class="${c.languageLink}">${t('changelog.otherLanguage')}</a></p>` +
+    `<button id="theme-toggle" type="button" aria-label="${t('theme.toDark')}"${labels} class="${themeToggleClasses.button}">${icons}</button></div>`
+  )
 }
 
 // The site footer as src/components/SiteFooter.tsx draws it on the changelog page, without the format glyphs and the "New" badges
@@ -125,7 +148,7 @@ function renderChangelogBody(locale) {
   return (
     `<div id="${changelogIds.page}" class="${c.page}">` +
     `<header id="${changelogIds.header}" class="${c.header}"><p><a id="${changelogIds.brandLink}" href="/${locale}" class="${c.brandLink}"><span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="OpenAnyDoc" width="34" height="34" class="wordmark-mark"><span aria-hidden="true">open<span class="text-accent">any</span>doc</span></span></a></p><span aria-hidden="true" class="${headerRowBreak}"></span>${renderChangelogNav(locale)}` +
-    `<p><a id="${changelogIds.languageLink}" href="/${other}/changelog" hreflang="${other}" lang="${other}" class="${c.languageLink}">${t('changelog.otherLanguage')}</a></p></header>` +
+    `${renderHeaderControls(locale, `/${other}/changelog`)}</header>` +
     `<main id="${changelogIds.main}" class="${c.main}"><div class="${c.intro}">` +
     `<nav id="breadcrumb" aria-label="${t('breadcrumb.label')}" class="${breadcrumbClasses.nav}"><ol class="${breadcrumbClasses.list}"><li class="${breadcrumbClasses.item}"><a id="breadcrumb-link-home" href="/${locale}" class="${breadcrumbClasses.link}">${t('breadcrumb.home')}</a><svg aria-hidden="true" viewBox="0 0 24 24" class="${breadcrumbClasses.separator}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${BREADCRUMB_CHEVRON_PATH}"></path></svg></li><li class="${breadcrumbClasses.item}"><span aria-current="page" class="${breadcrumbClasses.current}">${t('breadcrumb.changelog')}</span></li></ol></nav>` +
     `<h1 id="${changelogIds.heading}" class="${c.heading}">${t('changelog.heading')}</h1><p id="${changelogIds.intro}" class="${c.introText}">${t('changelog.intro')}</p></div>` +
@@ -277,7 +300,7 @@ function renderNotFoundPage(locale) {
   const body =
     `<div id="not-found-page" class="${c.page}">` +
     `<header id="${changelogIds.header}" class="${c.header}"><p><a id="${changelogIds.brandLink}" href="/${locale}" class="${c.brandLink}"><span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="OpenAnyDoc" width="34" height="34" class="wordmark-mark"><span aria-hidden="true">open<span class="text-accent">any</span>doc</span></span></a></p><span aria-hidden="true" class="${headerRowBreak}"></span>${renderChangelogNav(locale, { linkToAllTools: true })}` +
-    `<p><a id="${changelogIds.languageLink}" href="/${other}" hreflang="${other}" lang="${other}" class="${c.languageLink}">${t('changelog.otherLanguage')}</a></p></header>` +
+    `${renderHeaderControls(locale, `/${other}`, { withThemeIcons: true })}</header>` +
     `<main id="main" class="${c.main}"><div class="${c.intro}"><h1 id="page-heading" class="${c.heading}">${t('notFound.heading')}</h1><p id="page-intro" class="${c.introText}">${t('notFound.text')}</p></div>` +
     `<ul id="not-found-links" class="mt-8 flex flex-wrap gap-3">${viewerLinks}</ul><a id="not-found-home-link" href="/${locale}" class="${c.backLink}">${t('changelog.home')}</a></main>${renderChangelogFooter(locale)}</div>`
   return pageShell(locale)
@@ -285,7 +308,7 @@ function renderNotFoundPage(locale) {
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${t('notFound.text')}$2`)
     .replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>')
     .replace(/\s*<script type="module"[^>]*><\/script>/, '')
-    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div><script src="/theme-toggle.js"></script>`)
 }
 fs.writeFileSync(path.join(distFolder, '404.html'), renderNotFoundPage('en'))
 fs.mkdirSync(path.join(distFolder, 'ar'), { recursive: true })

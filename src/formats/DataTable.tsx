@@ -652,7 +652,8 @@ export default function DataTable({
                     <input
                       id={`${idPrefix}filter-row-input-${columnId}`}
                       type="text"
-                      dir="auto"
+                      // Empty, the field follows the page's language so the hint reads right; typed text follows its own letters.
+                      dir={filterRow.getText(columnId) === '' && locale === 'ar' ? 'rtl' : 'auto'}
                       autoComplete="off"
                       spellCheck={false}
                       aria-label={t('table.filterColumn', { name: isolateText(columnName) })}

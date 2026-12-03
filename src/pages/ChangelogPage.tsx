@@ -2,6 +2,7 @@ import NewBadge from '../components/NewBadge'
 import SiteFooter, { PageBreadcrumb } from '../components/SiteFooter'
 import { Wordmark } from '../components/KitIcon'
 import SiteNav from '../components/SiteNav'
+import ThemeToggle from '../components/ThemeToggle'
 import changelog from '../data/changelog.json'
 import { localizePath, useT } from '../i18n'
 import { CHECK_ICON_PATH, changelogClasses, changelogIds, headerRowBreak } from './changelogMarkup'
@@ -50,7 +51,10 @@ export default function ChangelogPage({ onNavigate }: { onNavigate: (path: strin
         <p>{pageLink(changelogIds.brandLink, localizePath(locale, '/'), changelogClasses.brandLink, <Wordmark withMark />)}</p>
         <span aria-hidden="true" className={headerRowBreak} />
         <SiteNav currentPath="/changelog" onNavigate={onNavigate} />
-        <p>{pageLink(changelogIds.languageLink, `/${otherLocale(locale)}/changelog`, changelogClasses.languageLink, t('changelog.otherLanguage'), otherLocale(locale))}</p>
+        <div className={changelogClasses.headerControls}>
+          <p>{pageLink(changelogIds.languageLink, `/${otherLocale(locale)}/changelog`, changelogClasses.languageLink, t('changelog.otherLanguage'), otherLocale(locale))}</p>
+          <ThemeToggle />
+        </div>
       </header>
       <main id={changelogIds.main} className={changelogClasses.main}>
         <div className={changelogClasses.intro}>

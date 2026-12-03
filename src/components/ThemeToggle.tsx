@@ -1,9 +1,8 @@
 import { useIsDarkTheme } from '../backdrop/useIsDarkTheme'
 import { useT } from '../i18n'
+import { MOON_ICON_PATH, themeToggleClasses } from '../pages/changelogMarkup'
 import RoughIcon from './RoughIcon'
 import type { RoughSketch } from './RoughIcon'
-
-const MOON_PATH = 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'
 
 function getSketchOptions(roughness: number) {
   return { seed: 5, roughness, strokeWidth: 1.6, stroke: 'currentColor' }
@@ -25,7 +24,7 @@ function drawSun(sketch: RoughSketch, roughness: number) {
 }
 
 function drawMoon(sketch: RoughSketch, roughness: number) {
-  return [sketch.path(MOON_PATH, getSketchOptions(roughness))]
+  return [sketch.path(MOON_ICON_PATH, getSketchOptions(roughness))]
 }
 
 // `compact` is for the file page: smaller on a mouse, still 44px on touch screens.
@@ -54,10 +53,10 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
         compact
           ? 'control-shape solid-box grid min-h-8 min-w-8 cursor-pointer place-items-center border-ink bg-paper text-ink transition-colors duration-200 hover:bg-paper-raised active:scale-[0.98] pointer-coarse:min-h-11 pointer-coarse:min-w-11'
           : // A round icon in the site header's quiet pill style, like the language link beside it.
-            'pill-link size-12 cursor-pointer justify-center px-0'
+            themeToggleClasses.button
       }
     >
-      <RoughIcon drawShapes={isDark ? drawSun : drawMoon} className={`${compact ? 'size-4 pointer-coarse:size-7' : 'size-6'} overflow-visible`} />
+      <RoughIcon drawShapes={isDark ? drawSun : drawMoon} className={compact ? 'size-4 pointer-coarse:size-7 overflow-visible' : themeToggleClasses.icon} />
     </button>
   )
 }

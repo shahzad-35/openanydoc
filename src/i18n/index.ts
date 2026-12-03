@@ -115,5 +115,6 @@ export function joinNodesAsList(locale: Locale, items: ReactNode[]): ReactNode[]
   let nextItem = 0
   return new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' })
     .formatToParts(items.map((_, position) => String(position)))
-    .map((part, position) => createElement(Fragment, { key: position }, part.type === 'element' ? items[nextItem++] : part.value))
+    // The site writes English lists without the serial comma ("A, B and C").
+    .map((part, position) => createElement(Fragment, { key: position }, part.type === 'element' ? items[nextItem++] : part.value === ', and ' ? ' and ' : part.value))
 }
