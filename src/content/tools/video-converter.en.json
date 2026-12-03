@@ -31,10 +31,10 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Your video is read and converted by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while it converts and you will see no upload."
+      "answer": "No, your video is not uploaded: it is read and converted by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while it converts and you will see no upload."
     },
     {
-      "question": "Which format should I choose?",
+      "question": "Which format should I convert my video to?",
       "answer": "MP4 with H.264 plays almost everywhere: phones, TVs, editors and websites. WebM suits web pages, MOV suits Apple editing apps, and MKV is a good box for keeping a video as it is."
     },
     {
@@ -42,7 +42,7 @@
       "answer": "The list shows only the codecs your browser can make on this device. Many browsers can play H.265 but not make it. A note under the fields names the usual codecs that are missing."
     },
     {
-      "question": "Does converting lower the quality?",
+      "question": "Does converting a video lower the quality?",
       "answer": "Not when the picture is copied, which the page tells you before you start. When it is re-encoded, the Default quality looks the same as the original for most videos; choose High or Very high for more detail."
     },
     {
@@ -50,7 +50,7 @@
       "answer": "Yes, one after another. Convert a video, download it, then choose the next one and pick its format again."
     },
     {
-      "question": "Is there a size limit?",
+      "question": "Is there a size limit for converting videos?",
       "answer": "There is no fixed limit; the work happens on your device. Very long or 4K videos need time and memory, so a phone may struggle with what a laptop handles easily."
     }
   ]

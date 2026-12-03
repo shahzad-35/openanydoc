@@ -27,14 +27,14 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Your WebM is read and converted by your own browser, on your device, and is never sent anywhere. That matters for screen recordings, which often show private things."
+      "answer": "No, your WebM is not uploaded: it is read and converted by your own browser, on your device, and is never sent anywhere. That matters for screen recordings, which often show private things."
     },
     {
       "question": "Why won't PowerPoint play my WebM?",
       "answer": "PowerPoint, iMovie and many TVs expect MP4 with H.264. A WebM uses VP8, VP9 or AV1 instead. The MP4 from this page plays in all of them."
     },
     {
-      "question": "Why does it take longer than MOV to MP4?",
+      "question": "Why does WebM to MP4 take longer than MOV to MP4?",
       "answer": "A MOV usually already holds H.264, so its picture can be copied. A WebM never does, so every frame is re-encoded by your browser."
     },
     {
@@ -42,7 +42,7 @@
       "answer": "Yes, for most recordings. The MP4 keeps the picture size and frame rate. If very small text looks soft, use the Video converter and choose High quality."
     },
     {
-      "question": "Which browsers can do this?",
+      "question": "Which browsers can convert WebM to MP4?",
       "answer": "Up-to-date Chrome, Edge and Safari can make H.264. If your browser can't, the line above the button names the codec it will use instead."
     }
   ]

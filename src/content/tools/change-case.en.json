@@ -30,10 +30,10 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser changes the text on your device; nothing is sent to a server."
+      "answer": "No, your file is never uploaded: your browser changes the text on your device, and nothing is sent to a server."
     },
     {
-      "question": "Which cases can I choose?",
+      "question": "Which text cases can I change a column to?",
       "answer": "UPPER CASE, lower case, and Capitalize Each Word, which turns \"sara al-harbi\" into \"Sara Al-Harbi\"."
     },
     {
@@ -42,11 +42,11 @@
     },
     {
       "question": "What happens to Arabic text?",
-      "answer": "Nothing. Arabic and other scripts have no capital letters, so their cells stay unchanged; Latin words in the same column still change."
+      "answer": "Arabic text is left unchanged, because Arabic and other scripts have no capital letters; Latin words in the same column still change."
     },
     {
-      "question": "Can I undo a change?",
-      "answer": "Yes. Undo puts the column back as it was."
+      "question": "Can I undo a case change?",
+      "answer": "Yes, a case change can be undone: Undo puts the column back as it was."
     },
     {
       "question": "How do I change a column to uppercase in a CSV or Excel file?",

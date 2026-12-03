@@ -32,7 +32,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your JSON and your schema are read, generated and validated by your browser, on your device, and are never sent anywhere. Pasted text stays in this tab."
+      "answer": "No, neither your JSON nor your schema is uploaded: they are read, generated and validated by your browser, on your device. Pasted text stays in this tab."
     },
     {
       "question": "What is a JSON Schema?",

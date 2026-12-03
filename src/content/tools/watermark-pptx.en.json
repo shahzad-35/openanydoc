@@ -32,27 +32,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: it is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I add a watermark to all slides in PowerPoint?",
       "answer": "PowerPoint's own help adds a watermark to every slide as a text box on the slide master, which shows behind each slide (checked 24 November 2026). On this page, type the text, choose its look and download the presentation; the text box is put on top of every slide in one step, in your browser."
     },
     {
-      "question": "Can the watermark be removed?",
-      "answer": "Yes. It is an ordinary text box on each slide, so it can be moved, changed or deleted in PowerPoint."
+      "question": "Can the watermark be removed from the slides?",
+      "answer": "Yes, the watermark can be removed: it is an ordinary text box on each slide, so it can be moved, changed or deleted in PowerPoint."
     },
     {
       "question": "Can I use a logo as the watermark?",
-      "answer": "No. Only a text watermark can be added."
+      "answer": "No, only a text watermark can be added."
     },
     {
       "question": "Are hidden slides watermarked too?",
-      "answer": "Yes. The watermark is added to every slide, hidden ones included."
+      "answer": "Yes, the watermark is added to every slide, hidden ones included."
     },
     {
       "question": "Can I watermark a PDF of the slides instead?",
-      "answer": "Yes. Save the presentation with PowerPoint to PDF, then add the watermark with Watermark PDF.",
+      "answer": "Yes, you can watermark a PDF of the slides: save the presentation with PowerPoint to PDF, then add the watermark with Watermark PDF.",
       "link": {
         "text": "PowerPoint to PDF",
         "path": "/pptx-to-pdf"

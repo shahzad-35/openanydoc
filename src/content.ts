@@ -57,7 +57,7 @@ export const faqItems: Record<Locale, { question: string; answer: string; format
   en: [
     {
       question: 'Is OpenAnyDoc really free?',
-      answer: 'Yes: no account, no ads, no watermark.',
+      answer: 'Yes, OpenAnyDoc is free: no account, no ads, no watermark.',
     },
     {
       question: 'Is it safe to open my files online? Are they uploaded?',
@@ -71,32 +71,32 @@ export const faqItems: Record<Locale, { question: string; answer: string; format
     {
       question: 'Can I edit my file and save the changes?',
       answer:
-        'Yes. CSV, TXT, JSON and Excel files open in an editor: make your changes, with undo and redo, and download a copy in the same format (Excel files keep formulas, number formats and merged cells; charts, images and macros are not kept). PDFs can be edited, signed, filled in and merged with the PDF tools, and pictures cropped, resized and retouched with the image tools. Word and PowerPoint files open to read; the Office tools merge, split and watermark them. The file on your device is never changed, so download your copy before you leave.',
+        'Yes, you can edit many files and download a copy with your changes. CSV, TXT, JSON and Excel files open in an editor: make your changes, with undo and redo, and download a copy in the same format (Excel files keep formulas, number formats and merged cells; charts, images and macros are not kept). PDFs can be edited, signed, filled in and merged with the PDF tools, and pictures cropped, resized and retouched with the image tools. Word and PowerPoint files open to read; the Office tools merge, split and watermark them. The file on your device is never changed, so download your copy before you leave.',
     },
     {
-      question: 'How big can a file be?',
+      question: 'How big a file can OpenAnyDoc open?',
       answer:
         "There is no fixed limit for CSV and TXT, and an Excel file is refused only when it unpacks to more than 1 GB; otherwise it depends on your browser's memory. Files over 50 MB show a warning, and OpenAnyDoc still tries to open them. JSON files are the exception: they open up to 10 MB.",
     },
     {
-      question: 'Does it handle Arabic and other Unicode text?',
+      question: 'Can OpenAnyDoc open files with Arabic and other Unicode text?',
       answer:
-        'Yes. UTF-8 (with or without a BOM) and UTF-16 files are read directly, and a file that is not valid UTF-8 is read as Windows-1256, or as Windows-1252 when its letters look Western European. Arabic cells display right-to-left.',
+        'Yes, Arabic and other Unicode text open correctly. UTF-8 (with or without a BOM) and UTF-16 files are read directly, and a file that is not valid UTF-8 is read as Windows-1256, or as Windows-1252 when its letters look Western European. Arabic cells display right-to-left.',
     },
     {
-      question: 'Does it work on my phone?',
-      answer: 'Yes. Every viewer works in a phone browser: the CSV, JSON and TXT pages have their own phone layouts, and the Excel page adapts to a small screen. Big sheets are easier on a larger screen.',
+      question: 'Does OpenAnyDoc work on my phone?',
+      answer: 'Yes, every viewer works in a phone browser: the CSV, JSON and TXT pages have their own phone layouts, and the Excel page adapts to a small screen. Big sheets are easier on a larger screen.',
     },
-    { question: 'Do I need to install anything or create an account?', answer: 'No. OpenAnyDoc runs in your browser, with no install and no account.' },
+    { question: 'Do I need to install anything or create an account?', answer: 'No, there is nothing to install and no account to create: OpenAnyDoc runs in your browser.' },
   ],
   ar: [
     {
       question: 'هل OpenAnyDoc مجاني فعلًا؟',
-      answer: 'نعم. كل الأدوات مجانية، بلا حساب ولا إعلانات ولا علامة مائية.',
+      answer: 'نعم، كل أدوات OpenAnyDoc مجانية، بلا حساب ولا إعلانات ولا علامة مائية.',
     },
     {
       question: 'هل من الآمن فتح ملفاتي اون لاين؟ وهل تُرفع؟',
-      answer: 'ملفاتك لا تُرفع. يقرأ متصفحك الملف ويعرضه على شاشتك، فلا يغادر جهازك، ولا يوجد لدينا ما نخزّنه أو نطّلع عليه أو نفقده.',
+      answer: 'نعم، فتح ملفاتك هنا آمن لأنها لا تُرفع: يقرأ متصفحك الملف ويعرضه على شاشتك، فلا يغادر جهازك، ولا يوجد لدينا ما نخزّنه أو نطّلع عليه أو نفقده.',
     },
     {
       question: 'ما أنواع الملفات التي يمكنني فتحها؟',
@@ -106,22 +106,22 @@ export const faqItems: Record<Locale, { question: string; answer: string; format
     {
       question: 'هل يمكنني تحرير ملفي وحفظ التغييرات؟',
       answer:
-        'نعم. تُفتح ملفات CSV وTXT وJSON وExcel في محرر: أجرِ تغييراتك مع التراجع والإعادة، ثم نزّل نسخة بالصيغة نفسها (تحتفظ ملفات Excel بصيغها وتنسيقات الأرقام والخلايا المدمجة؛ أما المخططات والصور وحزم الماكرو فلا تُحفظ). ويمكن تحرير ملفات PDF وتوقيعها وتعبئتها ودمجها بأدوات PDF، وقص الصور وتغيير حجمها وتحسينها بأدوات الصور. وتُفتح ملفات Word وPowerPoint للقراءة، وتدمجها أدوات Office وتقسّمها وتضيف إليها علامة مائية. الملف الموجود على جهازك لا يتغير أبدًا، فنزّل نسختك قبل أن تغادر.',
+        'نعم، يمكنك تحرير كثير من الملفات وتنزيل نسخة بتغييراتك. تُفتح ملفات CSV وTXT وJSON وExcel في محرر: أجرِ تغييراتك مع التراجع والإعادة، ثم نزّل نسخة بالصيغة نفسها (تحتفظ ملفات Excel بصيغها وتنسيقات الأرقام والخلايا المدمجة؛ أما المخططات والصور وحزم الماكرو فلا تُحفظ). ويمكن تحرير ملفات PDF وتوقيعها وتعبئتها ودمجها بأدوات PDF، وقص الصور وتغيير حجمها وتحسينها بأدوات الصور. وتُفتح ملفات Word وPowerPoint للقراءة، وتدمجها أدوات Office وتقسّمها وتضيف إليها علامة مائية. الملف الموجود على جهازك لا يتغير أبدًا، فنزّل نسختك قبل أن تغادر.',
     },
     {
-      question: 'ما أكبر حجم يمكن فتحه؟',
+      question: 'ما أكبر حجم ملف يمكن فتحه في OpenAnyDoc؟',
       answer:
         'لا يوجد حد ثابت لملفات CSV وTXT، ولا يُرفض ملف Excel إلا إذا تجاوز حجمه بعد فك ضغطه 1 غيغابايت؛ وفيما عدا ذلك يعتمد الأمر على ذاكرة متصفحك. تظهر رسالة تحذير للملفات التي يزيد حجمها على 50 ميغابايت، ويحاول OpenAnyDoc فتحها مع ذلك. والاستثناء ملفات JSON: تُفتح حتى 10 ميغابايت.',
     },
     {
-      question: 'هل يدعم النص العربي ونصوص Unicode الأخرى؟',
+      question: 'هل يفتح OpenAnyDoc الملفات ذات النص العربي ونصوص Unicode الأخرى؟',
       answer:
-        'نعم. تُقرأ ملفات UTF-8 (مع BOM أو بدونه) وUTF-16 مباشرة، ويُقرأ الملف الذي ليس UTF-8 صالحًا بترميز Windows-1256، أو بترميز Windows-1252 إذا بدت حروفه أوروبية غربية. وتُعرض الخلايا العربية من اليمين إلى اليسار.',
+        'نعم، يُعرض النص العربي ونصوص Unicode الأخرى بشكل صحيح. تُقرأ ملفات UTF-8 (مع BOM أو بدونه) وUTF-16 مباشرة، ويُقرأ الملف الذي ليس UTF-8 صالحًا بترميز Windows-1256، أو بترميز Windows-1252 إذا بدت حروفه أوروبية غربية. وتُعرض الخلايا العربية من اليمين إلى اليسار.',
     },
     {
-      question: 'هل يعمل على الجوال؟',
-      answer: 'نعم. كل العارضات تعمل في متصفح الجوال: لصفحات CSV وJSON وTXT تخطيط خاص بالجوال، وتتكيف صفحة Excel مع الشاشة الصغيرة. والأوراق الكبيرة أسهل على شاشة أكبر.',
+      question: 'هل يعمل OpenAnyDoc على الجوال؟',
+      answer: 'نعم، كل العارضات تعمل في متصفح الجوال: لصفحات CSV وJSON وTXT تخطيط خاص بالجوال، وتتكيف صفحة Excel مع الشاشة الصغيرة. والأوراق الكبيرة أسهل على شاشة أكبر.',
     },
-    { question: 'هل أحتاج إلى تثبيت شيء أو إنشاء حساب؟', answer: 'لا. يعمل OpenAnyDoc في متصفحك، بدون تثبيت وبدون حساب.' },
+    { question: 'هل أحتاج إلى تثبيت شيء أو إنشاء حساب؟', answer: 'لا، لا تحتاج إلى تثبيت شيء ولا إلى إنشاء حساب: يعمل OpenAnyDoc في متصفحك.' },
   ],
 }

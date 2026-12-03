@@ -28,27 +28,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the CSV and writes the HTML on your device. Pasted text stays in this tab and is never sent anywhere."
+      "answer": "No, your file is never uploaded: your browser reads the CSV and writes the HTML on your device. Pasted text stays in this tab and is never sent anywhere."
     },
     {
       "question": "What is the difference between Full page and Table only?",
       "answer": "Full page writes a complete HTML file with a UTF-8 declaration that you can open in a browser on its own. Table only writes just the <table>…</table> to paste into an existing page, a CMS or an email template."
     },
     {
-      "question": "Will Arabic text display correctly?",
-      "answer": "Yes. The page is UTF-8 and, in Full page, each cell has dir=\"auto\", so Arabic cells read right to left while English and number cells stay left to right."
+      "question": "Will Arabic text display correctly in the HTML table?",
+      "answer": "Yes, Arabic text displays correctly. The page is UTF-8 and, in Full page, each cell has dir=\"auto\", so Arabic cells read right to left while English and number cells stay left to right."
     },
     {
       "question": "Is it safe if my data contains < or & characters?",
-      "answer": "Yes. Those characters are escaped, so a cell such as <b>5 & 6</b> shows as that text instead of being read as HTML."
+      "answer": "Yes, < and & in your data are safe. Those characters are escaped, so a cell such as <b>5 & 6</b> shows as that text instead of being read as HTML."
     },
     {
-      "question": "Why does the table look plain?",
+      "question": "Why does the HTML table look plain?",
       "answer": "The converter writes clean table markup with no styling, so it fits your site's look. Add CSS for borders, padding and colours."
     },
     {
       "question": "Can I view the CSV as a table without converting?",
-      "answer": "Yes. The CSV viewer opens the file as a sortable, searchable table in your browser.",
+      "answer": "Yes, you can view a CSV as a table without converting it. The CSV viewer opens the file as a sortable, searchable table in your browser.",
       "link": {
         "text": "CSV viewer",
         "path": "/csv-viewer"

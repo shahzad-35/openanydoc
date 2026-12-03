@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: it is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I count the words in a Word document?",
@@ -35,7 +35,7 @@
     },
     {
       "question": "Are Arabic words counted correctly?",
-      "answer": "Yes. Words are split by each language's own rules, not only at spaces, so Arabic text is counted as Arabic readers count it."
+      "answer": "Yes, words are split by each language's own rules, not only at spaces, so Arabic text is counted as Arabic readers count it."
     },
     {
       "question": "Why is my count different from Word's?",
@@ -46,8 +46,8 @@
       "answer": "Reading time assumes about 200 words a minute and speaking time about 130, so both are estimates."
     },
     {
-      "question": "Is anything saved or downloaded?",
-      "answer": "No. The counts are shown on the page only; nothing is downloaded and nothing is kept."
+      "question": "Is anything saved or downloaded when I count words?",
+      "answer": "No, the counts are shown on the page only; nothing is downloaded and nothing is kept."
     }
   ]
 }

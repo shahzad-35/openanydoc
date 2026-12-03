@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser opens the document on your device; nothing is sent to a server."
+      "answer": "No, your file is not uploaded: your browser opens the document on your device; nothing is sent to a server."
     },
     {
       "question": "How can I read the comments in a Word file without Word?",
@@ -35,14 +35,14 @@
     },
     {
       "question": "Does it show tracked changes too?",
-      "answer": "Yes. Inserted and deleted text are listed next to the comments, labelled Inserted or Deleted, with the author and date the file gives."
+      "answer": "Yes, inserted and deleted text are listed next to the comments, labelled Inserted or Deleted, with the author and date the file gives."
     },
     {
       "question": "Can I reply to a comment or resolve it?",
-      "answer": "No. This is a viewer: it reads the review marks and changes nothing in the file."
+      "answer": "No, this is a viewer: it reads the review marks and changes nothing in the file."
     },
     {
-      "question": "How do I remove the comments instead?",
+      "question": "How do I remove the comments from a Word file?",
       "answer": "Use Remove comments from Word. It deletes the comments and accepts or rejects the tracked changes, and gives you a clean copy to download."
     },
     {

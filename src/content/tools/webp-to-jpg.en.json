@@ -27,14 +27,14 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are not uploaded: they are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "Why do websites give me WebP pictures?",
       "answer": "WebP files are smaller than JPG at the same look, so websites load faster. Your apps may just not read them yet."
     },
     {
-      "question": "How do I keep the transparent background?",
+      "question": "How do I keep the transparent background of a WebP?",
       "answer": "JPG can't store it. Convert to PNG in the image converter instead.",
       "link": {
         "text": "image converter",
@@ -42,12 +42,12 @@
       }
     },
     {
-      "question": "Will the JPG be bigger?",
+      "question": "Will the JPG be bigger than the WebP?",
       "answer": "Usually a little, because WebP compresses better. Choose a quality of about 80 to keep it close."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to convert WebP to JPG?",
+      "answer": "Yes, converting WebP to JPG is free: there is no account, no watermark and no limit on how often you use it."
     },
     {
       "question": "What is a WebP file?",

@@ -27,18 +27,18 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the book on your device and writes its text; nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your ePub is never uploaded: your browser reads the book on your device and writes its text; nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
       }
     },
     {
-      "question": "What encoding is the .txt file?",
+      "question": "What encoding does the .txt file from an ePub use?",
       "answer": "UTF-8, which every current text editor opens correctly, Arabic and accented letters included."
     },
     {
-      "question": "How do I keep the headings and lists?",
+      "question": "How do I keep an ePub's headings and lists?",
       "answer": "Use ePub to Markdown instead: it writes headings with # marks, keeps lists and turns tables into Markdown tables.",
       "link": {
         "text": "ePub to Markdown",
@@ -47,10 +47,10 @@
     },
     {
       "question": "Can I count the words in a book?",
-      "answer": "Yes. Open the book in the ePub reader and look at Book details, or paste this text into the word counter."
+      "answer": "Yes, you can count the words in a book. Open the book in the ePub reader and look at Book details, or paste this text into the word counter."
     },
     {
-      "question": "Does it work with books bought from a store?",
+      "question": "Can I convert an ePub bought from a store to text?",
       "answer": "Only with books that have no DRM. A locked book is refused with a message saying so."
     }
   ]

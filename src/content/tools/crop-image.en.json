@@ -27,14 +27,14 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are never uploaded: your own browser reads and changes them on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I crop a picture into a circle?",
       "answer": "Choose Circle, move the box over the face or logo, and click Crop. The result is a PNG with a transparent outside."
     },
     {
-      "question": "Is the crop full quality?",
+      "question": "Is a cropped picture kept at full quality?",
       "answer": "The box is applied to the original picture, not to the preview, so the result keeps every pixel inside it at full resolution. JPG, WebP and AVIF are saved again at the quality you choose (90 at first); PNG loses nothing."
     },
     {
@@ -43,11 +43,11 @@
     },
     {
       "question": "Can I use iPhone HEIC photos?",
-      "answer": "Yes. Safari reads them itself; in Chrome, Edge and Firefox a HEIC decoder loads the first time you add one, and the photo is still read on your device."
+      "answer": "Yes, iPhone HEIC photos work. Safari reads them itself; in Chrome, Edge and Firefox a HEIC decoder loads the first time you add one, and the photo is still read on your device."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to crop pictures?",
+      "answer": "Yes, cropping pictures is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

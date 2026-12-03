@@ -35,14 +35,14 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser parses and converts the XML on your device; nothing is sent to a server, and pasted XML stays in this tab."
+      "answer": "No, your file is not uploaded: your browser parses and converts the XML on your device; nothing is sent to a server, and pasted XML stays in this tab."
     },
     {
-      "question": "Which elements become the rows?",
+      "question": "Which XML elements become the rows?",
       "answer": "The first list of repeated elements. In <catalog><book>…</book><book>…</book></catalog>, each <book> becomes one row."
     },
     {
-      "question": "What happens to attributes?",
+      "question": "What happens to XML attributes in the CSV?",
       "answer": "Each attribute gets a column named with an @ in front: <book id=\"7\"> puts 7 in a column called @id."
     },
     {
@@ -55,7 +55,7 @@
     },
     {
       "question": "Is the XML checked against a DTD or XSD?",
-      "answer": "No. Schemas are not read, and every value comes out as text, so numbers and dates are not typed."
+      "answer": "No, schemas are not read, and every value comes out as text, so numbers and dates are not typed."
     }
   ]
 }

@@ -33,7 +33,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The JSON is parsed and the workbook is built by your browser, on your device. Nothing is sent to a server, and pasted text stays in this tab."
+      "answer": "No, your JSON is never uploaded: it is parsed and the workbook is built by your browser, on your device. Nothing is sent to a server, and pasted text stays in this tab."
     },
     {
       "question": "What JSON can become an Excel sheet?",
@@ -56,7 +56,7 @@
       }
     },
     {
-      "question": "Is there a size limit?",
+      "question": "Is there a size limit for converting JSON to Excel?",
       "answer": "JSON files up to 10 MB. Very wide data makes many columns, because every nested key and list position gets its own."
     }
   ]

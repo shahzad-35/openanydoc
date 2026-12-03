@@ -30,27 +30,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the HTML on your device and nothing is sent to a server. Scripts in the file never run."
+      "answer": "No, your file is never uploaded: your browser reads the HTML on your device and nothing is sent to a server. Scripts in the file never run."
     },
     {
-      "question": "Which table is converted when the page has several?",
+      "question": "Which table is converted to CSV when the HTML has several?",
       "answer": "The largest one, counted by cells. To convert a different table, paste only that table's HTML, from <table> to </table>."
     },
     {
-      "question": "Where do the column names come from?",
+      "question": "Where do the CSV column names come from?",
       "answer": "From the table's first row, which usually holds its <th> header cells."
     },
     {
-      "question": "How are merged cells handled?",
+      "question": "How are merged cells handled in the CSV?",
       "answer": "A cell with colspan or rowspan repeats its value in every cell it covers, so each row has the same number of columns."
     },
     {
-      "question": "Are links in the table kept?",
+      "question": "Are links in the HTML table kept?",
       "answer": "The link text is kept as plain text; the address it points to is not."
     },
     {
       "question": "Do scripts in the HTML run?",
-      "answer": "No. The HTML is read as data to find the table, so no script, style or picture in it is loaded or run."
+      "answer": "No, the HTML is read as data to find the table, so no script, style or picture in it is loaded or run."
     }
   ]
 }

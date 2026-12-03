@@ -36,15 +36,15 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Both CSV files are read and compared by your browser, on your device, and are never sent anywhere. Nothing is saved on the site, and there are no share links or history."
+      "answer": "No, your files are never uploaded: your browser reads and compares both CSV files on your device. Nothing is saved on the site, and there are no share links or history."
     },
     {
-      "question": "What is a key column?",
+      "question": "What is a key column when comparing CSV files?",
       "answer": "It is the column that names each row uniquely in both files, such as a customer ID, an order number or a product code. Rows with the same key are compared with each other, wherever they sit in the file."
     },
     {
-      "question": "Does the order of the rows matter?",
-      "answer": "No. Rows are paired by their key, so a file that was sorted differently shows only the real changes."
+      "question": "Does the order of the rows matter when comparing CSV files?",
+      "answer": "No, the order of the rows doesn’t matter. Rows are paired by their key, so a file that was sorted differently shows only the real changes."
     },
     {
       "question": "What if a key is empty or appears twice?",
@@ -55,8 +55,8 @@
       "answer": "The columns found in only one file are named above the results, and the columns both files share are compared."
     },
     {
-      "question": "Can I save the differences?",
-      "answer": "Yes. Download them as a CSV with a change column (added, removed or changed) and open it in Excel or the CSV viewer."
+      "question": "Can I save the differences between two CSV files?",
+      "answer": "Yes, you can save the differences. Download them as a CSV with a change column (added, removed or changed) and open it in Excel or the CSV viewer."
     }
   ]
 }

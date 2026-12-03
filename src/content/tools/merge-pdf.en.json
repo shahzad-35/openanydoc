@@ -37,7 +37,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your PDFs are read and merged by your browser, on your device, and are never sent anywhere. You can check it yourself: open your browser's network panel while you merge and you will see no upload."
+      "answer": "No, your PDFs are never uploaded: your browser reads and merges them on your device, and they are never sent anywhere. You can check it yourself: open your browser's network panel while you merge and you will see no upload."
     },
     {
       "question": "How do I merge PDF files into one?",
@@ -49,11 +49,11 @@
     },
     {
       "question": "Can I change the order of the files before merging?",
-      "answer": "Yes. Drag the cards with a mouse, or use the arrows under each file, which is the way to do it on a phone. The merged PDF follows the order of the cards."
+      "answer": "Yes, you can change the order before merging. Drag the cards with a mouse, or use the arrows under each file, which is the way to do it on a phone. The merged PDF follows the order of the cards."
     },
     {
-      "question": "Will merging lower the quality?",
-      "answer": "No. Pages are copied as they are: text stays text, and pictures are not compressed again."
+      "question": "Will merging PDFs lower the quality?",
+      "answer": "No, merging does not lower the quality. Pages are copied as they are: text stays text, and pictures are not compressed again."
     },
     {
       "question": "Can I merge password-protected PDFs?",

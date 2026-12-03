@@ -31,14 +31,14 @@
   "faq": [
     {
       "question": "Is my photo uploaded?",
-      "answer": "No. Your photo is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your photo is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Which choice should I pick?",
-      "answer": "A person for portraits and people; An object or animal for products, pets and anything else."
+      "question": "Which choice should I pick to remove a background?",
+      "answer": "Pick A person for portraits and people; An object or animal for products, pets and anything else."
     },
     {
-      "question": "Why are some edges rough?",
+      "question": "Why are some edges rough after removing the background?",
       "answer": "The models are small enough to run on your device. Fine hair, glass and busy backgrounds are hard for them; a plain background gives the cleanest result."
     },
     {
@@ -50,12 +50,12 @@
       }
     },
     {
-      "question": "What does the first use download?",
-      "answer": "The model and the runtime that runs it, up to about 9 MB, from this site itself. Your browser keeps them, so later uses start at once and work offline."
+      "question": "What does background removal download the first time?",
+      "answer": "The first use downloads the model and the runtime that runs it, up to about 9 MB, from this site itself. Your browser keeps them, so later uses start at once and work offline."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to remove a background?",
+      "answer": "Yes, removing a background is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

@@ -28,27 +28,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your PDF is never uploaded: your own browser reads and changes it on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Which file is the older one?",
+      "question": "Which PDF counts as the older one in a comparison?",
       "answer": "The first PDF you choose. Its lines count as removed when they are missing from the second, newer one."
     },
     {
-      "question": "Does it find changes in pictures?",
+      "question": "Does the PDF comparison find changes in pictures?",
       "answer": "Yes, in the picture view: each page is drawn from both files and every area that differs is painted red."
     },
     {
       "question": "Can I compare scanned PDFs?",
-      "answer": "Use the picture view. A scanned PDF holds pictures of pages, so the text view has nothing to compare."
+      "answer": "Yes, scanned PDFs can be compared in the picture view. A scanned PDF holds pictures of pages, so the text view has nothing to compare."
     },
     {
-      "question": "Can I save the result?",
-      "answer": "Yes. Download the differences as a text file with the added and removed lines of each page."
+      "question": "Can I save the comparison result?",
+      "answer": "Yes, you can save the result. Download the differences as a text file with the added and removed lines of each page."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to compare two PDFs?",
+      "answer": "Yes, comparing PDFs is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

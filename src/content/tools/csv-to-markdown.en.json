@@ -27,10 +27,10 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The CSV is read and turned into a Markdown table by your browser, on your device. Pasted text stays in this tab and is never sent anywhere."
+      "answer": "No, your file is never uploaded: your browser reads the CSV and turns it into a Markdown table on your device. Pasted text stays in this tab and is never sent anywhere."
     },
     {
-      "question": "Where does the table render?",
+      "question": "Where does the Markdown table render?",
       "answer": "Anywhere that reads GitHub-flavoured Markdown tables: GitHub and GitLab READMEs, issues and pull requests, Notion, Obsidian and most Markdown editors."
     },
     {
@@ -38,12 +38,12 @@
       "answer": "It is written as \\| so the table reader sees it as text, not as a column border, and the row keeps its columns."
     },
     {
-      "question": "Can a cell hold several lines?",
+      "question": "Can a Markdown table cell hold several lines?",
       "answer": "A Markdown table has one line per row, so a line break inside a cell is written as <br>, which most Markdown viewers show as a new line."
     },
     {
-      "question": "My CSV uses semicolons. Will it work?",
-      "answer": "Yes. The delimiter is detected from the file, whether it is a comma, semicolon, tab or pipe, so CSV files saved by Excel in Europe convert too."
+      "question": "Does CSV to Markdown work with semicolon-separated files?",
+      "answer": "Yes, semicolon-separated files work. The delimiter is detected from the file, whether it is a comma, semicolon, tab or pipe, so CSV files saved by Excel in Europe convert too."
     },
     {
       "question": "Can I edit the CSV before converting?",

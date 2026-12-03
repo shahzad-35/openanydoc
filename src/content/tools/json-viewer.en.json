@@ -85,27 +85,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads and checks the JSON itself, and pasted JSON stays in the page too. Nothing is sent to a server, which makes it suitable for API responses, tokens and internal configuration. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your browser reads and checks the JSON itself, and pasted JSON stays in the page too. Nothing is sent to a server, which makes it suitable for API responses, tokens and internal configuration. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
       }
     },
     {
-      "question": "Can I edit and save it?",
-      "answer": "Yes. Type in the text or edit the tree: change, add, duplicate, move or delete nodes, format, minify or sort keys, then press Download to save a .json file."
+      "question": "Can I edit and save a JSON file?",
+      "answer": "Yes, you can edit a JSON file and save it. Type in the text or edit the tree: change, add, duplicate, move or delete nodes, format, minify or sort keys, then press Download to save a .json file."
     },
     {
-      "question": "Is the original changed?",
-      "answer": "No. Your edits stay in the page's memory until you download a copy, and the file on your device is never touched. Closing the tab discards the edits; if there are unsaved ones, the browser asks first."
+      "question": "Is the original JSON file changed when I edit it?",
+      "answer": "No, your edits stay in the page's memory until you download a copy, and the file on your device is never touched. Closing the tab discards the edits; if there are unsaved ones, the browser asks first."
     },
     {
-      "question": "Is there a file size limit?",
+      "question": "Is there a size limit for opening a JSON file?",
       "answer": "Yes: JSON files up to 10 MB open, and larger files are refused before they are read, because every edit would make the page slow. Above 5 million characters the text pane starts closed and opens with \"Show the text\"."
     },
     {
       "question": "Can I remove personal data from a JSON file?",
-      "answer": "Yes. Press the mask icon in the top bar: nested keys such as customers[].email are scanned, and each can be replaced with tokens, partly hidden or removed. The masked JSON keeps its structure and its numbers. More on the Mask data page.",
+      "answer": "Yes, you can remove personal data from a JSON file. Press the mask icon in the top bar: nested keys such as customers[].email are scanned, and each can be replaced with tokens, partly hidden or removed. The masked JSON keeps its structure and its numbers. More on the Mask data page.",
       "link": {
         "text": "Mask data",
         "path": "/mask-data"

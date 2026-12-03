@@ -32,10 +32,10 @@
   "faq": [
     {
       "question": "Is my text uploaded?",
-      "answer": "No. The token is decoded by your browser, on your device, and stays in this tab. It is never sent to any server or saved on the site, and there are no share links or history. Decoding needs no key, so there is nothing to send."
+      "answer": "No, the token is decoded by your browser, on your device, and stays in this tab. It is never sent to any server or saved on the site, and there are no share links or history. Decoding needs no key, so there is nothing to send."
     },
     {
-      "question": "Does it verify the signature?",
+      "question": "Does the JWT decoder verify the signature?",
       "answer": "No, it only decodes. Verifying a signature needs the secret or the public key the token was signed with, and must be done by your own code on your server. Never trust a token's contents just because they decode."
     },
     {
@@ -47,12 +47,12 @@
       "answer": "exp is when the token expires, iat is when it was issued, and nbf is the time before which it must not be accepted. They are stored as seconds since 1970, and the page shows them as dates in your time zone."
     },
     {
-      "question": "Why can't it decode my token?",
+      "question": "Why can't my JWT be decoded?",
       "answer": "A token with five parts is an encrypted JWT (JWE), whose contents can only be read with the key. Otherwise a part may have been cut off or changed when it was copied; the page says that the header or the payload could not be read."
     },
     {
-      "question": "Is it free, and does it work offline?",
-      "answer": "Yes to both. There is no account or limit, and once the page has loaded it keeps working without an internet connection."
+      "question": "Is the JWT decoder free, and does it work offline?",
+      "answer": "Yes, the JWT decoder is free and works offline. There is no account or limit, and once the page has loaded it keeps working without an internet connection."
     }
   ]
 }

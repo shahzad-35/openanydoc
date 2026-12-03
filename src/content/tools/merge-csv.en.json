@@ -31,11 +31,11 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your CSV files are read and merged by your browser, on your device, and are never sent anywhere. Nothing is saved on the site, and there are no share links or history."
+      "answer": "No, your CSV files are read and merged by your browser, on your device, and are never sent anywhere. Nothing is saved on the site, and there are no share links or history."
     },
     {
       "question": "Do the columns have to be in the same order?",
-      "answer": "No. Columns are matched by their names in the header row, so they can be in a different order in each file. The merged CSV uses the column order of the first file."
+      "answer": "No, columns are matched by their names in the header row, so they can be in a different order in each file. The merged CSV uses the column order of the first file."
     },
     {
       "question": "What happens if one file has different columns?",
@@ -43,15 +43,15 @@
     },
     {
       "question": "Can I merge files with different delimiters or encodings?",
-      "answer": "Yes. The delimiter and encoding are detected for each file on its own, so a semicolon file in Windows-1256 and a comma file in UTF-8 merge into one clean CSV."
+      "answer": "Yes, the delimiter and encoding are detected for each file on its own, so a semicolon file in Windows-1256 and a comma file in UTF-8 merge into one clean CSV."
     },
     {
-      "question": "Are duplicate rows removed?",
-      "answer": "No. Every row is kept. To remove duplicates, open the merged file in the CSV viewer and use Clean up, then download it."
+      "question": "Are duplicate rows removed when I merge CSV files?",
+      "answer": "No, every row is kept. To remove duplicates, open the merged file in the CSV viewer and use Clean up, then download it."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to merge CSV files?",
+      "answer": "Yes, merging CSV files is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

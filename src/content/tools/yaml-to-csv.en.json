@@ -31,7 +31,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads and converts the YAML on your device; nothing is sent to a server, and pasted YAML stays in this tab."
+      "answer": "No, your file is not uploaded: your browser reads and converts the YAML on your device; nothing is sent to a server, and pasted YAML stays in this tab."
     },
     {
       "question": "What YAML can be converted?",
@@ -43,14 +43,14 @@
     },
     {
       "question": "Are YAML comments kept?",
-      "answer": "No. Comments are not data, so they are left out of the table."
+      "answer": "No, comments are not data, so they are left out of the table."
     },
     {
       "question": "Can one file hold several YAML documents?",
       "answer": "No, one document per file is converted. Split a file with several documents at its --- lines and convert each part on its own."
     },
     {
-      "question": "What can I save the table as?",
+      "question": "What formats can I save the YAML table as?",
       "answer": "CSV by default, or Excel, Markdown, HTML or SQL from the CSV viewer's download options."
     }
   ]

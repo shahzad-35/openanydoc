@@ -34,14 +34,14 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the CSV and writes the LaTeX on your device. Pasted text stays in this tab and is never sent anywhere."
+      "answer": "No, your file is never uploaded: your browser reads the CSV and writes the LaTeX on your device. Pasted text stays in this tab and is never sent anywhere."
     },
     {
-      "question": "Which characters are escaped?",
+      "question": "Which characters are escaped in the LaTeX table?",
       "answer": "The ten that LaTeX reads as commands: & % $ # _ { } ~ ^ and \\. Each is written in its LaTeX-safe form, so 50% prints as 50% instead of starting a comment."
     },
     {
-      "question": "Can I use it with Arabic data?",
+      "question": "Can I convert a CSV with Arabic data to LaTeX?",
       "answer": "The text is written as it is, but pdfLaTeX cannot typeset Arabic. Compile with XeLaTeX or LuaLaTeX and load an Arabic font through polyglossia or babel; the page does not add that setup."
     },
     {
@@ -49,12 +49,12 @@
       "answer": "Every column is written as l. Change a letter in the column spec, for example {lrr}, to right-align those columns."
     },
     {
-      "question": "Does it add a caption and label?",
-      "answer": "No. It writes the tabular only, so you can put it inside your own table environment with the caption, label and placement you use."
+      "question": "Does the LaTeX table get a caption and label?",
+      "answer": "No, no caption or label is added. It writes the tabular only, so you can put it inside your own table environment with the caption, label and placement you use."
     },
     {
-      "question": "Does it work with semicolon-separated files?",
-      "answer": "Yes. The delimiter is detected from the file, whether it is a comma, semicolon, tab or pipe."
+      "question": "Does CSV to LaTeX work with semicolon-separated files?",
+      "answer": "Yes, semicolon-separated files work. The delimiter is detected from the file, whether it is a comma, semicolon, tab or pipe."
     }
   ]
 }

@@ -28,7 +28,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The CSV is read and written as XML by your browser, on your device. Pasted text stays in this tab and is never sent anywhere."
+      "answer": "No, your file is never uploaded: your browser reads the CSV and writes it as XML on your device. Pasted text stays in this tab and is never sent anywhere."
     },
     {
       "question": "What does the XML look like?",
@@ -39,15 +39,15 @@
       "answer": "XML element names cannot contain spaces or start with a digit, so such headers are turned into valid names. The values under them are unchanged."
     },
     {
-      "question": "Can I choose the element names?",
-      "answer": "Yes. Type a root name and a row name, for example products and product, and the XML is rewritten at once."
+      "question": "Can I choose the XML element names?",
+      "answer": "Yes, you can choose the element names. Type a root name and a row name, for example products and product, and the XML is rewritten at once."
     },
     {
-      "question": "Are numbers written as numbers?",
+      "question": "Are numbers written as numbers in the XML?",
       "answer": "XML has no number type of its own, so every value is written as text. A schema or the importing program decides how to read it."
     },
     {
-      "question": "Does it work with large files?",
+      "question": "Does CSV to XML work with large files?",
       "answer": "Yes, though very large files can take a few seconds. The preview shows the first 5,000 lines; Copy and Download always take the whole XML."
     }
   ]

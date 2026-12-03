@@ -27,10 +27,10 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are not uploaded: your own browser reads and changes them on your device, and they are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Will my picture be stretched?",
+      "question": "Will resizing stretch my picture?",
       "answer": "Not with Keep aspect ratio on. Ready sizes fill the frame and trim the edges evenly instead of stretching."
     },
     {
@@ -39,15 +39,15 @@
     },
     {
       "question": "Can I resize many pictures to the same size?",
-      "answer": "Yes. Add them all; each one is resized with the same settings and they download together as a ZIP. With Keep aspect ratio on, each fits inside the width and height you type; a ready size gives every picture exactly that size."
+      "answer": "Yes, many pictures can be resized to the same size. Add them all; each one is resized with the same settings and they download together as a ZIP. With Keep aspect ratio on, each fits inside the width and height you type; a ready size gives every picture exactly that size."
     },
     {
       "question": "Does resizing keep the format?",
       "answer": "Yes by default for JPG, PNG, WebP and AVIF; HEIC and TIFF are saved as JPG, and GIF, BMP and SVG as PNG. You can also choose JPG, PNG, WebP or AVIF for every picture."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to resize images?",
+      "answer": "Yes, resizing images is free: there is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

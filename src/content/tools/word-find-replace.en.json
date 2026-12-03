@@ -32,7 +32,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: it is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I find and replace text in a Word document?",
@@ -40,18 +40,18 @@
     },
     {
       "question": "Are headers, footers and footnotes changed too?",
-      "answer": "Yes. Matches in the body, tables, headers, footers and footnotes are all replaced."
+      "answer": "Yes, matches in the body, tables, headers, footers and footnotes are all replaced."
     },
     {
-      "question": "Can I use regular expressions?",
-      "answer": "No. The tool finds plain words and phrases, with match case and whole words only as options; regular expressions and wildcards are not supported."
+      "question": "Can I use regular expressions to find and replace in Word?",
+      "answer": "No, the tool finds plain words and phrases, with match case and whole words only as options; regular expressions and wildcards are not supported."
     },
     {
-      "question": "What formatting does the new text get?",
+      "question": "What formatting does the replacement text get?",
       "answer": "The formatting of the start of each match. If a match is half bold, the whole replacement follows its first letters."
     },
     {
-      "question": "Why wasn't a phrase found?",
+      "question": "Why wasn't a phrase found in my Word document?",
       "answer": "Text in text boxes may be missed, and a phrase split by a tracked change may not match. Remove Word comments can accept all tracked changes first.",
       "link": {
         "text": "Remove Word comments",

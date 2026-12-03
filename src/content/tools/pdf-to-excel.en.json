@@ -28,19 +28,19 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "How are the columns found?",
-      "answer": "From where pieces of text start across the page: text that starts in the same place on different lines goes into the same column."
+      "question": "How does PDF to Excel find the columns?",
+      "answer": "Columns are found from where pieces of text start across the page: text that starts in the same place on different lines goes into the same column."
     },
     {
-      "question": "Are numbers kept as numbers?",
-      "answer": "Yes. Numbers like 1,240, 35.50 and (35.00) become numbers, so you can add them up and sort them."
+      "question": "Are numbers kept as numbers in the Excel file?",
+      "answer": "Yes, numbers stay numbers in the Excel file. Values like 1,240, 35.50 and (35.00) become numbers, so you can add them up and sort them."
     },
     {
-      "question": "Does it work with scanned PDFs?",
-      "answer": "No. A scanned PDF holds pictures of pages, so there is no text to convert; that needs text recognition (OCR), which this tool does not do."
+      "question": "Can I convert a scanned PDF to Excel?",
+      "answer": "No, a scanned PDF can't be converted here. It holds pictures of pages, so there is no text to convert; that needs text recognition (OCR), which this tool does not do."
     },
     {
       "question": "Can I check the result before opening Excel?",
@@ -51,8 +51,8 @@
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to convert PDF to Excel?",
+      "answer": "Yes, converting PDF to Excel is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

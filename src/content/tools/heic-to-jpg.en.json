@@ -27,19 +27,19 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are never uploaded: they are read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "Why can't I open HEIC photos on Windows?",
       "answer": "Windows needs an extra codec for HEIC, and most browsers can't show it. Converting to JPG makes the photo open everywhere."
     },
     {
-      "question": "Will the JPG look worse?",
+      "question": "Will a JPG converted from HEIC look worse?",
       "answer": "At quality 90 the difference is very hard to see. JPG files are usually larger than the HEIC they came from."
     },
     {
-      "question": "Does the JPG keep the location?",
-      "answer": "No. The JPG carries only the picture, so the GPS location, camera and date are left out."
+      "question": "Does the JPG keep the HEIC photo's location?",
+      "answer": "No, the JPG carries only the picture, so the GPS location, camera and date are left out."
     },
     {
       "question": "Can I stop my iPhone saving HEIC?",

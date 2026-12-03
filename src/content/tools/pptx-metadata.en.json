@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I remove my name from a PowerPoint file?",
@@ -38,20 +38,20 @@
       "answer": "The title, subject, author, the person who last changed the file, the created and modified dates, the revision number, the application that saved it and the company."
     },
     {
-      "question": "Are names in comments removed?",
-      "answer": "No. The names of people who wrote comments stay in the file; only the document properties are removed."
+      "question": "Are names in PowerPoint comments removed?",
+      "answer": "No, names in comments are not removed: the names of people who wrote comments stay in the file, and only the document properties are removed."
     },
     {
-      "question": "Does it remove location data from the pictures?",
-      "answer": "No. Pictures on the slides keep their own camera and location data. To clean a photo, use Remove image metadata before you put it on a slide.",
+      "question": "Does it remove location data from the pictures on the slides?",
+      "answer": "No, pictures on the slides keep their own camera and location data. To clean a photo, use Remove image metadata before you put it on a slide.",
       "link": {
         "text": "Remove image metadata",
         "path": "/remove-image-metadata"
       }
     },
     {
-      "question": "Are my slides changed?",
-      "answer": "No. Only the document properties are removed; every slide, note and picture stays as it was."
+      "question": "Are my slides changed when the metadata is removed?",
+      "answer": "No, your slides are not changed. Only the document properties are removed; every slide, note and picture stays as it was."
     }
   ]
 }

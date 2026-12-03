@@ -31,15 +31,15 @@
   "faq": [
     {
       "question": "Is my photo uploaded?",
-      "answer": "No. Your photo is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your photo is never uploaded: your own browser reads and changes it on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Will it find every face?",
+      "question": "Will it find every face in my photo?",
       "answer": "Most front-facing faces, but not all: side views, masks and very small faces can be missed. Check the preview and drag over anything it missed."
     },
     {
       "question": "Can I keep one face clear?",
-      "answer": "Yes. Click its box and it is left as it is."
+      "answer": "Yes, you can keep any face clear: click its box and it is left as it is."
     },
     {
       "question": "Is the photo's location data removed too?",
@@ -54,8 +54,8 @@
       "answer": "The face detector and the runtime that runs it, about 5 MB, from this site itself. Your browser keeps them, so later uses start at once and work offline."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to blur faces in a photo?",
+      "answer": "Yes, blurring faces is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

@@ -28,7 +28,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your workbook is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert an Excel sheet to a Word table?",
@@ -36,22 +36,22 @@
     },
     {
       "question": "Can I edit the table in Word?",
-      "answer": "Yes. It is a normal Word table, so you can change the text, add or delete rows and change its style."
+      "answer": "Yes, it is a normal Word table, so you can change the text, add or delete rows and change its style."
     },
     {
       "question": "Are dates and numbers kept as they look in Excel?",
-      "answer": "Yes. Each cell's text is taken as Excel shows it, so dates and numbers keep their format."
+      "answer": "Yes, each cell's text is taken as Excel shows it, so dates and numbers keep their format."
     },
     {
-      "question": "Are colours and merged cells kept?",
-      "answer": "No. Cell colours, merged cells and charts are not carried over, and formulas become the text they show. To keep the colours, convert the sheet with Excel to PDF instead.",
+      "question": "Are Excel colours and merged cells kept in Word?",
+      "answer": "No, cell colours, merged cells and charts are not carried over, and formulas become the text they show. To keep the colours, convert the sheet with Excel to PDF instead.",
       "link": {
         "text": "Excel to PDF",
         "path": "/excel-to-pdf"
       }
     },
     {
-      "question": "What happens to a very wide sheet?",
+      "question": "What happens to a very wide Excel sheet in Word?",
       "answer": "The page turns to landscape, and the columns get narrower to fit. A very wide sheet ends up with narrow columns."
     }
   ],

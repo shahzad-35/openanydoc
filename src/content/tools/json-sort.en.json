@@ -32,26 +32,26 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your JSON is read and sorted by your browser, on your device, and is never sent anywhere. Pasted text stays in this tab. Your browser's network panel shows no upload."
+      "answer": "No, your JSON is never uploaded: it is read and sorted by your browser, on your device. Pasted text stays in this tab. Your browser's network panel shows no upload."
     },
     {
       "question": "Why sort the keys of a JSON file?",
       "answer": "Keys in a fixed order make a file easier to scan, and two files with sorted keys line up when you compare them, so you see real changes instead of keys that only moved."
     },
     {
-      "question": "Are arrays sorted too?",
-      "answer": "No. The order of items in an array is part of the data, so it is kept. Objects inside arrays still have their own keys sorted."
+      "question": "Are arrays sorted too when I sort JSON keys?",
+      "answer": "No, the order of items in an array is part of the data, so it is kept. Objects inside arrays still have their own keys sorted."
     },
     {
       "question": "Why does item2 come before item10?",
       "answer": "Numbers inside keys are compared as numbers, which is the order people expect. A plain character-by-character sort would put item10 before item2."
     },
     {
-      "question": "Can I sort just one object?",
-      "answer": "Yes. Select it in the tree, open the More menu and choose Sort only the selected object. The rest of the document stays as it was."
+      "question": "Can I sort the keys of just one JSON object?",
+      "answer": "Yes, you can sort just one object. Select it in the tree, open the More menu and choose Sort only the selected object. The rest of the document stays as it was."
     },
     {
-      "question": "How big a file can I sort?",
+      "question": "How big a JSON file can I sort?",
       "answer": "Up to 10 MB. Larger files are refused before they are read."
     }
   ]

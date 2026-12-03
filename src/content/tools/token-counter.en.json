@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my text uploaded?",
-      "answer": "No. Files are read and counted by your own browser, on your device. Pasted text stays in this tab and is never sent anywhere, not to a server and not to any AI service. Nothing is saved on the site: no share links and no history."
+      "answer": "No, your text is not uploaded: files are read and counted by your own browser, on your device. Pasted text stays in this tab and is never sent anywhere, not to a server and not to any AI service. Nothing is saved on the site: no share links and no history."
     },
     {
       "question": "What is a token?",

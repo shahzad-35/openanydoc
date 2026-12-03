@@ -45,8 +45,8 @@
       }
     },
     {
-      "question": "Can I use a semicolon instead of a comma?",
-      "answer": "Yes. The CSV opens in the CSV viewer: choose Download options in the More menu and pick a semicolon, tab or pipe. A semicolon suits Excel in regions that write decimals with a comma, where a comma-separated file lands in one column. If that happens, see CSV opens in one column.",
+      "question": "Can I use a semicolon instead of a comma in the CSV?",
+      "answer": "Yes, you can pick a semicolon instead. The CSV opens in the CSV viewer: choose Download options in the More menu and pick a semicolon, tab or pipe. A semicolon suits Excel in regions that write decimals with a comma, where a comma-separated file lands in one column. If that happens, see CSV opens in one column.",
       "link": {
         "text": "CSV opens in one column",
         "path": "/csv-opens-in-one-column"
@@ -54,11 +54,11 @@
     },
     {
       "question": "Are formulas kept in the CSV?",
-      "answer": "No. CSV holds text only, so each formula is written as the result saved in the workbook. Keep the Excel file if you still need the formulas."
+      "answer": "No, formulas are not kept in the CSV. CSV holds text only, so each formula is written as the result saved in the workbook. Keep the Excel file if you still need the formulas."
     },
     {
       "question": "Is my workbook uploaded to convert it?",
-      "answer": "No. The workbook is read and converted by your browser on your device; nothing is sent to a server."
+      "answer": "No, your workbook is never uploaded: it is read and converted by your browser on your device; nothing is sent to a server."
     },
     {
       "question": "How do I convert XLSX to CSV without Excel?",

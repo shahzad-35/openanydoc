@@ -27,15 +27,15 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are never uploaded: they are read and changed by your own browser, on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "Will converting to PNG improve quality?",
-      "answer": "No. It keeps the picture exactly as the JPG shows it, and stops any further loss from now on."
+      "answer": "No, converting to PNG does not improve quality. It keeps the picture exactly as the JPG shows it, and stops any further loss from now on."
     },
     {
-      "question": "Will the background become transparent?",
-      "answer": "No. A JPG has no transparency to keep; crop it into a circle if you need a transparent outside.",
+      "question": "Will converting a JPG to PNG make the background transparent?",
+      "answer": "No, a JPG has no transparency to keep; crop it into a circle if you need a transparent outside.",
       "link": {
         "text": "crop it into a circle",
         "path": "/crop-image"
@@ -46,8 +46,8 @@
       "answer": "PNG stores every pixel without loss, while JPG throws away detail you rarely see. For photos that makes PNG several times larger."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to convert JPG to PNG?",
+      "answer": "Yes, converting JPG to PNG is free. There is no account, no watermark and no limit on how often you use it."
     },
     {
       "question": "How do I convert a JPG to PNG?",

@@ -42,15 +42,15 @@
     },
     {
       "question": "Does it work with semicolon-separated CSV files?",
-      "answer": "Yes. The delimiter is detected from the file, whether it is a comma, semicolon, tab or pipe, so CSV files saved by Excel in Europe convert too."
+      "answer": "Yes, semicolon-separated CSV files work. The delimiter is detected from the file, whether it is a comma, semicolon, tab or pipe, so CSV files saved by Excel in Europe convert too."
     },
     {
       "question": "Can I convert the CSV I am editing in the CSV viewer?",
-      "answer": "Yes. In the CSV viewer, click Convert at the top, then Convert to JSON: the table, with your unsaved edits, opens as a .json file in the JSON viewer, ready to edit and download."
+      "answer": "Yes, you can convert the CSV you are editing. In the CSV viewer, click Convert at the top, then Convert to JSON: the table, with your unsaved edits, opens as a .json file in the JSON viewer, ready to edit and download."
     },
     {
       "question": "Is the CSV uploaded?",
-      "answer": "No. Your browser reads the CSV and writes the JSON on your device; nothing is sent to a server."
+      "answer": "No, the CSV is never uploaded: your browser reads it and writes the JSON on your device; nothing is sent to a server."
     }
   ]
 }

@@ -36,11 +36,11 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The file is loaded into a SQL engine inside your browser, and queries run on your device; nothing is sent to a server."
+      "answer": "No, your file is not uploaded: it is loaded into a SQL engine inside your browser, and queries run on your device; nothing is sent to a server."
     },
     {
-      "question": "What is the table called?",
-      "answer": "data. Write queries such as SELECT * FROM data WHERE amount > 100 ORDER BY amount DESC."
+      "question": "What is the table called in a SQL query on a CSV?",
+      "answer": "The table is called data. Write queries such as SELECT * FROM data WHERE amount > 100 ORDER BY amount DESC."
     },
     {
       "question": "Which SQL dialect is used?",
@@ -48,14 +48,14 @@
     },
     {
       "question": "Can I join two CSV files?",
-      "answer": "No. Each file is one table named data, so joins are only of that table with itself."
+      "answer": "No, each file is one table named data, so joins are only of that table with itself."
     },
     {
       "question": "Can I query an Excel file?",
-      "answer": "Yes. Its first sheet is loaded as the table data."
+      "answer": "Yes, its first sheet is loaded as the table data."
     },
     {
-      "question": "How are number columns typed?",
+      "question": "How are number columns typed in SQL queries?",
       "answer": "A column of numbers is stored as REAL, so SUM, AVG and comparisons such as amount > 100 treat its values as numbers, not text."
     }
   ]

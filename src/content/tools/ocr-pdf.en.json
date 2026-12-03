@@ -33,7 +33,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I make a scanned PDF searchable for free?",
@@ -44,23 +44,23 @@
       }
     },
     {
-      "question": "Does it read Arabic scans?",
-      "answer": "Yes. Choose Arabic, or Arabic and English when a page mixes both. If Arabic you copy from the result comes out in the wrong order in your PDF reader, see how to fix Arabic text copied from a PDF.",
+      "question": "Can OCR PDF read Arabic scans?",
+      "answer": "Yes, OCR PDF reads Arabic scans. Choose Arabic, or Arabic and English when a page mixes both. If Arabic you copy from the result comes out in the wrong order in your PDF reader, see how to fix Arabic text copied from a PDF.",
       "link": {
         "text": "fix Arabic text copied from a PDF",
         "path": "/fix-arabic-text-copied-from-pdf"
       }
     },
     {
-      "question": "Does the scan itself change?",
-      "answer": "No. The pages stay exactly as they were; the recognised words are added as invisible text over them."
+      "question": "Does OCR change the scanned pages?",
+      "answer": "No, the scan itself does not change: the pages stay exactly as they were, and the recognised words are added as invisible text over them."
     },
     {
-      "question": "Why does the first use need a connection?",
+      "question": "Why does OCR PDF need a connection the first time?",
       "answer": "The text reader and the data for the language you choose, up to about 7 MB (English alone is about 6 MB), are read from this site itself the first time. Your browser keeps them, and your PDF is not sent anywhere at any point."
     },
     {
-      "question": "How do I get the text out afterwards?",
+      "question": "How do I get the text out of the searchable PDF?",
       "answer": "Open the searchable PDF in PDF to text, or in PDF to Word when you want to edit it.",
       "link": {
         "text": "PDF to text",

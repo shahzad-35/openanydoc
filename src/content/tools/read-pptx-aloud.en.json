@@ -27,27 +27,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The presentation is read by your browser with a voice that is already on your device, so neither the text nor the audio is sent anywhere."
+      "answer": "No, your file is never uploaded: the presentation is read by your browser with a voice that is already on your device, so neither the text nor the audio is sent anywhere."
     },
     {
-      "question": "Can it read the speaker notes instead of the slides?",
-      "answer": "Yes. Choose The speaker notes in the Read list. A slide without notes is passed over."
+      "question": "Can it read the speaker notes aloud instead of the slides?",
+      "answer": "Yes, it can read the speaker notes. Choose The speaker notes in the Read list. A slide without notes is passed over."
     },
     {
-      "question": "Can it read the whole presentation?",
-      "answer": "Yes. Go to the first slide, choose From this slide to the end and press Start reading. The slides change as the reading reaches them."
+      "question": "Can it read the whole presentation aloud?",
+      "answer": "Yes, it can read the whole presentation. Go to the first slide, choose From this slide to the end and press Start reading. The slides change as the reading reaches them."
     },
     {
-      "question": "Does reading start by itself?",
-      "answer": "No. The panel opens ready, and reading begins when you press Start reading."
+      "question": "Does reading the slides aloud start by itself?",
+      "answer": "No, reading does not start by itself. The panel opens ready, and reading begins when you press Start reading."
     },
     {
-      "question": "Why is a slide silent?",
+      "question": "Why is a slide silent when read aloud?",
       "answer": "Either it has no text of the kind you chose, its text is part of a picture, or your device has no voice for its language. Install a voice in your system's speech or accessibility settings and open the page again."
     },
     {
       "question": "Can I save the narration as audio or video?",
-      "answer": "Not here. This page speaks through your browser and records nothing."
+      "answer": "Not here: this page speaks through your browser and records nothing."
     }
   ]
 }

@@ -32,7 +32,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I rotate a PDF and save it permanently?",
@@ -40,11 +40,11 @@
     },
     {
       "question": "Can I rotate only one page?",
-      "answer": "Yes. Click that page's thumbnail so it is selected, then use a turn button. With no page selected, the buttons turn every page."
+      "answer": "Yes, you can rotate only one page. Click that page's thumbnail so it is selected, then use a turn button. With no page selected, the buttons turn every page."
     },
     {
       "question": "Can I straighten a scan that is only slightly tilted?",
-      "answer": "No. Pages turn by 90 or 180 degrees only. For a photo of a paper page taken at an angle, Scan to PDF straightens it from its four corners.",
+      "answer": "No, pages turn by 90 or 180 degrees only. For a photo of a paper page taken at an angle, Scan to PDF straightens it from its four corners.",
       "link": {
         "text": "Scan to PDF",
         "path": "/scan-to-pdf"

@@ -31,7 +31,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the workbook on your device; nothing is sent to a server."
+      "answer": "No, your workbook is never uploaded: your browser reads it on your device; nothing is sent to a server."
     },
     {
       "question": "How do I see all the formulas in an Excel workbook?",
@@ -39,7 +39,7 @@
     },
     {
       "question": "Are formulas on hidden sheets listed?",
-      "answer": "Yes. They carry a \"hidden sheet\" tag, and clicking one shows that sheet and selects the cell."
+      "answer": "Yes, formulas on hidden sheets are listed too. They carry a \"hidden sheet\" tag, and clicking one shows that sheet and selects the cell."
     },
     {
       "question": "How do I find every cell that uses one function?",

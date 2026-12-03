@@ -28,27 +28,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: it is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I add a watermark to a Word document?",
       "answer": "A Word watermark is faint text behind the text on every page, kept in the document's header; in Word it is under Design → Watermark. On this page, choose the .docx, keep CONFIDENTIAL or type DRAFT or your own text, choose its angle and colour, and download the document, changed in your browser."
     },
     {
-      "question": "Can the watermark be removed later?",
-      "answer": "Yes. It is a real Word watermark, so it can be removed in Word under Design → Watermark."
+      "question": "Can the watermark be removed from the Word document later?",
+      "answer": "Yes, it is a real Word watermark, so it can be removed in Word under Design → Watermark."
     },
     {
       "question": "Can I use a logo as a watermark?",
-      "answer": "No. Only text watermarks are supported; pictures can't be used."
+      "answer": "No, only text watermarks are supported; pictures can't be used."
     },
     {
       "question": "Is the first page watermarked too?",
-      "answer": "Yes. Documents with a different first-page header get the watermark on the first page as well."
+      "answer": "Yes, documents with a different first-page header get the watermark on the first page as well."
     },
     {
-      "question": "Does it work with .doc files?",
-      "answer": "No. Old .doc files can't be read; save them as .docx in Word or LibreOffice first."
+      "question": "Can I watermark .doc files?",
+      "answer": "No, old .doc files can't be read; save them as .docx in Word or LibreOffice first."
     }
   ],
   "reportsBadConversions": true

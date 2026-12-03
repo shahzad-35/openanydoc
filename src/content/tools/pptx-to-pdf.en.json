@@ -30,14 +30,14 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert PowerPoint to PDF without PowerPoint?",
       "answer": "Choose the .pptx file here, click Convert to PDF and download the result: one page per slide with searchable text. The slides are drawn by your browser, so PowerPoint is not needed on the device."
     },
     {
-      "question": "Will it look exactly like PowerPoint?",
+      "question": "Will the PDF look exactly like PowerPoint?",
       "answer": "Close, not identical: the slides follow this site's PowerPoint viewer, which is in beta, and fonts your browser doesn't have are replaced. Open the file in the PowerPoint viewer to see how it will come out.",
       "link": {
         "text": "PowerPoint viewer",
@@ -46,7 +46,7 @@
     },
     {
       "question": "Are speaker notes or animations included?",
-      "answer": "No. The PDF has one page per slide as it looks when shown; speaker notes, animations, transitions, video and audio are left out. For the notes, see the guide to reading speaker notes without PowerPoint.",
+      "answer": "No, the PDF has one page per slide as it looks when shown; speaker notes, animations, transitions, video and audio are left out. For the notes, see the guide to reading speaker notes without PowerPoint.",
       "link": {
         "text": "reading speaker notes without PowerPoint",
         "path": "/read-speaker-notes-without-powerpoint"
@@ -54,7 +54,7 @@
     },
     {
       "question": "Can I search the text of the PDF?",
-      "answer": "Yes. Each page is a picture of the slide at 200 dpi with its text laid invisibly over it, so the text can be selected, searched and copied, Arabic included."
+      "answer": "Yes, the PDF's text can be searched. Each page is a picture of the slide at 200 dpi with its text laid invisibly over it, so the text can be selected, searched and copied, Arabic included."
     },
     {
       "question": "Can I join several presentations into one PDF?",

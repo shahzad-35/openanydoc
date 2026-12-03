@@ -37,14 +37,14 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: it is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I do a mail merge from Excel to Word?",
       "answer": "A mail merge fills one template with each row of a list, making one letter, certificate or contract per person; Word and LibreOffice both have a mail merge feature. On this page, write {{Name}}-style fields in a .docx, choose a CSV or Excel file whose columns have the same names, and download one document per row in a ZIP, merged in your browser."
     },
     {
-      "question": "How do I write the fields?",
+      "question": "How do I write the mail merge fields?",
       "answer": "Type the column name between double braces, such as {{Name}} or {{City}}, anywhere in the template: in the body, tables, headers or footers. The filled text keeps the field's formatting."
     },
     {
@@ -53,11 +53,11 @@
     },
     {
       "question": "Are Word's own merge fields filled?",
-      "answer": "No. Fields made with Word's mail merge are not filled; replace them with {{ }} fields. Conditions, loops and sending emails are not supported either."
+      "answer": "No, fields made with Word's mail merge are not filled; replace them with {{ }} fields. Conditions, loops and sending emails are not supported either."
     },
     {
-      "question": "Can I check my list first?",
-      "answer": "Yes. Open it in the Excel viewer or the CSV viewer to check the column names and rows.",
+      "question": "Can I check my mail merge list first?",
+      "answer": "Yes, open your list in the Excel viewer or the CSV viewer to check the column names and rows.",
       "link": {
         "text": "Excel viewer",
         "path": "/excel-viewer"

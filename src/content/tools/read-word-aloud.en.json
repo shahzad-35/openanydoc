@@ -31,27 +31,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The document is opened by your browser and read with a voice that is already on your device, so neither the text nor the audio is sent anywhere."
+      "answer": "No, your file is never uploaded: the document is opened by your browser and read with a voice that is already on your device, so neither the text nor the audio is sent anywhere."
     },
     {
-      "question": "Does reading start by itself?",
-      "answer": "No. The panel opens ready, and reading begins when you press Start reading."
+      "question": "Does reading a Word document aloud start by itself?",
+      "answer": "No, reading does not start by itself. The panel opens ready, and reading begins when you press Start reading."
     },
     {
       "question": "Why is there no voice in the list?",
       "answer": "The list shows only voices installed on your device. If it is empty for English or Arabic, add a voice in your system's speech or accessibility settings and open the page again. Voices that work through an online service are left out on purpose."
     },
     {
-      "question": "Can it read Arabic documents?",
+      "question": "Can it read Arabic Word documents aloud?",
       "answer": "Yes, when an Arabic voice is installed on your device. Paragraphs with Arabic letters use the Arabic voice, and other paragraphs use the English voice."
     },
     {
-      "question": "Can I change the speed?",
+      "question": "Can I change the reading speed?",
       "answer": "Yes: 0.75×, 1×, 1.25× or 1.5×. Choose it before you start; to change it later, stop and start again."
     },
     {
       "question": "Can I save the reading as an MP3?",
-      "answer": "No. The page speaks through your browser and does not record or save audio."
+      "answer": "No, the reading can't be saved as an MP3. The page speaks through your browser and does not record or save audio."
     }
   ]
 }

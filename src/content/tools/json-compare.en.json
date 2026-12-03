@@ -27,10 +27,10 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Both documents are read and compared by your browser, on your device, and are never sent anywhere. Pasted text stays in this tab. Your browser's network panel shows no upload."
+      "answer": "No, neither document is uploaded: both are read and compared by your browser, on your device. Pasted text stays in this tab. Your browser's network panel shows no upload."
     },
     {
-      "question": "Why is this better than a text diff?",
+      "question": "Why compare JSON this way instead of with a text diff?",
       "answer": "A text diff shows every line that moved, so a change in indentation or key order looks like a big change. This compares the data itself, key by key, so you only see values that really differ."
     },
     {
@@ -43,11 +43,11 @@
     },
     {
       "question": "Can I compare an API response with a saved copy?",
-      "answer": "Yes. Open the saved .json file first, then paste the new response on the Compare tab, or the other way round."
+      "answer": "Yes, you can compare an API response with a saved copy. Open the saved .json file first, then paste the new response on the Compare tab, or the other way round."
     },
     {
       "question": "Can I send someone a link to the comparison?",
-      "answer": "No. Nothing is stored on the site, so there are no share links. Send both files, and the other person can compare them here."
+      "answer": "No, the comparison has no share link, because nothing is stored on the site. Send both files, and the other person can compare them here."
     }
   ]
 }

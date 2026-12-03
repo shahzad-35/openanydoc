@@ -31,14 +31,14 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Adding the sound is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
+      "answer": "No, your video is not uploaded: adding the sound is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
     },
     {
       "question": "What if the music is longer than the video?",
       "answer": "It is cut where the video ends, so the result is exactly as long as the video."
     },
     {
-      "question": "What if the music is shorter?",
+      "question": "What if the music is shorter than the video?",
       "answer": "With “Repeat the sound if it’s shorter” ticked it starts again until the video ends; unticked, the rest of the video is silent."
     },
     {
@@ -50,12 +50,12 @@
       }
     },
     {
-      "question": "Which sound files work?",
+      "question": "Which sound files can I add to a video?",
       "answer": "MP3, M4A, WAV, OGG and AAC, as long as your browser can play them. If one doesn’t play, convert it to MP3 or WAV first."
     },
     {
-      "question": "Is it free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to add audio to a video?",
+      "answer": "Yes, adding audio to a video is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

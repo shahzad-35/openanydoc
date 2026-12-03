@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my photo uploaded?",
-      "answer": "No. Your browser reads the photo on your device and nothing is sent to a server. The one thing that can leave is the pair of coordinates, and only if you click the map link yourself."
+      "answer": "No, your photo is never uploaded: your browser reads it on your device and nothing is sent to a server. The one thing that can leave is the pair of coordinates, and only if you click the map link yourself."
     },
     {
       "question": "What is image metadata?",
@@ -42,11 +42,11 @@
       "answer": "Screenshots, drawings and pictures saved again by some apps carry no camera data. The panel then lists only what it can still tell: the size in pixels and the file size."
     },
     {
-      "question": "Does it show every EXIF field?",
-      "answer": "No. It shows the camera, lens, date taken, software, author and GPS position. Exposure settings such as aperture, shutter speed and ISO are not listed."
+      "question": "Does the image metadata viewer show every EXIF field?",
+      "answer": "No, it shows the camera, lens, date taken, software, author and GPS position. Exposure settings such as aperture, shutter speed and ISO are not listed."
     },
     {
-      "question": "How do I remove the metadata?",
+      "question": "How do I remove the metadata from a photo?",
       "answer": "Use Remove image metadata. It shows what the photo reveals and saves a clean copy. When a photo has a GPS position, a button in the details panel takes the open photo there.",
       "link": {
         "text": "Remove image metadata",

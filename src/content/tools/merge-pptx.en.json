@@ -28,15 +28,15 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I combine two PowerPoint presentations?",
       "answer": "Two presentations are combined by copying the slides of one into the other: PowerPoint's Reuse Slides does this, and Keynote, LibreOffice Impress and Google Slides' slide import can do the same (checked 24 November 2026). On this page, add both files in the order you want and click Merge presentations; you get one .pptx, made in your browser without uploading."
     },
     {
-      "question": "Will the slides keep their design?",
-      "answer": "Mostly. Every slide takes the first presentation's theme, so slides from a deck with another theme use its matching layout and may change colour or font. Open the merged file in the PowerPoint viewer to check it.",
+      "question": "Will the slides keep their design when I merge presentations?",
+      "answer": "Mostly, the slides keep their design. Every slide takes the first presentation's theme, so slides from a deck with another theme use its matching layout and may change colour or font. Open the merged file in the PowerPoint viewer to check it.",
       "link": {
         "text": "PowerPoint viewer",
         "path": "/powerpoint-viewer"
@@ -47,8 +47,8 @@
       "answer": "The merged file uses the first presentation's slide size. Slides from a 4:3 deck in a 16:9 one, or the other way round, are not rescaled, so their content may sit off-centre or run past the edge."
     },
     {
-      "question": "Are speaker notes and videos kept?",
-      "answer": "Yes. Speaker notes, videos, pictures, tables and charts are kept, because the files are edited directly."
+      "question": "Are speaker notes and videos kept when I merge presentations?",
+      "answer": "Yes, speaker notes, videos, pictures, tables and charts are all kept, because the files are edited directly."
     },
     {
       "question": "Can I merge the slides into one PDF instead?",

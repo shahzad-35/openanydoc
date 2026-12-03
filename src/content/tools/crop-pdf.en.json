@@ -33,7 +33,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your PDF is never uploaded: your own browser reads and changes it on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I crop PDF margins on every page at once?",
@@ -44,12 +44,12 @@
       "answer": "Yes, while Remove what's outside the box is ticked, which it is at the start: the page is rebuilt from the part inside the box, so nothing outside it stays in the file. Unticked, the outside is hidden, not deleted."
     },
     {
-      "question": "Can I crop only some pages?",
-      "answer": "Yes. Choose Only these pages and type them, such as 1-3, 5. The other pages stay as they are."
+      "question": "Can I crop only some pages of a PDF?",
+      "answer": "Yes, you can crop only some pages. Choose Only these pages and type them, such as 1-3, 5. The other pages stay as they are."
     },
     {
       "question": "Does the text stay selectable after cropping?",
-      "answer": "Yes. The words inside the box are kept as an invisible layer over the cropped page, so they can be selected, searched and copied. With Remove what's outside the box unticked, the page's own text is not changed at all."
+      "answer": "Yes, the text stays selectable. The words inside the box are kept as an invisible layer over the cropped page, so they can be selected, searched and copied. With Remove what's outside the box unticked, the page's own text is not changed at all."
     },
     {
       "question": "Can I crop a password-protected PDF?",

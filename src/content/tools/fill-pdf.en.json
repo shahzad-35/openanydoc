@@ -27,19 +27,19 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your PDF is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "What does Flatten on save do?",
+      "question": "What does Flatten on save do in a PDF form?",
       "answer": "It draws every answer onto the page and removes the form fields, so the copy can't be changed in other PDF apps. Leave it off to keep the fields fillable."
     },
     {
-      "question": "Why can't I click anything in my form?",
+      "question": "Why can't I click anything in my PDF form?",
       "answer": "The PDF probably has no form fields: it is a scan or a plain page that looks like a form. Use Edit PDF to place text boxes on it instead."
     },
     {
-      "question": "Is my original file changed?",
-      "answer": "No. Save a copy makes a new PDF to download; the file on your device stays exactly as it was."
+      "question": "Does filling a PDF form change my original file?",
+      "answer": "No, your original file is not changed. Save a copy makes a new PDF to download; the file on your device stays exactly as it was."
     },
     {
       "question": "Can I use a password-protected PDF?",

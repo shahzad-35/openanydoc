@@ -29,7 +29,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert a text file to Word?",
@@ -41,19 +41,19 @@
     },
     {
       "question": "Will lines that look like headings be formatted?",
-      "answer": "No. Every line stays a plain line in Calibri 11. If you want real headings, lists and tables, write the text as Markdown and use Markdown to Word.",
+      "answer": "No, every line stays a plain line in Calibri 11. If you want real headings, lists and tables, write the text as Markdown and use Markdown to Word.",
       "link": {
         "text": "Markdown to Word",
         "path": "/markdown-to-word"
       }
     },
     {
-      "question": "Are blank lines kept?",
-      "answer": "Yes. Every line of your text, blank ones included, is a line in the document."
+      "question": "Are blank lines kept in the Word document?",
+      "answer": "Yes, every line of your text, blank ones included, is a line in the document."
     },
     {
-      "question": "Can I make a PDF instead?",
-      "answer": "Yes. Text to PDF lays the same lines out on A4 or Letter pages with text you can search.",
+      "question": "Can I make a PDF from the text instead?",
+      "answer": "Yes, Text to PDF lays the same lines out on A4 or Letter pages with text you can search.",
       "link": {
         "text": "Text to PDF",
         "path": "/text-to-pdf"

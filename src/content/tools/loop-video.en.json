@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. The looping is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
+      "answer": "No, your video is never uploaded: the looping is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
     },
     {
       "question": "How do I make a video exactly 60 seconds long?",
@@ -35,10 +35,10 @@
     },
     {
       "question": "Can I loop a video for Instagram or WhatsApp?",
-      "answer": "Yes. Loop it to the length you need and download it. An MP4 stays an MP4, which both apps accept; a WebM or MKV keeps its format, so convert it to MP4 afterwards."
+      "answer": "Yes, a looped video works for Instagram or WhatsApp. Loop it to the length you need and download it. An MP4 stays an MP4, which both apps accept; a WebM or MKV keeps its format, so convert it to MP4 afterwards."
     },
     {
-      "question": "Is there a length limit?",
+      "question": "Is there a length limit for looping a video?",
       "answer": "With Until it lasts the result can be up to 10 minutes long, and with A number of times up to 20 repeats; very large videos are limited by your device’s memory."
     },
     {
@@ -46,8 +46,8 @@
       "answer": "Yes, the sound repeats with the picture each time. If your browser can't read the clip's sound, the page tells you the result has none."
     },
     {
-      "question": "Is it free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to loop a video?",
+      "answer": "Yes, looping a video is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

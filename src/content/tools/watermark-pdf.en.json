@@ -31,22 +31,22 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: it is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Can I use Arabic text?",
-      "answer": "Yes. The text is drawn by your browser, so Arabic letters join and run right to left as they should."
+      "question": "Can I use Arabic text in a PDF watermark?",
+      "answer": "Yes, Arabic text works in a PDF watermark: the text is drawn by your browser, so Arabic letters join and run right to left as they should."
     },
     {
-      "question": "Can someone remove the watermark?",
+      "question": "Can someone remove the watermark from my PDF?",
       "answer": "It is drawn into the page content, so it is not a separate layer that can be switched off, but anyone with a PDF editor can still cover or cut it. A watermark marks a document; it does not lock it."
     },
     {
-      "question": "Can the added text be selected or searched?",
-      "answer": "No. It is drawn as a sharp picture so Arabic letters join and run right to left correctly in every PDF app, which means it can't be selected, copied or searched."
+      "question": "Can the watermark text be selected or searched?",
+      "answer": "No, the added text is drawn as a sharp picture so Arabic letters join and run right to left correctly in every PDF app, which means it can't be selected, copied or searched."
     },
     {
-      "question": "Can I use a password-protected PDF?",
+      "question": "Can I watermark a password-protected PDF?",
       "answer": "Not directly: a PDF that needs a password to open can't be read by this tool. If you know the password, remove it with Unlock PDF, which also runs in your browser, then try again.",
       "link": {
         "text": "Unlock PDF",
@@ -54,8 +54,8 @@
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark of ours and no limit on how often you use it."
+      "question": "Is it free to watermark a PDF?",
+      "answer": "Yes, watermarking a PDF is free: there is no account, no watermark of ours and no limit on how often you use it."
     }
   ]
 }

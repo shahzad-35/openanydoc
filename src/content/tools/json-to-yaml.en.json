@@ -27,11 +27,11 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The JSON is read and turned into YAML by your browser, on your device. Pasted text stays in this tab and is never sent anywhere."
+      "answer": "No, your JSON is never uploaded: it is read and turned into YAML by your browser, on your device. Pasted text stays in this tab and is never sent anywhere."
     },
     {
       "question": "Will the keys be sorted alphabetically?",
-      "answer": "No. Keys keep the order they have in your JSON, which matters for files people read, such as a Compose file or a workflow. That includes keys that are whole numbers, such as \"2024\", which stay where you wrote them."
+      "answer": "No, keys keep the order they have in your JSON, which matters for files people read, such as a Compose file or a workflow. That includes keys that are whole numbers, such as \"2024\", which stay where you wrote them."
     },
     {
       "question": "Why are some values in quotes in the YAML?",
@@ -39,10 +39,10 @@
     },
     {
       "question": "Can I use the result for Kubernetes or Docker Compose?",
-      "answer": "Yes. The output is plain block-style YAML that kubectl, Docker Compose and GitHub Actions read. The converter changes the format only, not the meaning, so the content still has to be a valid manifest."
+      "answer": "Yes, the output is plain block-style YAML that kubectl, Docker Compose and GitHub Actions read. The converter changes the format only, not the meaning, so the content still has to be a valid manifest."
     },
     {
-      "question": "Is there a size limit?",
+      "question": "Is there a size limit for converting JSON to YAML?",
       "answer": "Files up to 10 MB. Larger files are refused before they are read."
     },
     {

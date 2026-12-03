@@ -32,39 +32,39 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are never uploaded: they are read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I make a PowerPoint from photos without PowerPoint?",
       "answer": "In OpenAnyDoc, add all your pictures at once, set their order and download a .pptx with one picture per slide; it is made in your browser and nothing is uploaded."
     },
     {
-      "question": "Can I edit the slides afterwards?",
-      "answer": "Yes. The result is an ordinary .pptx file: open it in PowerPoint to move or resize pictures and add text. To check it here, open it in the PowerPoint viewer.",
+      "question": "Can I edit the PowerPoint slides afterwards?",
+      "answer": "Yes, the result is an ordinary .pptx file: open it in PowerPoint to move or resize pictures and add text. To check it here, open it in the PowerPoint viewer.",
       "link": {
         "text": "PowerPoint viewer",
         "path": "/powerpoint-viewer"
       }
     },
     {
-      "question": "Is the quality of my photos kept?",
-      "answer": "Mostly. PNG pictures and JPG photos that need no turning go into the file as they are, without being compressed again; HEIC photos and JPGs that need turning are redrawn as JPG, and WebP, TIFF and SVG as PNG. To make the file smaller, compress the photos first with Compress image.",
+      "question": "Is the quality of my photos kept in the PowerPoint?",
+      "answer": "The quality is mostly kept. PNG pictures and JPG photos that need no turning go into the file as they are, without being compressed again; HEIC photos and JPGs that need turning are redrawn as JPG, and WebP, TIFF and SVG as PNG. To make the file smaller, compress the photos first with Compress image.",
       "link": {
         "text": "Compress image",
         "path": "/compress-image"
       }
     },
     {
-      "question": "Can I use iPhone HEIC photos?",
-      "answer": "Yes. If one can't be decoded, turn it into a JPG with HEIC to JPG first.",
+      "question": "Can I make a PowerPoint from iPhone HEIC photos?",
+      "answer": "Yes, HEIC photos can be used. If one can't be decoded, turn it into a JPG with HEIC to JPG first.",
       "link": {
         "text": "HEIC to JPG",
         "path": "/heic-to-jpg"
       }
     },
     {
-      "question": "Can I make a PDF instead?",
-      "answer": "Yes. JPG to PDF puts the same pictures into a PDF, with the page size and margin you choose.",
+      "question": "Can I make a PDF from my photos instead?",
+      "answer": "Yes, JPG to PDF puts the same pictures into a PDF, with the page size and margin you choose.",
       "link": {
         "text": "JPG to PDF",
         "path": "/jpg-to-pdf"

@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. The speed change is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
+      "answer": "No, your video is never uploaded: the speed change is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
     },
     {
       "question": "How do I make a video 2 times faster?",
@@ -46,8 +46,8 @@
       "answer": "Recent Chrome and Edge read and make the most formats; Safari and Firefox work with most videos. If your browser can't read or make a codec, the page names it and says what to try instead."
     },
     {
-      "question": "Is it free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to change a video’s speed?",
+      "answer": "Yes, changing a video’s speed is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

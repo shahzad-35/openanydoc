@@ -32,7 +32,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the text and changes it on your device; nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your file is not uploaded: your browser reads the text and changes it on your device; nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
@@ -44,14 +44,14 @@
     },
     {
       "question": "Can I convert only part of the text?",
-      "answer": "Yes. Select it first. UPPERCASE, lowercase, Title Case, Sentence case and inverse case then change exactly the selected characters; camelCase, snake_case and kebab-case change the whole lines the selection touches. With nothing selected, the whole text changes."
+      "answer": "Yes, select that part first. UPPERCASE, lowercase, Title Case, Sentence case and inverse case then change exactly the selected characters; camelCase, snake_case and kebab-case change the whole lines the selection touches. With nothing selected, the whole text changes."
     },
     {
       "question": "Does Title Case keep small words like \"of\" and \"the\" in lowercase?",
-      "answer": "No. It capitalizes the first letter of every word, so \"the art of war\" becomes \"The Art Of War\". If your style keeps small words in lowercase, fix those by hand afterwards."
+      "answer": "No, it capitalizes the first letter of every word, so \"the art of war\" becomes \"The Art Of War\". If your style keeps small words in lowercase, fix those by hand afterwards."
     },
     {
-      "question": "What happens to Arabic text?",
+      "question": "What happens to Arabic text when I change case?",
       "answer": "Arabic letters have no capitals, so UPPERCASE, lowercase, Title Case, Sentence case and inverse case leave them as they are and change only the Latin letters around them."
     },
     {

@@ -28,23 +28,23 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I merge Word documents?",
       "answer": "Merging Word documents means putting their contents one after another in a single .docx file. In Word you can insert another document with Insert → Object → Text from File, and LibreOffice and Google Docs let you copy one document into another. On this page, choose two or more .docx files in the order you want and click Merge documents: each document starts on a new page and the result downloads as one Word file, joined in your browser."
     },
     {
-      "question": "Whose headers and footers does the result use?",
-      "answer": "The first document's. Its styles, page size, headers and footers apply to the whole result, and the later documents' own headers, footers and section settings are not kept. Put the document whose look you want first."
+      "question": "Whose headers and footers does the merged Word document use?",
+      "answer": "The merged document uses the first document's headers and footers. Its styles and page size apply to the whole result too, and the later documents' own headers, footers and section settings are not kept. Put the document whose look you want first."
     },
     {
-      "question": "Are comments kept?",
+      "question": "Are comments kept when I merge Word documents?",
       "answer": "Comments in the first document stay; comments in the second and later documents may be dropped."
     },
     {
       "question": "Can I split the merged document again?",
-      "answer": "Yes. Split Word cuts a document into separate .docx files at its headings or page breaks.",
+      "answer": "Yes, the merged document can be split again. Split Word cuts a document into separate .docx files at its headings or page breaks.",
       "link": {
         "text": "Split Word",
         "path": "/split-word"

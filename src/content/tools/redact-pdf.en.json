@@ -33,31 +33,31 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "Is the text really gone, or just covered?",
-      "answer": "Gone. Each page with a box is replaced by a picture of the page with the boxes filled in black, so the words under them are no longer in the file. Pages without a box are copied as they are."
+      "answer": "The text is really gone. Each page with a box is replaced by a picture of the page with the boxes filled in black, so the words under them are no longer in the file. Pages without a box are copied as they are."
     },
     {
       "question": "Can I still select text on redacted pages?",
       "answer": "Yes, everything except the lines the boxes touch. The page is a picture with an invisible text layer over it, the way scanned PDFs with OCR work. A line of text that a box touches is left out of that layer whole, to be safe."
     },
     {
-      "question": "Can it find every place a name appears?",
+      "question": "Can it find every place a name appears in the PDF?",
       "answer": "Yes, in text the PDF holds: type the name and click Mark every match, then check each page before saving. Scanned pages hold pictures, so mark them by hand."
     },
     {
-      "question": "Is it different from hiding data in a spreadsheet?",
-      "answer": "Yes. For CSV, Excel or JSON files, Mask data replaces the values in the cells instead.",
+      "question": "Is redacting a PDF different from hiding data in a spreadsheet?",
+      "answer": "Yes, it is different: for CSV, Excel or JSON files, Mask data replaces the values in the cells instead.",
       "link": {
         "text": "Mask data",
         "path": "/mask-data"
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to redact a PDF?",
+      "answer": "Yes, redacting a PDF is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

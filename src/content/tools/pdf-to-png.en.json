@@ -28,7 +28,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser opens the PDF and draws the pages on your device. Nothing is sent to a server; open your browser's network panel while it works and you will see no upload."
+      "answer": "No, your PDF is never uploaded: your browser opens it and draws the pages on your device. Nothing is sent to a server; open your browser's network panel while it works and you will see no upload."
     },
     {
       "question": "When should I choose PNG and not JPG?",
@@ -44,7 +44,7 @@
     },
     {
       "question": "Is the PNG background transparent?",
-      "answer": "No. Each page is drawn on a white background, the way it looks in a PDF reader."
+      "answer": "No, the PNG background is not transparent. Each page is drawn on a white background, the way it looks in a PDF reader."
     },
     {
       "question": "Why is the PNG file so large?",

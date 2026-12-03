@@ -36,19 +36,19 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your PDF is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "Can I change the text that is already in the PDF?",
-      "answer": "No. A PDF stores its text as placed letters, not as paragraphs, so it can't be rewritten here. To change a word, cover it with a plain white picture using the Picture tool and type over it with a text box. The old words stay in the file underneath; to remove them, use Redact PDF."
+      "answer": "No, the text already in a PDF can't be rewritten here, because a PDF stores its text as placed letters, not as paragraphs. To change a word, cover it with a plain white picture using the Picture tool and type over it with a text box. The old words stay in the file underneath; to remove them, use Redact PDF."
     },
     {
-      "question": "Is my original file changed?",
-      "answer": "No. Save a copy makes a new PDF to download; the file on your device stays exactly as it was."
+      "question": "Does editing a PDF change my original file?",
+      "answer": "No, your original file is not changed. Save a copy makes a new PDF to download; the file on your device stays exactly as it was."
     },
     {
-      "question": "Can I undo a change?",
-      "answer": "Yes. Undo and Redo step back and forward through every change, in the order you made them, until you save."
+      "question": "Can I undo a change to my PDF?",
+      "answer": "Yes, every change can be undone. Undo and Redo step back and forward through every change, in the order you made them, until you save."
     },
     {
       "question": "Can I use a password-protected PDF?",
@@ -59,8 +59,8 @@
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark of ours and no limit on how often you use it."
+      "question": "Is it free to edit a PDF here?",
+      "answer": "Yes, editing a PDF here is free. There is no account, no watermark of ours and no limit on how often you use it."
     }
   ],
   "seeAlso": [

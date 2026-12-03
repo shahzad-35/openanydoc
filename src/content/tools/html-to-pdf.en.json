@@ -34,15 +34,15 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert HTML to PDF from a saved file?",
       "answer": "Open the .html file on this page or paste its code, pick A4 or Letter and click Convert to PDF. The pages are cut between lines and table rows, and the text of the PDF can be searched."
     },
     {
-      "question": "Can I convert a web page from its address?",
-      "answer": "No. This page never fetches anything from the web. Save the page as a file in your browser or copy its HTML source, then open or paste it here."
+      "question": "Can I convert a web page to PDF from its address?",
+      "answer": "No, this page never fetches anything from the web. Save the page as a file in your browser or copy its HTML source, then open or paste it here."
     },
     {
       "question": "Why does the PDF look plainer than the web page?",
@@ -53,8 +53,8 @@
       "answer": "The file's scripts, frames, forms and event handlers are removed before anything is drawn, and nothing in it is requested from the web. What you get is a picture of its text and tables with a text layer."
     },
     {
-      "question": "Can I get an editable document instead?",
-      "answer": "Yes. HTML to Word makes a .docx with Word's own headings, lists and tables that you can edit.",
+      "question": "Can I get an editable document instead of a PDF?",
+      "answer": "Yes, HTML to Word makes a .docx with Word's own headings, lists and tables that you can edit.",
       "link": {
         "text": "HTML to Word",
         "path": "/html-to-word"

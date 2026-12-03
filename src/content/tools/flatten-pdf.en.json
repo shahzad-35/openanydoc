@@ -28,19 +28,19 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your PDF is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I flatten a PDF form so it can't be edited?",
       "answer": "Flattening draws a form's fields and their values into the page, so they show as ordinary content that can't be typed over. Here, choose the filled PDF, click Flatten PDF and download the copy, all in your browser."
     },
     {
-      "question": "Do the values I filled in stay visible?",
-      "answer": "Yes. Every filled value is drawn on the page where its field was, Arabic included; only the field around it is removed."
+      "question": "Do the values I filled in stay visible after flattening?",
+      "answer": "Yes, every filled value is drawn on the page where its field was, Arabic included; only the field around it is removed."
     },
     {
       "question": "Can I edit the fields after flattening?",
-      "answer": "No. That is the point of flattening, so keep the original if you may need to change an answer. You can fill it again with Fill PDF form, then flatten a new copy.",
+      "answer": "No, that is the point of flattening, so keep the original if you may need to change an answer. You can fill it again with Fill PDF form, then flatten a new copy.",
       "link": {
         "text": "Fill PDF form",
         "path": "/fill-pdf"
@@ -51,8 +51,8 @@
       "answer": "PDF readers draw some unusual fields in their own way, and the flattened copy keeps one fixed look. Check the preview before you send it."
     },
     {
-      "question": "Does flattening hide what is under a comment?",
-      "answer": "No. Flattening only draws the comments into the page; the text under them stays in the file. To remove text for good, use Redact PDF.",
+      "question": "Does flattening a PDF hide what is under a comment?",
+      "answer": "No, flattening only draws the comments into the page; the text under them stays in the file. To remove text for good, use Redact PDF.",
       "link": {
         "text": "Redact PDF",
         "path": "/redact-pdf"

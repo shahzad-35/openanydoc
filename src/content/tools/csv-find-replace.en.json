@@ -32,23 +32,23 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser finds and replaces the text on your device; nothing is sent to a server."
+      "answer": "No, your file is never uploaded: your browser finds and replaces the text on your device, and nothing is sent to a server."
     },
     {
       "question": "Can I replace text in one column only?",
-      "answer": "Yes. Choose the column under \"Only in column\"; the other columns are not searched."
+      "answer": "Yes, you can replace text in one column only. Choose the column under \"Only in column\"; the other columns are not searched."
     },
     {
       "question": "Can I see the changes before they are made?",
-      "answer": "Yes. The panel shows how many cells match and the first few of them before and after the replacement, and the matches are highlighted in the table."
+      "answer": "Yes, you can see the changes first. The panel shows how many cells match and the first few of them before and after the replacement, and the matches are highlighted in the table."
     },
     {
-      "question": "Can I use a regular expression?",
-      "answer": "Yes. Tick Regular expression and type a pattern; groups in round brackets can be reused in the replacement as $1, $2. A pattern that is not valid is reported and nothing is replaced."
+      "question": "Can I use a regular expression to find and replace?",
+      "answer": "Yes, regular expressions are supported. Tick Regular expression and type a pattern; groups in round brackets can be reused in the replacement as $1, $2. A pattern that is not valid is reported and nothing is replaced."
     },
     {
       "question": "Can I replace matches one by one?",
-      "answer": "No. Replace all changes every match at once. To change only some, filter the rows or pick one column first, since hidden rows and other columns are left alone."
+      "answer": "No, matches can’t be replaced one by one. Replace all changes every match at once. To change only some, filter the rows or pick one column first, since hidden rows and other columns are left alone."
     },
     {
       "question": "How do I delete a piece of text from every cell?",

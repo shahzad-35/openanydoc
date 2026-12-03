@@ -29,15 +29,15 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert HTML to Word?",
       "answer": "Word and LibreOffice can each open an .html file and save it as .docx. In OpenAnyDoc, paste the HTML or open the file, click convert and download a cleaned .docx with Word's own headings, lists and tables; the HTML is converted in your browser and never uploaded."
     },
     {
-      "question": "Can I convert a web page from its address?",
-      "answer": "No. This page never fetches anything from the web. Open the page in your browser, save it as a file or copy its HTML source, then open or paste it here."
+      "question": "Can I convert a web page to Word from its address?",
+      "answer": "No, this page never fetches anything from the web. Open the page in your browser, save it as a file or copy its HTML source, then open or paste it here."
     },
     {
       "question": "Why does the Word file look plainer than the web page?",
@@ -48,7 +48,7 @@
       }
     },
     {
-      "question": "What is removed from the HTML?",
+      "question": "What is removed from the HTML when converting to Word?",
       "answer": "Scripts, frames, forms, style sheets and event handlers are removed before converting, and pictures from web addresses are left out. Pictures embedded as data are kept."
     },
     {

@@ -83,7 +83,7 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your browser decodes the picture on your device and nothing is sent to a server. You can check it: open your browser's network panel while you open a picture and you will see no upload."
+      "answer": "No, your pictures are never uploaded: your browser decodes them on your device and nothing is sent to a server. You can check it: open your browser's network panel while you open a picture and you will see no upload."
     },
     {
       "question": "How do I open a HEIC photo on Windows?",
@@ -95,14 +95,14 @@
     },
     {
       "question": "Can I open a .heic or .webp file on my Android phone or iPhone?",
-      "answer": "Yes. Open this page in the phone's browser and choose the picture. The details panel opens from the toolbar, so you can check a photo's location data before you send it on."
+      "answer": "Yes, open this page in the phone's browser and choose the picture. The details panel opens from the toolbar, so you can check a photo's location data before you send it on."
     },
     {
-      "question": "Why won't my picture open?",
+      "question": "Why won't my picture open in the image viewer?",
       "answer": "Either the file is damaged, often after a download that stopped early, or it is a HEIC taken with a newer iPhone setting that is not supported yet. Export the photo again as JPG or PNG and open that."
     },
     {
-      "question": "Why does it say my photo contains my location?",
+      "question": "Why does the image viewer say my photo contains my location?",
       "answer": "Phones save the GPS position in each photo unless location is turned off for the camera, and anyone who gets the original file can read it. Remove metadata saves a copy without it.",
       "link": {
         "text": "Remove metadata",

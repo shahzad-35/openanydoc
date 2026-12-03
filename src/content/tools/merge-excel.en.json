@@ -28,7 +28,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: it is read and changed by your own browser, on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I merge Excel files into one?",
@@ -43,8 +43,8 @@
       "answer": "Formulas from .xlsx and .xlsm files are kept. A formula that points to another sheet keeps that sheet's original name, so check it when the sheet was renamed because its name was taken."
     },
     {
-      "question": "Are charts and pivot tables kept?",
-      "answer": "No. Charts, pictures, pivot tables and macros are not carried over; the cells are. From .xls, .ods and .csv files the formatting does not come along."
+      "question": "Are charts and pivot tables kept when I merge Excel files?",
+      "answer": "No, charts, pictures, pivot tables and macros are not carried over; the cells are. From .xls, .ods and .csv files the formatting does not come along."
     },
     {
       "question": "Can I join the rows of several CSV files instead?",

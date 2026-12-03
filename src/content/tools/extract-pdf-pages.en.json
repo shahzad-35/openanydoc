@@ -32,7 +32,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your PDF is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I save only one page of a PDF?",
@@ -40,11 +40,11 @@
     },
     {
       "question": "Can I extract pages from a PDF for free?",
-      "answer": "Yes. There is no account, no page limit set by the site and nothing stamped on the pages. Choose the PDF, click the pages and click Extract pages."
+      "answer": "Yes, extracting pages is free. There is no account, no page limit set by the site and nothing stamped on the pages. Choose the PDF, click the pages and click Extract pages."
     },
     {
-      "question": "Can I get each page as its own file?",
-      "answer": "Yes. Tick One PDF per page (ZIP) and the selected pages come as separate PDFs in one ZIP."
+      "question": "Can I get each extracted PDF page as its own file?",
+      "answer": "Yes, tick One PDF per page (ZIP) and the selected pages come as separate PDFs in one ZIP."
     },
     {
       "question": "Can I put the extracted pages in a different order?",

@@ -42,7 +42,7 @@
     },
     {
       "question": "Does it validate against a JSON Schema?",
-      "answer": "No. It checks that the text is well-formed JSON. It does not compare the data with a JSON Schema."
+      "answer": "No, the validator checks that the text is well-formed JSON. It does not compare the data with a JSON Schema."
     },
     {
       "question": "What does Repair change, and can I undo it?",
@@ -50,7 +50,7 @@
     },
     {
       "question": "Is my JSON sent anywhere to be validated?",
-      "answer": "No. Validation runs with your browser's own JSON parser on your device, and nothing is sent to a server."
+      "answer": "No, validation runs with your browser's own JSON parser on your device, and nothing is sent to a server."
     },
     {
       "question": "Can it validate large JSON files?",

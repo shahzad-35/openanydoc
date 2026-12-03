@@ -27,22 +27,22 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: it is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Can it open a PDF if I don't know the password?",
-      "answer": "No. It needs the password to open. It does not guess or crack passwords."
+      "question": "Can I unlock a PDF if I don't know the password?",
+      "answer": "No, a PDF that needs a password can't be opened without it. It does not guess or crack passwords."
     },
     {
       "question": "Why can't I print a PDF that opens without a password?",
       "answer": "Its author restricted printing or copying. Unlock PDF lifts those restrictions with no password; use it only when you're allowed to."
     },
     {
-      "question": "Does unlocking change the content?",
-      "answer": "No. Only the encryption is taken off; pages, text, pictures and form fields stay the same."
+      "question": "Does unlocking a PDF change its content?",
+      "answer": "No, unlocking does not change the content: only the encryption is taken off; pages, text, pictures and form fields stay the same."
     },
     {
-      "question": "Can I lock it again later?",
+      "question": "Can I lock the PDF again later?",
       "answer": "Yes, with Protect PDF.",
       "link": {
         "text": "Protect PDF",
@@ -50,8 +50,8 @@
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to unlock a PDF?",
+      "answer": "Yes, unlocking a PDF is free: there is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

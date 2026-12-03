@@ -27,23 +27,23 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: it is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I unprotect an Excel sheet without the password?",
       "answer": "Sheet protection only stops edits inside a spreadsheet app; it does not encrypt the file, so it can be removed by saving the workbook without it. Excel's Unprotect Sheet asks for the password when one was set. On this page, choose your .xlsx or .xlsm file and download a copy with the sheet and workbook protection removed, for files you own or may change."
     },
     {
-      "question": "Is the password cracked or guessed?",
-      "answer": "No. Nothing is guessed. The protection settings are simply removed from the file, and no password is found or shown."
+      "question": "Is the Excel password cracked or guessed?",
+      "answer": "No, the password is never cracked or guessed. The protection settings are simply removed from the file, and no password is found or shown."
     },
     {
       "question": "What if Excel asks for a password to open the file?",
       "answer": "That file is encrypted, and it can't be opened here: you need the password that was set. This page only removes protection from a file that opens without one."
     },
     {
-      "question": "Is anything else in the file changed?",
-      "answer": "No. Cells, formulas, formatting and sheets stay as they were; only the protection is removed."
+      "question": "Is anything else in the Excel file changed?",
+      "answer": "No, nothing else in the file changes: cells, formulas, formatting and sheets stay as they were; only the protection is removed."
     },
     {
       "question": "Can I remove a password from a PDF too?",

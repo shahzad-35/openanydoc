@@ -28,23 +28,23 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I remove all comments from a Word document?",
       "answer": "Removing all comments deletes every note and reply from the margin in one step; Word and LibreOffice both have a delete-all-comments command. On this page, choose the .docx, pick accept all or reject all for tracked changes and download a clean copy, cleaned in your browser."
     },
     {
-      "question": "What happens to tracked changes?",
+      "question": "What happens to tracked changes when I remove comments?",
       "answer": "You choose: accept all keeps the suggested text, reject all goes back to the original. Either way no markup is left."
     },
     {
-      "question": "Are replies removed too?",
-      "answer": "Yes. Each comment is removed with all its replies."
+      "question": "Are replies to comments removed too?",
+      "answer": "Yes, replies are removed too: each comment is removed with all its replies."
     },
     {
-      "question": "Can I keep some comments?",
-      "answer": "No. The tool removes every comment; to keep a few, delete the others one by one in Word."
+      "question": "Can I keep some comments in my Word document?",
+      "answer": "No, the tool removes every comment; to keep a few, delete the others one by one in Word."
     },
     {
       "question": "Does it remove the author's name from the file?",

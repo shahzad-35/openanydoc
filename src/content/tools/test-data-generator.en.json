@@ -36,11 +36,11 @@
   "faq": [
     {
       "question": "Is any real data used?",
-      "answer": "No. Every value is made up by your browser from scratch. Names are random combinations, emails always end in @example.com, a domain reserved for examples, and phone numbers come from ranges set aside for fiction, so none of them is taken from a real person."
+      "answer": "No, every value is made up by your browser from scratch. Names are random combinations, emails always end in @example.com, a domain reserved for examples, and phone numbers come from ranges set aside for fiction, so none of them is taken from a real person."
     },
     {
       "question": "Is anything sent to a server?",
-      "answer": "No. The data is generated on your device and never leaves it. Nothing is saved on the site, and there are no share links or history."
+      "answer": "No, the data is generated on your device and never leaves it. Nothing is saved on the site, and there are no share links or history."
     },
     {
       "question": "How many rows can I generate?",
@@ -48,7 +48,7 @@
     },
     {
       "question": "Can it make national IDs, IBANs or card numbers?",
-      "answer": "No, on purpose. Values shaped like real identity or payment details can be mistaken for real ones, so the generator leaves them out. Use the ID column for a unique number per row."
+      "answer": "No, the generator leaves them out on purpose. Values shaped like real identity or payment details can be mistaken for real ones. Use the ID column for a unique number per row."
     },
     {
       "question": "Which formats can I download?",
@@ -56,7 +56,7 @@
     },
     {
       "question": "Can I get a different set of data?",
-      "answer": "Yes. Click Generate again for a new random set with the same columns and ranges."
+      "answer": "Yes, click Generate again for a new random set with the same columns and ranges."
     }
   ]
 }

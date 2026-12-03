@@ -30,7 +30,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert CSV to PDF without Excel?",
@@ -41,16 +41,16 @@
       "answer": "It is scaled down to fit the page width, to half size at most. Columns that still do not fit continue on further pages. Landscape pages hold more columns, and the page turns to landscape by itself unless you choose Portrait."
     },
     {
-      "question": "Why do some letters look wrong?",
+      "question": "Why do some letters look wrong in the PDF?",
       "answer": "The file is read as UTF-8, and yours was probably saved in an older encoding. Open it in the CSV viewer, which recognises older encodings, download a copy there and convert that copy."
     },
     {
       "question": "Is the header row repeated on every page?",
-      "answer": "No. The first row is bold on a grey background on the first page, and later pages continue with the rows only."
+      "answer": "No, the header row is not repeated. The first row is bold on a grey background on the first page, and later pages continue with the rows only."
     },
     {
       "question": "Can I sort, filter or fix the data first?",
-      "answer": "Yes. Open the file in the CSV viewer to sort, filter and edit it, download the result and convert that.",
+      "answer": "Yes, you can prepare the data first. Open the file in the CSV viewer to sort, filter and edit it, download the result and convert that.",
       "link": {
         "text": "CSV viewer",
         "path": "/csv-viewer"

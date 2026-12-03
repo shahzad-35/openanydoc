@@ -111,7 +111,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser unpacks the book and shows it on your screen; nothing is sent to a server, and your bookmarks and highlights stay in this browser. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your ePub is never uploaded: your browser unpacks the book and shows it on your screen; nothing is sent to a server, and your bookmarks and highlights stay in this browser. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
@@ -122,7 +122,7 @@
       "answer": "Drop the .epub on this page. It opens in the browser you already have, with no app to install and no account, and once the page has loaded it works without a network."
     },
     {
-      "question": "Will it remember where I stopped reading?",
+      "question": "Will the ePub reader remember where I stopped reading?",
       "answer": "Yes, in this browser. When you open the same book again it goes back to the paragraph you were reading, with your bookmarks, highlights and notes. Another browser or device starts at the beginning."
     },
     {
@@ -130,12 +130,12 @@
       "answer": "Only books sold without DRM. Most store books are locked so that only the store's own app can open them; the reader tells you when a book is locked. Many free books and books bought DRM-free open here."
     },
     {
-      "question": "Does it show Arabic books right to left?",
-      "answer": "Yes. A book marked right to left turns its pages in that direction, the arrow keys follow it, and every paragraph keeps its own direction, so English words inside Arabic sentences stay in place."
+      "question": "Does the ePub reader show Arabic books right to left?",
+      "answer": "Yes, when the book is marked right to left: it turns its pages in that direction, the arrow keys follow it, and every paragraph keeps its own direction, so English words inside Arabic sentences stay in place."
     },
     {
       "question": "Can I save an ePub as PDF or Markdown?",
-      "answer": "Yes. Print / Save as PDF prints the book from the reader, and ePub to PDF makes a PDF with selectable text where each chapter starts on a new page. Export as gives text, Markdown, a web page or the pictures.",
+      "answer": "Yes, an ePub can be saved as PDF or Markdown. Print / Save as PDF prints the book from the reader, and ePub to PDF makes a PDF with selectable text where each chapter starts on a new page. Export as gives text, Markdown, a web page or the pictures.",
       "link": {
         "text": "ePub to PDF",
         "path": "/epub-to-pdf"

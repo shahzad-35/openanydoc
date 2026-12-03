@@ -42,7 +42,7 @@
     },
     {
       "question": "My objects do not all have the same keys. Is that a problem?",
-      "answer": "No. The CSV gets a column for every key found in any object, and a row leaves the cell empty where its object has no such key."
+      "answer": "No, the CSV gets a column for every key found in any object, and a row leaves the cell empty where its object has no such key."
     },
     {
       "question": "My JSON has an error. Can I still convert it?",
@@ -54,7 +54,7 @@
     },
     {
       "question": "Is my JSON uploaded?",
-      "answer": "No. The JSON is parsed and converted by your browser on your device; nothing is sent to a server."
+      "answer": "No, your JSON is parsed and converted by your browser on your device; nothing is sent to a server."
     }
   ]
 }

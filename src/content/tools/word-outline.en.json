@@ -26,27 +26,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser opens the document on your device; nothing is sent to a server."
+      "answer": "No, your file is not uploaded: your browser opens the document on your device; nothing is sent to a server."
     },
     {
       "question": "How do I see the outline of a Word document?",
       "answer": "In Word, tick Navigation Pane on the View tab. Here the same list of headings opens by itself next to the document, and each heading is a link to its section."
     },
     {
-      "question": "Why is the outline empty?",
+      "question": "Why is the outline of my Word document empty?",
       "answer": "The document has no heading styles. An outline comes from paragraphs styled as Heading 1, Heading 2 and so on; a line that was only made bold or bigger is ordinary text to the file."
     },
     {
-      "question": "Which heading levels are shown?",
+      "question": "Which heading levels are shown in the outline?",
       "answer": "The Title and Heading 1 to Heading 9 styles, and styles based on them. The list is indented down to six levels; deeper headings sit at the sixth."
     },
     {
       "question": "Can I rearrange sections by dragging headings?",
-      "answer": "No. The viewer does not change the document; the outline is only for reading and moving around."
+      "answer": "No, the viewer does not change the document; the outline is only for reading and moving around."
     },
     {
-      "question": "Does it work with Arabic documents?",
-      "answer": "Yes. Arabic headings are listed right to left, and the pages keep their own direction."
+      "question": "Does the outline work with Arabic documents?",
+      "answer": "Yes, Arabic headings are listed right to left, and the pages keep their own direction."
     }
   ]
 }

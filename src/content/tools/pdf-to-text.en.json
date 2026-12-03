@@ -29,14 +29,14 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I extract text from a PDF all at once?",
       "answer": "Choose the PDF here and click Get the text. Every page's text is saved into one .txt file, so there is nothing to select page by page."
     },
     {
-      "question": "Why is no text found?",
+      "question": "Why is no text found in my PDF?",
       "answer": "The PDF is probably scanned: its pages are pictures, with no text inside. Run OCR PDF first, which reads the words in your browser, then convert the new copy here.",
       "link": {
         "text": "OCR PDF",
@@ -52,7 +52,7 @@
       }
     },
     {
-      "question": "Can I convert only some pages?",
+      "question": "Can I get the text of only some PDF pages?",
       "answer": "Not on this page: it always reads the whole PDF. Cut the pages out with Extract PDF pages and convert that smaller file, or keep the page markers on and copy the part you need.",
       "link": {
         "text": "Extract PDF pages",

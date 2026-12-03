@@ -28,19 +28,19 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I repair a corrupted Excel file?",
       "answer": "A corrupted Excel file can often be saved by reading what is still readable and writing it into a new workbook. Excel's Open and Repair, in the Open dialog, tries this first. On this page, choose the file and download a clean .xlsx with the sheets' values, formulas, merged cells and column widths."
     },
     {
-      "question": "What is recovered?",
+      "question": "What is recovered from a damaged Excel file?",
       "answer": "The values, formulas, merged cells and column widths of every sheet that can still be read."
     },
     {
-      "question": "Is the formatting recovered?",
-      "answer": "No. Formatting, charts, pictures, pivot tables and macros are not recovered; the data is. A file that is not a spreadsheet at all can't be repaired."
+      "question": "Is the formatting of a damaged Excel file recovered?",
+      "answer": "No, formatting, charts, pictures, pivot tables and macros are not recovered; the data is. A file that is not a spreadsheet at all can't be repaired."
     },
     {
       "question": "How can I check the repaired file?",
@@ -52,7 +52,7 @@
     },
     {
       "question": "Is my original file changed?",
-      "answer": "No. A new .xlsx file is written and downloaded; your original file stays as it was."
+      "answer": "No, a new .xlsx file is written and downloaded, and your original file stays as it was."
     }
   ],
   "reportsBadConversions": true

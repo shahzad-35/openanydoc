@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Resizing is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
+      "answer": "No, your video is not uploaded: resizing is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
     },
     {
       "question": "Does resizing make the file smaller?",
@@ -46,12 +46,12 @@
       "answer": "The shorter side becomes 720 pixels, so a phone video becomes 720 × 1280 and keeps its shape."
     },
     {
-      "question": "Which browsers does it work in?",
+      "question": "Which browsers can resize videos?",
       "answer": "Recent Chrome and Edge read and make the most formats; Safari and Firefox work with most videos. If your browser can't read or make a codec, the page names it and says what to try instead."
     },
     {
-      "question": "Is it free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to resize a video?",
+      "answer": "Yes, resizing videos is free: there is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

@@ -31,26 +31,26 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The search runs in your browser on your device; nothing is sent to a server."
+      "answer": "No, your file is not uploaded: the search runs in your browser on your device; nothing is sent to a server."
     },
     {
       "question": "How do I search all sheets in Excel at once?",
       "answer": "In Excel, open Find with Ctrl+F, choose Options and set Within to Workbook. Here every sheet is searched by default: type in the panel and the results from all sheets are listed together, grouped by sheet."
     },
     {
-      "question": "Does it search hidden sheets?",
-      "answer": "Yes. A match on a hidden sheet is marked \"hidden sheet\", and clicking it shows that sheet."
+      "question": "Does the Excel search include hidden sheets?",
+      "answer": "Yes, hidden sheets are searched too. A match on a hidden sheet is marked \"hidden sheet\", and clicking it shows that sheet."
     },
     {
-      "question": "Does it search values or formulas?",
+      "question": "Does the Excel search look in values or formulas?",
       "answer": "The values as the cells show them, such as a formatted date or amount. Tick Look in formulas to also match the text of formulas, for example a function name or a reference to another sheet."
     },
     {
-      "question": "How many results can it show?",
+      "question": "How many results can an Excel search show?",
       "answer": "The first 1,000 matching cells. If your search reaches that, type a longer word or tick Whole cell to narrow it."
     },
     {
-      "question": "Can I replace what I find?",
+      "question": "Can I replace what I find in the Excel file?",
       "answer": "Not from this panel: it only finds. The Excel viewer's Edit mode has its own find and replace."
     }
   ]

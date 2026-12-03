@@ -37,27 +37,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your JSON is read and queried by your browser, on your device, and is never sent anywhere. Pasted text and your queries stay in this tab."
+      "answer": "No, your JSON is never uploaded: it is read and queried by your browser, on your device. Pasted text and your queries stay in this tab."
     },
     {
       "question": "What is JSONPath?",
       "answer": "JSONPath is a short way to pick values out of a JSON document, the way XPath does for XML. $.store.book[0].title, for example, means the title of the first book in the store."
     },
     {
-      "question": "How do I filter by a value?",
+      "question": "How do I filter JSON by a value with JSONPath?",
       "answer": "Use a filter in brackets: $..book[?(@.price < 10)] returns every book whose price is below 10. @ stands for the item being tested."
     },
     {
-      "question": "Can a filter run code?",
-      "answer": "No. Filters are read by a safe evaluator that understands comparisons and logic, not by JavaScript's eval, so a query cannot run arbitrary code in your browser."
+      "question": "Can a JSONPath filter run code?",
+      "answer": "No, filters are read by a safe evaluator that understands comparisons and logic, not by JavaScript's eval, so a query cannot run arbitrary code in your browser."
     },
     {
       "question": "Why does $..* return so many results?",
       "answer": "$..* means every value at every depth, which is a good first look. Narrow it with key names, such as $..price, to get only what you need."
     },
     {
-      "question": "Can I keep my queries for next time?",
-      "answer": "No. Nothing is saved on the site and there is no history. Copy a query you want to reuse into your own notes."
+      "question": "Can I keep my JSONPath queries for next time?",
+      "answer": "No, queries are not kept: nothing is saved on the site and there is no history. Copy a query you want to reuse into your own notes."
     }
   ]
 }

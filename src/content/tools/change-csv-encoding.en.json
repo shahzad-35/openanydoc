@@ -31,7 +31,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your CSV is read and converted by your browser, on your device, and is never sent anywhere. Nothing is saved on the site, and there are no share links or history."
+      "answer": "No, your CSV is never uploaded: your browser reads and converts it on your device. Nothing is saved on the site, and there are no share links or history."
     },
     {
       "question": "Why does Arabic show as question marks or gibberish in Excel?",
@@ -46,12 +46,12 @@
       "answer": "Choose the input encoding yourself and watch the preview. When the letters read right, the encoding is correct."
     },
     {
-      "question": "Can it fix a file that already shows question marks?",
+      "question": "Can changing the encoding fix a file that already shows question marks?",
       "answer": "Only if the letters are still in the file. If a program saved it with question marks in their place, the original letters are lost and no encoding can bring them back; export the data again from its source."
     },
     {
-      "question": "Does it change my data?",
-      "answer": "No. Cells, delimiters and quotes stay as they are; only the way the letters are stored changes."
+      "question": "Does changing the encoding change my data?",
+      "answer": "No, your data is not changed. Cells, delimiters and quotes stay as they are; only the way the letters are stored changes."
     }
   ]
 }

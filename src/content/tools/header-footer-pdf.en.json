@@ -31,19 +31,19 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your PDF is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I add page numbers like “Page 3 of 10”?",
       "answer": "Type Page, click Page number, type of, then click Page count. Each page gets its own numbers."
     },
     {
-      "question": "Does start mean left?",
+      "question": "Does start mean left in a PDF header or footer?",
       "answer": "On the English page start is the left edge and end the right; on the Arabic page they swap, as Arabic reads from the right."
     },
     {
-      "question": "Can the added text be selected or searched?",
-      "answer": "No. It is drawn as a sharp picture so Arabic letters join and run right to left correctly in every PDF app, which means it can't be selected, copied or searched."
+      "question": "Can the added header and footer text be selected or searched?",
+      "answer": "No, it is drawn as a sharp picture so Arabic letters join and run right to left correctly in every PDF app, which means it can't be selected, copied or searched."
     },
     {
       "question": "Can I use a password-protected PDF?",
@@ -54,8 +54,8 @@
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark of ours and no limit on how often you use it."
+      "question": "Is it free to add a header and footer to a PDF?",
+      "answer": "Yes, adding a header and footer is free. There is no account, no watermark of ours and no limit on how often you use it."
     }
   ]
 }

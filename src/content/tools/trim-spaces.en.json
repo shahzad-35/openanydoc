@@ -31,7 +31,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser trims the cells on your device; nothing is sent to a server."
+      "answer": "No, your file is not uploaded: your browser trims the cells on your device; nothing is sent to a server."
     },
     {
       "question": "Which spaces are removed?",
@@ -39,19 +39,19 @@
     },
     {
       "question": "Can I trim only one column?",
-      "answer": "Yes. Pick the column in the bar and press Trim spaces; the other columns stay as they were. Trim all cells does the whole file."
+      "answer": "Yes, you can trim a single column: pick the column in the bar and press Trim spaces; the other columns stay as they were. Trim all cells does the whole file."
     },
     {
-      "question": "Does it change line breaks inside a cell?",
-      "answer": "Yes. A line break or a tab inside a cell counts as space and becomes a single space, so trim only the columns where that is what you want."
+      "question": "Does trimming spaces change line breaks inside a cell?",
+      "answer": "Yes, line breaks inside a cell are changed: a line break or a tab inside a cell counts as space and becomes a single space, so trim only the columns where that is what you want."
     },
     {
       "question": "Are the column names trimmed too?",
-      "answer": "No. Only the cells under the header row change. Rename a column in the table to tidy its name."
+      "answer": "No, column names are not trimmed: only the cells under the header row change. Rename a column in the table to tidy its name."
     },
     {
-      "question": "Can I undo it?",
-      "answer": "Yes. Undo puts the cells back as they were."
+      "question": "Can I undo trimming spaces?",
+      "answer": "Yes, trimming can be undone: Undo puts the cells back as they were."
     }
   ]
 }

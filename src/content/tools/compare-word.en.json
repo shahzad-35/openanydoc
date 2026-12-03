@@ -27,23 +27,23 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I compare two Word documents?",
       "answer": "Comparing two Word documents means finding the words added or removed between an old and a new version. Word and LibreOffice both have a compare command for this. On this page, choose the old and the new .docx: additions show in green and deletions struck through in red, compared in your browser, and you can download the differences as a Word report."
     },
     {
-      "question": "Does it find formatting changes?",
-      "answer": "No. Only the text is compared, so a word that was only made bold or given another font is not marked, and moved pictures are not detected."
+      "question": "Does comparing Word documents find formatting changes?",
+      "answer": "No, formatting changes are not found. Only the text is compared, so a word that was only made bold or given another font is not marked, and moved pictures are not detected."
     },
     {
-      "question": "Does it work with Arabic documents?",
-      "answer": "Yes. Arabic text is compared word by word and shown in its own direction."
+      "question": "Can I compare Arabic Word documents?",
+      "answer": "Yes, Arabic documents can be compared. Arabic text is compared word by word and shown in its own direction."
     },
     {
-      "question": "Can I save the differences?",
-      "answer": "Yes. Download them as a Word report that lists the additions and deletions."
+      "question": "Can I save the differences between two Word documents?",
+      "answer": "Yes, you can save the differences. Download them as a Word report that lists the additions and deletions."
     },
     {
       "question": "Can I compare two PDFs instead?",

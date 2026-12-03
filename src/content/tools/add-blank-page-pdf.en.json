@@ -33,7 +33,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser opens the PDF and builds the new one on your device. Nothing is sent to a server; open your browser's network panel while it works and you will see no upload."
+      "answer": "No, your PDF is never uploaded: your browser opens the PDF and builds the new one on your device. Nothing is sent to a server; open your browser's network panel while it works and you will see no upload."
     },
     {
       "question": "How do I add a blank page at the start of a PDF?",
@@ -48,7 +48,7 @@
       "answer": "It has the same width and height as the page before it. In a file with mixed sizes, each blank page matches its own neighbour."
     },
     {
-      "question": "Can I also rotate or duplicate pages?",
+      "question": "Can I also rotate or duplicate PDF pages?",
       "answer": "Not on this page, which keeps to blank pages, moving and deleting. Organize PDF adds rotating, duplicating and joining another PDF.",
       "link": {
         "text": "Organize PDF",

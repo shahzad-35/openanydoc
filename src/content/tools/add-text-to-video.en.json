@@ -31,19 +31,19 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Your browser reads the video, draws the text on each frame and saves the new file on your device. Nothing is sent to a server."
+      "answer": "No, your video is never uploaded: your browser reads the video, draws the text on each frame and saves the new file on your device. Nothing is sent to a server."
     },
     {
-      "question": "Can I write in Arabic?",
-      "answer": "Yes. Arabic letters are joined as they should be and the line runs right to left. A caption can mix an Arabic line and an English line."
+      "question": "Can I add Arabic text to a video?",
+      "answer": "Yes, you can add Arabic text to a video. Arabic letters are joined as they should be and the line runs right to left. A caption can mix an Arabic line and an English line."
     },
     {
       "question": "Can I show the text only for part of the video?",
-      "answer": "Yes. Type the time the text should appear and the time it should go, as 0:05 or in seconds. The rest of the video has no text."
+      "answer": "Yes, the text can show for only part of the video. Type the time the text should appear and the time it should go, as 0:05 or in seconds. The rest of the video has no text."
     },
     {
-      "question": "Can I turn the text off later?",
-      "answer": "No. The words are drawn into the picture, like burned-in subtitles. Keep your original video if you may want it without text."
+      "question": "Can I turn the text off after saving the video?",
+      "answer": "No, the text can’t be turned off after saving. The words are drawn into the picture, like burned-in subtitles. Keep your original video if you may want it without text."
     },
     {
       "question": "Which browsers does it work in?",

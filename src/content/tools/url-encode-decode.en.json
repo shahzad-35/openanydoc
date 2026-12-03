@@ -32,10 +32,10 @@
   "faq": [
     {
       "question": "Is my text uploaded?",
-      "answer": "No. Encoding and decoding run in your browser, on your device, and your text stays in this tab. It is never sent anywhere or saved on the site, and there are no share links or history."
+      "answer": "No, your text is not uploaded: encoding and decoding run in your browser, on your device, and your text stays in this tab. It is never sent anywhere or saved on the site, and there are no share links or history."
     },
     {
-      "question": "Which mode should I use?",
+      "question": "Which mode should I use to encode a URL?",
       "answer": "Use Part of a URL when you are building one value, such as a search term or a redirect address that goes after ?q=. Use Whole URL when you have a complete link with spaces or Arabic letters in it and want it to stay a working address."
     },
     {
@@ -47,12 +47,12 @@
       "answer": "A % must be followed by two hexadecimal digits, and together they must form valid UTF-8. Something like %G1, a % at the end, or half of an Arabic letter's bytes can't be decoded, so the page reports it."
     },
     {
-      "question": "Does it work with Arabic and other languages?",
-      "answer": "Yes. Text is turned into UTF-8 bytes, and each byte is written as %XX. Decoding reads them back into the same letters."
+      "question": "Can I URL-encode Arabic and other languages?",
+      "answer": "Yes, Arabic and other languages work. Text is turned into UTF-8 bytes, and each byte is written as %XX. Decoding reads them back into the same letters."
     },
     {
-      "question": "Is it free, and does it work offline?",
-      "answer": "Yes to both. There is no account or limit, and once the page has loaded it keeps working without an internet connection."
+      "question": "Is the URL encoder free, and does it work offline?",
+      "answer": "Yes, it is free and works offline. There is no account or limit, and once the page has loaded it keeps working without an internet connection."
     }
   ]
 }

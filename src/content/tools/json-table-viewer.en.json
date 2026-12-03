@@ -32,7 +32,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your JSON is read and laid out as a table by your browser, on your device, and is never sent anywhere. Pasted text stays in this tab."
+      "answer": "No, your JSON is never uploaded: it is read and laid out as a table by your browser, on your device. Pasted text stays in this tab."
     },
     {
       "question": "Which part of my JSON becomes the table?",
@@ -55,7 +55,7 @@
       "answer": "It changes the document open in the page, and the tree and text show the new value at once. Your file on disk is untouched until you download the edited copy."
     },
     {
-      "question": "Is there a limit on rows or columns?",
+      "question": "Is there a limit on rows or columns in the JSON table?",
       "answer": "Files up to 10 MB. The table shows up to 200 columns, found by reading the first 1,000 rows; every row is listed."
     }
   ]

@@ -35,7 +35,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads and checks the file on your device; nothing is sent to a server."
+      "answer": "No, your CSV file is never uploaded: your browser reads and checks it on your device; nothing is sent to a server."
     },
     {
       "question": "What does the CSV validator check?",
@@ -46,16 +46,16 @@
       "answer": "Usually a cell holds the delimiter without quotes around it, or a quote is left open. The issue shows the row, so you can find the cell and fix it."
     },
     {
-      "question": "How is the encoding detected?",
+      "question": "How does the CSV validator detect the encoding?",
       "answer": "The file is read as UTF-8, or UTF-16 when it starts with that byte order mark. When it is not valid UTF-8, it is read as Windows-1256, common in older Arabic files, or as Windows-1252 when its letters look Western European, such as ä, é or ñ."
     },
     {
-      "question": "Can I fix the problems here?",
-      "answer": "Yes. Edit any cell in place, trim spaces or remove repeated rows in one click, undo if needed, and download the fixed file."
+      "question": "Can I fix the CSV errors the validator finds?",
+      "answer": "Yes, you can fix the problems on this page. Edit any cell in place, trim spaces or remove repeated rows in one click, undo if needed, and download the fixed file."
     },
     {
       "question": "Can I validate a CSV against a schema?",
-      "answer": "No. There are no rules for required columns, value formats or allowed values; it checks the file's structure and its contents."
+      "answer": "No, it doesn't validate a CSV against a schema. There are no rules for required columns, value formats or allowed values; it checks the file's structure and its contents."
     }
   ]
 }

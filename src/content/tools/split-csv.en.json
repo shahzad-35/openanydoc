@@ -30,23 +30,23 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads and splits the file on your device; nothing is sent to a server."
+      "answer": "No, your file is not uploaded: your browser reads and splits the file on your device; nothing is sent to a server."
     },
     {
-      "question": "Does each part keep the header row?",
-      "answer": "Yes. Every file starts with the original header row, so each part can be opened or imported on its own."
+      "question": "Does each part of a split CSV keep the header row?",
+      "answer": "Yes, every file starts with the original header row, so each part can be opened or imported on its own."
     },
     {
       "question": "How do I split a CSV by size?",
       "answer": "In the split options, choose a size per file in MB instead of a number of rows. Each part is cut at a row boundary, so no row is broken in two."
     },
     {
-      "question": "Why do the parts come as a ZIP?",
+      "question": "Why do the CSV parts come as a ZIP?",
       "answer": "So they download in one go instead of one file at a time. Unzip it to get the separate CSV files."
     },
     {
       "question": "Can I split only some rows or columns?",
-      "answer": "Yes. Filter the rows or hide the columns you don't want, then choose only the shown rows in Download options; the split then uses only what is shown."
+      "answer": "Yes, filter the rows or hide the columns you don't want, then choose only the shown rows in Download options; the split then uses only what is shown."
     },
     {
       "question": "Can I split a CSV by the values of a column?",

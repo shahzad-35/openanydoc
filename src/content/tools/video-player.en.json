@@ -31,7 +31,7 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Your browser plays the video and reads its details on your device; nothing is sent anywhere. You can check it in your browser's network panel: no upload appears while you use the page."
+      "answer": "No, your video is not uploaded: your browser plays the video and reads its details on your device; nothing is sent anywhere. You can check it in your browser's network panel: no upload appears while you use the page."
     },
     {
       "question": "Why does my video play with no picture or no sound?",
@@ -54,8 +54,8 @@
       }
     },
     {
-      "question": "Is it free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how many videos you play."
+      "question": "Is the video player free?",
+      "answer": "Yes, the video player is free: there is no account, no watermark and no limit on how many videos you play."
     }
   ],
   "comparison": {

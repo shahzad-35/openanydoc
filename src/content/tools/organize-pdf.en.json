@@ -33,14 +33,14 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I reorder PDF pages, or rearrange pages in a PDF?",
       "answer": "Drag each page's thumbnail to its new place and click Save PDF. Without a mouse, the two arrow buttons under a page move it one step earlier or later."
     },
     {
-      "question": "Can I reorder pages on a phone?",
+      "question": "Can I reorder PDF pages on a phone?",
       "answer": "Yes, with the buttons under each page, which move it one place earlier or later. Dragging is for a mouse."
     },
     {
@@ -60,7 +60,7 @@
       }
     },
     {
-      "question": "Can I rotate all pages at once?",
+      "question": "Can I rotate all PDF pages at once?",
       "answer": "Not here: the turn buttons work on one page at a time. Rotate PDF turns every page, or a selection, with one click.",
       "link": {
         "text": "Rotate PDF",

@@ -31,7 +31,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser opens and searches the document on your device; nothing is sent to a server."
+      "answer": "No, your file is not uploaded: your browser opens and searches the document on your device; nothing is sent to a server."
     },
     {
       "question": "How do I search a Word document without Word?",
@@ -42,12 +42,12 @@
       "answer": "Not on this page: it only finds. Find and replace in Word changes the text and gives you the edited file to download."
     },
     {
-      "question": "Does it search headers, footers and comments?",
-      "answer": "No. The search covers the body of the document, including tables and lists."
+      "question": "Does the Word search include headers, footers and comments?",
+      "answer": "No, the search covers only the body of the document, including tables and lists."
     },
     {
-      "question": "Does it find Arabic words?",
-      "answer": "Yes. Arabic and English text are both searched, and Whole words only works for both."
+      "question": "Does the Word search find Arabic words?",
+      "answer": "Yes, Arabic and English text are both searched, and Whole words only works for both."
     },
     {
       "question": "Is the search case-sensitive?",

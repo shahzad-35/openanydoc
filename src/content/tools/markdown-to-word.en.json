@@ -29,7 +29,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: it is read and changed by your own browser, on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert Markdown to Word?",
@@ -37,19 +37,19 @@
     },
     {
       "question": "Will the headings show in Word's navigation pane?",
-      "answer": "Yes. # to ###### become Word's Heading 1 to 6 styles, so the navigation pane lists them and Word can build a table of contents from them."
+      "answer": "Yes, # to ###### become Word's Heading 1 to 6 styles, so the navigation pane lists them and Word can build a table of contents from them."
     },
     {
-      "question": "What happens to pictures?",
+      "question": "What happens to pictures when I convert Markdown to Word?",
       "answer": "Pictures from web addresses are left out, because this page never fetches anything from the web. Pictures written into the Markdown as data (a data: address) are kept."
     },
     {
-      "question": "Can I paste an answer from a chatbot?",
-      "answer": "Yes. Copy the answer with its Markdown marks, paste it into the box and convert it: headings, lists, tables and code come out as Word formatting."
+      "question": "Can I paste a chatbot answer and convert it to Word?",
+      "answer": "Yes, a chatbot answer converts to Word. Copy the answer with its Markdown marks, paste it into the box and convert it: headings, lists, tables and code come out as Word formatting."
     },
     {
-      "question": "Can I make a PDF instead?",
-      "answer": "Yes. If the document only needs to be read, not edited, Markdown to PDF lays it out on A4 or Letter pages with text you can search.",
+      "question": "Can I make a PDF from Markdown instead of a Word file?",
+      "answer": "Yes, if the document only needs to be read, not edited, Markdown to PDF lays it out on A4 or Letter pages with text you can search.",
       "link": {
         "text": "Markdown to PDF",
         "path": "/markdown-to-pdf"

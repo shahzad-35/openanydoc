@@ -29,19 +29,19 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I repair a corrupted PDF online?",
       "answer": "Download it again or ask for it again if the copy may have broken off on the way: a whole copy is better than a repaired one. Otherwise choose the file here, click Repair PDF and download the rebuilt copy."
     },
     {
-      "question": "Will my text stay selectable?",
-      "answer": "Yes. The first repair rewrites the file and keeps its text as it is. When pages have to be rebuilt as pictures, an invisible text layer keeps their text selectable, and the file name then ends in -as-pictures."
+      "question": "Will the text of a repaired PDF stay selectable?",
+      "answer": "Yes, the first repair rewrites the file and keeps its text as it is. When pages have to be rebuilt as pictures, an invisible text layer keeps their text selectable, and the file name then ends in -as-pictures."
     },
     {
-      "question": "Can it bring back missing pages?",
-      "answer": "No. Pages that are not in the file, for example after a download that stopped early, can't be rebuilt; the pages that are there are saved."
+      "question": "Can repairing a PDF bring back missing pages?",
+      "answer": "No, pages that are not in the file, for example after a download that stopped early, can't be rebuilt; the pages that are there are saved."
     },
     {
       "question": "Can I repair a password-protected PDF?",

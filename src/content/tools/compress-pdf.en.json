@@ -89,18 +89,18 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your PDF is never uploaded: your own browser reads and changes it on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "Can I compress a PDF to 1 MB or 100 KB exactly?",
-      "answer": "No. There is no target size here: you choose one of three levels and see the size that comes out. For an upload limit such as 1 MB, start with Smallest file and check the size shown. If that is still above your limit, the pictures in the PDF are probably JPEGs already, and those are left as they are."
+      "answer": "No, there is no target size here: you choose one of three levels and see the size that comes out. For an upload limit such as 1 MB, start with Smallest file and check the size shown. If that is still above your limit, the pictures in the PDF are probably JPEGs already, and those are left as they are."
     },
     {
       "question": "Why didn't my PDF get smaller?",
       "answer": "Usually because there is little left to squeeze. A PDF that is mostly text is compact already, and pictures already stored as JPEG are not saved again. When the copy would not be smaller, the page says so and your file stays as it is."
     },
     {
-      "question": "What gets removed?",
+      "question": "What gets removed when I compress a PDF?",
       "answer": "Only data that no page uses. Pictures lose some detail at the lower levels, but pages, text, links and the document's title and author details all stay. To strip those details, use Remove PDF metadata.",
       "link": {
         "text": "Remove PDF metadata",

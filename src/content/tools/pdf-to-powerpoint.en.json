@@ -32,18 +32,18 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Can I edit the text on the slides?",
+      "question": "Can I edit the text on the slides after converting a PDF to PowerPoint?",
       "answer": "With Editable text (beta), yes: every block of text is a normal PowerPoint text box. With the default, Pages as pictures, each slide is a picture of its page, so the text can't be edited."
     },
     {
-      "question": "Why are some shapes or backgrounds missing?",
+      "question": "Why are some shapes or backgrounds missing from the slides?",
       "answer": "That happens with Editable text (beta): only text and pictures are carried over, and drawn shapes, lines and backgrounds are left out. Pages as pictures keeps everything, because each slide is a picture of the whole page."
     },
     {
-      "question": "Does it work with scanned PDFs?",
+      "question": "Can I convert a scanned PDF to PowerPoint?",
       "answer": "Yes, with Pages as pictures, which shows each scanned page as it is. Editable text needs text in the file; a scan holds only pictures, so it needs text recognition first, which OCR PDF does.",
       "link": {
         "text": "OCR PDF",
@@ -59,8 +59,8 @@
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to convert PDF to PowerPoint?",
+      "answer": "Yes, converting PDF to PowerPoint is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

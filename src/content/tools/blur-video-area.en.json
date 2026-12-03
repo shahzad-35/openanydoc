@@ -31,14 +31,14 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Your browser reads the video, blurs the boxes on each frame and saves the new file on your device. Nothing is sent to a server."
+      "answer": "No, your video is never uploaded: your browser reads the video, blurs the boxes on each frame and saves the new file on your device. Nothing is sent to a server."
     },
     {
       "question": "Does the blur follow a moving face?",
-      "answer": "No. Each box stays in the same place for the whole time it is on, so it works best with a camera that does not move. Make the box large enough to cover the whole path, or split the video and blur each part."
+      "answer": "No, the blur does not follow a moving face. Each box stays in the same place for the whole time it is on, so it works best with a camera that does not move. Make the box large enough to cover the whole path, or split the video and blur each part."
     },
     {
-      "question": "Can the blur be undone?",
+      "question": "Can the blur be removed from a saved video?",
       "answer": "Not from the saved video: the blurred pixels replace the original ones. Strong blur leaves no readable letters or numbers. Keep your original if you need it."
     },
     {

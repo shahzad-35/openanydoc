@@ -30,7 +30,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert a PDF to grayscale for printing?",
@@ -38,22 +38,22 @@
     },
     {
       "question": "Does it convert a PDF to black and white or to shades of grey?",
-      "answer": "Shades of grey. Each colour becomes a grey of the same brightness, so photos and charts keep their light and dark areas; nothing is forced to pure black or pure white."
+      "answer": "It converts to shades of grey. Each colour becomes a grey of the same brightness, so photos and charts keep their light and dark areas; nothing is forced to pure black or pure white."
     },
     {
-      "question": "Can I still search and copy the text?",
-      "answer": "Yes. Each page keeps its text as an invisible layer over the grey picture, so you can select, copy and search it. Text set at an angle is the exception."
+      "question": "Can I still search and copy the text in the grey PDF?",
+      "answer": "Yes, you can still select, copy and search the text: each page keeps it as an invisible layer over the grey picture. Text set at an angle is the exception."
     },
     {
-      "question": "Will the file be smaller?",
-      "answer": "Not always. The grey copy can be larger or smaller than the original, depending on what the pages hold. To make a PDF smaller, use Compress PDF.",
+      "question": "Will the grayscale PDF be smaller?",
+      "answer": "Not always: the grey copy can be larger or smaller than the original, depending on what the pages hold. To make a PDF smaller, use Compress PDF.",
       "link": {
         "text": "Compress PDF",
         "path": "/compress-pdf"
       }
     },
     {
-      "question": "Can I make only some pages grey?",
+      "question": "Can I make only some PDF pages grey?",
       "answer": "No, every page is converted. To keep some pages in colour, take the others out with Split PDF first, convert that part, and join the parts again.",
       "link": {
         "text": "Split PDF",

@@ -26,7 +26,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your CSV is read and rewritten by your browser, on your device, and is never sent anywhere. Nothing is saved on the site, and there are no share links or history."
+      "answer": "No, your CSV is never uploaded: your browser reads and rewrites it on your device. Nothing is saved on the site, and there are no share links or history."
     },
     {
       "question": "Why does Excel put everything in one column?",
@@ -38,14 +38,14 @@
     },
     {
       "question": "Can I turn a CSV into a TSV file?",
-      "answer": "Yes. Choose tab as the new delimiter and download; the file is a tab-separated TSV."
+      "answer": "Yes, a CSV can become a TSV file. Choose tab as the new delimiter and download; the file is a tab-separated TSV."
     },
     {
-      "question": "Are decimal numbers changed?",
-      "answer": "No. Only the delimiter and the quotes change. A number written with a decimal comma, such as 3,5, stays as it is."
+      "question": "Does changing the delimiter change decimal numbers?",
+      "answer": "No, decimal numbers are not changed. Only the delimiter and the quotes change. A number written with a decimal comma, such as 3,5, stays as it is."
     },
     {
-      "question": "Should I add a BOM?",
+      "question": "Should I add a BOM to my CSV file?",
       "answer": "Add it when the file will be opened in Excel and has Arabic or other non-English text; without it Excel may show the letters as gibberish. Leave it off for code and databases that don't expect one."
     }
   ]

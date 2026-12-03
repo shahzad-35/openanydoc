@@ -37,27 +37,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser fills the cells on your device; nothing is sent to a server."
+      "answer": "No, your file is never uploaded: your browser fills the cells on your device; nothing is sent to a server."
     },
     {
-      "question": "What counts as a blank cell?",
+      "question": "What counts as a blank cell when filling down?",
       "answer": "A cell that is empty or holds only spaces. Cells with any other text are left alone and become the value for the blanks under them."
     },
     {
-      "question": "What happens to blanks at the top of the column?",
+      "question": "What happens to blank cells at the top of a column when I fill down?",
       "answer": "They stay blank, because there is no value above them to copy."
     },
     {
-      "question": "Can I fill several columns?",
-      "answer": "Yes, one after another. Pick the next column in the bar and press Fill down blanks again."
+      "question": "Can I fill down several columns?",
+      "answer": "Yes, one column after another. Pick the next column in the bar and press Fill down blanks again."
     },
     {
-      "question": "Does sorting or filtering change the result?",
-      "answer": "Yes. The fill follows the rows as they are shown: a blank takes the value of the row shown above it, and rows hidden by a filter are not filled. Clear filters and sorting first to fill in file order."
+      "question": "Does sorting or filtering change the fill-down result?",
+      "answer": "Yes, the fill follows the rows as they are shown: a blank takes the value of the row shown above it, and rows hidden by a filter are not filled. Clear filters and sorting first to fill in file order."
     },
     {
-      "question": "Can I undo it?",
-      "answer": "Yes. Undo empties the filled cells again."
+      "question": "Can I undo a fill down?",
+      "answer": "Yes, Undo empties the filled cells again."
     }
   ]
 }

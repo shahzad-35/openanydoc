@@ -27,15 +27,15 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: it is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I remove the author name from a Word document?",
       "answer": "A Word document stores the author's name, the last person who saved it and its dates in its properties, apart from the text; Word's document inspector and LibreOffice's file properties can clear them. On this page, choose the .docx, see what it holds and click Remove and download to get a clean copy, cleaned in your browser."
     },
     {
-      "question": "Is my text changed?",
-      "answer": "No. Only the properties are removed; the text and layout are not touched."
+      "question": "Is my text changed when the metadata is removed?",
+      "answer": "No, only the properties are removed; the text and layout are not touched."
     },
     {
       "question": "What about names on comments and tracked changes?",
@@ -47,14 +47,14 @@
     },
     {
       "question": "Are the pictures' camera and GPS details removed?",
-      "answer": "No. Pictures inside the document keep their own metadata. Clean a photo with Remove photo metadata before you put it in the document.",
+      "answer": "No, pictures inside the document keep their own metadata. Clean a photo with Remove photo metadata before you put it in the document.",
       "link": {
         "text": "Remove photo metadata",
         "path": "/remove-image-metadata"
       }
     },
     {
-      "question": "What are custom properties?",
+      "question": "What are custom properties in a Word document?",
       "answer": "Extra fields a company or an app adds to a file, such as a client or project name. They are removed together with the rest."
     }
   ]

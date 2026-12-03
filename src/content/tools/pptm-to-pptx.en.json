@@ -28,7 +28,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert PPTM to PPTX?",
@@ -36,19 +36,19 @@
     },
     {
       "question": "Are the macros run or read?",
-      "answer": "No. The macros are taken out of the file as they are, without being run or read."
+      "answer": "No, the macros are never run or read: they are taken out of the file as they are."
     },
     {
       "question": "What happens to buttons that ran macros?",
-      "answer": "They stay on the slides but do nothing when clicked, because the macros they called are gone."
+      "answer": "Those buttons stay on the slides but do nothing when clicked, because the macros they called are gone."
     },
     {
-      "question": "What if my file has no macros?",
+      "question": "What if my PPTM file has no macros?",
       "answer": "The page tells you so; there is nothing to remove."
     },
     {
-      "question": "Can I see the slides first?",
-      "answer": "Yes. Open the file in the PowerPoint viewer; macros are never run there either.",
+      "question": "Can I see the slides before removing the macros?",
+      "answer": "Yes, you can see the slides first: open the file in the PowerPoint viewer; macros are never run there either.",
       "link": {
         "text": "PowerPoint viewer",
         "path": "/powerpoint-viewer"

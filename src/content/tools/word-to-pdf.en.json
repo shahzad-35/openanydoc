@@ -30,14 +30,14 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: it is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert Word to PDF without Word?",
       "answer": "Choose the .docx file here, click Convert to PDF and download the result. The pages are laid out in your browser with the page size saved in the document, so Word is not needed on the device."
     },
     {
-      "question": "Will it look exactly like Word?",
+      "question": "Will the PDF look exactly like the Word document?",
       "answer": "Close, not identical: the layout follows this site's Word viewer, and fonts your browser doesn't have are replaced. Open the file in the Word viewer to see how it will come out.",
       "link": {
         "text": "Word viewer",
@@ -46,7 +46,7 @@
     },
     {
       "question": "Can I search and copy the text of the PDF?",
-      "answer": "Yes. Each page carries its text as an invisible layer, so it can be selected, searched and copied, Arabic included. If Arabic you copy comes out in the wrong order in your PDF reader, see how to fix Arabic text copied from a PDF.",
+      "answer": "Yes, each page carries its text as an invisible layer, so it can be selected, searched and copied, Arabic included. If Arabic you copy comes out in the wrong order in your PDF reader, see how to fix Arabic text copied from a PDF.",
       "link": {
         "text": "fix Arabic text copied from a PDF",
         "path": "/fix-arabic-text-copied-from-pdf"

@@ -27,23 +27,23 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are not uploaded: they are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "Can I use my logo as a watermark?",
-      "answer": "Yes. Choose Logo and pick the file; a PNG with a transparent background looks best. Lower the opacity so the photo still shows through."
+      "answer": "Yes, you can use your logo as a watermark. Choose Logo and pick the file; a PNG with a transparent background looks best. Lower the opacity so the photo still shows through."
     },
     {
       "question": "Can I write the watermark in Arabic?",
-      "answer": "Yes. Arabic text is drawn joined and right to left, with the site's Arabic font."
+      "answer": "Yes, you can write the watermark in Arabic: Arabic text is drawn joined and right to left, with the site's Arabic font."
     },
     {
       "question": "Does the watermark fit pictures of different sizes?",
-      "answer": "Yes. Its size is a share of each picture's width, so it looks the same on a small and a large photo."
+      "answer": "Yes, the watermark fits pictures of different sizes: its size is a share of each picture's width, so it looks the same on a small and a large photo."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to watermark images?",
+      "answer": "Yes, watermarking images is free: there is no account, no watermark and no limit on how often you use it."
     },
     {
       "question": "How do I add a watermark to a photo?",

@@ -27,19 +27,19 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The file is read by your browser and translated by the translator built into Chrome on your own computer. Nothing is sent to a server or to a translation service, and nothing is saved on the site."
+      "answer": "No, your file is not uploaded: it is read by your browser and translated by the translator built into Chrome on your own computer. Nothing is sent to a server or to a translation service, and nothing is saved on the site."
     },
     {
       "question": "Which browsers can translate documents?",
       "answer": "A recent desktop version of Chrome (not on phones). In other browsers and on phones the page tells you the feature isn't available and offers no upload instead."
     },
     {
-      "question": "Why doesn't it work on my phone?",
+      "question": "Why doesn't document translation work on my phone?",
       "answer": "Chrome's on-device translator is only on desktop computers for now. Open the page in Chrome on a computer."
     },
     {
-      "question": "Can it translate into Urdu?",
-      "answer": "No. Chrome's on-device translator does not include Urdu, so the page doesn't offer it. Arabic, Hindi and 37 other languages are available."
+      "question": "Can a document be translated into Urdu?",
+      "answer": "No, Chrome's on-device translator does not include Urdu, so the page doesn't offer it. Arabic, Hindi and 37 other languages are available."
     },
     {
       "question": "What is the difference from Translate PDF?",

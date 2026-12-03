@@ -32,11 +32,11 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your YAML is read and turned into JSON by your browser, on your device. Pasted text stays in this tab and is never sent anywhere."
+      "answer": "No, your YAML is not uploaded: it is read and turned into JSON by your browser, on your device. Pasted text stays in this tab and is never sent anywhere."
     },
     {
       "question": "What happens to my YAML comments?",
-      "answer": "They are dropped. JSON has no comments, so lines starting with # do not appear in the result. Keep your .yaml file if you need them."
+      "answer": "YAML comments are dropped: JSON has no comments, so lines starting with # do not appear in the result. Keep your .yaml file if you need them."
     },
     {
       "question": "How are anchors and aliases converted?",

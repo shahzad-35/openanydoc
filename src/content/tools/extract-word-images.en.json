@@ -27,27 +27,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your document is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I extract images from a Word document?",
       "answer": "A Word document keeps each picture as a separate file inside it, so the pictures can be saved at their original quality; in Word you can also save them one at a time from the picture's right-click menu. On this page, choose the .docx and download every picture, several in one ZIP, read in your browser."
     },
     {
-      "question": "Are the pictures compressed?",
-      "answer": "No. Each picture is saved exactly as it is stored in the document, in its original format and quality."
+      "question": "Are the pictures from a Word document compressed?",
+      "answer": "No, each picture is saved exactly as it is stored in the document, in its original format and quality."
     },
     {
-      "question": "Why is a picture missing?",
+      "question": "Why is a picture from my Word document missing?",
       "answer": "Pictures linked from the web are not stored in the file, so there is nothing to extract. Charts and SmartArt are drawings, not pictures, and are not saved either."
     },
     {
-      "question": "Which formats come out?",
+      "question": "Which image formats come out of a Word document?",
       "answer": "The ones stored in the document: usually JPG and PNG, sometimes GIF or EMF."
     },
     {
-      "question": "Can I see the document first?",
-      "answer": "Yes. Open it in the Word viewer to see where each picture sits.",
+      "question": "Can I see the Word document before extracting its images?",
+      "answer": "Yes, open it in the Word viewer to see where each picture sits.",
       "link": {
         "text": "Word viewer",
         "path": "/word-viewer"

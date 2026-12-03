@@ -27,10 +27,10 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are never uploaded: your own browser reads and changes them on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Which format should I choose?",
+      "question": "Which image format should I convert to?",
       "answer": "JPG for photos you share anywhere, PNG for screenshots and graphics with sharp edges or transparency, WebP or AVIF for the smallest files on a website."
     },
     {
@@ -39,11 +39,11 @@
     },
     {
       "question": "Can I use iPhone HEIC photos?",
-      "answer": "Yes. Safari reads them itself; in Chrome, Edge and Firefox a HEIC decoder loads the first time you add one, and the photo is still read on your device."
+      "answer": "Yes, iPhone HEIC photos work. Safari reads them itself; in Chrome, Edge and Firefox a HEIC decoder loads the first time you add one, and the photo is still read on your device."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to convert pictures?",
+      "answer": "Yes, converting pictures is free. There is no account, no watermark and no limit on how often you use it."
     },
     {
       "question": "How do I convert a picture to WebP or AVIF?",

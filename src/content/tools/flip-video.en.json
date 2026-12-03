@@ -27,14 +27,14 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Flipping is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
+      "answer": "No, your video is never uploaded: flipping is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
     },
     {
       "question": "How do I un-mirror a selfie video?",
       "answer": "Choose Mirror (left to right) and click Flip video. Text in the picture then reads the right way round."
     },
     {
-      "question": "What is the difference between flip and rotate?",
+      "question": "What is the difference between flipping and rotating a video?",
       "answer": "Flip makes a mirror image. Rotate video turns the picture around its centre without mirroring it.",
       "link": {
         "text": "Rotate video",
@@ -42,16 +42,16 @@
       }
     },
     {
-      "question": "Does flipping change the sound?",
-      "answer": "No. The sound is kept as it is; left and right audio channels are not swapped."
+      "question": "Does flipping a video change the sound?",
+      "answer": "No, the sound is kept as it is; left and right audio channels are not swapped."
     },
     {
-      "question": "Which browsers does it work in?",
+      "question": "Which browsers can I flip a video in?",
       "answer": "Recent Chrome and Edge read and make the most formats; Safari and Firefox work with most videos. If your browser can't read or make a codec, the page names it and says what to try instead."
     },
     {
       "question": "Can I flip only part of a video?",
-      "answer": "No. The whole video is flipped. To flip one part, trim it out first, flip it, then join the parts with Merge videos.",
+      "answer": "No, the whole video is flipped. To flip one part, trim it out first, flip it, then join the parts with Merge videos.",
       "link": {
         "text": "Merge videos",
         "path": "/merge-videos"

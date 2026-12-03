@@ -29,7 +29,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: it is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert a Word document to JPG without Word?",
@@ -37,7 +37,7 @@
     },
     {
       "question": "Will the pictures match the pages in Word?",
-      "answer": "Nearly. The pictures come from the layout this site's Word viewer makes, and any font your browser lacks is swapped for another. To see the result first, open the file in the Word viewer.",
+      "answer": "The pictures nearly match Word's pages: they come from the layout this site's Word viewer makes, and any font your browser lacks is swapped for another. To see the result first, open the file in the Word viewer.",
       "link": {
         "text": "Word viewer",
         "path": "/word-viewer"
@@ -53,7 +53,7 @@
     },
     {
       "question": "Can I copy the text from the JPG?",
-      "answer": "No. A JPG is only a picture. If you need text that can be searched and copied, use Word to PDF instead.",
+      "answer": "No, a JPG is only a picture. If you need text that can be searched and copied, use Word to PDF instead.",
       "link": {
         "text": "Word to PDF",
         "path": "/word-to-pdf"
@@ -61,7 +61,7 @@
     },
     {
       "question": "Can I convert an old .doc file?",
-      "answer": "Not here. The older .doc format can't be opened; save the file as .docx in Word or LibreOffice, then convert that."
+      "answer": "Not here: the older .doc format can't be opened; save the file as .docx in Word or LibreOffice, then convert that."
     }
   ],
   "reportsBadConversions": true

@@ -34,26 +34,26 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the CSV and writes the SQL on your device. Pasted text stays in this tab and is never sent anywhere, and nothing is saved on the site."
+      "answer": "No, your file is never uploaded: your browser reads the CSV and writes the SQL on your device. Pasted text stays in this tab and is never sent anywhere, and nothing is saved on the site."
     },
     {
       "question": "Which databases can run the script?",
       "answer": "PostgreSQL runs it as it is, because identifiers are in standard double quotes. MySQL and MariaDB need the ANSI_QUOTES SQL mode, or you can replace the double quotes with backticks."
     },
     {
-      "question": "How are column types chosen?",
+      "question": "How are SQL column types chosen?",
       "answer": "A column becomes REAL when every filled cell in it is a number; its values are written without quotes and an empty cell becomes NULL. Any other column is TEXT."
     },
     {
       "question": "Are apostrophes and quotes in my data safe?",
-      "answer": "Yes. Text values are wrapped in single quotes and any single quote inside is doubled, so O'Brien is written as 'O''Brien' and the statement stays valid."
+      "answer": "Yes, apostrophes and quotes are safe. Text values are wrapped in single quotes and any single quote inside is doubled, so O'Brien is written as 'O''Brien' and the statement stays valid."
     },
     {
-      "question": "Where does the table name come from?",
+      "question": "Where does the SQL table name come from?",
       "answer": "From the CSV file's name. Type another name in the table name field and the CREATE TABLE and every INSERT update at once."
     },
     {
-      "question": "Is there a size limit?",
+      "question": "Is there a size limit for converting CSV to SQL?",
       "answer": "There is no fixed limit, but very large files can take a few seconds and are limited by your device's memory. The preview shows the first 5,000 lines; Copy and Download take everything."
     }
   ]

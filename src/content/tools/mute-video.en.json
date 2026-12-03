@@ -26,27 +26,27 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Your own browser removes the sound on your device, and nothing is sent to a server. Open your browser's network panel while it runs and you will see no upload."
+      "answer": "No, your video is never uploaded: your own browser removes the sound on your device, and nothing is sent to a server. Open your browser's network panel while it runs and you will see no upload."
     },
     {
-      "question": "Does muting lower the quality?",
-      "answer": "No. The picture is copied as it is, not encoded again, so it looks exactly like the original."
+      "question": "Does muting a video lower the quality?",
+      "answer": "No, muting does not lower the quality. The picture is copied as it is, not encoded again, so it looks exactly like the original."
     },
     {
-      "question": "Can I put different music on instead?",
-      "answer": "Yes. Use Add audio to video, which replaces the sound with an MP3, M4A, WAV, OGG or AAC file."
+      "question": "Can I put different music on the video instead?",
+      "answer": "Yes, you can put other music on it. Use Add audio to video, which replaces the sound with an MP3, M4A, WAV, OGG or AAC file."
     },
     {
       "question": "Can I remove the sound from only part of a video?",
       "answer": "Not here: the whole sound is removed. Trim the part you need first, or keep the sound and cut the video later."
     },
     {
-      "question": "Which browsers does it work in?",
+      "question": "In which browsers can I mute a video?",
       "answer": "Recent Chrome and Edge read and make the most formats; Safari and Firefox work with most videos. If your browser can't read or make a codec, the page names it and says what to try instead."
     },
     {
-      "question": "Can I remove the music but keep the voices?",
-      "answer": "No. This tool takes out the whole sound track; separating music from speech needs an audio editor. You can replace the sound instead: mute the video, then use Add audio to video with a voice recording or royalty-free music.",
+      "question": "Can I remove the music from a video but keep the voices?",
+      "answer": "No, this tool can't keep the voices: it takes out the whole sound track, and separating music from speech needs an audio editor. You can replace the sound instead: mute the video, then use Add audio to video with a voice recording or royalty-free music.",
       "link": {
         "text": "Add audio to video",
         "path": "/add-audio-to-video"

@@ -30,7 +30,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the .xls workbook itself and draws the sheets on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your file is not uploaded: your browser reads the .xls workbook itself and draws the sheets on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
@@ -46,7 +46,7 @@
     },
     {
       "question": "Will saving an .xls file here lose anything?",
-      "answer": "Yes, some things. Values, formulas, number formats, merged cells and column widths are written back, but cell styles, charts, images, pivot tables, conditional formats, data validation, defined names and macros are not. The saved file is a new copy; your original is not changed."
+      "answer": "Yes, some things are lost. Values, formulas, number formats, merged cells and column widths are written back, but cell styles, charts, images, pivot tables, conditional formats, data validation, defined names and macros are not. The saved file is a new copy; your original is not changed."
     },
     {
       "question": "Can I convert XLS to XLSX here?",
@@ -54,7 +54,7 @@
     },
     {
       "question": "Do the formulas in an XLS file still work?",
-      "answer": "Yes. Formulas show their saved results, and after you edit a cell the formulas that depend on it are recalculated, for common functions such as SUM, IF, VLOOKUP and INDEX/MATCH. A formula with a function that is not supported keeps its saved result."
+      "answer": "Yes, formulas show their saved results, and after you edit a cell the formulas that depend on it are recalculated, for common functions such as SUM, IF, VLOOKUP and INDEX/MATCH. A formula with a function that is not supported keeps its saved result."
     }
   ]
 }

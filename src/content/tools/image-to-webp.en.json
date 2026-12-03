@@ -27,11 +27,11 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are never uploaded: they are read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "Do all browsers show WebP?",
-      "answer": "Yes. Chrome, Edge, Firefox and Safari all show WebP pictures (checked 24 November 2026)."
+      "answer": "Yes, Chrome, Edge, Firefox and Safari all show WebP pictures (checked 24 November 2026)."
     },
     {
       "question": "Is WebP better than AVIF?",
@@ -43,11 +43,11 @@
     },
     {
       "question": "Does WebP keep transparency?",
-      "answer": "Yes. Transparent PNG logos stay transparent as WebP."
+      "answer": "Yes, transparent PNG logos stay transparent as WebP."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to convert images to WebP?",
+      "answer": "Yes, converting to WebP is free. There is no account, no watermark and no limit on how often you use it."
     },
     {
       "question": "How do I convert a JPG or PNG to WebP?",

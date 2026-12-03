@@ -28,14 +28,14 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your document is read and converted by your own browser, on your device, and is never sent anywhere. Nothing is sent to any AI service either: you choose where to paste the result."
+      "answer": "No, your document is not uploaded: it is read and converted by your own browser, on your device, and is never sent anywhere. Nothing is sent to any AI service either: you choose where to paste the result."
     },
     {
       "question": "Why convert Word to Markdown before pasting into an AI chat?",
       "answer": "Markdown keeps the structure (headings, lists, tables) as plain text, so ChatGPT, Claude or Gemini can follow the document's outline, and the text uses fewer tokens than a copy full of hidden formatting."
     },
     {
-      "question": "What happens to pictures?",
+      "question": "What happens to pictures when Word is converted to Markdown?",
       "answer": "They are left out, because Markdown here carries only the text. Charts and shapes are left out too."
     },
     {

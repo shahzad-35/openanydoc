@@ -28,7 +28,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I split a PowerPoint into separate files?",
@@ -36,23 +36,23 @@
     },
     {
       "question": "Does each part keep the speaker notes and theme?",
-      "answer": "Yes. Each part keeps its slides' speaker notes and pictures and the theme of the original presentation."
+      "answer": "Yes, each part keeps its slides' speaker notes and pictures and the theme of the original presentation."
     },
     {
-      "question": "What happens to comments?",
+      "question": "What happens to comments when I split a PowerPoint?",
       "answer": "Comments go with their slides: a part keeps the comments of its own slides, and comments on the slides it leaves out are not in it."
     },
     {
       "question": "Can I save single slides as pictures instead?",
-      "answer": "Yes. PowerPoint to JPG saves each slide as an image, also without uploading.",
+      "answer": "Yes, PowerPoint to JPG saves each slide as an image, also without uploading.",
       "link": {
         "text": "PowerPoint to JPG",
         "path": "/pptx-to-jpg"
       }
     },
     {
-      "question": "Can I put the parts back together?",
-      "answer": "Yes. Add the parts to Merge PowerPoint in the order you want and download one presentation.",
+      "question": "Can I put the PowerPoint parts back together?",
+      "answer": "Yes, add the parts to Merge PowerPoint in the order you want and download one presentation.",
       "link": {
         "text": "Merge PowerPoint",
         "path": "/merge-pptx"

@@ -79,7 +79,7 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Your MOV is read and converted by your own browser, on your device, and is never sent anywhere. Your browser's network panel shows no upload while it works."
+      "answer": "No, your video is never uploaded: your own browser reads and converts the MOV on your device, and it is never sent anywhere. Your browser's network panel shows no upload while it works."
     },
     {
       "question": "Will converting MOV to MP4 lose quality?",
@@ -87,7 +87,7 @@
     },
     {
       "question": "My video is already H.264. Is it re-encoded?",
-      "answer": "No. An H.264 picture is copied into the MP4 unchanged, and AAC sound is copied with it. Only the container around them changes from MOV to MP4."
+      "answer": "No, an H.264 video is not re-encoded. Its picture is copied into the MP4 unchanged, and AAC sound is copied with it. Only the container around them changes from MOV to MP4."
     },
     {
       "question": "Why won't my iPhone video play on Windows?",
@@ -98,7 +98,7 @@
       "answer": "Open this page in Safari on a Mac or iPhone, or in Chrome or Edge on a computer with hardware HEVC support. On the iPhone itself, Settings > Camera > Formats > Most Compatible records H.264 from then on."
     },
     {
-      "question": "Does it keep the sound and the whole length?",
+      "question": "Does converting MOV to MP4 keep the sound and the whole length?",
       "answer": "Yes, the whole video is converted. AAC sound is copied and other sound your browser can read is encoded as AAC. If your browser can't read the sound, the page tells you the MP4 has none."
     }
   ]

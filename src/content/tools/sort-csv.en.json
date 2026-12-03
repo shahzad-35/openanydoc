@@ -32,10 +32,10 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser sorts the rows on your device; nothing is sent to a server."
+      "answer": "No, your file is not uploaded: your browser sorts the rows on your device; nothing is sent to a server."
     },
     {
-      "question": "How do I sort by two columns?",
+      "question": "How do I sort a CSV by two columns?",
       "answer": "Pick the first column, then add a second one in the Sort panel. Rows are ordered by the first column, and rows with the same value there are ordered by the second."
     },
     {
@@ -44,15 +44,15 @@
     },
     {
       "question": "Are numbers sorted as numbers?",
-      "answer": "Yes. A column read as numbers sorts by value, so 9 comes before 10. If a number column is read as text, change its type in the column's profile."
+      "answer": "Yes, a column read as numbers sorts by value, so 9 comes before 10. If a number column is read as text, change its type in the column's profile."
     },
     {
-      "question": "How are dates sorted?",
+      "question": "How are dates sorted in a CSV?",
       "answer": "Dates written year first, such as 2026-03-09, sort in date order. Dates in other styles, such as 09/03/2026, are compared as text and may not come out in date order."
     },
     {
-      "question": "Does the header row move?",
-      "answer": "No. The header row stays on top and only the data rows are reordered."
+      "question": "Does the header row move when I sort a CSV?",
+      "answer": "No, the header row stays on top and only the data rows are reordered."
     }
   ]
 }

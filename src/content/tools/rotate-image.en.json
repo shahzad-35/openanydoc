@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are not uploaded: your own browser reads and changes them on your device, and they are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "Why is my photo sideways on some websites?",
@@ -38,12 +38,12 @@
       "answer": "Click Flip horizontally and save. The text and faces read the right way round."
     },
     {
-      "question": "Does rotating lower the quality?",
-      "answer": "PNG keeps every pixel. JPG, WebP and AVIF are saved again at the quality you choose; 90 or more looks the same as the original."
+      "question": "Does rotating a picture lower its quality?",
+      "answer": "Rotating a PNG keeps every pixel. JPG, WebP and AVIF are saved again at the quality you choose; 90 or more looks the same as the original."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to rotate pictures?",
+      "answer": "Yes, rotating pictures is free: there is no account, no watermark and no limit on how often you use it."
     },
     {
       "question": "How do I rotate a picture and save it?",

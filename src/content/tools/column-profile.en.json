@@ -31,7 +31,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser counts the values on your device; nothing is sent to a server."
+      "answer": "No, your file is never uploaded: your browser counts the values on your device, and nothing is sent to a server."
     },
     {
       "question": "What does the profile show for a number column?",
@@ -43,15 +43,15 @@
     },
     {
       "question": "Does the profile count filtered-out rows?",
-      "answer": "No. A column's profile is counted over the rows now shown, so it changes when you filter or search. The overview counts the whole table."
+      "answer": "No, filtered-out rows are not counted. A column's profile is counted over the rows now shown, so it changes when you filter or search. The overview counts the whole table."
     },
     {
-      "question": "How many top values are listed?",
+      "question": "How many top values does the column profile list?",
       "answer": "The five most frequent values of the column, each with its count. Click one to show only its rows."
     },
     {
       "question": "A column of numbers is read as text. Can I change that?",
-      "answer": "Yes. Open the column's profile and pick the type under \"Read as\"; the stats and the chart follow the new type."
+      "answer": "Yes, you can change how a column is read. Open the column's profile and pick the type under \"Read as\"; the stats and the chart follow the new type."
     }
   ]
 }

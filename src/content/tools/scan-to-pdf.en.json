@@ -33,19 +33,19 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I scan a document to PDF with my phone?",
       "answer": "Open this page in the phone's browser, tap Take a photo for each page, drag the four corners onto the paper and tap Make PDF. The pages are saved as one PDF without leaving the phone."
     },
     {
-      "question": "Do I need a scanner app?",
-      "answer": "No. Take a photo opens the phone's camera from this page, and the straightening and clean-up happen in the browser."
+      "question": "Do I need a scanner app to scan to PDF?",
+      "answer": "No, you don't need a scanner app. Take a photo opens the phone's camera from this page, and the straightening and clean-up happen in the browser."
     },
     {
-      "question": "Are the page edges found automatically?",
-      "answer": "No. You drag the four corners onto the paper yourself, which works on any background, a patterned tablecloth included."
+      "question": "Are the page edges of a scan found automatically?",
+      "answer": "No, you drag the four corners onto the paper yourself, which works on any background, a patterned tablecloth included."
     },
     {
       "question": "Can I search or copy the text of the scan?",
@@ -57,7 +57,7 @@
     },
     {
       "question": "Can I add the scan to another PDF?",
-      "answer": "Yes. After the scan is made, Merge PDF joins it with other PDFs.",
+      "answer": "Yes, the scan can be added to another PDF. After the scan is made, Merge PDF joins it with other PDFs.",
       "link": {
         "text": "Merge PDF",
         "path": "/merge-pdf"

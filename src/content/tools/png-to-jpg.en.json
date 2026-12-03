@@ -27,27 +27,27 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are never uploaded: your own browser reads and changes them on your device, and they are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "Why is my PNG so large?",
       "answer": "PNG stores every pixel without loss, which is ideal for graphics but heavy for photos. JPG is designed for photos and is much smaller."
     },
     {
-      "question": "When should I keep PNG?",
-      "answer": "For logos, icons, screenshots with text and anything that needs a transparent background. To shrink those, use Compress image instead.",
+      "question": "When should I keep a picture as PNG?",
+      "answer": "Keep PNG for logos, icons, screenshots with text and anything that needs a transparent background. To shrink those, use Compress image instead.",
       "link": {
         "text": "Compress image",
         "path": "/compress-image"
       }
     },
     {
-      "question": "Will my picture lose quality?",
+      "question": "Will my picture lose quality as a JPG?",
       "answer": "JPG drops some detail you rarely notice in photos. At quality 90 the difference is very hard to see."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to convert PNG to JPG?",
+      "answer": "Yes, converting PNG to JPG is free. There is no account, no watermark and no limit on how often you use it."
     },
     {
       "question": "How do I convert a PNG to JPG?",

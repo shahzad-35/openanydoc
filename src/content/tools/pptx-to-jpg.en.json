@@ -28,14 +28,14 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I save a PowerPoint slide as a JPG without PowerPoint?",
       "answer": "In OpenAnyDoc, choose the .pptx file and download a JPG of every slide, numbered in a ZIP; it is converted in your browser and never uploaded."
     },
     {
-      "question": "How large are the pictures?",
+      "question": "How large are the slide pictures?",
       "answer": "Each slide is drawn at 200 dpi: about 2,670 px wide for PowerPoint's standard 16:9 slide (13.33 inches). To make the files smaller, run them through Compress image.",
       "link": {
         "text": "Compress image",
@@ -47,7 +47,7 @@
       "answer": "No: every slide is saved, as a JPG at 200 dpi, with no size or format choice. Keep the JPGs you need from the ZIP."
     },
     {
-      "question": "Will it look exactly like PowerPoint?",
+      "question": "Will the JPGs look exactly like PowerPoint?",
       "answer": "Close, not identical: the slides follow this site's PowerPoint viewer, which is in beta, and fonts your browser doesn't have are replaced. Open the file in the PowerPoint viewer to see how it will come out.",
       "link": {
         "text": "PowerPoint viewer",
@@ -55,8 +55,8 @@
       }
     },
     {
-      "question": "Can I get a PDF instead?",
-      "answer": "Yes. PowerPoint to PDF saves one page per slide, with text you can search.",
+      "question": "Can I get a PDF of the slides instead?",
+      "answer": "Yes, PowerPoint to PDF saves one page per slide, with text you can search.",
       "link": {
         "text": "PowerPoint to PDF",
         "path": "/pptx-to-pdf"

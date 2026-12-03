@@ -29,26 +29,26 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The .json5 file is read and turned into JSON by your browser, on your device, and is never sent anywhere. Pasted text stays in this tab."
+      "answer": "No, the .json5 file is read and turned into JSON by your browser, on your device, and is never sent anywhere. Pasted text stays in this tab."
     },
     {
       "question": "What is a .json5 file?",
       "answer": "JSON written the way people write code: comments, keys without quotes, single quotes and a comma after the last item are allowed. Build tools and editors use it for settings because it is easier to write by hand."
     },
     {
-      "question": "What happens to my comments?",
+      "question": "What happens to the comments in my JSON5 file?",
       "answer": "They are read past and not kept. The page shows the data only, and the .json file you download has no comments. Keep the original .json5 file if you need them."
     },
     {
       "question": "Can I save the file as JSON5 again?",
-      "answer": "No. This page reads JSON5 and writes standard JSON. That is what most programs and APIs expect."
+      "answer": "No, this page reads JSON5 and writes standard JSON. That is what most programs and APIs expect."
     },
     {
       "question": "My JSON5 file will not open. Why?",
       "answer": "It has a mistake that JSON5 does not allow either, such as a missing bracket. The page shows the message with the line where reading stopped."
     },
     {
-      "question": "Is there a size limit?",
+      "question": "Is there a size limit for JSON5 files?",
       "answer": "Files up to 10 MB. Larger files are refused before they are read."
     }
   ]

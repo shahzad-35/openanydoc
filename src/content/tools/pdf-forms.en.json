@@ -32,14 +32,14 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Will the form work in Acrobat and on phones?",
-      "answer": "Yes. The fields are standard PDF form fields, so Acrobat, Preview, browsers and phone PDF apps can fill them in."
+      "question": "Will the PDF form work in Acrobat and on phones?",
+      "answer": "Yes, the form works in Acrobat and on phones. Its fields are standard PDF form fields, so Acrobat, Preview, browsers and phone PDF apps can fill them in."
     },
     {
-      "question": "How do I fill in the form afterwards?",
+      "question": "How do I fill in the PDF form afterwards?",
       "answer": "Fill it in any PDF reader, or with OpenAnyDoc's Fill PDF, which also flattens the answers into the page.",
       "link": {
         "text": "Fill PDF",
@@ -47,7 +47,7 @@
       }
     },
     {
-      "question": "Can a field have Arabic text?",
+      "question": "Can a PDF form field have Arabic text?",
       "answer": "People can type Arabic into the fields when they fill the form. Starting values and drop-down choices need Latin letters for now."
     },
     {
@@ -55,8 +55,8 @@
       "answer": "They are kept as they are. A new field can't take the name of an existing one, because two fields with one name share their answer."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to create a PDF form?",
+      "answer": "Yes, creating PDF forms is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

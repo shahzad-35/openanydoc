@@ -27,23 +27,23 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are never uploaded: they are read and changed by your own browser, on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "Can I write the meme in Arabic?",
-      "answer": "Yes. Type Arabic and the caption switches to an Arabic font, joined and right to left. Capital letters only affect Latin letters."
+      "answer": "Yes, memes can be written in Arabic. Type Arabic and the caption switches to an Arabic font, joined and right to left. Capital letters only affect Latin letters."
     },
     {
-      "question": "Is there a watermark?",
-      "answer": "No. The meme is your picture and your words, nothing else."
+      "question": "Is there a watermark on the meme?",
+      "answer": "No, there is no watermark: the meme is your picture and your words, nothing else."
     },
     {
-      "question": "Can I use any picture?",
+      "question": "Can I use any picture to make a meme?",
       "answer": "Yes, any picture on your device. Make sure you have the right to share it."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is the meme generator free?",
+      "answer": "Yes, the meme generator is free. There is no account, no watermark and no limit on how often you use it."
     },
     {
       "question": "How do I make a meme with my own picture?",

@@ -36,11 +36,11 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The .jsonl or .ndjson file is read by your browser, on your device, and is never sent anywhere. Pasted lines stay in this tab. Your browser's network panel shows no upload."
+      "answer": "No, the .jsonl or .ndjson file is read by your browser, on your device, and is never sent anywhere. Pasted lines stay in this tab. Your browser's network panel shows no upload."
     },
     {
       "question": "What is the difference between .jsonl and .ndjson?",
-      "answer": "Only the name. Both hold one JSON value per line, and this page reads both the same way.",
+      "answer": "The only difference is the name. Both hold one JSON value per line, and this page reads both the same way.",
       "link": {
         "text": "JSON value per line",
         "path": "/json-vs-json-lines"
@@ -51,15 +51,15 @@
       "answer": "The lines are shown together as one JSON list, so the tree, the table and the search all work on them. Your file is not changed, and Download writes plain JSON Lines again, without the brackets."
     },
     {
-      "question": "One of my lines is broken. What happens?",
+      "question": "What happens when one line of my JSON Lines file is broken?",
       "answer": "The file is not opened as a list. The page shows the parser's message and the number of the first line that could not be read, so you can fix that line and open the file again."
     },
     {
       "question": "Can I turn JSON Lines into a normal JSON file or a spreadsheet?",
-      "answer": "Yes. Copy the text pane for a JSON list, or use the Convert menu: a list of objects opens as CSV or as an Excel workbook, with nested keys as columns."
+      "answer": "Yes, JSON Lines can become a JSON file or a spreadsheet. Copy the text pane for a JSON list, or use the Convert menu: a list of objects opens as CSV or as an Excel workbook, with nested keys as columns."
     },
     {
-      "question": "Is there a size limit?",
+      "question": "Is there a size limit for JSON Lines files?",
       "answer": "Files up to 10 MB. Larger files are refused before they are read, because the whole file is held in the browser tab."
     }
   ]

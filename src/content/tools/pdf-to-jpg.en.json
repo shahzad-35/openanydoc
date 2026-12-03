@@ -29,14 +29,14 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert a PDF to JPG on a phone?",
       "answer": "Open this page in the phone's browser, choose the PDF from your files, and tap Convert to pictures. A single page is saved as one .jpg; several pages come in a ZIP, which the phone's file app can open."
     },
     {
-      "question": "Which resolution should I choose?",
+      "question": "Which resolution should I choose for PDF to JPG?",
       "answer": "Standard (150 dpi) suits most documents, slides and uploads. Print (300 dpi) is for paper and makes files about four times as large in pixels. Screen (72 dpi) gives the smallest pictures, enough for a preview."
     },
     {

@@ -36,7 +36,7 @@
   "faq": [
     {
       "question": "Is my text uploaded?",
-      "answer": "No. The JSON or TOON you paste stays in this tab and is converted by your own browser; it is never sent to a server or to any AI service. Nothing is saved on the site: no share links and no history."
+      "answer": "No, the JSON or TOON you paste stays in this tab and is converted by your own browser; it is never sent to a server or to any AI service. Nothing is saved on the site: no share links and no history."
     },
     {
       "question": "What is TOON?",
@@ -60,7 +60,7 @@
     },
     {
       "question": "Can I hide names and emails in the data first?",
-      "answer": "Yes. Mask data hides names, emails, phone numbers and IDs in CSV, Excel, JSON and text files, so you can mask the JSON before converting it.",
+      "answer": "Yes, Mask data hides names, emails, phone numbers and IDs in CSV, Excel, JSON and text files, so you can mask the JSON before converting it.",
       "link": {
         "text": "Mask data",
         "path": "/mask-data"

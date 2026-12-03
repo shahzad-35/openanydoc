@@ -31,15 +31,15 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "How strong is the protection?",
+      "question": "How strong is the PDF password protection?",
       "answer": "The copy is encrypted with AES-256, the strongest encryption PDF readers support. Its strength depends on the password: use a long one."
     },
     {
       "question": "What if I forget the password?",
-      "answer": "It can't be recovered. Keep the original file, which stays unchanged on your device."
+      "answer": "A forgotten password can't be recovered. Keep the original file, which stays unchanged on your device."
     },
     {
       "question": "What is the permissions password for?",
@@ -47,15 +47,15 @@
     },
     {
       "question": "How do I remove the password later?",
-      "answer": "With Unlock PDF and the password.",
+      "answer": "Remove it with Unlock PDF and the password.",
       "link": {
         "text": "Unlock PDF",
         "path": "/unlock-pdf"
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to password-protect a PDF?",
+      "answer": "Yes, password-protecting a PDF is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

@@ -33,27 +33,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Nothing is sent to OpenAnyDoc. Your browser downloads the file directly from the address you typed, and the file then stays in this tab. The site at that address sees a request from your browser, as it would if you opened the link yourself."
+      "answer": "No, nothing is sent to OpenAnyDoc. Your browser downloads the file directly from the address you typed, and the file then stays in this tab. The site at that address sees a request from your browser, as it would if you opened the link yourself."
     },
     {
-      "question": "Why does it say the file could not be read?",
+      "question": "Why does it say the JSON file at my address could not be read?",
       "answer": "Most often the site does not allow other web pages to read its files, a browser rule called CORS. It can also mean the address is wrong or the site is down; the browser does not say which. Download the file in the usual way and open it on this page."
     },
     {
       "question": "Does OpenAnyDoc see the address I type?",
-      "answer": "No. The address is used once, in your browser, to make the request. It is not sent to this site, not saved, and not added to this page's address."
+      "answer": "No, OpenAnyDoc never sees the address. It is used once, in your browser, to make the request. It is not sent to this site, not saved, and not added to this page's address."
     },
     {
-      "question": "Can I load an API that needs a login or a key?",
+      "question": "Can I load JSON from an API that needs a login or a key?",
       "answer": "Not if it relies on cookies or headers: the request is sent without them. An address that carries its key inside itself works, but remember that the site you call sees that address."
     },
     {
-      "question": "Can I load an http:// address?",
-      "answer": "No. Only https:// addresses are loaded, so the file cannot be read or changed on its way to you."
+      "question": "Can I load JSON from an http:// address?",
+      "answer": "No, http:// addresses are not loaded. Only https:// addresses are loaded, so the file cannot be read or changed on its way to you."
     },
     {
-      "question": "Is there a size limit?",
-      "answer": "10 MB. If the site reports a larger size, or more than 10 MB arrives, the download is stopped and the page says the file is too large."
+      "question": "Is there a size limit for JSON loaded from a URL?",
+      "answer": "The size limit is 10 MB. If the site reports a larger size, or more than 10 MB arrives, the download is stopped and the page says the file is too large."
     }
   ]
 }

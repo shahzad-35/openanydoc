@@ -33,7 +33,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I delete pages from a PDF without Acrobat?",
@@ -41,15 +41,15 @@
     },
     {
       "question": "Is a deleted page really gone from the file?",
-      "answer": "Yes. The new PDF is built only from the pages you kept, so the removed pages' text and pictures are not in it. Your original file still has them, so send the new one."
+      "answer": "Yes, a deleted page is really gone from the new file. The new PDF is built only from the pages you kept, so the removed pages' text and pictures are not in it. Your original file still has them, so send the new one."
     },
     {
       "question": "Is my original PDF changed?",
-      "answer": "No. You download a new PDF, and the file on your device stays as it was."
+      "answer": "No, your original PDF is not changed: you download a new PDF, and the file on your device stays as it was."
     },
     {
       "question": "Can I remove many pages at once?",
-      "answer": "Yes. Shift+click marks every page between the last one you clicked and this one. To keep only a handful of pages, Extract PDF pages is quicker.",
+      "answer": "Yes, you can remove many pages at once. Shift+click marks every page between the last one you clicked and this one. To keep only a handful of pages, Extract PDF pages is quicker.",
       "link": {
         "text": "Extract PDF pages",
         "path": "/extract-pdf-pages"

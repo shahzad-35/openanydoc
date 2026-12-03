@@ -510,6 +510,13 @@ function renderSeoPage(locale, address, rootMarkup, shellOptions) {
   }
   // The questions published as data are exactly the ones the page shows: the home page's, this format's own, or this tool's.
   const questions = address === '/' ? faqItems[locale] : (content?.faq ?? [])
+  // Voice search (Step 17L): a question as someone would say it, and an answer whose first sentence stands alone (no bare "Yes.").
+  for (const { question, answer } of questions) {
+    const firstSentence = answer.split(/(?<=[.!?؟])(?:\s|$)/)[0]
+    if (!/[?؟]$/.test(question) || firstSentence.trim().split(/\s+/).length < 4) {
+      throw new Error(`${locale} ${address}: FAQ answer "${question}" must open with a complete sentence and its question must end with a question mark (voice search, Step 17L).`)
+    }
+  }
   if (questions.length > 0) {
     structuredData.push({
       '@context': 'https://schema.org',

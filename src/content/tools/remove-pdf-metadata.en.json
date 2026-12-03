@@ -27,18 +27,18 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I remove the author name from a PDF?",
       "answer": "A PDF stores its author, title, the app that made it and its dates in its document properties, apart from the pages. Here, choose the PDF, see what it holds and click Remove to download a copy without them, cleaned in your browser."
     },
     {
-      "question": "Are my pages changed?",
-      "answer": "No. Only the document's properties and its XMP metadata block are removed; the text, pictures and layout stay exactly as they were."
+      "question": "Does removing PDF metadata change my pages?",
+      "answer": "No, your pages are not changed. Only the document's properties and its XMP metadata block are removed; the text, pictures and layout stay exactly as they were."
     },
     {
-      "question": "What about names in comments or on the pages?",
+      "question": "Are names in PDF comments or on the pages removed?",
       "answer": "They are not removed here, because they are part of the content. To remove a name from the pages for good, use Redact PDF.",
       "link": {
         "text": "Redact PDF",
@@ -47,7 +47,7 @@
     },
     {
       "question": "Are the pictures' camera and GPS details removed?",
-      "answer": "No. Pictures inside the PDF keep their own metadata. Clean a photo with Remove photo metadata before you put it in the PDF.",
+      "answer": "No, pictures inside the PDF keep their own metadata. Clean a photo with Remove photo metadata before you put it in the PDF.",
       "link": {
         "text": "Remove photo metadata",
         "path": "/remove-image-metadata"
@@ -55,7 +55,7 @@
     },
     {
       "question": "Can I do the same for a Word document?",
-      "answer": "Yes. Word metadata shows and removes the author, company and dates of a .docx file.",
+      "answer": "Yes, a Word document can be cleaned the same way. Word metadata shows and removes the author, company and dates of a .docx file.",
       "link": {
         "text": "Word metadata",
         "path": "/word-metadata"

@@ -30,7 +30,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The statements run inside your browser on your device; nothing is sent to a server, and pasted SQL stays in this tab."
+      "answer": "No, your file is not uploaded: the statements run inside your browser on your device; nothing is sent to a server, and pasted SQL stays in this tab."
     },
     {
       "question": "Which table becomes the CSV?",
@@ -46,7 +46,7 @@
     },
     {
       "question": "Is a database server needed?",
-      "answer": "No. A built-in SQL engine runs inside this page, so there is nothing to install or connect to."
+      "answer": "No, a built-in SQL engine runs inside this page, so there is nothing to install or connect to."
     },
     {
       "question": "What happens when a statement fails?",

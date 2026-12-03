@@ -27,14 +27,14 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your PDF is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Why are some pictures missing?",
+      "question": "Why are some pictures missing when I extract images from a PDF?",
       "answer": "Charts and diagrams are often drawn with lines rather than stored as pictures, so there is no picture to save. Use PDF to JPG to save the whole page instead."
     },
     {
-      "question": "What size are the pictures?",
+      "question": "What size are the images extracted from a PDF?",
       "answer": "Each picture is saved at the size it has inside the PDF, which can be larger than it looks on the page."
     },
     {
@@ -46,8 +46,8 @@
       }
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to extract images from a PDF?",
+      "answer": "Yes, extracting images from a PDF is free. There is no account, no watermark and no limit on how often you use it."
     },
     {
       "question": "How do I extract all the images from a PDF?",

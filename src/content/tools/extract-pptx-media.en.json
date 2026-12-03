@@ -27,22 +27,22 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your presentation is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I get all the pictures out of a PowerPoint?",
       "answer": "Pictures in a presentation can be saved one at a time in PowerPoint by right-clicking a picture and choosing Save as Picture (checked 24 November 2026). This page saves all of them at once: choose the file and download every picture, video and audio file at original quality, without uploading."
     },
     {
-      "question": "Are the pictures re-compressed?",
-      "answer": "No. Each file is saved exactly as it is stored in the presentation, so photos keep their resolution and quality."
+      "question": "Are the pictures from a PowerPoint re-compressed?",
+      "answer": "No, each file is saved exactly as it is stored in the presentation, so photos keep their resolution and quality."
     },
     {
-      "question": "Why is my video missing?",
+      "question": "Why is my PowerPoint video missing from the download?",
       "answer": "A video linked from the web is not stored in the presentation, only its address, so there is no file to save. Videos inserted from your device are included."
     },
     {
-      "question": "Why are charts and SmartArt not included?",
+      "question": "Why are PowerPoint charts and SmartArt not included?",
       "answer": "They are drawings made of shapes, not picture files. To keep them as images, save the slides with PowerPoint to JPG.",
       "link": {
         "text": "PowerPoint to JPG",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "question": "Do the photos still carry camera or location data?",
+      "question": "Do photos extracted from a PowerPoint still carry camera or location data?",
       "answer": "They can: pictures are saved as they were stored, with any camera or location details still in them. Remove those with Remove image metadata, also in your browser.",
       "link": {
         "text": "Remove image metadata",

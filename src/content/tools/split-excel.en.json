@@ -28,7 +28,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I split an Excel sheet into multiple files?",
@@ -36,15 +36,15 @@
     },
     {
       "question": "Can I make one file per region or customer?",
-      "answer": "Yes. Choose to split by the value of a column, pick that column, and you get one file for each value in it."
+      "answer": "Yes, choose to split by the value of a column, pick that column, and you get one file for each value in it."
     },
     {
-      "question": "Does each part keep the header row?",
+      "question": "Does each Excel part keep the header row?",
       "answer": "Yes, when you split every N rows: the header row is repeated at the top of each part."
     },
     {
-      "question": "Is the formatting kept?",
-      "answer": "Yes. Cells keep their formatting however you split. When you split by rows or by value, merged cells are kept when all their rows land in the same file, and formulas are updated to their rows' new places; a formula that needs a row in another file, or another sheet, keeps its last calculated value. When you split by sheet, formulas that refer to other sheets may break in a one-sheet file."
+      "question": "Is the formatting kept when I split an Excel file?",
+      "answer": "Yes, cells keep their formatting however you split. When you split by rows or by value, merged cells are kept when all their rows land in the same file, and formulas are updated to their rows' new places; a formula that needs a row in another file, or another sheet, keeps its last calculated value. When you split by sheet, formulas that refer to other sheets may break in a one-sheet file."
     },
     {
       "question": "Can I split a CSV file?",

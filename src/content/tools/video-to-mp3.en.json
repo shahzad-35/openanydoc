@@ -79,7 +79,7 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Your browser reads the video and makes the audio file on your device; nothing is sent anywhere. Open your browser's network panel while it works and you will see no upload."
+      "answer": "No, your video is not uploaded: your browser reads the video and makes the audio file on your device; nothing is sent anywhere. Open your browser's network panel while it works and you will see no upload."
     },
     {
       "question": "Does the MP3 lose quality?",
@@ -95,7 +95,7 @@
     },
     {
       "question": "Can I keep only part of the sound?",
-      "answer": "Yes. Tick Keep only part of the sound and type a start and an end, like 1:05 and 2:30. Only that part is saved."
+      "answer": "Yes, you can keep only part of the sound. Tick Keep only part of the sound and type a start and an end, like 1:05 and 2:30. Only that part is saved."
     },
     {
       "question": "Why does it say the video has no sound?",

@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The book is unpacked, changed and packed again by your own browser, on your device. Nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your ePub is never uploaded: the book is unpacked, changed and packed again by your own browser, on your device. Nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
@@ -38,12 +38,12 @@
       "answer": "Yes, once you add the new copy to it. Some apps keep the old details of a book they already have, so remove the old copy first."
     },
     {
-      "question": "What should I type as the language?",
+      "question": "What should I type in the ePub language field?",
       "answer": "A short language code, such as en for English, ar for Arabic or fr for French. Apps use it to pick the dictionary and the reading direction."
     },
     {
-      "question": "Does it change the chapters or the pictures?",
-      "answer": "No. Only the book's details and, if you choose one, the cover picture change; every other file in the book is copied as it is."
+      "question": "Does editing the metadata change the book's chapters or pictures?",
+      "answer": "No, the chapters and pictures stay the same. Only the book's details and, if you choose one, the cover picture change; every other file in the book is copied as it is."
     },
     {
       "question": "Can I edit a book bought from a store?",

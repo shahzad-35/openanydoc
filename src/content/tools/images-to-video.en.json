@@ -32,7 +32,7 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. The video is made by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it works and you will see no upload."
+      "answer": "No, your pictures are never uploaded: the video is made by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it works and you will see no upload."
     },
     {
       "question": "How long will the video be?",
@@ -47,7 +47,7 @@
       }
     },
     {
-      "question": "What happens to pictures of different shapes?",
+      "question": "What happens to pictures of different shapes in the video?",
       "answer": "The video takes the shape of the first picture. Any picture with another shape is made to fit inside that frame, whole and not stretched, with black bars on two sides."
     },
     {

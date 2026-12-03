@@ -30,7 +30,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the TSV file itself and draws the table on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your file is not uploaded: your browser reads the TSV file itself and draws the table on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
@@ -46,7 +46,7 @@
     },
     {
       "question": "Can I edit a TSV file and keep it as TSV?",
-      "answer": "Yes. Edit cells, add or delete rows and columns, then press Download: the file is written with tabs, as it came."
+      "answer": "Yes, an edited TSV file stays TSV. Edit cells, add or delete rows and columns, then press Download: the file is written with tabs, as it came."
     },
     {
       "question": "My .txt file is tab-separated. Can I open it here?",
@@ -54,7 +54,7 @@
     },
     {
       "question": "Does the TSV viewer handle large files?",
-      "answer": "Yes. It uses the same table as the CSV viewer, which draws only the rows on screen and has no row limit of its own. Files over 50 MB show a warning first."
+      "answer": "Yes, the TSV viewer handles large files. It uses the same table as the CSV viewer, which draws only the rows on screen and has no row limit of its own. Files over 50 MB show a warning first."
     }
   ]
 }

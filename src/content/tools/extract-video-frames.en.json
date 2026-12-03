@@ -31,22 +31,22 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Your browser reads the video and makes the pictures on your device; nothing is sent anywhere. Your browser's network panel shows no upload."
+      "answer": "No, your video is never uploaded: your browser reads it and makes the pictures on your device; nothing is sent anywhere. Your browser's network panel shows no upload."
     },
     {
-      "question": "How do I save one exact frame?",
+      "question": "How do I save one exact frame from a video?",
       "answer": "Choose This frame, play the video and pause it on the moment you want (you can drag the player's bar), then click Save the picture."
     },
     {
-      "question": "Should I choose PNG or JPG?",
+      "question": "Should I save video frames as PNG or JPG?",
       "answer": "PNG keeps every pixel and suits screenshots, text and editing. JPG files are much smaller and suit photos and sharing."
     },
     {
-      "question": "Why at most 500 pictures?",
+      "question": "Why can I save at most 500 pictures from a video?",
       "answer": "Every picture is kept in memory until the ZIP is made, and full-size frames are large. For long videos, choose a gap of a few seconds."
     },
     {
-      "question": "What resolution are the frames?",
+      "question": "What resolution are the frames extracted from a video?",
       "answer": "The video's own size, such as 1920 × 1080 for a Full HD video, unless you choose a largest width. A small video is never enlarged."
     }
   ]

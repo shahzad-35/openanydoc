@@ -27,14 +27,14 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are not uploaded: your own browser reads and changes them on your device, and they are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "Does my photo really contain my location?",
       "answer": "If location was on for the camera, yes: most phones save the GPS position in every photo. Add the photo here and it says so in plain words."
     },
     {
-      "question": "Do messaging apps remove it for me?",
+      "question": "Do messaging apps remove photo metadata for me?",
       "answer": "Some do when they shrink the photo, but sending it as a file or by email usually keeps everything. Cleaning it first makes sure."
     },
     {
@@ -46,8 +46,8 @@
       "answer": "Its orientation tag is metadata too. Removing it would show the photo sideways, so the photo is turned upright in its pixels first."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to remove metadata from photos?",
+      "answer": "Yes, removing photo metadata is free: there is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

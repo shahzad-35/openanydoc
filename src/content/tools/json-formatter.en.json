@@ -43,7 +43,7 @@
     },
     {
       "question": "Will formatting change my numbers or the order of keys?",
-      "answer": "No. Format and Minify only change spaces and line breaks. Keys keep the order you wrote them in, including keys that are whole numbers such as \"2024\", unless you press Sort keys, and integers too long for JavaScript are kept digit for digit. If a key is written twice in one object, the page tells you and keeps the last value, as JSON does."
+      "answer": "No, Format and Minify only change spaces and line breaks. Keys keep the order you wrote them in, including keys that are whole numbers such as \"2024\", unless you press Sort keys, and integers too long for JavaScript are kept digit for digit. If a key is written twice in one object, the page tells you and keeps the last value, as JSON does."
     },
     {
       "question": "Can I format JSON that has an error in it?",
@@ -51,7 +51,7 @@
     },
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The JSON is formatted inside your browser and is not uploaded or stored anywhere, so API keys, tokens and internal settings stay on your device."
+      "answer": "No, your JSON is formatted inside your browser and is not uploaded or stored anywhere, so API keys, tokens and internal settings stay on your device."
     },
     {
       "question": "How do I pretty print a JSON file?",

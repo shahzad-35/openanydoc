@@ -28,10 +28,10 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your XML is parsed by your browser's own XML parser, on your device. Pasted text stays in this tab and is never sent anywhere."
+      "answer": "No, your XML is not uploaded: it is parsed by your browser's own XML parser, on your device. Pasted text stays in this tab and is never sent anywhere."
     },
     {
-      "question": "Why do some keys start with @?",
+      "question": "Why do some JSON keys start with @?",
       "answer": "Those were attributes in the XML. The @ keeps them apart from child elements with the same name, so <item id=\"1\"><id>9</id></item> gives both \"@id\" and \"id\"."
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "question": "Is the XML checked against my XSD schema?",
-      "answer": "No. Only well-formedness is checked; DTD and XSD validation are not done. Use a schema validator if the structure has to match a contract."
+      "answer": "No, only well-formedness is checked; DTD and XSD validation are not done. Use a schema validator if the structure has to match a contract."
     },
     {
       "question": "Can I convert JSON back to XML?",

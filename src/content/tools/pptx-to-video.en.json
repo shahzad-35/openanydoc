@@ -32,18 +32,18 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. The slides are drawn and the video is made by your own browser, on your device; neither the deck nor the video is sent anywhere."
+      "answer": "No, nothing is uploaded: the slides are drawn and the video is made by your own browser, on your device; neither the deck nor the video is sent anywhere."
     },
     {
       "question": "How long will the video be?",
       "answer": "The number of slides times the seconds per slide: 10 slides at 5 seconds make a 50-second video."
     },
     {
-      "question": "Are animations and transitions kept?",
-      "answer": "No. Each slide is shown as a still picture, as it looks once all its animations have finished, and slides change with a cut. Embedded videos and audio are left out too."
+      "question": "Are animations and transitions kept in the video?",
+      "answer": "No, each slide is shown as a still picture, as it looks once all its animations have finished, and slides change with a cut. Embedded videos and audio are left out too."
     },
     {
-      "question": "Can I add a voice-over or music?",
+      "question": "Can I add a voice-over or music to the slide video?",
       "answer": "Not here: the video is silent. Add a sound track afterwards with Add audio to video.",
       "link": {
         "text": "Add audio to video",
@@ -51,12 +51,12 @@
       }
     },
     {
-      "question": "Why is the frame rate so low?",
+      "question": "Why is the video's frame rate so low?",
       "answer": "Slides don't move, so a low frame rate keeps the file small and makes the video quickly; it looks the same as a higher one."
     },
     {
       "question": "Can I get pictures or a PDF instead?",
-      "answer": "Yes. PowerPoint to JPG saves each slide as a picture, and PowerPoint to PDF saves one page per slide.",
+      "answer": "Yes, PowerPoint to JPG saves each slide as a picture, and PowerPoint to PDF saves one page per slide.",
       "link": {
         "text": "PowerPoint to JPG",
         "path": "/pptx-to-jpg"

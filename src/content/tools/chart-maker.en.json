@@ -30,23 +30,23 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the file and draws the chart on your device; nothing is sent to a server."
+      "answer": "No, your file is never uploaded: your browser reads it and draws the chart on your device, and nothing is sent to a server."
     },
     {
-      "question": "Which charts can I make?",
+      "question": "Which kinds of chart can I make?",
       "answer": "Bar, line and pie charts, drawn from the rows your filters show."
     },
     {
-      "question": "How are the values worked out?",
+      "question": "How are the chart’s values worked out?",
       "answer": "Rows are grouped by the category column, and each group gets the count of its rows, or the sum or average of the number column you choose."
     },
     {
       "question": "Can I chart only part of the data?",
-      "answer": "Yes. Filter the table first; the chart uses only the rows your filters show."
+      "answer": "Yes, a chart can use only part of the data. Filter the table first; the chart uses only the rows your filters show."
     },
     {
       "question": "Can I make a chart from an Excel file?",
-      "answer": "Yes. Its first sheet opens as the table."
+      "answer": "Yes, you can make a chart from an Excel file. Its first sheet opens as the table."
     },
     {
       "question": "In what format can I save the chart?",

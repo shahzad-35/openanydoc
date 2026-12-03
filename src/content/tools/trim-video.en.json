@@ -27,14 +27,14 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Trimming is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
+      "answer": "No, your video is not uploaded: trimming is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
     },
     {
       "question": "How do I cut out the middle of a video?",
       "answer": "Trim the video twice, once for the part before and once for the part after, then put the two parts together with Merge videos."
     },
     {
-      "question": "How exact is the cut?",
+      "question": "How exact is the cut when I trim a video?",
       "answer": "You can set times to a tenth of a second. The new video starts and ends at those times."
     },
     {
@@ -42,7 +42,7 @@
       "answer": "Not for an MP4 or MOV: its picture, H.264, HEVC from recent iPhones, VP9 or AV1, is copied as it is, not encoded again. An MKV or a WebM is copied too when you only cut its end. Otherwise the kept part is encoded again at a high quality, so it looks very close to the original."
     },
     {
-      "question": "Which browsers does it work in?",
+      "question": "Which browsers can trim a video?",
       "answer": "Recent Chrome and Edge read and make the most formats; Safari and Firefox work with most videos. If your browser can't read or make a codec, the page names it and says what to try instead."
     },
     {

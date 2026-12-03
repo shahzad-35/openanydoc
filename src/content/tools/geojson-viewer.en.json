@@ -29,26 +29,26 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The GeoJSON is read and summarised by your browser, on your device, and is never sent anywhere. Because no map tiles are fetched, the page contacts no other site either."
+      "answer": "No, your GeoJSON file is never uploaded: your browser reads and summarises it on your device. Because no map tiles are fetched, the page contacts no other site either."
     },
     {
-      "question": "Does it show my features on a map?",
-      "answer": "No. It gives the facts about the file: how many features, which geometry types, the bounding box and every property. Drawing a map would mean loading tiles from another server, and this site does not do that."
+      "question": "Does the GeoJSON viewer show my features on a map?",
+      "answer": "No, it gives the facts about the file: how many features, which geometry types, the bounding box and every property. Drawing a map would mean loading tiles from another server, and this site does not do that."
     },
     {
-      "question": "How is the bounding box worked out?",
+      "question": "How is the GeoJSON bounding box worked out?",
       "answer": "From every coordinate pair of every feature: the smallest and largest longitude and latitude, written as west, south, east, north. A file with no coordinates shows no bounding box."
     },
     {
-      "question": "My file is GeoJSON but the Map data tab is missing. Why?",
+      "question": "Why is the Map data tab missing for my GeoJSON file?",
       "answer": "The tab appears when the top of the file is a FeatureCollection with a features list, or one Feature. A file that starts with a bare geometry or wraps the collection inside another object opens in the tree instead."
     },
     {
-      "question": "Can I edit a property?",
+      "question": "Can I edit a GeoJSON property?",
       "answer": "Yes, in the Tree tab or the text pane. The Map data tab rebuilds from the edited file, and Download saves it under the same name."
     },
     {
-      "question": "Is there a size limit?",
+      "question": "Is there a size limit for GeoJSON files?",
       "answer": "Files up to 10 MB, and the property table lists the first 1,000 features. Larger files are refused before they are read."
     }
   ]

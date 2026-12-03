@@ -29,7 +29,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: it is read and changed by your own browser, on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert JPG to PDF with several pictures in one file?",
@@ -40,7 +40,7 @@
       "answer": "Yes for upright JPG and PNG pictures: they go into the PDF without being compressed again. A JPG turned by its EXIF data and a HEIC photo are redrawn upright and saved once more as JPEG at high quality."
     },
     {
-      "question": "Does it work on a phone?",
+      "question": "Can I convert JPG to PDF on a phone?",
       "answer": "Yes, it runs in the phone's browser and you choose the pictures from the phone. For the iPhone's own steps, see the guide to putting photos into one PDF.",
       "link": {
         "text": "putting photos into one PDF",

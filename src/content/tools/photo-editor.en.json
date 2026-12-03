@@ -27,23 +27,23 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are never uploaded: your own browser reads and changes them on your device, and they are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "Is my original photo changed?",
-      "answer": "No. Save a copy makes a new file; the photo on your device stays as it was."
+      "question": "Is my original photo changed when I edit it?",
+      "answer": "No, the original photo is not changed: Save a copy makes a new file, and the photo on your device stays as it was."
     },
     {
-      "question": "Can I undo a change?",
-      "answer": "Yes. Undo and Redo step through every change, and Reset goes back to the original in one step that can itself be undone."
+      "question": "Can I undo a change in the photo editor?",
+      "answer": "Yes, every change can be undone. Undo and Redo step through every change, and Reset goes back to the original in one step that can itself be undone."
     },
     {
       "question": "Is the saved photo full size?",
-      "answer": "Yes. The preview is smaller for speed, but the same changes are applied to the full-size photo when you save."
+      "answer": "Yes, the saved photo is full size. The preview is smaller for speed, but the same changes are applied to the full-size photo when you save."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is the photo editor free?",
+      "answer": "Yes, the photo editor is free. There is no account, no watermark and no limit on how often you use it."
     },
     {
       "question": "How do I brighten a dark photo?",

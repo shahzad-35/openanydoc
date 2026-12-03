@@ -118,7 +118,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the CSV file itself and draws the table on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your CSV file is never uploaded: your browser reads it itself and draws the table on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
@@ -149,8 +149,8 @@
       }
     },
     {
-      "question": "Does it keep leading zeros and long numbers?",
-      "answer": "Yes. Every cell is read as text exactly as written, so a postcode like 00123 and a long ID number are not turned into numbers or shortened, on screen or in the download. Why Excel drops them is explained in why Excel removes leading zeros from a CSV.",
+      "question": "Does the CSV viewer keep leading zeros and long numbers?",
+      "answer": "Yes, leading zeros and long numbers are kept. Every cell is read as text exactly as written, so a postcode like 00123 and a long ID number are not turned into numbers or shortened, on screen or in the download. Why Excel drops them is explained in why Excel removes leading zeros from a CSV.",
       "link": {
         "text": "why Excel removes leading zeros from a CSV",
         "path": "/csv-leading-zeros-excel"

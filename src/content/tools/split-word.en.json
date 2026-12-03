@@ -28,7 +28,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I split a Word document into separate files?",
@@ -39,16 +39,16 @@
       "answer": "Only page breaks and section breaks that the author inserted count. A page that ends because it is full has no mark in the file, so it is not a split point; insert a page break in Word there and split again."
     },
     {
-      "question": "What are the parts called?",
+      "question": "What are the split Word files called?",
       "answer": "Each part is numbered in order and named after its first line of text, which is its heading when you split at headings."
     },
     {
-      "question": "Do the parts keep headers and footers?",
-      "answer": "Yes. Every part keeps the document's styles, headers and footers."
+      "question": "Do the split Word files keep headers and footers?",
+      "answer": "Yes, every part keeps the document's styles, headers and footers."
     },
     {
-      "question": "Can I put the parts back together?",
-      "answer": "Yes. Merge Word joins .docx files in the order you choose, each starting on a new page.",
+      "question": "Can I put the Word parts back together?",
+      "answer": "Yes, Merge Word joins .docx files in the order you choose, each starting on a new page.",
       "link": {
         "text": "Merge Word",
         "path": "/merge-word"

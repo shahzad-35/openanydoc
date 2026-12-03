@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Your browser reads the video and draws the GIF on your device; nothing is sent anywhere. You can check it in your browser's network panel."
+      "answer": "No, your video is not uploaded: your browser reads the video and draws the GIF on your device; nothing is sent anywhere. You can check it in your browser's network panel."
     },
     {
       "question": "Why is a GIF limited to 30 seconds?",
@@ -42,7 +42,7 @@
       "answer": "No, GIFs can't hold sound. To keep the sound, trim the video instead, or save its sound with Video to MP3."
     },
     {
-      "question": "Which browsers does it work in?",
+      "question": "Which browsers can turn a video into a GIF?",
       "answer": "Recent Chrome and Edge read and make the most formats; Safari and Firefox work with most videos. If your browser can't read or make a codec, the page names it and says what to try instead."
     }
   ]

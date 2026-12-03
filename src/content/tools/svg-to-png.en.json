@@ -27,14 +27,14 @@
   "faq": [
     {
       "question": "Are my pictures uploaded?",
-      "answer": "No. Your pictures are read and changed by your own browser, on your device, and are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your pictures are not uploaded: your own browser reads and changes them on your device, and they are never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "What size should I choose?",
+      "question": "What size should I choose for the PNG?",
       "answer": "2000 px suits slides and documents; 4000 px suits print and large screens. Logos for the web rarely need more than 1000 px."
     },
     {
-      "question": "Is the background transparent?",
+      "question": "Is the PNG background transparent?",
       "answer": "Yes, where the SVG has no background. Convert to JPG in the image converter if you need white.",
       "link": {
         "text": "image converter",
@@ -42,12 +42,12 @@
       }
     },
     {
-      "question": "Why does my text look different?",
+      "question": "Why does the text in my SVG look different in the PNG?",
       "answer": "If the SVG uses a font that isn't inside the file or on your device, the browser draws a similar one. Turn text into outlines in your design app to keep it exact."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to convert SVG to PNG?",
+      "answer": "Yes, converting SVG to PNG is free: there is no account, no watermark and no limit on how often you use it."
     },
     {
       "question": "What is an SVG file?",

@@ -27,15 +27,15 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your PDF is read and numbered by your browser, on your device, and is never sent anywhere. You can check it yourself: open your browser's network panel and you will see no upload."
+      "answer": "No, your PDF is never uploaded: your browser reads and numbers it on your device. You can check it yourself: open your browser's network panel and you will see no upload."
     },
     {
       "question": "Where can the page numbers go?",
       "answer": "At the top or bottom of the page, on the left, in the centre or on the right, as 1, 1 / N or Page 1 of N, in Western (1 2 3) or Arabic-Indic (١ ٢ ٣) digits."
     },
     {
-      "question": "Can I start from a number other than 1?",
-      "answer": "Yes. Type the number of the first page, for example 5 when the PDF continues another document."
+      "question": "Can the page numbers start from a number other than 1?",
+      "answer": "Yes, the numbering can start from any number. Type the number of the first page, for example 5 when the PDF continues another document."
     },
     {
       "question": "Can I number a password-protected PDF?",
@@ -47,11 +47,11 @@
     },
     {
       "question": "Does the rest of my PDF change?",
-      "answer": "No. Only the numbers are added; text, images and links stay as they were."
+      "answer": "No, the rest of your PDF stays the same. Only the numbers are added; text, images and links stay as they were."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to add page numbers to a PDF?",
+      "answer": "Yes, adding page numbers is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

@@ -34,10 +34,10 @@
     },
     {
       "question": "Are leading zeros kept, for example in codes like 00123?",
-      "answer": "Yes. Only plain numbers become numbers in the workbook. A value with a leading zero, such as 00123, a value that starts with +, or an ID longer than 15 digits stays text, exactly as it was in the CSV."
+      "answer": "Yes, leading zeros are kept. Only plain numbers become numbers in the workbook. A value with a leading zero, such as 00123, a value that starts with +, or an ID longer than 15 digits stays text, exactly as it was in the CSV."
     },
     {
-      "question": "What if the columns come out wrong?",
+      "question": "What if the columns come out wrong in the Excel file?",
       "answer": "The delimiter is detected from the file: comma, semicolon, tab or pipe. If the columns still look wrong, open the file in the CSV viewer, pick the delimiter in its reading settings, then click Convert at the top and choose Convert to Excel.",
       "link": {
         "text": "CSV viewer",
@@ -54,11 +54,11 @@
     },
     {
       "question": "Does the converter keep my edits from the CSV viewer?",
-      "answer": "Yes. In the CSV viewer, click Convert at the top, then Convert to Excel: the table, with your unsaved edits, opens as an .xlsx file in the Excel viewer, ready to edit and download."
+      "answer": "Yes, the converter keeps your edits. In the CSV viewer, click Convert at the top, then Convert to Excel: the table, with your unsaved edits, opens as an .xlsx file in the Excel viewer, ready to edit and download."
     },
     {
       "question": "Is my CSV uploaded to make the Excel file?",
-      "answer": "No. The workbook is built by your browser on your device, and nothing is sent to a server."
+      "answer": "No, your CSV is never uploaded: the workbook is built by your browser on your device, and nothing is sent to a server."
     }
   ]
 }

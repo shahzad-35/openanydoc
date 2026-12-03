@@ -119,7 +119,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the workbook itself and draws the sheets on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your workbook is never uploaded: your browser reads it itself and draws the sheets on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
@@ -135,11 +135,11 @@
     },
     {
       "question": "Can I open an .xlsx file on my iPhone or Android phone?",
-      "answer": "Yes. The page adapts to a phone screen, so you can open a workbook, move between its sheets and edit a cell in the phone's browser. Wide sheets are easier on a larger screen."
+      "answer": "Yes, the page adapts to a phone screen, so you can open a workbook, move between its sheets and edit a cell in the phone's browser. Wide sheets are easier on a larger screen."
     },
     {
       "question": "Can I open an .xlsx file on a Chromebook?",
-      "answer": "Yes. The viewer runs in Chrome with nothing to install, and after the page has loaded once it opens and edits workbooks without a network."
+      "answer": "Yes, the viewer runs in Chrome with nothing to install, and after the page has loaded once it opens and edits workbooks without a network."
     },
     {
       "question": "Why won't my .xlsx file open?",

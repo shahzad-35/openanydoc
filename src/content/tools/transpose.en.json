@@ -35,7 +35,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser transposes the table on your device; nothing is sent to a server."
+      "answer": "No, your file is not uploaded: your browser transposes the table on your device; nothing is sent to a server."
     },
     {
       "question": "What does transposing do?",
@@ -43,11 +43,11 @@
     },
     {
       "question": "Can I transpose only some rows?",
-      "answer": "Yes. Filter the table, then choose to transpose only the shown rows."
+      "answer": "Yes, you can transpose only some rows: filter the table, then choose to transpose only the shown rows."
     },
     {
       "question": "Can I undo a transpose?",
-      "answer": "Yes. Undo puts the rows and columns back as they were."
+      "answer": "Yes, a transpose can be undone: Undo puts the rows and columns back as they were."
     },
     {
       "question": "Can I transpose an Excel file?",

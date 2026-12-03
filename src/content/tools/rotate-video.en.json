@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Rotating is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
+      "answer": "No, your video is not uploaded: rotating is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
     },
     {
       "question": "Why is my video sideways in some apps but not others?",
@@ -38,16 +38,16 @@
       "answer": "Use Flip video, which mirrors the picture left to right or top to bottom."
     },
     {
-      "question": "Does rotating lower the quality?",
+      "question": "Does rotating a video lower its quality?",
       "answer": "The video is made again with your browser's encoder at a good quality, so it looks very close to the original."
     },
     {
-      "question": "Which browsers does it work in?",
+      "question": "Which browsers can rotate videos?",
       "answer": "Recent Chrome and Edge read and make the most formats; Safari and Firefox work with most videos. If your browser can't read or make a codec, the page names it and says what to try instead."
     },
     {
       "question": "Can I rotate only part of a video?",
-      "answer": "No. The whole video turns. To turn one part, trim it out first, rotate it, then join the parts with Merge videos.",
+      "answer": "No, the whole video turns. To turn one part, trim it out first, rotate it, then join the parts with Merge videos.",
       "link": {
         "text": "Merge videos",
         "path": "/merge-videos"

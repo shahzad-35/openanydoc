@@ -31,18 +31,18 @@
     },
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the Parquet file on your device; nothing is sent to a server."
+      "answer": "No, your file is never uploaded: your browser reads the Parquet file on your device, and nothing is sent to a server."
     },
     {
       "question": "Can I convert Parquet to CSV here?",
-      "answer": "Yes. Open the file and press Download: the table is saved as CSV. The download options also offer Excel, Markdown, HTML and SQL, and can keep only the filtered rows."
+      "answer": "Yes, Parquet can be converted to CSV here. Open the file and press Download: the table is saved as CSV. The download options also offer Excel, Markdown, HTML and SQL, and can keep only the filtered rows."
     },
     {
       "question": "Can I edit a Parquet file and save it as Parquet?",
-      "answer": "No. You can edit cells in the table, but the result is saved as CSV or one of the other formats, never as Parquet."
+      "answer": "No, an edited table can't be saved as Parquet. You can edit cells in the table, but the result is saved as CSV or one of the other formats."
     },
     {
-      "question": "How are nested columns shown?",
+      "question": "How are nested Parquet columns shown?",
       "answer": "A list or a struct is written as JSON text in one cell, so nothing is dropped. Only the top-level columns become table columns."
     },
     {

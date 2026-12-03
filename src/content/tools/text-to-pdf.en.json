@@ -34,7 +34,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert text to PDF on a phone or Chromebook?",
@@ -42,7 +42,7 @@
     },
     {
       "question": "Does Arabic text come out right to left?",
-      "answer": "Yes. Each line is set in its own direction, so Arabic lines start at the right margin. The text in the PDF can be searched and copied too."
+      "answer": "Yes, each line is set in its own direction, so Arabic lines start at the right margin. The text in the PDF can be searched and copied too."
     },
     {
       "question": "Why do some letters look wrong after I open a .txt file?",
@@ -50,15 +50,15 @@
     },
     {
       "question": "Will # and * be turned into headings and bullets?",
-      "answer": "No. This page prints every character as it is. To have those signs read as formatting, use Markdown to PDF.",
+      "answer": "No, this page prints every character as it is. To have those signs read as formatting, use Markdown to PDF.",
       "link": {
         "text": "Markdown to PDF",
         "path": "/markdown-to-pdf"
       }
     },
     {
-      "question": "I only want to read a text file. Do I need a PDF?",
-      "answer": "No. The TXT editor opens a .txt file in your browser so you can read, search and edit it without making a PDF.",
+      "question": "Do I need a PDF just to read a text file?",
+      "answer": "No, the TXT editor opens a .txt file in your browser so you can read, search and edit it without making a PDF.",
       "link": {
         "text": "TXT editor",
         "path": "/txt-viewer"

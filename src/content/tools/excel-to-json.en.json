@@ -29,24 +29,24 @@
   "faqTitle": "Excel to JSON: questions and answers",
   "faq": [
     {
-      "question": "What does the JSON look like?",
+      "question": "What does the JSON from an Excel sheet look like?",
       "answer": "An array with one object per row. The header row gives the keys, so a sheet with Name and Price columns becomes [{\"Name\": \"Pen\", \"Price\": 2.5}, ...]."
     },
     {
-      "question": "Are numbers written as numbers or as text?",
-      "answer": "As numbers. A cell that holds a number in Excel becomes a JSON number, TRUE and FALSE become true and false, and text stays a string."
+      "question": "Are Excel numbers written as JSON numbers or as text?",
+      "answer": "Numbers are written as numbers. A cell that holds a number in Excel becomes a JSON number, TRUE and FALSE become true and false, and text stays a string."
     },
     {
-      "question": "How are dates converted?",
+      "question": "How are Excel dates converted to JSON?",
       "answer": "Dates become ISO 8601 text such as \"2026-01-05T00:00:00.000Z\", which every programming language can read back."
     },
     {
-      "question": "What happens to empty cells and empty header cells?",
+      "question": "What happens to empty cells and empty header cells in the JSON?",
       "answer": "An empty cell becomes null, so every object has the same keys. An empty header cell takes its column letter as the key, and a header that appears twice gets _2."
     },
     {
-      "question": "Can I convert a sheet other than the first?",
-      "answer": "Yes. The converter takes the first sheet. For another, open the workbook in the Excel viewer, click the sheet's tab, then click Convert at the top and choose Convert to JSON.",
+      "question": "Can I convert an Excel sheet other than the first to JSON?",
+      "answer": "Yes, any sheet can be converted. The converter takes the first sheet. For another, open the workbook in the Excel viewer, click the sheet's tab, then click Convert at the top and choose Convert to JSON.",
       "link": {
         "text": "Excel viewer",
         "path": "/excel-viewer"
@@ -54,7 +54,7 @@
     },
     {
       "question": "Is my spreadsheet sent anywhere?",
-      "answer": "No. Your browser reads the workbook and writes the JSON on your device; nothing is uploaded."
+      "answer": "No, your spreadsheet is never sent anywhere: your browser reads the workbook and writes the JSON on your device; nothing is uploaded."
     }
   ]
 }

@@ -31,23 +31,23 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I compare two Excel files for differences?",
       "answer": "To compare two Excel files, pair their rows by a column that identifies each row, such as an ID, and check which rows and cells differ. In Excel, LibreOffice Calc or Google Sheets you can do this with lookup formulas or by placing the sheets side by side. On this page, choose the old and the new file, the sheets and the key column, and the added, removed and changed rows are listed for you."
     },
     {
-      "question": "What is a key column?",
+      "question": "What is a key column when comparing Excel files?",
       "answer": "It is the column that names each row uniquely in both sheets, such as a customer ID, an order number or a product code. Rows with the same key are compared with each other."
     },
     {
-      "question": "Does the order of the rows matter?",
-      "answer": "No. Rows are paired by their key, so a sheet that was sorted differently shows only the real changes."
+      "question": "Does the order of the rows matter when comparing Excel files?",
+      "answer": "No, the order of the rows doesn’t matter. Rows are paired by their key, so a sheet that was sorted differently shows only the real changes."
     },
     {
-      "question": "Can I save the differences?",
-      "answer": "Yes. Download them as a CSV and open it in Excel or the CSV viewer.",
+      "question": "Can I save the differences between two Excel files?",
+      "answer": "Yes, you can save the differences. Download them as a CSV and open it in Excel or the CSV viewer.",
       "link": {
         "text": "CSV viewer",
         "path": "/csv-viewer"

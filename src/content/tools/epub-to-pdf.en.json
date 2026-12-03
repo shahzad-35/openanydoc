@@ -28,7 +28,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The book is unpacked and drawn into PDF pages by your own browser, on your device. Nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your ePub is never uploaded: the book is unpacked and drawn into PDF pages by your own browser, on your device. Nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
@@ -36,18 +36,18 @@
     },
     {
       "question": "Can I search and copy text in the PDF?",
-      "answer": "Yes. Each page carries an invisible layer with the words in their places, so you can search, select and copy the text, Arabic included."
+      "answer": "Yes, the PDF keeps the book's words as text. Each page carries an invisible layer with the words in their places, so you can search, select and copy the text, Arabic included."
     },
     {
       "question": "Does the PDF keep the book's fonts and styling?",
-      "answer": "No. E-books size their text for screens, so the PDF uses a clean layout for paper: the book's headings, lists, tables and pictures, in a standard font."
+      "answer": "No, the PDF doesn't keep the book's own fonts and styling. E-books size their text for screens, so the PDF uses a clean layout for paper: the book's headings, lists, tables and pictures, in a standard font."
     },
     {
       "question": "Can I convert a book I bought from a store?",
       "answer": "Only if it has no DRM. A locked book can be opened only by its store's app, so it is refused here with a message saying so."
     },
     {
-      "question": "Is there a size limit?",
+      "question": "Is there a size limit for converting an ePub to PDF?",
       "answer": "No fixed limit, except that a book that unpacks to more than 1 GB is refused. Long books with many pictures take longer, because every page is drawn in your browser."
     }
   ]

@@ -32,7 +32,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the text and sorts it on your device; nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your file is not uploaded: your browser reads the text and sorts it on your device; nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
@@ -48,7 +48,7 @@
     },
     {
       "question": "Can I sort only some of the lines?",
-      "answer": "Yes. Select them first; only the lines the selection touches are sorted and the rest of the text stays where it is. With nothing selected, every line is sorted."
+      "answer": "Yes, select them first; only the lines the selection touches are sorted and the rest of the text stays where it is. With nothing selected, every line is sorted."
     },
     {
       "question": "Can I sort by the second word or by a column?",

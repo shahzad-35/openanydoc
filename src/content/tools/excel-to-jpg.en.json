@@ -28,27 +28,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your workbook is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert an Excel sheet to JPG without Excel?",
       "answer": "Without Excel, you can take a screenshot of the sheet in LibreOffice Calc, Numbers or Google Sheets, but a large sheet won't fit on one screen. In OpenAnyDoc, choose the workbook, pick the sheets and page, and download a JPG of each page; it is converted in your browser and never uploaded."
     },
     {
-      "question": "Can I convert only one sheet?",
-      "answer": "Yes. Choose the sheet by name instead of all visible sheets."
+      "question": "Can I convert only one Excel sheet to JPG?",
+      "answer": "Yes, you can convert a single sheet. Choose the sheet by name instead of all visible sheets."
     },
     {
-      "question": "What happens to a very wide sheet?",
+      "question": "What happens to a very wide sheet when I convert it to JPG?",
       "answer": "It is scaled down to fit the page width, to half size at most; what still doesn't fit continues on further pages, split between columns. Landscape pages give it more room."
     },
     {
-      "question": "Are charts included?",
-      "answer": "No. Charts and pictures placed on the sheet are not drawn, and conditional formatting is not applied; only the cells are drawn."
+      "question": "Are Excel charts included in the JPG?",
+      "answer": "No, charts and pictures placed on the sheet are not drawn, and conditional formatting is not applied; only the cells are drawn."
     },
     {
-      "question": "Can I get a PDF instead?",
-      "answer": "Yes. Excel to PDF lays the sheets out the same way, with text you can search.",
+      "question": "Can I convert an Excel sheet to PDF instead of JPG?",
+      "answer": "Yes, you can make a PDF instead. Excel to PDF lays the sheets out the same way, with text you can search.",
       "link": {
         "text": "Excel to PDF",
         "path": "/excel-to-pdf"

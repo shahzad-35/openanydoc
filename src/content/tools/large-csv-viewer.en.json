@@ -63,11 +63,11 @@
     },
     {
       "question": "Can I cut a big CSV down to the rows I need?",
-      "answer": "Yes. Filter or search for the rows, then choose Download options in the More menu and keep only the filtered rows. The original file is not changed."
+      "answer": "Yes, you can keep only the rows you need. Filter or search for the rows, then choose Download options in the More menu and keep only the filtered rows. The original file is not changed."
     },
     {
       "question": "Is a large CSV file uploaded to a server to open it?",
-      "answer": "No. Even a big file is read by your browser on your device, so there is no upload to wait for, and the limit is your device's memory."
+      "answer": "No, even a big file is read by your browser on your device, so there is no upload to wait for, and the limit is your device's memory."
     },
     {
       "question": "What program opens a large CSV file?",

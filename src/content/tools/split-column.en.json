@@ -37,7 +37,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser splits the column on your device; nothing is sent to a server."
+      "answer": "No, your file is not uploaded: your browser splits the column on your device; nothing is sent to a server."
     },
     {
       "question": "How do I split a full name into first and last name?",
@@ -45,23 +45,23 @@
     },
     {
       "question": "How many columns can one split make?",
-      "answer": "Up to 10. If a cell has more parts than that, the parts after the tenth are not kept in the new columns, so leave \"Keep the original column\" ticked."
+      "answer": "One split makes up to 10 columns. If a cell has more parts than that, the parts after the tenth are not kept in the new columns, so leave \"Keep the original column\" ticked."
     },
     {
-      "question": "What are the new columns called?",
+      "question": "What are the new columns called after a split?",
       "answer": "The original name followed by _1, _2 and so on, for example full_name_1 and full_name_2. Rename them in the table afterwards."
     },
     {
       "question": "Is this the same as splitting a CSV file?",
-      "answer": "No. This page splits one column into several columns of the same table. To cut a big file into several smaller files, use the Split CSV page.",
+      "answer": "No, this page splits one column into several columns of the same table. To cut a big file into several smaller files, use the Split CSV page.",
       "link": {
         "text": "Split CSV",
         "path": "/split-csv"
       }
     },
     {
-      "question": "Can I undo the split?",
-      "answer": "Yes. Undo restores the table in one step."
+      "question": "Can I undo splitting a column?",
+      "answer": "Yes, Undo restores the table in one step."
     }
   ]
 }

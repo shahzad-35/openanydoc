@@ -34,23 +34,23 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert PDF to Word without uploading the file?",
       "answer": "Choose the PDF on this page, click Convert to Word and download the .docx. The conversion runs in your browser, so the PDF is read on your device and no copy is sent to a server."
     },
     {
-      "question": "What happens to tables?",
-      "answer": "They come out as lines with tab stops, not as Word tables. To get a table into cells, use PDF to Excel.",
+      "question": "What happens to tables when I convert PDF to Word?",
+      "answer": "Tables come out as lines with tab stops, not as Word tables. To get a table into cells, use PDF to Excel.",
       "link": {
         "text": "PDF to Excel",
         "path": "/pdf-to-excel"
       }
     },
     {
-      "question": "Does it work with scanned PDFs?",
-      "answer": "Not directly. A scanned PDF holds pictures of pages, so there is no text to convert. Run OCR PDF first, which adds a text layer in your browser, then convert the new copy here.",
+      "question": "Can I convert a scanned PDF to Word?",
+      "answer": "Not directly: a scanned PDF holds pictures of pages, so there is no text to convert. Run OCR PDF first, which adds a text layer in your browser, then convert the new copy here.",
       "link": {
         "text": "OCR PDF",
         "path": "/ocr-pdf"
@@ -58,7 +58,7 @@
     },
     {
       "question": "Does PDF to Word work with Arabic PDFs?",
-      "answer": "Yes. Arabic lines are put in reading order and written as right-to-left paragraphs. Why Arabic comes out reversed elsewhere is explained in the guide to Arabic text copied from a PDF.",
+      "answer": "Yes, PDF to Word works with Arabic PDFs. Arabic lines are put in reading order and written as right-to-left paragraphs. Why Arabic comes out reversed elsewhere is explained in the guide to Arabic text copied from a PDF.",
       "link": {
         "text": "guide to Arabic text copied from a PDF",
         "path": "/fix-arabic-text-copied-from-pdf"
@@ -66,7 +66,7 @@
     },
     {
       "question": "I only need to change a few words. Do I have to convert the PDF?",
-      "answer": "Not always. Converting suits rewriting whole paragraphs. For a small fix, the guide on why PDF text is hard to edit shows how to cover a few words and type new ones on top.",
+      "answer": "Not always: converting suits rewriting whole paragraphs. For a small fix, the guide on why PDF text is hard to edit shows how to cover a few words and type new ones on top.",
       "link": {
         "text": "why PDF text is hard to edit",
         "path": "/cant-edit-text-in-pdf"

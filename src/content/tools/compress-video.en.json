@@ -79,7 +79,7 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Compressing is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
+      "answer": "No, your video is never uploaded: compressing is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
     },
     {
       "question": "How do I compress a video for WhatsApp or Discord?",
@@ -91,7 +91,7 @@
     },
     {
       "question": "Can I compress a video to exactly 25 MB?",
-      "answer": "Not exactly. The size you type is what the tool aims for in one pass, and the finished file is not checked against it, so it can come out a little over or under. Type a number somewhat below the limit you have to meet, and check the size shown after compressing."
+      "answer": "No, the result won’t be exactly that size. The size you type is what the tool aims for in one pass, and the finished file is not checked against it, so it can come out a little over or under. Type a number somewhat below the limit you have to meet, and check the size shown after compressing."
     },
     {
       "question": "How do I make a video small enough for email?",

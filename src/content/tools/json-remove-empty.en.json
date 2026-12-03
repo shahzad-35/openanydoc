@@ -33,26 +33,26 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your JSON is read and cleaned by your browser, on your device, and is never sent anywhere. Pasted text stays in this tab."
+      "answer": "No, your JSON is never uploaded: it is read and cleaned by your browser, on your device. Pasted text stays in this tab."
     },
     {
       "question": "Can I remove nulls but keep empty strings?",
-      "answer": "Yes. Leave “null values” ticked and untick “Empty text”. Each of the four kinds is chosen on its own, and the count shows the effect before you press Remove."
+      "answer": "Yes, you can remove nulls and keep empty strings. Leave “null values” ticked and untick “Empty text”. Each of the four kinds is chosen on its own, and the count shows the effect before you press Remove."
     },
     {
       "question": "Are keys removed along with their values?",
-      "answer": "Yes. In an object the whole key and value pair goes, so \"phone\": null disappears. In a list the item goes and the list gets shorter."
+      "answer": "Yes, in an object the whole key and value pair goes, so \"phone\": null disappears. In a list the item goes and the list gets shorter."
     },
     {
-      "question": "What about an object that only held nulls?",
+      "question": "What happens to an object that only held nulls?",
       "answer": "Once its nulls are gone it is an empty object. If “Empty objects” is ticked it is removed too, and so on up the document; if not, it stays as {}."
     },
     {
-      "question": "Does it remove 0 or false?",
-      "answer": "No. Zero and false are real values and are never treated as empty. Text made only of spaces is kept as well."
+      "question": "Does removing empty values also remove 0 or false?",
+      "answer": "No, zero and false are real values and are never treated as empty. Text made only of spaces is kept as well."
     },
     {
-      "question": "Is there a size limit?",
+      "question": "Is there a size limit for removing empty values from JSON?",
       "answer": "Files up to 10 MB. Larger files are refused before they are read."
     }
   ]

@@ -85,7 +85,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the text file itself and shows it on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your file is not uploaded: your browser reads the text file itself and shows it on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
@@ -100,20 +100,20 @@
       }
     },
     {
-      "question": "Can I edit and save it?",
-      "answer": "Yes. The file opens ready to edit: type, or use the ribbon tools for lines, whitespace and case, then click Download and choose the encoding (UTF-8, UTF-8 with BOM, UTF-16 or Windows-1256) and the line endings (LF, CRLF or CR)."
+      "question": "Can I edit and save a text file?",
+      "answer": "Yes, you can edit and save a text file. The file opens ready to edit: type, or use the ribbon tools for lines, whitespace and case, then click Download and choose the encoding (UTF-8, UTF-8 with BOM, UTF-16 or Windows-1256) and the line endings (LF, CRLF or CR)."
     },
     {
-      "question": "Is the original changed?",
-      "answer": "No. Your edits stay in the page's memory until you download a copy, and the file on your device is never touched. Closing the tab discards the edits; if there are unsaved ones, the browser asks first."
+      "question": "Is the original text file changed?",
+      "answer": "No, the original file is not changed: your edits stay in the page's memory until you download a copy, and the file on your device is never touched. Closing the tab discards the edits; if there are unsaved ones, the browser asks first."
     },
     {
-      "question": "Is there a file size limit?",
+      "question": "Is there a size limit for text files?",
       "answer": "There is no fixed limit: the limit is your browser's memory, and files over 50 MB show a warning first. A file over about 2 million characters opens in a fast read view that draws only the visible lines, and every tool still works on the whole text. Choose Edit anyway to type in it; typing in a very large file is slower."
     },
     {
-      "question": "Does it work on mobile?",
-      "answer": "Yes. On a phone the ribbon becomes a tools sheet and the text fills the screen, so you can read and edit text files in a phone browser."
+      "question": "Can I open text files on a phone?",
+      "answer": "Yes, it works on phones: the ribbon becomes a tools sheet and the text fills the screen, so you can read and edit text files in a phone browser."
     }
   ]
 }

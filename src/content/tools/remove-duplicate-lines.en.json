@@ -32,7 +32,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the text and removes the lines on your device; nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your file is not uploaded: your browser reads the text and removes the lines on your device; nothing is sent to a server. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
@@ -40,11 +40,11 @@
     },
     {
       "question": "Which copy of a repeated line is kept?",
-      "answer": "The first one. It stays in its place and every later copy is deleted, so the remaining lines keep their original order."
+      "answer": "The first copy of a repeated line is kept. It stays in its place and every later copy is deleted, so the remaining lines keep their original order."
     },
     {
       "question": "Do I have to sort the lines first?",
-      "answer": "No. Copies are found anywhere in the text, not only next to each other, so nothing has to be sorted and nothing is reordered."
+      "answer": "No, you don't have to sort the lines first: copies are found anywhere in the text, not only next to each other, and nothing is reordered."
     },
     {
       "question": "Are \"Apple\" and \"apple\" the same line?",

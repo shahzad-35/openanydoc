@@ -86,7 +86,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the PDF itself and draws its pages on your screen. Nothing is sent to a server, so the file never leaves your device. To check, open your browser's network panel while you open a PDF and you will see no upload."
+      "answer": "No, your PDF is never uploaded: your browser reads the file itself and draws its pages on your screen. Nothing is sent to a server, so the file never leaves your device. To check, open your browser's network panel while you open a PDF and you will see no upload."
     },
     {
       "question": "How do I open PDF without Adobe Acrobat?",

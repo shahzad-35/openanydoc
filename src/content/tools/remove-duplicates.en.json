@@ -30,27 +30,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser finds and removes the duplicates on your device; nothing is sent to a server."
+      "answer": "No, your file is not uploaded: your browser finds and removes the duplicates on your device; nothing is sent to a server."
     },
     {
-      "question": "Which row is kept?",
+      "question": "Which row is kept when duplicates are removed?",
       "answer": "The first row of each set of duplicates, in the table's current order. The later copies are removed."
     },
     {
       "question": "Can I find duplicates by one column only?",
-      "answer": "Yes. Untick the other columns, and rows count as duplicates when the ticked columns match, for example the same email."
+      "answer": "Yes, duplicates can be found by one column only. Untick the other columns, and rows count as duplicates when the ticked columns match, for example the same email."
     },
     {
       "question": "How do I know how many rows were removed?",
       "answer": "The page shows the count after removing them, and the row count in the table changes too."
     },
     {
-      "question": "Can I undo it?",
-      "answer": "Yes. Undo brings the removed rows back, as long as you haven't reloaded the page."
+      "question": "Can I undo removing duplicates?",
+      "answer": "Yes, removing duplicates can be undone. Undo brings the removed rows back, as long as you haven't reloaded the page."
     },
     {
       "question": "Can I remove duplicates across every sheet of an Excel file?",
-      "answer": "No. Only the first sheet is opened. Save the other sheets as separate files to clean them."
+      "answer": "No, only the first sheet of an Excel file is opened. Save the other sheets as separate files to clean them."
     }
   ]
 }

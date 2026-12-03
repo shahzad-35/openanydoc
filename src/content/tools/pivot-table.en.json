@@ -36,23 +36,23 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the file and adds up the totals on your device; nothing is sent to a server."
+      "answer": "No, your file is never uploaded: your browser reads the file and adds up the totals on your device; nothing is sent to a server."
     },
     {
       "question": "How do I make a pivot table from a CSV?",
       "answer": "Open the file, choose the field for the rows, optionally one for the columns, then the calculation and the number column. The matrix appears at once."
     },
     {
-      "question": "What can the pivot calculate?",
-      "answer": "The count of rows, or the sum or average of a number column. Minimums, maximums and percentages are not offered."
+      "question": "What can the pivot table calculate?",
+      "answer": "The pivot table can calculate the count of rows, or the sum or average of a number column. Minimums, maximums and percentages are not offered."
     },
     {
       "question": "Can I pivot only part of the data?",
-      "answer": "Yes. Filter the table first; the pivot counts only the rows your filters show and updates when they change."
+      "answer": "Yes, filter the table first: the pivot counts only the rows your filters show and updates when they change."
     },
     {
-      "question": "Can I use an Excel file?",
-      "answer": "Yes. Its first sheet opens as the table."
+      "question": "Can I make a pivot table from an Excel file?",
+      "answer": "Yes, an Excel file works: its first sheet opens as the table."
     },
     {
       "question": "How do I save the pivot table?",

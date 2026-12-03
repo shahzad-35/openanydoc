@@ -31,15 +31,15 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your XML is read by your browser, on your device, and stays in this tab. It is never sent anywhere or saved on the site, and there are no share links or history. You can check it in your browser's network panel."
+      "answer": "No, your XML is not uploaded: it is read by your browser, on your device, and stays in this tab. It is never sent anywhere or saved on the site, and there are no share links or history. You can check it in your browser's network panel."
     },
     {
       "question": "What does \"well-formed\" mean?",
       "answer": "Well-formed XML follows the basic rules of the format: one root element, every tag closed and nested correctly, attribute values in quotes and special characters escaped. If any rule is broken, Validate shows the parser's message and the line it stopped on."
     },
     {
-      "question": "Can it validate my XML against a schema?",
-      "answer": "No. It checks that the XML is well-formed, not that it matches a DTD or an XSD schema. For schema validation use your editor or your own build tools."
+      "question": "Can the XML viewer validate my XML against a schema?",
+      "answer": "No, it checks that the XML is well-formed, not that it matches a DTD or an XSD schema. For schema validation use your editor or your own build tools."
     },
     {
       "question": "Why do some tree entries start with @ or #?",
@@ -47,7 +47,7 @@
     },
     {
       "question": "Can I turn XML into JSON?",
-      "answer": "Yes. Press Open as JSON and the XML is handed to the XML to JSON page, where you can view and download it as JSON."
+      "answer": "Yes, press Open as JSON and the XML is handed to the XML to JSON page, where you can view and download it as JSON."
     },
     {
       "question": "How do I open an XML file in Excel?",

@@ -33,10 +33,10 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the CSV and writes the aligned text on your device. Pasted text stays in this tab and is never sent anywhere."
+      "answer": "No, your file is never uploaded: your browser reads the CSV and writes the aligned text on your device. Pasted text stays in this tab and is never sent anywhere."
     },
     {
-      "question": "How wide is each column?",
+      "question": "How wide is each column in the fixed-width text?",
       "answer": "As wide as its longest cell, header included. Shorter cells are padded with spaces, then the gap you chose separates it from the next column."
     },
     {
@@ -45,14 +45,14 @@
     },
     {
       "question": "Can I set exact column widths for a mainframe import?",
-      "answer": "No. Widths come from the widest value in each column. If your import needs set positions, compare the output with its record layout before loading it."
+      "answer": "No, exact column widths can’t be set. Widths come from the widest value in each column. If your import needs set positions, compare the output with its record layout before loading it."
     },
     {
-      "question": "Why do the columns look crooked?",
+      "question": "Why do the fixed-width columns look crooked?",
       "answer": "The text is aligned for a monospaced font. In a proportional font, such as in a word processor or most email bodies, letters have different widths; switch to a font like Courier or Consolas."
     },
     {
-      "question": "Is there a size limit?",
+      "question": "Is there a size limit for converting CSV to fixed-width text?",
       "answer": "No fixed limit, but very large files can take a few seconds. The preview shows the first 5,000 lines; Copy and Download always take the whole text."
     }
   ]

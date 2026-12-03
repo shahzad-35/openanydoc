@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The JSON is read and turned into XML by your browser, on your device. Pasted text stays in this tab and is never sent anywhere."
+      "answer": "No, your JSON is never uploaded: it is read and turned into XML by your browser, on your device. Pasted text stays in this tab and is never sent anywhere."
     },
     {
       "question": "Why is everything inside a <root> element?",
@@ -43,7 +43,7 @@
     },
     {
       "question": "Can I get attributes instead of elements?",
-      "answer": "No. The JSON to XML converter writes every value as an element and creates no attributes. That is the limit to plan for if your target format uses attributes."
+      "answer": "No, the JSON to XML converter writes every value as an element and creates no attributes. That is the limit to plan for if your target format uses attributes."
     },
     {
       "question": "Can I convert XML to JSON as well?",

@@ -51,7 +51,7 @@
     },
     {
       "question": "Can I mask a column the scan did not flag?",
-      "answer": "Yes. Open Columns: every column or JSON key of the file is listed, with the ones that look sensitive already ticked. Tick any other column, set its type (Other gives tokens such as VAL-000001) and choose how to mask it."
+      "answer": "Yes, you can mask any column. Open Columns: every column or JSON key of the file is listed, with the ones that look sensitive already ticked. Tick any other column, set its type (Other gives tokens such as VAL-000001) and choose how to mask it."
     },
     {
       "question": "What is the difference between tokens, a partial mask and removing a field?",
@@ -63,7 +63,7 @@
     },
     {
       "question": "Will the masked file be completely anonymous?",
-      "answer": "Not necessarily. The scan can miss values, and other columns together (a job title, a city, a date) can still point to a person. Check the preview and the downloaded file before you share it; the guide to anonymizing a file before sharing lists what to look for.",
+      "answer": "The masked file is not necessarily anonymous. The scan can miss values, and other columns together (a job title, a city, a date) can still point to a person. Check the preview and the downloaded file before you share it; the guide to anonymizing a file before sharing lists what to look for.",
       "link": {
         "text": "guide to anonymizing a file before sharing",
         "path": "/anonymize-data-before-sharing"
@@ -71,7 +71,7 @@
     },
     {
       "question": "Is the file I mask sent anywhere?",
-      "answer": "No. The scan, the masking and the key are made by your browser on your device. Nothing is uploaded or stored, and the page keeps working offline once it has loaded.",
+      "answer": "No, the scan, the masking and the key are made by your browser on your device. Nothing is uploaded or stored, and the page keeps working offline once it has loaded.",
       "link": {
         "text": "uploaded",
         "path": "/check-file-upload"

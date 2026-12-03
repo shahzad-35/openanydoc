@@ -27,31 +27,31 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is not uploaded: your own browser reads and changes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I search for a word in a PowerPoint?",
       "answer": "PowerPoint has a Find command for the presentation you have open (checked 24 November 2026). On this page, choose the file and type the word; every slide and speaker note is searched in your browser, and every match is listed with its slide number."
     },
     {
-      "question": "Does it search the speaker notes?",
-      "answer": "Yes. The speaker notes of every slide are searched along with the slide text, and the results say where each match was found."
+      "question": "Does the PowerPoint search include speaker notes?",
+      "answer": "Yes, the speaker notes of every slide are searched along with the slide text, and the results say where each match was found."
     },
     {
       "question": "Why isn't the text in a picture found?",
       "answer": "A picture holds pixels, not text, so words in a screenshot or a scanned page can't be searched. Text in charts may also be missed."
     },
     {
-      "question": "Can I see the slides themselves?",
-      "answer": "Yes. Open the file in the PowerPoint viewer to go through the slides.",
+      "question": "Can I view the PowerPoint slides themselves?",
+      "answer": "Yes, open the file in the PowerPoint viewer to go through the slides.",
       "link": {
         "text": "PowerPoint viewer",
         "path": "/powerpoint-viewer"
       }
     },
     {
-      "question": "Can I copy all the text out?",
-      "answer": "Yes. PowerPoint to Markdown turns every slide's text and notes into one text file.",
+      "question": "Can I copy all the text out of a PowerPoint?",
+      "answer": "Yes, PowerPoint to Markdown turns every slide's text and notes into one text file.",
       "link": {
         "text": "PowerPoint to Markdown",
         "path": "/pptx-to-markdown"

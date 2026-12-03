@@ -31,27 +31,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your YAML is read by your browser, on your device, and stays in this tab. It is never sent anywhere or saved on the site, and there are no share links or history. This matters for config files with passwords or keys in them."
+      "answer": "No, your YAML is not uploaded: it is read by your browser, on your device, and stays in this tab. It is never sent anywhere or saved on the site, and there are no share links or history. This matters for config files with passwords or keys in them."
     },
     {
       "question": "Why did my comments disappear after formatting?",
       "answer": "Format reads the YAML into data and writes that data back out, and comments are not part of the data, so they are lost. If you need to keep them, use Validate only and fix the indentation by hand."
     },
     {
-      "question": "What happens to anchors and aliases?",
+      "question": "What happens to YAML anchors and aliases when formatting?",
       "answer": "When you format, each alias (*name) is replaced by a full copy of what its anchor (&name) points to. The data stays the same, but the file gets longer and the anchor names are gone."
     },
     {
-      "question": "What errors does the validator find?",
+      "question": "What errors does the YAML validator find?",
       "answer": "Anything that stops the YAML from being read: wrong indentation, tabs used for indentation, a missing colon, unclosed quotes or brackets, or a key used twice. Each one is shown with its line and column."
     },
     {
       "question": "Can I convert YAML to JSON?",
-      "answer": "Yes. Press Convert to JSON and the same data opens as JSON, where you can view, format and download it."
+      "answer": "Yes, press Convert to JSON and the same data opens as JSON, where you can view, format and download it."
     },
     {
-      "question": "Is it free, and does it work offline?",
-      "answer": "Yes to both. There is no account or limit, and once the page has loaded it keeps working without an internet connection."
+      "question": "Is the YAML formatter free, and does it work offline?",
+      "answer": "Yes, it is free and works offline. There is no account or limit, and once the page has loaded it keeps working without an internet connection."
     }
   ]
 }

@@ -28,15 +28,15 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your PDF is read and converted by your own browser, on your device, and is never sent anywhere. Nothing is sent to any AI service either: you choose where to paste the result."
+      "answer": "No, your PDF is never uploaded: your own browser reads and converts it on your device, and it is never sent anywhere. Nothing is sent to any AI service either: you choose where to paste the result."
     },
     {
-      "question": "How are headings found?",
-      "answer": "By size: text clearly larger than the body text becomes a heading, the largest size #, the next ## and the next ###."
+      "question": "How are headings found in PDF to Markdown?",
+      "answer": "Headings are found by size: text clearly larger than the body text becomes a heading, the largest size #, the next ## and the next ###."
     },
     {
-      "question": "Are tables kept?",
-      "answer": "Simple ones are. When three or more lines in a row are spaced into the same number of columns, they become a Markdown table. Tables with merged cells may come out as plain lines."
+      "question": "Are tables kept in the Markdown?",
+      "answer": "Simple tables are kept. When three or more lines in a row are spaced into the same number of columns, they become a Markdown table. Tables with merged cells may come out as plain lines."
     },
     {
       "question": "Why does my PDF come out empty?",
@@ -47,7 +47,7 @@
       }
     },
     {
-      "question": "What about pictures in the PDF?",
+      "question": "What happens to pictures in the PDF?",
       "answer": "They are left out of the Markdown. Extract images from PDF saves them as separate files.",
       "link": {
         "text": "Extract images from PDF",
@@ -55,8 +55,8 @@
       }
     },
     {
-      "question": "I only need plain text. Is there a simpler tool?",
-      "answer": "Yes. PDF to text saves every line as a plain .txt file.",
+      "question": "I only need plain text from a PDF. Is there a simpler tool?",
+      "answer": "Yes, PDF to text is simpler: it saves every line as a plain .txt file.",
       "link": {
         "text": "PDF to text",
         "path": "/pdf-to-text"

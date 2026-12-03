@@ -30,27 +30,27 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your workbook is never uploaded: it is read and changed by your own browser, on your device, and never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert Excel to PDF without Excel?",
       "answer": "Open the .xlsx, .xls or .ods file here, choose the sheets, the page size and the orientation, then click Convert to PDF and download it. The sheet is laid out by your browser, so Excel is not needed on the device."
     },
     {
-      "question": "Can it fit a whole sheet on one page?",
+      "question": "Can Excel to PDF fit a whole sheet on one page?",
       "answer": "Only when the sheet is short enough. Each sheet is fitted to the page width, not to one page: a long sheet continues down further pages, cut between rows. Landscape gives wide sheets more room."
     },
     {
-      "question": "What happens to a very wide sheet?",
+      "question": "What happens to a very wide Excel sheet in the PDF?",
       "answer": "It is shrunk to fit the page width, down to half size; anything wider continues on further pages, cut between columns."
     },
     {
-      "question": "Are colours and borders kept?",
+      "question": "Are Excel colours and borders kept in the PDF?",
       "answer": "Yes, for .xlsx and .xlsm files of up to 8 MB: fills, font colours, bold, borders and alignment. Other formats keep their values and layout."
     },
     {
-      "question": "Do Arabic sheets come out right to left?",
-      "answer": "Yes. A sheet whose cells are mostly Arabic is laid out from the right and its text stays searchable. If Arabic you copy from the PDF comes out in the wrong order in your reader, see how to fix Arabic text copied from a PDF.",
+      "question": "Do Arabic Excel sheets come out right to left in the PDF?",
+      "answer": "Yes, a sheet whose cells are mostly Arabic is laid out from the right, and its text stays searchable. If Arabic you copy from the PDF comes out in the wrong order in your reader, see how to fix Arabic text copied from a PDF.",
       "link": {
         "text": "fix Arabic text copied from a PDF",
         "path": "/fix-arabic-text-copied-from-pdf"

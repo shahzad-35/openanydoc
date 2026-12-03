@@ -29,7 +29,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the CSV and writes the YAML on your device. Pasted text stays in this tab and is never sent anywhere."
+      "answer": "No, your file is never uploaded: your browser reads the CSV and writes the YAML on your device. Pasted text stays in this tab and is never sent anywhere."
     },
     {
       "question": "What shape does the YAML take?",
@@ -41,11 +41,11 @@
     },
     {
       "question": "Can I get nested YAML from columns like address.city?",
-      "answer": "No. Each row becomes a flat mapping and a header such as address.city stays one key. Nest it by hand after converting if your tool needs it."
+      "answer": "No, columns like that don’t become nested YAML. Each row becomes a flat mapping and a header such as address.city stays one key. Nest it by hand after converting if your tool needs it."
     },
     {
-      "question": "Is Arabic text kept readable?",
-      "answer": "Yes. Arabic and other non-Latin text is written as it is in UTF-8, not as \\u escape codes, so you can read and edit the YAML directly."
+      "question": "Is Arabic text kept readable in the YAML?",
+      "answer": "Yes, Arabic text stays readable. Arabic and other non-Latin text is written as it is in UTF-8, not as \\u escape codes, so you can read and edit the YAML directly."
     },
     {
       "question": "Can I convert YAML back to JSON?",

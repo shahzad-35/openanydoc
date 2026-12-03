@@ -27,10 +27,10 @@
   "faq": [
     {
       "question": "Is my picture uploaded?",
-      "answer": "No. Your picture is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your picture is not uploaded: it is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
-      "question": "How is this different from Resize image?",
+      "question": "How is upscaling different from resizing an image?",
       "answer": "Resize image stretches the pixels, which blurs a picture made larger. Upscale redraws it with a model that adds edges and texture.",
       "link": {
         "text": "Resize image",
@@ -38,20 +38,20 @@
       }
     },
     {
-      "question": "How large can the picture be?",
+      "question": "How large can a picture be for upscaling?",
       "answer": "Up to 1,024 pixels on its long side for 2×, and 512 for 4×. Larger pictures already have enough detail for most uses."
     },
     {
-      "question": "Why does it take a while?",
+      "question": "Why does upscaling an image take a while?",
       "answer": "The model works through the picture in small parts on your own device. A small picture takes seconds; a large one can take a minute or two."
     },
     {
-      "question": "What does the first use download?",
+      "question": "What does upscaling download the first time?",
       "answer": "The model and the runtime that runs it, about 5 MB, from this site itself. Your browser keeps them, so later uses start at once and work offline."
     },
     {
-      "question": "Is it really free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to upscale images?",
+      "answer": "Yes, upscaling images is free: there is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

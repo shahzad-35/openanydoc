@@ -26,26 +26,26 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the workbook and writes the Markdown on your device. Nothing is sent to a server, saved on the site or kept in a history."
+      "answer": "No, your workbook is never uploaded: your browser reads it and writes the Markdown on your device. Nothing is sent to a server, saved on the site or kept in a history."
     },
     {
-      "question": "Where will the table show as a table?",
+      "question": "Where will the Markdown table show as a table?",
       "answer": "Anywhere that reads GitHub-flavoured Markdown: GitHub and GitLab READMEs, issues and wikis, and most Markdown editors and note apps."
     },
     {
-      "question": "What if a cell contains a | character?",
+      "question": "What if an Excel cell contains a | character?",
       "answer": "It is written as \\|, so Markdown reads it as text instead of a column break and the row keeps its shape."
     },
     {
-      "question": "Are bold text, colours and merged cells kept?",
-      "answer": "No. Markdown tables cannot hold them, so each cell keeps only its value, and a merged range gives its value to its first cell."
+      "question": "Are bold text, colours and merged cells kept in the Markdown table?",
+      "answer": "No, Markdown tables cannot hold them, so each cell keeps only its value, and a merged range gives its value to its first cell."
     },
     {
-      "question": "Do formulas show in the table?",
-      "answer": "No. Each cell shows the value Excel shows, so a formula appears as its result, formatted as in the sheet."
+      "question": "Do Excel formulas show in the Markdown table?",
+      "answer": "No, each cell shows the value Excel shows, so a formula appears as its result, formatted as in the sheet."
     },
     {
-      "question": "Why can I see only part of a long table?",
+      "question": "Why can I see only part of a long Markdown table?",
       "answer": "The preview shows the first 5,000 lines. Copy and Download take the whole table."
     }
   ]

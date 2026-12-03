@@ -31,7 +31,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser joins the columns on your device; nothing is sent to a server."
+      "answer": "No, your browser joins the columns on your device; nothing is sent to a server."
     },
     {
       "question": "How do I join first name and last name into one column?",
@@ -39,19 +39,19 @@
     },
     {
       "question": "Are the two original columns removed?",
-      "answer": "No. They stay, and the merged text is a new column after the later one. Delete the originals in the table if you no longer need them."
+      "answer": "No, the original columns stay, and the merged text is a new column after the later one. Delete the originals in the table if you no longer need them."
     },
     {
       "question": "Can I merge three or more columns?",
       "answer": "Not in one step. Merge two, then merge the new column with the next one."
     },
     {
-      "question": "What happens when one of the cells is empty?",
+      "question": "What happens when one of the cells I merge is empty?",
       "answer": "Only the filled value is written, without the joining text, so you don't get a stray separator at the start or the end."
     },
     {
       "question": "Is this the same as merging CSV files?",
-      "answer": "No. This page joins two columns of one table. To put the rows of several files into one file, use the Merge CSV page.",
+      "answer": "No, this page joins two columns of one table. To put the rows of several files into one file, use the Merge CSV page.",
       "link": {
         "text": "Merge CSV",
         "path": "/merge-csv"

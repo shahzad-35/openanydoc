@@ -31,11 +31,11 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. The joining is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
+      "answer": "No, your video is never uploaded: your own browser joins the clips on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
     },
     {
       "question": "Can I merge videos of different sizes?",
-      "answer": "Yes. Every clip is fitted into the size you choose and keeps its shape; the space around a clip of another shape is filled with black bars."
+      "answer": "Yes, videos of different sizes can be merged. Every clip is fitted into the size you choose and keeps its shape; the space around a clip of another shape is filled with black bars."
     },
     {
       "question": "Can I merge a MOV from an iPhone with an MP4?",
@@ -43,15 +43,15 @@
     },
     {
       "question": "Can I merge videos without the sound?",
-      "answer": "Yes. Untick Keep sound and the result has no sound track."
+      "answer": "Yes, the merged video can have no sound. Untick Keep sound and the result has no sound track."
     },
     {
-      "question": "Which browsers does it work in?",
+      "question": "Which browsers can I merge videos in?",
       "answer": "Recent Chrome and Edge read and make the most formats; Safari and Firefox work with most videos. If your browser can't read or make a codec, the page names it and says what to try instead."
     },
     {
-      "question": "Is it free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to merge videos?",
+      "answer": "Yes, merging videos is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

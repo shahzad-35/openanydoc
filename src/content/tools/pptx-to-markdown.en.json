@@ -27,23 +27,23 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your deck is read and converted by your own browser, on your device, and is never sent anywhere. Nothing is sent to any AI service either: you choose where to paste the outline."
+      "answer": "No, your deck is never uploaded: your own browser reads and converts it on your device, and it is never sent anywhere. Nothing is sent to any AI service either: you choose where to paste the outline."
     },
     {
-      "question": "What does the outline look like?",
+      "question": "What does the Markdown outline of a presentation look like?",
       "answer": "The deck's name as a # heading, then ## Slide 1: and the slide's title, the slide's text as - bullet points, and the speaker notes as a > quote. The same pattern repeats for every slide."
     },
     {
-      "question": "Are speaker notes included?",
-      "answer": "Yes. They are often where the real explanation is, so they come out as a quote under their slide."
+      "question": "Are speaker notes included in the Markdown?",
+      "answer": "Yes, speaker notes are included. They are often where the real explanation is, so they come out as a quote under their slide."
     },
     {
-      "question": "Why are charts and pictures missing?",
+      "question": "Why are charts and pictures missing from the outline?",
       "answer": "The outline carries only the words on the slides and in the notes. A chart's labels and numbers are kept in the file apart from the slide text and are not read, and the text inside a picture is part of the picture, so it can't be taken out."
     },
     {
       "question": "Can I see the slides themselves?",
-      "answer": "Yes. The PowerPoint viewer shows every slide as it was designed, in your browser.",
+      "answer": "Yes, the PowerPoint viewer shows every slide as it was designed, in your browser.",
       "link": {
         "text": "PowerPoint viewer",
         "path": "/powerpoint-viewer"

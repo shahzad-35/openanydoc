@@ -36,7 +36,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your JSON is read and drawn by your browser, on your device, and is never sent anywhere. Pasted text stays in this tab. Your browser's network panel shows no upload."
+      "answer": "No, your JSON is never uploaded: it is read and drawn by your browser, on your device. Pasted text stays in this tab. Your browser's network panel shows no upload."
     },
     {
       "question": "Why draw JSON as a graph instead of a tree?",
@@ -48,7 +48,7 @@
     },
     {
       "question": "Can I put the graph in a document or slide?",
-      "answer": "Yes. Export it as PNG for chats and tickets, or as SVG, which stays sharp at any size, for documentation and slides."
+      "answer": "Yes, the graph can go in a document or slide. Export it as PNG for chats and tickets, or as SVG, which stays sharp at any size, for documentation and slides."
     },
     {
       "question": "Can I edit the data in the graph?",

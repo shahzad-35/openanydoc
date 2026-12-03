@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Cropping is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
+      "answer": "No, your video is never uploaded: cropping is done by your own browser, on your device, with the video encoders built into it. Nothing is sent to a server; open your browser's network panel while it runs and you will see no upload."
     },
     {
       "question": "How do I make a video 9:16 for TikTok or Reels?",
@@ -42,16 +42,16 @@
       "answer": "Crop cuts parts of the picture away. Resize keeps the whole picture and changes its size in pixels."
     },
     {
-      "question": "Can I remove black bars?",
-      "answer": "Yes. Choose Free, move the box onto the picture inside the bars and drag its corner until it covers that picture."
+      "question": "Can I remove black bars from a video?",
+      "answer": "Yes, cropping can remove black bars. Choose Free, move the box onto the picture inside the bars and drag its corner until it covers that picture."
     },
     {
       "question": "Which browsers does it work in?",
       "answer": "Recent Chrome and Edge read and make the most formats; Safari and Firefox work with most videos. If your browser can't read or make a codec, the page names it and says what to try instead."
     },
     {
-      "question": "Is it free?",
-      "answer": "Yes. There is no account, no watermark and no limit on how often you use it."
+      "question": "Is it free to crop a video?",
+      "answer": "Yes, cropping a video is free. There is no account, no watermark and no limit on how often you use it."
     }
   ]
 }

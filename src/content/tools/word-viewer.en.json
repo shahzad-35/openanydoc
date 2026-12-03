@@ -119,7 +119,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your browser reads the Word document itself and shows it on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
+      "answer": "No, your file is not uploaded: your browser reads the Word document itself and shows it on your screen. Nothing is sent to a server, so the file never leaves your device. To check it yourself, see how to check that a website does not upload your file.",
       "link": {
         "text": "how to check that a website does not upload your file",
         "path": "/check-file-upload"
@@ -135,19 +135,19 @@
     },
     {
       "question": "Can I open a .docx file on my iPhone or Android phone?",
-      "answer": "Yes. Open this page in the phone's browser and choose the document from your files or downloads. The page starts fitted to the screen width, and you can zoom in to read small print."
+      "answer": "Yes, open this page in the phone's browser and choose the document from your files or downloads. The page starts fitted to the screen width, and you can zoom in to read small print."
     },
     {
       "question": "Can I open a .docx file on a Chromebook?",
-      "answer": "Yes. The viewer runs in Chrome, so there is nothing to install, and after the page has loaded once it opens documents without a network."
+      "answer": "Yes, the viewer runs in Chrome, so there is nothing to install, and after the page has loaded once it opens documents without a network."
     },
     {
       "question": "Why won't my .docx file open?",
       "answer": "The usual causes are a download that stopped halfway, a password on the document, or a file that is really an old .doc with a new name. Download it again, remove the password in Word, or save a .doc as .docx, then try once more."
     },
     {
-      "question": "Can I edit it or only view it?",
-      "answer": "Only view it. To change the words, use Find and replace in Word, which saves a new .docx; other tools merge, split and watermark Word files.",
+      "question": "Can I edit a Word document here or only view it?",
+      "answer": "You can only view it here. To change the words, use Find and replace in Word, which saves a new .docx; other tools merge, split and watermark Word files.",
       "link": {
         "text": "Find and replace in Word",
         "path": "/word-find-replace"

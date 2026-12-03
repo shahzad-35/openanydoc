@@ -32,7 +32,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The presentation is opened by your browser and stays on your device, including in the audience window."
+      "answer": "No, your file is never uploaded: the presentation is opened by your browser and stays on your device, including in the audience window."
     },
     {
       "question": "How do I use presenter view without PowerPoint?",
@@ -43,12 +43,12 @@
       "answer": "Press Open audience window, drag the new window to the other screen and press its Full screen button. A browser only allows full screen from a click inside that window, so that step is yours."
     },
     {
-      "question": "Does it work in a video call?",
-      "answer": "Yes. Share the audience window in your call and keep this tab, with your notes, to yourself."
+      "question": "Does presenter view work in a video call?",
+      "answer": "Yes, it works in a video call. Share the audience window in your call and keep this tab, with your notes, to yourself."
     },
     {
-      "question": "Are animations and transitions played?",
-      "answer": "No. Slides are shown as stills, without animations, transitions or guaranteed video playback. For a talk that depends on them, present from PowerPoint."
+      "question": "Are animations and transitions played in presenter view?",
+      "answer": "No, slides are shown as stills, without animations, transitions or guaranteed video playback. For a talk that depends on them, present from PowerPoint."
     },
     {
       "question": "What if my presentation has no speaker notes?",

@@ -32,7 +32,7 @@
   "faq": [
     {
       "question": "Is my text uploaded?",
-      "answer": "No. Encoding and decoding run in your browser, on your device, and your text stays in this tab. It is never sent anywhere or saved on the site, and there are no share links or history."
+      "answer": "No, your text is never uploaded: encoding and decoding run in your browser, on your device, and your text stays in this tab. It is never sent anywhere or saved on the site, and there are no share links or history."
     },
     {
       "question": "Why does my Arabic or emoji text decode correctly here?",
@@ -44,15 +44,15 @@
     },
     {
       "question": "Can I decode Base64 into a file, such as a picture?",
-      "answer": "Yes. If the decoded bytes are not readable text, the page offers them as a file to download instead of showing unreadable characters."
+      "answer": "Yes, Base64 can be decoded into a file. If the decoded bytes are not readable text, the page offers them as a file to download instead of showing unreadable characters."
     },
     {
       "question": "Is Base64 a way to encrypt data?",
-      "answer": "No. Base64 only changes how data is written so it can travel as plain text. Anyone can decode it, so never use it to hide passwords or keys."
+      "answer": "No, Base64 is not encryption: it only changes how data is written so it can travel as plain text. Anyone can decode it, so never use it to hide passwords or keys."
     },
     {
-      "question": "How large a file can I encode?",
-      "answer": "Up to 10 MB. Base64 is about a third larger than the original, so bigger files would make the page slow."
+      "question": "How large a file can I encode to Base64?",
+      "answer": "You can encode a file of up to 10 MB. Base64 is about a third larger than the original, so bigger files would make the page slow."
     }
   ]
 }

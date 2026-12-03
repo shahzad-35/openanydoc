@@ -33,10 +33,10 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read, translated and written by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload, only the language model loading from this site the first time."
+      "answer": "No, your file is not uploaded: your own browser reads, translates and writes it on your device, and it is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload, only the language model loading from this site the first time."
     },
     {
-      "question": "How good is the translation?",
+      "question": "How good is the PDF translation?",
       "answer": "It is machine translation by an English–Arabic model that runs on your device. It gets the meaning of most sentences across but makes mistakes with names, terms and very short lines, which is why the result is an editable Word document."
     },
     {
@@ -49,18 +49,18 @@
     },
     {
       "question": "Does it work with scanned PDFs?",
-      "answer": "Not directly. A scanned PDF holds pictures of pages; run OCR PDF on it first to add its text, then translate it.",
+      "answer": "Not directly, because a scanned PDF holds pictures of pages. Run OCR PDF on it first to add its text, then translate it.",
       "link": {
         "text": "OCR PDF",
         "path": "/ocr-pdf"
       }
     },
     {
-      "question": "Does it work offline?",
+      "question": "Does Translate PDF work offline?",
       "answer": "Yes, after the first translation in each direction. The language model is loaded once from this site and kept by your browser. Install OpenAnyDoc as an app (Install app, at the bottom of the page) to open it like any other program."
     },
     {
-      "question": "Which languages can it translate?",
+      "question": "Which languages can a PDF be translated between?",
       "answer": "English to Arabic and Arabic to English. Translate document is the other choice: this page works in any browser, translates between English and Arabic with models loaded from this site and gives you a Word document, while Translate document uses the AI built into desktop Chrome to translate the text of a PDF, Word or text file between 39 languages.",
       "link": {
         "text": "Translate document",

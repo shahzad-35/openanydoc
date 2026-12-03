@@ -34,7 +34,7 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. Your file is read and changed by your own browser, on your device, and is never sent anywhere. You can check it: open your browser's network panel while you use the tool and you will see no upload."
+      "answer": "No, your file is never uploaded: it is read and changed by your own browser, on your device. You can check it: open your browser's network panel while you use the tool and you will see no upload."
     },
     {
       "question": "How do I convert Markdown to PDF without installing an editor?",
@@ -46,7 +46,7 @@
     },
     {
       "question": "Are links clickable in the PDF?",
-      "answer": "No. A link is shown as blue underlined text but cannot be clicked, because each page is a picture with text over it. If you need working links, Markdown to Word writes them into a .docx as real links.",
+      "answer": "No, a link is shown as blue underlined text but cannot be clicked, because each page is a picture with text over it. If you need working links, Markdown to Word writes them into a .docx as real links.",
       "link": {
         "text": "Markdown to Word",
         "path": "/markdown-to-word"
@@ -57,8 +57,8 @@
       "answer": "Pictures that point to a web address are left out, because this page never fetches anything from the web. A picture written into the Markdown as a data: address is kept."
     },
     {
-      "question": "Can I add page numbers afterwards?",
-      "answer": "Yes. This page adds none, but Add page numbers stamps them on the finished PDF, also in your browser.",
+      "question": "Can I add page numbers to the PDF afterwards?",
+      "answer": "Yes, page numbers can be added afterwards. This page adds none, but Add page numbers stamps them on the finished PDF, also in your browser.",
       "link": {
         "text": "Add page numbers",
         "path": "/add-page-numbers"

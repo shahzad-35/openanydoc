@@ -31,22 +31,22 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Your browser records the screen and keeps the video on this device; nothing is sent anywhere. You can check it: open your browser's network panel while you record and you will see no upload."
+      "answer": "No, your video is not uploaded: your browser records the screen and keeps the video on this device; nothing is sent anywhere. You can check it: open your browser's network panel while you record and you will see no upload."
     },
     {
       "question": "Can I record my screen on a phone?",
       "answer": "Not on this page. Phone browsers don't let web pages record the screen. Use the screen recorder built into your phone instead: Control Centre on iPhone and iPad, or the Quick Settings panel on Android."
     },
     {
-      "question": "Why is there no sound from my screen?",
+      "question": "Why is there no sound in my screen recording?",
       "answer": "The browser shares sound only for some choices. In Chrome and Edge, choose a browser tab and keep its sound option ticked in the sharing window; on Windows the whole screen can share its sound too. If no sound came with the share, the page tells you."
     },
     {
       "question": "Can I record my voice while I record the screen?",
-      "answer": "Yes. Tick Record my microphone before you start. Your voice and the screen's sound are mixed into one track, so every player plays both."
+      "answer": "Yes, you can record your voice with the screen. Tick Record my microphone before you start. Your voice and the screen's sound are mixed into one track, so every player plays both."
     },
     {
-      "question": "What format is the video?",
+      "question": "What format is the screen recording saved in?",
       "answer": "MP4 with H.264 where your browser can make it, which plays almost everywhere. Other browsers make WebM, which plays in every modern browser; convert it to MP4 afterwards if an app needs that."
     },
     {

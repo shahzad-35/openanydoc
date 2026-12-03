@@ -37,10 +37,10 @@
   "faq": [
     {
       "question": "Is my file uploaded?",
-      "answer": "No. The broken JSON is read and repaired by your browser, on your device, and is never sent anywhere. Pasted text stays in this tab."
+      "answer": "No, the broken JSON is never uploaded: it is read and repaired by your browser, on your device. Pasted text stays in this tab."
     },
     {
-      "question": "Which mistakes can it fix?",
+      "question": "Which JSON mistakes can Repair fix?",
       "answer": "Trailing and missing commas, single or curly quotes, keys without quotes, comments, the values True, False, None, NaN, undefined and Infinity, and invisible spaces. These are the usual results of writing JSON by hand or copying an object out of code or a chat."
     },
     {
@@ -53,14 +53,14 @@
     },
     {
       "question": "What happens when there is nothing to fix?",
-      "answer": "No preview opens. For valid JSON the page says Repair found nothing to fix. When the JSON still has an error that Repair cannot fix, the page says so and Go to error takes you to the spot.",
+      "answer": "When there is nothing to fix, no preview opens. For valid JSON the page says Repair found nothing to fix. When the JSON still has an error that Repair cannot fix, the page says so and Go to error takes you to the spot.",
       "link": {
         "text": "JSON still has an error",
         "path": "/json-unexpected-token"
       }
     },
     {
-      "question": "Is there a size limit?",
+      "question": "Is there a size limit for repairing JSON?",
       "answer": "Files up to 10 MB. The preview lists the first 200 changed lines of a long repair."
     }
   ]

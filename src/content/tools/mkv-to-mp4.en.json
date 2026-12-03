@@ -27,7 +27,7 @@
   "faq": [
     {
       "question": "Is my video uploaded?",
-      "answer": "No. Your MKV is read and converted by your own browser, on your device, and is never sent anywhere. Large recordings stay on your disk the whole time."
+      "answer": "No, your video is never uploaded: your own browser reads and converts the MKV on your device, and it is never sent anywhere. Large recordings stay on your disk the whole time."
     },
     {
       "question": "Why does OBS record to MKV?",
@@ -38,11 +38,11 @@
       "answer": "When the picture is H.264, as in most OBS recordings, yes: it is copied untouched. The line above the button tells you before you start."
     },
     {
-      "question": "What happens to subtitles?",
-      "answer": "They are left out: the MP4 has the picture and the sound. If you need the subtitles, keep the .srt file next to the MP4 or burn them in with an editor."
+      "question": "What happens to subtitles when I convert MKV to MP4?",
+      "answer": "Subtitles are left out: the MP4 has the picture and the sound. If you need the subtitles, keep the .srt file next to the MP4 or burn them in with an editor."
     },
     {
-      "question": "How long does a big recording take?",
+      "question": "How long does it take to convert a big MKV recording?",
       "answer": "A copied H.264 recording takes about as long as reading the file. A re-encoded one depends on its length and your device, and the progress bar shows where it is."
     }
   ]
