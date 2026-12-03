@@ -39,17 +39,20 @@ const otherLocale = (locale) => (locale === 'en' ? 'ar' : 'en')
 const localizePath = (locale, address) => (address === '/' ? `/${locale}` : `/${locale}${address}`)
 const viewerById = new Map(viewers.map((viewer) => [viewer.id, viewer]))
 
-// The header's closed search box as src/components/SiteNav.tsx draws it on the changelog page; React adds the results panel.
-function renderChangelogNav(locale) {
+// The header's closed search box as src/components/SiteNav.tsx draws it on the changelog page; React adds the results panel. The 404
+// pages have no app script to open a search panel, so there the same box is a link to the list of all tools.
+function renderChangelogNav(locale, { linkToAllTools = false } = {}) {
   const label = escapeHtml(translate(locale, 'search.label'))
   // The classes hold "&" (arbitrary variants), which React writes as &amp;.
   const n = Object.fromEntries(Object.entries(navClasses).map(([part, classes]) => [part, escapeHtml(classes)]))
   const formatBlocks = searchBoxFormats.map((format) => `<span class="nav-icon nav-icon-${format}"></span>`).join('')
-  return (
-    `<nav id="site-nav" aria-label="${label}" class="${n.nav}"><button id="site-search-button" type="button" class="${n.searchButton}" aria-haspopup="dialog" aria-expanded="false">` +
+  const boxContent =
     `<svg aria-hidden="true" viewBox="0 0 24 24" class="${n.searchIcon}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${SEARCH_ICON_PATH}"></path></svg>` +
-    `<span class="${n.searchLabel}">${escapeHtml(translate(locale, 'search.button'))}</span><span class="${n.searchFormats}" aria-hidden="true">${formatBlocks}</span></button></nav>`
-  )
+    `<span class="${n.searchLabel}">${escapeHtml(translate(locale, 'search.button'))}</span><span class="${n.searchFormats}" aria-hidden="true">${formatBlocks}</span>`
+  const searchBox = linkToAllTools
+    ? `<a id="site-search-button" href="${localizePath(locale, '/all-tools')}" class="${n.searchButton.replace('cursor-text ', '')}">${boxContent}</a>`
+    : `<button id="site-search-button" type="button" class="${n.searchButton}" aria-haspopup="dialog" aria-expanded="false">${boxContent}</button>`
+  return `<nav id="site-nav" aria-label="${label}" class="${n.nav}">${searchBox}</nav>`
 }
 
 // The site footer as src/components/SiteFooter.tsx draws it on the changelog page, without the format glyphs and the "New" badges
@@ -105,11 +108,16 @@ function renderChangelogBody(locale) {
           return `<span class="inline-flex items-center"><a id="${changelogIds.tryFormat(entry.version, viewerId)}" href="${localizePath(locale, viewer.toolPath)}" class="${c.formatLink}">${t('viewer.name', { format: viewer.label })}</a></span>`
         })
         .join('')
+      const toolLinks = (entry.tools ?? [])
+        .map((slug) => liveTools.find((tool) => tool.slug === slug))
+        .filter(Boolean)
+        .map((tool) => `<span class="inline-flex items-center"><a id="${changelogIds.tryFormat(entry.version, tool.slug)}" href="${localizePath(locale, toolPath(tool))}" class="${c.formatLink}">${escapeHtml(tool.name?.[locale] ?? tool.slug)}</a></span>`)
+        .join('')
       return (
-        `<li id="${changelogIds.release(entry.version)}" data-file-type="${entry.formats[0]}" class="${c.entry}"><span aria-hidden="true" class="${c.dot}"></span><article class="${c.card}">` +
+        `<li id="${changelogIds.release(entry.version)}" data-file-type="${entry.formats[0] ?? 'tools'}" class="${c.entry}"><span aria-hidden="true" class="${c.dot}"></span><article class="${c.card}">` +
         `<p class="${c.meta}"><span class="${c.versionPill}">${t('changelog.version', { version: entry.version })}</span><time datetime="${entry.date}">${escapeHtml(formatDate(entry.date, locale))}</time></p>` +
         `<h2 id="${changelogIds.releaseTitle(entry.version)}" class="${c.entryTitle}">${t(entry.title)}</h2><ul class="${c.items}">${items}</ul>` +
-        `<p class="${c.tryIt}"><span class="${c.tryItLabel}">${t('changelog.tryIt')}</span>${links}</p></article></li>`
+        `<p class="${c.tryIt}"><span class="${c.tryItLabel}">${t('changelog.tryIt')}</span>${links}${toolLinks}</p></article></li>`
       )
     })
     .join('')
@@ -176,10 +184,11 @@ function findAsset(pattern) {
 }
 // The fonts seen first on a page are fetched right away instead of after the stylesheet: the wordmark and headings (Fredoka 700 and
 // 500, Baloo Bhaijaan 2 700 in Arabic) and the body text (Nunito Sans 400, IBM Plex Sans Arabic 400 and 700). Arabic pages also fetch
-// their language file (src/i18n/ar.json, loaded by main.tsx before the first render).
+// Nunito Sans 400 for the Latin words in Arabic sentences (drawn first in the wider system font, they re-wrapped a paragraph when it
+// arrived) and their language file (src/i18n/ar.json, loaded by main.tsx before the first render).
 const preloadedFonts = {
   en: [/^fredoka-latin-700-normal-[\w-]+\.woff2$/, /^fredoka-latin-500-normal-[\w-]+\.woff2$/, /^nunito-sans-latin-400-normal-[\w-]+\.woff2$/].map(findAsset),
-  ar: [/^ibm-plex-sans-arabic-arabic-400-normal-[\w-]+\.woff2$/, /^ibm-plex-sans-arabic-arabic-700-normal-[\w-]+\.woff2$/, /^baloo-bhaijaan-2-arabic-700-normal-[\w-]+\.woff2$/].map(findAsset),
+  ar: [/^ibm-plex-sans-arabic-arabic-400-normal-[\w-]+\.woff2$/, /^ibm-plex-sans-arabic-arabic-700-normal-[\w-]+\.woff2$/, /^baloo-bhaijaan-2-arabic-700-normal-[\w-]+\.woff2$/, /^nunito-sans-latin-400-normal-[\w-]+\.woff2$/].map(findAsset),
 }
 const fontPreloadTag = (asset) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${asset}" />`
 const preloadTags = {
@@ -267,7 +276,7 @@ function renderNotFoundPage(locale) {
     .join('')
   const body =
     `<div id="not-found-page" class="${c.page}">` +
-    `<header id="${changelogIds.header}" class="${c.header}"><p><a id="${changelogIds.brandLink}" href="/${locale}" class="${c.brandLink}"><span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="OpenAnyDoc" width="34" height="34" class="wordmark-mark"><span aria-hidden="true">open<span class="text-accent">any</span>doc</span></span></a></p><span aria-hidden="true" class="${headerRowBreak}"></span>${renderChangelogNav(locale)}` +
+    `<header id="${changelogIds.header}" class="${c.header}"><p><a id="${changelogIds.brandLink}" href="/${locale}" class="${c.brandLink}"><span dir="ltr" class="wordmark"><img src="/favicon.svg" alt="OpenAnyDoc" width="34" height="34" class="wordmark-mark"><span aria-hidden="true">open<span class="text-accent">any</span>doc</span></span></a></p><span aria-hidden="true" class="${headerRowBreak}"></span>${renderChangelogNav(locale, { linkToAllTools: true })}` +
     `<p><a id="${changelogIds.languageLink}" href="/${other}" hreflang="${other}" lang="${other}" class="${c.languageLink}">${t('changelog.otherLanguage')}</a></p></header>` +
     `<main id="main" class="${c.main}"><div class="${c.intro}"><h1 id="page-heading" class="${c.heading}">${t('notFound.heading')}</h1><p id="page-intro" class="${c.introText}">${t('notFound.text')}</p></div>` +
     `<ul id="not-found-links" class="mt-8 flex flex-wrap gap-3">${viewerLinks}</ul><a id="not-found-home-link" href="/${locale}" class="${c.backLink}">${t('changelog.home')}</a></main>${renderChangelogFooter(locale)}</div>`

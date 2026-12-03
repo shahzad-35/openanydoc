@@ -57,6 +57,7 @@
 #csv-workbench .btn.primary{background:var(--accent);color:var(--on-accent);font-weight:500}
 #csv-workbench .btn.primary:hover{filter:brightness(1.07);background:var(--accent)}
 #csv-workbench .btn.outline{border-color:var(--line-strong);background:var(--panel)}
+#csv-workbench .btn.outline:not(:focus-visible){outline:0}
 #csv-workbench .btn.danger{color:var(--err)}
 #csv-workbench .btn[aria-pressed="true"],#csv-workbench .btn.on{background:var(--accent-soft);color:var(--accent-text)}
 #csv-workbench .btn .count{min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--accent-soft);color:var(--accent-text);font:500 10.5px/17px var(--mono);text-align:center}
@@ -81,7 +82,7 @@
 #csv-workbench .search{display:flex;align-items:center;gap:7px;height:30px;width:220px;padding-inline:9px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel-2);color:var(--muted);margin-inline-end:6px}
 #csv-workbench .search:focus-within{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
 #csv-workbench .search input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:12.5px;color:var(--text)}
-#csv-workbench .search input::placeholder{color:var(--faint)}
+#csv-workbench .search input::placeholder,#csv-workbench #cell-value-input::placeholder{color:var(--muted)}
 #csv-workbench #search-count{font:11px var(--mono);color:var(--accent-text);white-space:nowrap}
 #csv-workbench .cmd-group{display:flex;align-items:center;gap:1px}
 #csv-workbench #value-bar[hidden],#csv-workbench #chips-bar[hidden]{display:none}
@@ -174,6 +175,7 @@
 #csv-workbench .scroll{overflow:auto;min-height:0}
 #csv-workbench #profile-scroll{flex:1}
 #csv-workbench .prof-name{font:500 15px var(--mono);letter-spacing:-.01em}
+#csv-workbench .prof-name.ui-label{font-family:var(--ui);letter-spacing:normal}
 #csv-workbench .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;padding:2px;background:var(--panel-2)}
 #csv-workbench .seg button{height:22px;padding-inline:8px;border:0;border-radius:5px;background:transparent;font-size:11.5px;color:var(--muted)}
 #csv-workbench .seg button[aria-pressed="true"]{background:var(--raised);color:var(--text);box-shadow:0 0 0 1px var(--line-strong)}
@@ -341,7 +343,7 @@ html[lang="ar"] #csv-workbench{--ui:"IBM Plex Sans Arabic",system-ui,"Segoe UI",
 #csv-workbench.filter-row-on .hd-inner{height:36px}
 #csv-workbench .hd-filter{padding:0 5px 6px}
 #csv-workbench .hd-filter input{width:100%;height:24px;border:1px solid var(--line);border-radius:5px;background:var(--panel);font:12px var(--ui);padding-inline:6px;color:var(--text)}
-#csv-workbench .hd-filter input::placeholder{color:var(--faint)}
+#csv-workbench .hd-filter input::placeholder{color:var(--muted)}
 #csv-workbench .hd-filter input:focus{outline:2px solid var(--sel-line);outline-offset:-1px}
 #csv-workbench .hd-filter-label{display:block;height:24px;line-height:24px;padding-inline:6px;font-size:11.5px;color:var(--accent-text);background:var(--accent-soft);border-radius:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (pointer:coarse){

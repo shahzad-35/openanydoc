@@ -99,6 +99,12 @@ export function WorkbookInfoDialog({ parsed, fileName, fileSize, onClose }: { pa
         </table>
         <p className="excel-panel-note">{t('excel.info.asOpened')}</p>
       </div>
+      <div className="dlg-foot">
+        <span className="spacer" />
+        <button className="btn outline" type="button" id="workbook-info-done-button" onClick={onClose}>
+          {t('find.close')}
+        </button>
+      </div>
     </>
   )
 }
@@ -289,7 +295,7 @@ export function WorkbookFilesDialog({
           <h3 id="files-split-heading">{t('excel.files.splitTitle')}</h3>
           <p className="excel-panel-note">{parsed.bookType === 'xlsx' && parsed.styles ? t('excel.files.splitNoteStyles') : t('excel.files.splitNoteValues')}</p>
           <button
-            className="btn outline sm"
+            className="btn outline"
             type="button"
             id="files-split-button"
             disabled={busyAction !== null}
@@ -301,7 +307,7 @@ export function WorkbookFilesDialog({
         <section aria-labelledby="files-csv-heading">
           <h3 id="files-csv-heading">{t('excel.files.csvTitle')}</h3>
           <button
-            className="btn outline sm"
+            className="btn outline"
             type="button"
             id="files-csv-zip-button"
             disabled={busyAction !== null}
@@ -331,23 +337,23 @@ export function WorkbookFilesDialog({
                 </label>
               ))}
               {choice.workbook !== null && (
-                <button className="btn sm danger" type="button" id={`merge-remove-source-${choicePosition}`} onClick={() => setMergeChoices((choices) => choices.filter((other) => other.key !== choice.key))}>
+                <button className="btn outline danger" type="button" id={`merge-remove-source-${choicePosition}`} onClick={() => setMergeChoices((choices) => choices.filter((other) => other.key !== choice.key))}>
                   {t('excel.files.remove')}
                 </button>
               )}
             </fieldset>
           ))}
           <div className="excel-panel-row">
-            <label className="btn outline sm" htmlFor="merge-add-input" id="merge-add-button">
+            <label className="btn outline" htmlFor="merge-add-input" id="merge-add-button">
               {busyAction === 'read' ? t('excel.view.reading') : t('excel.files.addWorkbooks')}
             </label>
             <input id="merge-add-input" type="file" accept=".xlsx,.xlsm,.xls,.ods" multiple hidden onChange={(event) => void addWorkbooks(event.target.files)} />
-            <button className="btn primary sm" type="button" id="merge-button" disabled={busyAction !== null || chosenSheetCount === 0} onClick={() => void runAction('merge', mergeAndDownload)}>
+            <button className="btn primary" type="button" id="merge-button" disabled={busyAction !== null || chosenSheetCount === 0} onClick={() => void runAction('merge', mergeAndDownload)}>
               {busyAction === 'merge' ? t('excel.files.working') : tp('excel.files.mergeButton', chosenSheetCount)}
             </button>
           </div>
           {mergedFile && (
-            <button className="btn sm outline" type="button" id="merge-open-button" onClick={() => onOpenFile(mergedFile)}>
+            <button className="btn outline" type="button" id="merge-open-button" onClick={() => onOpenFile(mergedFile)}>
               {t('excel.files.openMerged')}
             </button>
           )}
@@ -357,6 +363,12 @@ export function WorkbookFilesDialog({
             {errorMessage}
           </p>
         )}
+      </div>
+      <div className="dlg-foot">
+        <span className="spacer" />
+        <button className="btn outline" type="button" id="workbook-files-done-button" onClick={onClose}>
+          {t('find.close')}
+        </button>
       </div>
     </>
   )

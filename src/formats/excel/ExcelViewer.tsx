@@ -1223,6 +1223,8 @@ export default function ExcelViewer({
               disabled={item.isDisabled}
               title={item.isDisabled ? item.disabledReason : undefined}
               onClick={() => {
+                // Back on the button first, so a dialog the item opens gives the focus back to it when it closes.
+                commandPopover?.anchor.focus()
                 setCommandPopover(null)
                 item.onSelect()
               }}
@@ -1289,16 +1291,17 @@ export default function ExcelViewer({
               </button>
             </div>
           ))}
-          <select
-            id="sort-key-select-new"
-            className="sort-add-select"
-            aria-label={t('csv.wb.addSortLevel')}
-            value=""
-            onChange={(event) => event.target.value !== '' && setSortLevels([...activeSortLevels, { columnId: Number(event.target.value), direction: 'asc' }])}
-          >
-            <option value="">{t('csv.wb.thenBy')}</option>
-            {columnOptions(null)}
-          </select>
+          <label className="field">
+            {t('csv.wb.addSortLevel')}
+            <select
+              id="sort-key-select-new"
+              value=""
+              onChange={(event) => event.target.value !== '' && setSortLevels([...activeSortLevels, { columnId: Number(event.target.value), direction: 'asc' }])}
+            >
+              <option value="">{t('csv.wb.thenBy')}</option>
+              {columnOptions(null)}
+            </select>
+          </label>
         </div>
         <div className="pop-actions">
           <button className="btn sm" id="sort-clear-button" type="button" disabled={activeSortLevels.length === 0} onClick={() => setSortLevels([])}>
@@ -1395,7 +1398,8 @@ export default function ExcelViewer({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col text-[13px]">
-      {parsed && (
+      {/* The command row and the value bar are drawn while the file is read, so the sheet does not move down when it opens. */}
+      {parseResult?.status !== 'error' && (
         <nav id="command-bar" aria-label={t('csv.wb.commands')}>
           <ToolbarSearch inputRef={searchInputRef} value={searchText} placeholder={t('excel.view.searchRows')} countText={isSearching ? tp('csv.wb.rowCount', visibleRowIds.length) : ''} onChange={setSearchText} />
           <div className="cmd-group">
@@ -1432,7 +1436,7 @@ export default function ExcelViewer({
               <Icon name="replace" />
               {t('csv.wb.findReplace')}
             </button>
-            <button className="btn" id="more-menu-button" type="button" aria-haspopup="menu" aria-expanded={commandPopover?.kind === 'more'} onClick={(event) => toggleCommandPopover('more', event.currentTarget)}>
+            <button className="btn" id="more-menu-button" type="button" aria-haspopup="menu" aria-expanded={commandPopover?.kind === 'more'} disabled={!parsed} onClick={(event) => toggleCommandPopover('more', event.currentTarget)}>
               <Icon name="more" />
               {t('csv.wb.more')}
               <Icon name="down" className="caret" />
@@ -1441,35 +1445,37 @@ export default function ExcelViewer({
         </nav>
       )}
 
-      {parsed && isEditable && (
+      {mode === 'edit' && parseResult?.status !== 'error' && (
         <div id="value-bar">
-          <editing.EditBar
-            selectedCellLabel={selectedCellLabel}
-            isDisabled={!selectedCell}
-            value={editingCell ? editingCell.draft : selectedCellText}
-            onChange={(newValue) => {
-              if (!selectedCell) return
-              if (editingCell) setEditingCell({ ...editingCell, draft: newValue })
-              else beginEditing(selectedCell, 'bar', newValue)
-            }}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' && editingCell) {
-                event.preventDefault()
-                finishEditing(true, 'down')
-              } else if (event.key === 'Escape') {
-                event.preventDefault()
-                if (editingCell) finishEditing(false)
-                else tableRef.current?.focus()
-              }
-            }}
-            onBlur={() => {
-              if (editWasCancelledRef.current) {
-                editWasCancelledRef.current = false
-                return
-              }
-              if (editingCell?.source === 'bar') finishEditing(true, undefined, false)
-            }}
-          />
+          {parsed && editing && (
+            <editing.EditBar
+              selectedCellLabel={selectedCellLabel}
+              isDisabled={!selectedCell}
+              value={editingCell ? editingCell.draft : selectedCellText}
+              onChange={(newValue) => {
+                if (!selectedCell) return
+                if (editingCell) setEditingCell({ ...editingCell, draft: newValue })
+                else beginEditing(selectedCell, 'bar', newValue)
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && editingCell) {
+                  event.preventDefault()
+                  finishEditing(true, 'down')
+                } else if (event.key === 'Escape') {
+                  event.preventDefault()
+                  if (editingCell) finishEditing(false)
+                  else tableRef.current?.focus()
+                }
+              }}
+              onBlur={() => {
+                if (editWasCancelledRef.current) {
+                  editWasCancelledRef.current = false
+                  return
+                }
+                if (editingCell?.source === 'bar') finishEditing(true, undefined, false)
+              }}
+            />
+          )}
         </div>
       )}
 

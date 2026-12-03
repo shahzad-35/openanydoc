@@ -46,6 +46,8 @@
   & .btn.primary{background:var(--chrome-accent);color:var(--chrome-on-accent);font-weight:500}
   & .btn.primary:hover{filter:brightness(1.07);background:var(--chrome-accent)}
   & .btn.outline{border-color:var(--line-strong);background:var(--panel)}
+  /* Tailwind's .outline utility also matches this class; keep only the focus ring. */
+  & .btn.outline:not(:focus-visible){outline:0}
   & .btn.danger{color:var(--err)}
   & .btn[aria-pressed="true"],& .btn.on{background:var(--accent-soft);color:var(--accent-text)}
   & .link{border:0;background:transparent;color:var(--accent-text);font-size:12px;padding:0;font-weight:500}
@@ -82,7 +84,7 @@
   & .brand-name{font:600 17px/1 var(--font-display);letter-spacing:-.01em}
   & .file-title{display:flex;align-items:center;gap:8px;min-width:0}
   & #file-name{margin:0;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  & .file-size{color:var(--faint);font:11px var(--mono);white-space:nowrap}
+  & .file-size{color:var(--muted);font:11px var(--mono);white-space:nowrap}
   & .mod{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
   & .privacy-pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding-inline:8px;border-radius:12px;background:var(--panel-2);color:var(--muted);font-size:12px;white-space:nowrap}
 
@@ -96,7 +98,7 @@
   & .search{display:flex;align-items:center;gap:7px;height:28px;width:220px;padding-inline:8px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);color:var(--muted);margin-inline:4px}
   & .search:focus-within{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
   & .search input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:13px;color:var(--text)}
-  & .search input::placeholder{color:var(--faint)}
+  & .search input::placeholder,& #cell-value-input::placeholder{color:var(--muted)}
   & #search-count{font:11px var(--mono);color:var(--accent-text);white-space:nowrap}
 
   /* value bar */
@@ -317,7 +319,7 @@
   & .after-hidden-row{border-top:3px double var(--line-strong)}
   & .after-hidden-column{border-left:3px double var(--line-strong)}
   & .filter-row-input{border:1px solid var(--line);border-radius:5px;background:var(--panel);font:12px var(--ui);padding-inline:6px;color:var(--text);min-height:0}
-  & .filter-row-input::placeholder{color:var(--faint)}
+  & .filter-row-input::placeholder{color:var(--muted)}
   & .filter-row-input:focus{outline:2px solid var(--sel-line);outline-offset:-1px}
   & .hidden-sheets{flex:none;margin-inline-start:auto}
   & .hidden-sheets-list{position:fixed;inset-inline-end:12px;bottom:64px;z-index:50;min-width:200px;max-height:50dvh;overflow:auto;margin:0;padding:4px;list-style:none;background:var(--raised);border:1px solid var(--line-strong);border-radius:8px;box-shadow:var(--shadow)}
@@ -378,7 +380,6 @@
   & .sort-empty-note{margin:0 0 8px}
   & .sort-level{display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:6px;align-items:center;margin-bottom:6px}
   & .sort-level .ord{width:18px;height:18px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);font:500 10.5px/18px var(--mono);text-align:center}
-  & .sort-add-select{width:100%}
   & .column-list{padding:4px 6px;max-height:320px;overflow:auto}
   & .col-item{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:30px;padding-inline:6px;border-radius:6px;font-size:12.5px}
   & .col-item:hover{background:var(--hover)}

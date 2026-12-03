@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CONTROL_CLASSES } from '../../components/ModalDialog'
 import { useT } from '../../i18n'
 
 // The frame gives up after 20 s itself; this is for a frame that never answers (it could not load).
@@ -39,7 +40,9 @@ function readAddressThroughFrame(address: string): Promise<UrlFrameAnswer> {
   })
 }
 
-export default function JsonUrlLoader({ onFileLoaded }: { onFileLoaded: (file: File) => void }) {
+// On a tool page the Load button sits beside the address; in the JSON file page's dialog (`onCancel` given) the form is the
+// dialog's body and footer, with the workbench's buttons and a Cancel.
+export default function JsonUrlLoader({ onFileLoaded, onCancel }: { onFileLoaded: (file: File) => void; onCancel?: () => void }) {
   const { t } = useT()
   const [address, setAddress] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -76,6 +79,31 @@ export default function JsonUrlLoader({ onFileLoaded }: { onFileLoaded: (file: F
     onFileLoaded(new File([answer.bytes], fileName, { type: answer.contentType || 'application/json' }))
   }
 
+  const isInDialog = onCancel !== undefined
+  const classes = CONTROL_CLASSES[isInDialog ? 'workbench' : 'page']
+  const isAddressEmpty = address.trim() === ''
+  const loadButton = (
+    <button id="url-load-button" type="submit" className={classes.primaryButton} disabled={isLoading || isAddressEmpty} title={isAddressEmpty ? t('disabled.typeAddress') : undefined}>
+      {isLoading ? t('json.url.loading') : t('json.url.load')}
+    </button>
+  )
+  const fields = (
+    <>
+      <label htmlFor="url-input">{t('json.url.label')}</label>
+      <div className="url-row">
+        <input id="url-input" type="url" dir="ltr" inputMode="url" autoComplete="off" spellCheck={false} placeholder="https://example.com/data.json" value={address} onChange={(event) => setAddress(event.target.value)} />
+        {!isInDialog && loadButton}
+      </div>
+      <p className="url-note" id="url-note">
+        {t('json.url.note')}
+      </p>
+      {errorMessage && (
+        <p className="url-error" id="url-error" role="alert">
+          {errorMessage}
+        </p>
+      )}
+    </>
+  )
   return (
     <form
       id="url-loader"
@@ -85,20 +113,18 @@ export default function JsonUrlLoader({ onFileLoaded }: { onFileLoaded: (file: F
         void loadAddress()
       }}
     >
-      <label htmlFor="url-input">{t('json.url.label')}</label>
-      <div className="url-row">
-        <input id="url-input" type="url" dir="ltr" inputMode="url" autoComplete="off" spellCheck={false} placeholder="https://example.com/data.json" value={address} onChange={(event) => setAddress(event.target.value)} />
-        <button id="url-load-button" type="submit" className="btn btn--primary btn--compact press" disabled={isLoading || address.trim() === ''}>
-          {isLoading ? t('json.url.loading') : t('json.url.load')}
-        </button>
-      </div>
-      <p className="url-note" id="url-note">
-        {t('json.url.note')}
-      </p>
-      {errorMessage && (
-        <p className="url-error" id="url-error" role="alert">
-          {errorMessage}
-        </p>
+      {isInDialog ? (
+        <>
+          <div className="dlg-body">{fields}</div>
+          <div className="dlg-foot">
+            <button type="button" className={classes.secondaryButton} id="url-cancel-button" onClick={onCancel}>
+              {t('json.dialog.cancel')}
+            </button>
+            {loadButton}
+          </div>
+        </>
+      ) : (
+        fields
       )}
     </form>
   )

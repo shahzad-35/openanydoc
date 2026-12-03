@@ -174,6 +174,21 @@ function focusNewPageHeading(oldHeading = document.querySelector('h1'), framesLe
   })
 }
 
+// After a file opens, focus goes to its viewer's main area once drawn (the pressed sample or choose button is gone), unless the
+// viewer has already focused something of its own.
+function focusOpenedFile(framesLeft = 180) {
+  requestAnimationFrame(() => {
+    const viewerMain = document.querySelector<HTMLElement>('#file-page main')
+    if (!viewerMain) {
+      if (framesLeft > 0) focusOpenedFile(framesLeft - 1)
+      return
+    }
+    if (document.activeElement?.closest('#file-page')) return
+    viewerMain.tabIndex = -1
+    viewerMain.focus({ preventScroll: true })
+  })
+}
+
 // What a page needs before it is drawn: its language file and, on a tool page, that tool's words (fetched per page, src/seo.ts).
 function loadAddressWords(address: string) {
   const { locale, path } = splitLocalePath(address)
@@ -265,6 +280,7 @@ export default function App({ initialPathname }: { initialPathname?: string }) {
     openedFilePathRef.current = localizePath(locale, getFileViewPath(file.name))
     window.history.pushState({ fromHomePage: true }, '', openedFilePathRef.current)
     setPathname(openedFilePathRef.current)
+    focusOpenedFile()
   }
 
   // Another file on the same file page: no new history entry, but the address follows the new file's type. The new key gives

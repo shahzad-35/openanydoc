@@ -126,9 +126,13 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
   const [isReading, setIsReading] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const acceptsPastedJson = acceptedExtensions.includes('.json')
+  const acceptsPastedCsv = acceptedExtensions.includes('.csv')
   // YAML, XML, HTML and SQL pages (YAML to JSON, XML to CSV, HTML table to CSV, SQL to CSV ...) take pasted text as their own format.
-  const pastedMarkupExtension = acceptedExtensions.find((extension) => ['.yaml', '.yml', '.xml', '.html', '.htm', '.sql'].includes(extension))
-  const acceptsPastedText = allowPaste && (acceptedExtensions.includes('.csv') || acceptsPastedJson || pastedMarkupExtension !== undefined)
+  const markupFormatNames: Record<string, string> = { '.yaml': 'YAML', '.yml': 'YAML', '.xml': 'XML', '.html': 'HTML', '.htm': 'HTML', '.sql': 'SQL' }
+  const pastedMarkupExtension = acceptedExtensions.find((extension) => extension in markupFormatNames)
+  const acceptsPastedText = allowPaste && (acceptsPastedCsv || acceptsPastedJson || pastedMarkupExtension !== undefined)
+  // The formats pasted text can open as (handlePaste below), named for the paste hint: CSV and JSON, or one format.
+  const pastedTextFormats = acceptsPastedJson && acceptsPastedCsv ? ['CSV', 'JSON'] : acceptsPastedJson ? ['JSON'] : acceptsPastedCsv ? ['CSV'] : pastedMarkupExtension ? [markupFormatNames[pastedMarkupExtension]] : []
 
   function hasAcceptedExtension(fileName: string) {
     const lowerCaseFileName = fileName.toLowerCase()
@@ -242,11 +246,12 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
       if (pastedFiles.length > 0) {
         openChosenFiles(pastedFiles)
       } else if (pastedText.trim() !== '') {
-        // Text that starts like JSON (or any text on the JSON page) opens as JSON; other text as CSV.
-        const isJson = acceptsPastedJson && (/^\s*[[{]/.test(pastedText) || !acceptedExtensions.includes('.csv'))
+        // Text that starts like JSON (or any text on the JSON page) opens as JSON; other text as CSV, or as the page's markup format
+        // where CSV is not taken (on the home page, which also takes YAML, CSV text once opened as YAML).
+        const isJson = acceptsPastedJson && (/^\s*[[{]/.test(pastedText) || !acceptsPastedCsv)
         if (isJson) loadFile(new File([pastedText], 'pasted.json', { type: 'application/json' }))
-        else if (pastedMarkupExtension) loadFile(new File([pastedText], `pasted${pastedMarkupExtension}`, { type: 'text/plain' }))
-        else loadFile(new File([pastedText], 'pasted.csv', { type: 'text/csv' }))
+        else if (acceptsPastedCsv) loadFile(new File([pastedText], 'pasted.csv', { type: 'text/csv' }))
+        else loadFile(new File([pastedText], `pasted${pastedMarkupExtension}`, { type: 'text/plain' }))
       }
     }
 
@@ -294,6 +299,7 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
 
   return {
     acceptsPastedText,
+    pastedTextFormats,
     attemptCount,
     clearRedirectSuggestion: () => setRedirectSuggestion(null),
     comingSoonViewer,

@@ -395,7 +395,7 @@ export function GroupByPanel({ columnIds, columnNames, rowIds, readShownText, re
   )
 
   if (byColumnId === null) return <p className="excel-panel-summary">{t('csv.wb.nothingToGroup')}</p>
-  const decimals = aggregate === 'count' ? 0 : 2
+  const decimals = groupTotals.every((group) => Number.isInteger(group.value)) ? 0 : 2
   const largestValue = Math.max(1, ...groupTotals.map((group) => Math.abs(group.value)))
   const total = groupTotals.reduce((sum, group) => sum + group.value, 0)
   const ofName = ofColumnId === null ? '' : nameOf(ofColumnId)

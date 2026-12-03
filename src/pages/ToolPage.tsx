@@ -151,6 +151,23 @@ export default function ToolPage({
     return () => window.removeEventListener('beforeunload', warnBeforeLeaving)
   }, [hasUnsavedEdits, onUnsavedEditsChange])
   useEffect(() => () => onUnsavedEditsChange(false), [onUnsavedEditsChange])
+  // The pressed sample or choose button is gone once a file is chosen: focus moves to the tool instead of the top of the page.
+  useEffect(() => {
+    if (chosenFiles.length > 0 && document.activeElement === document.body) document.getElementById('tool-workspace')?.focus({ preventScroll: true })
+  }, [chosenFiles.length])
+  // "Open from a URL…" is replaced by the address field (a lazy chunk): focus goes to the field once it is drawn.
+  useEffect(() => {
+    if (!isUrlLoaderShown || tool.slug === 'open-json-from-url') return
+    let framesLeft = 120
+    let frameId = 0
+    const focusAddressField = () => {
+      const addressField = document.getElementById('url-input')
+      if (addressField) addressField.focus()
+      else if (framesLeft-- > 0) frameId = requestAnimationFrame(focusAddressField)
+    }
+    focusAddressField()
+    return () => cancelAnimationFrame(frameId)
+  }, [isUrlLoaderShown, tool.slug])
 
   async function startOver() {
     if (hasUnsavedEdits && !(await confirmDiscardEdits())) return
@@ -224,7 +241,7 @@ export default function ToolPage({
                 </svg>
                 {t('tools.badge')}
               </span>
-              <PageLink id="page-proof-link" path="/check-file-upload" onNavigate={onNavigate} className="text-ink-soft underline underline-offset-2 hover:text-ink">
+              <PageLink id="page-proof-link" path="/check-file-upload" onNavigate={onNavigate} className="py-0.5 text-ink-soft underline underline-offset-2 hover:text-ink">
                 {t('hero.proofLink')}
               </PageLink>
             </p>
@@ -238,7 +255,6 @@ export default function ToolPage({
                 showExtensions={Boolean(toolViewer)}
                 showOtherFormats={Boolean(toolViewer) && !convertTo}
                 samples={samplesByPage[address]}
-                pasteHint={!toolViewer && !tool.inputFormats.includes('.json') ? t('drop.pasteHintCsv') : undefined}
               />}
               {/* The JSON pages can also open a file from a web address the visitor types (their browser fetches it). */}
               {toolViewer?.id === 'json' && (
@@ -311,7 +327,7 @@ export default function ToolPage({
           {/* Kept while the result shows (hidden), so an editing tool's edits are still there after "Back to the tool". */}
           {/* A text tool (Base64, JWT, XML viewer) is drawn at once; the others once a file is chosen. */}
           {hasToolComponent && (chosenFiles.length > 0 || ((tool.takesText || tool.needsNoFile) && hasMounted)) && (
-            <div id="tool-workspace" hidden={resultFile !== null} className={`mx-auto mt-8 ${tool.isEditor ? 'max-w-[1100px]' : 'max-w-[760px]'}`}>
+            <div id="tool-workspace" tabIndex={-1} hidden={resultFile !== null} className={`mx-auto mt-8 ${tool.isEditor ? 'max-w-[1100px]' : 'max-w-[760px]'}`}>
               <Suspense fallback={null}>
                 <ToolComponent
                   key={toolSessionKey}

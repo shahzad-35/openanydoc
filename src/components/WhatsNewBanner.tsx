@@ -113,7 +113,14 @@ export default function WhatsNewBanner({ onNavigate, onDismiss }: WhatsNewBanner
         id="banner-close-button"
         type="button"
         aria-label={t('banner.close')}
-        onClick={onDismiss}
+        onClick={() => {
+          onDismiss()
+          // The button goes with the banner: focus moves to the page heading, not back to the top of the document.
+          const heading = document.querySelector<HTMLElement>('main h1')
+          if (!heading) return
+          heading.tabIndex = -1
+          heading.focus({ preventScroll: true })
+        }}
         className="control-shape grid size-8 shrink-0 cursor-pointer place-items-center text-ink-soft transition-colors duration-200 hover:bg-paper hover:text-ink sm:absolute sm:end-2 sm:top-2 sm:size-7"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

@@ -40,7 +40,7 @@ export const changelogClasses = {
   tryIt: 'mt-5 flex flex-wrap items-center gap-2 text-sm',
   tryItLabel: 'text-ink-soft',
   formatLink: 'control-shape solid-box inline-flex items-center border-rule px-3 py-1 font-medium transition-colors duration-200 hover:bg-paper',
-  backLink: 'mt-12 inline-block text-sm underline underline-offset-2 hover:text-accent pointer-coarse:py-3',
+  backLink: 'mt-12 inline-block py-0.5 text-sm underline underline-offset-2 hover:text-accent pointer-coarse:py-3',
 } as const
 
 // The breadcrumb above the heading of every page but home (PageBreadcrumb in src/components/SiteFooter.tsx; the build script writes

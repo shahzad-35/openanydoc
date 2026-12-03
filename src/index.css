@@ -100,9 +100,44 @@ html[lang="ar"] .type-h3 {
 }
 
 html[lang="ar"] {
-  --font-display: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
-  --font-sans: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
-  --font-rounded: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
+  --font-display: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", system-ui, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", system-ui, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
+  --font-rounded: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", system-ui, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif;
+}
+
+/* Until the Arabic web fonts arrive, Arabic letters are drawn in Tahoma (Windows and macOS) scaled to the web font's width and
+   line metrics, so lines wrap the same way and nothing moves when the font swaps in (it moved 47-90 px on a first visit). Measured
+   on the guides' Arabic text: IBM Plex Sans Arabic is 0.89 of Tahoma's width (0.84 in bold), Baloo Bhaijaan 2 bold 0.845. The
+   overrides are the web fonts' own ascent and descent divided by size-adjust. Arabic letters only, so Latin text is untouched. */
+@font-face {
+  font-family: "IBM Plex Sans Arabic Fallback";
+  src: local("Tahoma");
+  font-weight: 400;
+  size-adjust: 89%;
+  ascent-override: 121.9%;
+  descent-override: 46.6%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic Fallback";
+  src: local("Tahoma Bold"), local("Tahoma-Bold");
+  font-weight: 700;
+  size-adjust: 84%;
+  ascent-override: 129.2%;
+  descent-override: 49.4%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Baloo Bhaijaan 2 Fallback";
+  src: local("Tahoma Bold"), local("Tahoma-Bold");
+  font-weight: 600 700;
+  size-adjust: 84.5%;
+  ascent-override: 127.8%;
+  descent-override: 74.8%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
 }
 
 .dark {
@@ -186,6 +221,11 @@ html[lang="ar"] {
 
 [data-file-type="epub"] {
   --file-color: var(--type-epub);
+}
+
+/* A changelog release of tools that belong to no file type (video, AI). */
+[data-file-type="tools"] {
+  --file-color: var(--type-text);
 }
 
 @theme inline {
@@ -352,16 +392,21 @@ html {
 
 /* A page heading focused after moving to it in the app (App.tsx focusNewPageHeading) is a starting point, not a control: no ring. */
 h1[tabindex="-1"]:focus { outline: none; }
+/* The same for a viewer's main area focused after a file opens, and the tool area focused after a file is chosen. */
+#file-page main[tabindex="-1"]:focus,
+#tool-workspace:focus { outline: none; }
+/* The tool pages' video player shows the site's focus ring, drawn inside it because its rounded card clips anything outside. */
+#tool-video-player:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 
 /* On touch screens every control can be tapped across at least 44 x 44 px while it keeps its drawn size: an invisible ::before
    (::after is the tooltip) grows the hit area. Where controls sit closer than that, the later one takes the shared edge, so a
    tap on any control's middle still lands on it. inset, not transform: the reduced-motion rule turns transforms off. */
 @media (pointer: coarse) {
-  :where(button, [role="button"], [role="tab"], summary, a.tbtn, #brand-home-link, #changelog-brand-link, #banner-changelog-link-compact, #language-switch-link, #changelog-home-link, [id^="footer-link-"], [id^="status-link-"], [id^="breadcrumb-link-"], [id^="hub-link-"], [id^="not-found-link-"], [id^="release-"][id*="-try-"]) {
+  :where(button, [role="button"], [role="tab"], summary, a.tbtn, #brand-home-link, #changelog-brand-link, #banner-changelog-link-compact, #language-switch-link, #changelog-home-link, #not-found-home-link, #page-proof-link, [id^="footer-link-"], [id^="status-link-"], [id^="breadcrumb-link-"], [id^="hub-link-"], [id^="not-found-link-"], [id^="release-"][id*="-try-"], [id^="tool-card-link-"], [id^="format-video-link-"], #info-sections li > [id^="info-link-"]) {
     position: relative;
   }
 
-  :where(button, [role="button"], [role="tab"], summary, a.tbtn, #brand-home-link, #changelog-brand-link, #banner-changelog-link-compact, #language-switch-link, #changelog-home-link, [id^="footer-link-"], [id^="status-link-"], [id^="breadcrumb-link-"], [id^="hub-link-"], [id^="not-found-link-"], [id^="release-"][id*="-try-"]):not(#txt-workbench .ib[aria-haspopup], #txt-workbench #bottom-bar button)::before {
+  :where(button, [role="button"], [role="tab"], summary, a.tbtn, #brand-home-link, #changelog-brand-link, #banner-changelog-link-compact, #language-switch-link, #changelog-home-link, #not-found-home-link, #page-proof-link, [id^="footer-link-"], [id^="status-link-"], [id^="breadcrumb-link-"], [id^="hub-link-"], [id^="not-found-link-"], [id^="release-"][id*="-try-"], [id^="tool-card-link-"], [id^="format-video-link-"], #info-sections li > [id^="info-link-"]):not(#txt-workbench .ib[aria-haspopup], #txt-workbench #bottom-bar button)::before {
     content: "";
     position: absolute;
     inset-block: min(0px, (100% - 44px) / 2);
@@ -386,10 +431,13 @@ h1[tabindex="-1"]:focus { outline: none; }
 /* ---- Toy Blocks: the home, format and landing pages (src/pages/HomePage.tsx). ---- */
 
 /* The Toy Blocks type on every page, Arabic included (Baloo Bhaijaan 2 and Plex Arabic carry the Arabic letters). */
-:root,
-html[lang="ar"] {
+:root {
   --font-display: "Fredoka", "Baloo Bhaijaan 2", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
   --font-body: "Nunito Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html[lang="ar"] {
+  --font-display: "Fredoka", "Baloo Bhaijaan 2", "Baloo Bhaijaan 2 Fallback", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body: "Nunito Sans", "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 body {
@@ -445,8 +493,8 @@ body {
 }
 
 html[lang="ar"] .toy-page {
-  --font-display: "Baloo Bhaijaan 2", "Fredoka", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans Arabic", "Nunito Sans", system-ui, sans-serif;
+  --font-display: "Baloo Bhaijaan 2", "Baloo Bhaijaan 2 Fallback", "Fredoka", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback", "Nunito Sans", system-ui, sans-serif;
 }
 
 .toy-page :focus-visible {

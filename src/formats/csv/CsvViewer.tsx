@@ -1001,10 +1001,22 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
     const top = anchorBox.bottom + 6 + height > window.innerHeight - 8 ? Math.max(8, anchorBox.top - height - 6) : anchorBox.bottom + 6
     element.style.left = `${left}px`
     element.style.top = `${top}px`
-    element.querySelector<HTMLElement>('input,select,button')?.focus({ preventScroll: true })
+    const firstField = popover.kind === 'find' ? element.querySelector<HTMLElement>('#find-input') : element.querySelector<HTMLElement>('input,select,button')
+    firstField?.focus({ preventScroll: true })
   }, [popover, isNarrow])
 
+  // When a popover closes and its contents took the focus with them, focus goes back to the control that opened it
+  // (before a dialog opened from the popover takes it, so the dialog returns it there too).
+  const popoverOpenerRef = useRef<HTMLElement | null>(null)
+  useLayoutEffect(() => {
+    if (popover) return
+    const opener = popoverOpenerRef.current
+    popoverOpenerRef.current = null
+    if (opener?.isConnected && (document.activeElement === document.body || !document.activeElement)) opener.focus({ preventScroll: true })
+  }, [popover])
+
   function openPopover(kind: PopoverKind, anchor: HTMLElement | null, extra: Partial<Popover> = {}) {
+    if (!popover && document.activeElement instanceof HTMLElement && document.activeElement !== document.body) popoverOpenerRef.current = document.activeElement
     setPopover({ kind, anchor, ...extra })
   }
 
@@ -1937,22 +1949,23 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
               </button>
             </div>
           ))}
-          <select
-            id="sort-key-select-new"
-            aria-label={t('csv.wb.addSortLevel')}
-            style={{ width: '100%' }}
-            value=""
-            onChange={(event) => event.target.value !== '' && setSortLevels((current) => [...current, { columnId: Number(event.target.value), direction: 'asc' }])}
-          >
-            <option value="">{t('csv.wb.thenBy')}</option>
-            {displayColumnIds
-              .filter((columnId) => !sortLevels.some((level) => level.columnId === columnId))
-              .map((columnId) => (
-                <option key={columnId} value={columnId}>
-                  {nameOf(columnId)}
-                </option>
-              ))}
-          </select>
+          <label className="field">
+            {t('csv.wb.addSortLevel')}
+            <select
+              id="sort-key-select-new"
+              value=""
+              onChange={(event) => event.target.value !== '' && setSortLevels((current) => [...current, { columnId: Number(event.target.value), direction: 'asc' }])}
+            >
+              <option value="">{t('csv.wb.thenBy')}</option>
+              {displayColumnIds
+                .filter((columnId) => !sortLevels.some((level) => level.columnId === columnId))
+                .map((columnId) => (
+                  <option key={columnId} value={columnId}>
+                    {nameOf(columnId)}
+                  </option>
+                ))}
+            </select>
+          </label>
         </div>
         <div className="pop-actions">
           <button
@@ -2035,17 +2048,19 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
           ))}
         </div>
         <div className="pop-actions">
-          <label className="toggle-row" htmlFor="freeze-count-select" style={{ height: 'auto' }}>
-            <Icon name="pin" size="sm" />
-            {t('csv.wb.freezeFirst')}
+          <label className="field">
+            <span className="toggle-row" style={{ height: 'auto' }}>
+              <Icon name="pin" size="sm" />
+              {t('csv.wb.freezeFirst')}
+            </span>
+            <select id="freeze-count-select" value={frozenCount} onChange={(event) => setFrozenCount(Number(event.target.value))}>
+              {[0, 1, 2, 3, 4].map((count) => (
+                <option key={count} value={count}>
+                  {tp('csv.wb.columnCount', count)}
+                </option>
+              ))}
+            </select>
           </label>
-          <select id="freeze-count-select" value={frozenCount} onChange={(event) => setFrozenCount(Number(event.target.value))}>
-            {[0, 1, 2, 3, 4].map((count) => (
-              <option key={count} value={count}>
-                {tp('csv.wb.columnCount', count)}
-              </option>
-            ))}
-          </select>
           <span className="spacer" />
           <span className="small-note">{t('csv.wb.dragHeaders')}</span>
         </div>
@@ -2299,7 +2314,8 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
 
   function renderGroupBody() {
     if (groupByColumnId === null) return <div className="empty-note">{t('csv.wb.nothingToGroup')}</div>
-    const decimals = groupAggregate === 'count' ? 0 : 2
+    const shownValues = pivotTable && groupAcrossColumnId !== null ? pivotTable.cells.flat() : groupTotals.map((group) => group.value)
+    const decimals = shownValues.every((value) => value === null || Number.isInteger(value)) ? 0 : 2
     const tallest = Math.max(1, ...groupTotals.map((group) => group.value))
     const width = 320
     const labelWidth = 92
@@ -2526,7 +2542,7 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
       </>
     ) : (
       <>
-        <span className="prof-name">{t('csv.wb.overview')}</span>
+        <span className="prof-name ui-label">{t('csv.wb.overview')}</span>
         <span>{t('csv.wb.rowsAndColumns', { rows: tp('csv.rowCount', totalRowCount), columns: tp('csv.columnCount', displayColumnIds.length) })}</span>
       </>
     )
@@ -2578,7 +2594,7 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
           </span>
           <h1 className="page-title">{t('csv.wb.title')}</h1>
         </button>
-        <button className="file-chip" id="open-menu-button" type="button" aria-haspopup="menu" aria-label={t('csv.wb.fileChipLabel', { name: fileName })} onClick={(event) => openPopover('file', event.currentTarget)}>
+        <button className="file-chip" id="open-menu-button" aria-expanded={popover?.anchor?.id === 'open-menu-button'} type="button" aria-haspopup="menu" aria-label={t('csv.wb.fileChipLabel', { name: fileName })} onClick={(event) => openPopover('file', event.currentTarget)}>
           <Icon name="file" size="sm" />
           <span className="fname" dir="auto">
             {fileName}
@@ -2594,7 +2610,7 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
           {t('csv.wb.privacy')}
         </span>
         <span className="spacer" />
-        <button className="btn" id="convert-button" type="button" aria-haspopup="menu" aria-label={t('convert.menuHeading')} disabled={!readableCsv} onClick={(event) => openPopover('convert', event.currentTarget)}>
+        <button className="btn" id="convert-button" aria-expanded={popover?.anchor?.id === 'convert-button'} type="button" aria-haspopup="menu" aria-label={t('convert.menuHeading')} disabled={!readableCsv} onClick={(event) => openPopover('convert', event.currentTarget)}>
           <Icon name="convert" />
           <span className="desk-only">{t('convert.menuHeading')}</span>
           <Icon name="down" size="xs" />
@@ -2699,13 +2715,15 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
           <span id="search-count">{deferredSearchText ? tp('csv.wb.rowCount', shownRowCount) : ''}</span>
           <kbd className="desk-only">/</kbd>
         </label>
-        <button className="btn icon phone-only" id="mobile-find-button" type="button" aria-label={t('find.label')} onClick={(event) => openPopover('find', event.currentTarget)}>
+        <button className="btn icon phone-only" id="mobile-find-button" aria-expanded={popover?.anchor?.id === 'mobile-find-button'} aria-haspopup="dialog" type="button" aria-label={t('find.label')} onClick={(event) => openPopover('find', event.currentTarget)}>
           <Icon name="replace" />
         </button>
         <div className="cmd-group">
           <button
             className={`btn${filters.length ? ' on' : ''}`}
             id="filter-button"
+            aria-expanded={popover?.anchor?.id === 'filter-button'}
+            aria-haspopup="dialog"
             type="button"
             disabled={!readableCsv}
             onClick={(event) => {
@@ -2722,31 +2740,31 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
               </span>
             )}
           </button>
-          <button className={`btn${sortLevels.length ? ' on' : ''}`} id="sort-button" type="button" disabled={!readableCsv} onClick={(event) => openPopover('sort', event.currentTarget)}>
+          <button className={`btn${sortLevels.length ? ' on' : ''}`} id="sort-button" aria-expanded={popover?.anchor?.id === 'sort-button'} aria-haspopup="dialog" type="button" disabled={!readableCsv} onClick={(event) => openPopover('sort', event.currentTarget)}>
             <Icon name="sort" />
             {t('csv.wb.sort')}
           </button>
-          <button className="btn" id="columns-button" type="button" disabled={!readableCsv} onClick={(event) => openPopover('columns', event.currentTarget)}>
+          <button className="btn" id="columns-button" aria-expanded={popover?.anchor?.id === 'columns-button'} aria-haspopup="dialog" type="button" disabled={!readableCsv} onClick={(event) => openPopover('columns', event.currentTarget)}>
             <Icon name="columns" />
             {t('csv.wb.columns')}
           </button>
-          <button className="btn" id="group-by-button" type="button" disabled={!readableCsv} onClick={() => showDockTab('group')}>
+          <button className="btn" id="group-by-button" type="button" aria-pressed={isDockOpen && dockTab === 'group'} disabled={!readableCsv} onClick={() => (isDockOpen && dockTab === 'group' ? setIsDockOpen(false) : showDockTab('group'))}>
             <Icon name="group" />
             {t('csv.wb.groupBy')}
           </button>
         </div>
         <span className="vsep" />
         <div className="cmd-group">
-          <button className="btn" id="clean-menu-button" type="button" aria-haspopup="menu" disabled={!readableCsv} onClick={(event) => openPopover('clean', event.currentTarget)}>
+          <button className="btn" id="clean-menu-button" aria-expanded={popover?.anchor?.id === 'clean-menu-button'} type="button" aria-haspopup="menu" disabled={!readableCsv} onClick={(event) => openPopover('clean', event.currentTarget)}>
             <Icon name="wand" />
             {t('csv.wb.cleanUp')}
             <Icon name="down" className="caret" />
           </button>
-          <button className="btn" id="find-replace-button" type="button" disabled={!readableCsv} onClick={(event) => openPopover('find', event.currentTarget)}>
+          <button className="btn" id="find-replace-button" aria-expanded={popover?.anchor?.id === 'find-replace-button'} aria-haspopup="dialog" type="button" disabled={!readableCsv} onClick={(event) => openPopover('find', event.currentTarget)}>
             <Icon name="replace" />
             {t('csv.wb.findReplace')}
           </button>
-          <button className="btn" id="more-menu-button" type="button" aria-haspopup="menu" disabled={!readableCsv} onClick={(event) => openPopover('more', event.currentTarget)}>
+          <button className="btn" id="more-menu-button" aria-expanded={popover?.anchor?.id === 'more-menu-button'} type="button" aria-haspopup="menu" disabled={!readableCsv} onClick={(event) => openPopover('more', event.currentTarget)}>
             <Icon name="more" />
             {t('csv.wb.more')}
             <Icon name="down" className="caret" />
@@ -2759,66 +2777,65 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
         </button>
       </nav>
 
-      {hasActiveCell && (
-        <div id="value-bar">
-          <input
-            id="cell-address-input"
-            aria-label={t('csv.wb.cellAddress')}
-            key={activeCellAddress}
-            defaultValue={activeCellAddress}
-            dir="ltr"
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') {
-                event.preventDefault()
-                goToRow(event.currentTarget.value)
-              }
-            }}
-          />
-          <span className="vb-col" id="value-bar-column">
-            <span className="mono" style={{ color: 'var(--text)' }} dir="auto">
-              {activeCellName}
-            </span>
-            <span className="tb">{t(COLUMN_TYPE_LABEL_KEYS[typeOf(activeColumnId)])}</span>
+      <div id="value-bar">
+        <input
+          id="cell-address-input"
+          aria-label={t('csv.wb.cellAddress')}
+          key={activeCellAddress}
+          defaultValue={activeCellAddress}
+          dir="ltr"
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
+              event.preventDefault()
+              goToRow(event.currentTarget.value)
+            }
+          }}
+        />
+        <span className="vb-col" id="value-bar-column">
+          <span className="mono" style={{ color: 'var(--text)' }} dir="auto">
+            {activeCellName}
           </span>
-          <span className="fx" aria-hidden="true">
-            fx
-          </span>
-          <input
-            id="cell-value-input"
-            aria-label={t('csv.wb.cellValue')}
-            autoComplete="off"
-            dir="auto"
-            value={valueDraft ?? activeCellText}
-            onChange={(event) => setValueDraft(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') {
-                event.preventDefault()
-                if (valueDraft !== null) commitCell(activeRowId, activeColumnId, valueDraft)
-                setValueDraft(null)
-                gridRef.current?.focus()
-              } else if (event.key === 'Escape') {
-                setValueDraft(null)
-                gridRef.current?.focus()
-              }
-            }}
-            onBlur={() => {
-              if (valueDraft !== null) commitCell(activeRowId, activeColumnId, valueDraft)
+          {hasActiveCell && <span className="tb">{t(COLUMN_TYPE_LABEL_KEYS[typeOf(activeColumnId)])}</span>}
+        </span>
+        <span className="fx" aria-hidden="true">
+          fx
+        </span>
+        <input
+          id="cell-value-input"
+          aria-label={t('csv.wb.cellValue')}
+          autoComplete="off"
+          dir="auto"
+          disabled={!hasActiveCell}
+          value={valueDraft ?? activeCellText}
+          onChange={(event) => setValueDraft(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
+              event.preventDefault()
+              if (valueDraft !== null && hasActiveCell) commitCell(activeRowId, activeColumnId, valueDraft)
               setValueDraft(null)
-            }}
-          />
-          <span className="vb-note" id="value-bar-note">
-            {edits.cells.has(cellKey(activeRowId, activeColumnId)) ? (
-              <>
-                <b>{t('csv.wb.edited')}</b> · {t('csv.wb.was', { text: getOriginalCellText(rows, activeRowId, activeColumnId) || t('csv.wb.emptyValue') })}
-              </>
-            ) : isMissing(activeRowId, activeColumnId) ? (
-              t('csv.wb.missingField')
-            ) : (
-              t('csv.wb.enterToSave')
-            )}
-          </span>
-        </div>
-      )}
+              gridRef.current?.focus()
+            } else if (event.key === 'Escape') {
+              setValueDraft(null)
+              gridRef.current?.focus()
+            }
+          }}
+          onBlur={() => {
+            if (valueDraft !== null && hasActiveCell) commitCell(activeRowId, activeColumnId, valueDraft)
+            setValueDraft(null)
+          }}
+        />
+        <span className="vb-note" id="value-bar-note">
+          {!hasActiveCell ? null : edits.cells.has(cellKey(activeRowId, activeColumnId)) ? (
+            <>
+              <b>{t('csv.wb.edited')}</b> · {t('csv.wb.was', { text: getOriginalCellText(rows, activeRowId, activeColumnId) || t('csv.wb.emptyValue') })}
+            </>
+          ) : isMissing(activeRowId, activeColumnId) ? (
+            t('csv.wb.missingField')
+          ) : valueDraft !== null || editingCell ? (
+            t('csv.wb.enterToSave')
+          ) : null}
+        </span>
+      </div>
 
       {(filters.length > 0 || sortLevels.length > 0) && (
         <div id="chips-bar" aria-label={t('csv.wb.activeFilters')}>
@@ -2845,7 +2862,7 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
             )
           })}
           {filters.length > 0 && (
-            <button className="chip-add" id="add-filter-button" type="button" onClick={(event) => openPopover('filterPick', event.currentTarget)}>
+            <button className="chip-add" id="add-filter-button" aria-expanded={popover?.anchor?.id === 'add-filter-button'} aria-haspopup="dialog" type="button" onClick={(event) => openPopover('filterPick', event.currentTarget)}>
               <Icon name="plus" size="xs" />
               {t('csv.wb.addFilter')}
             </button>
@@ -3119,7 +3136,7 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
             <span className="sb-sep" />
           </>
         )}
-        <button className="sb" id="status-delimiter-button" type="button" title={t('csv.wb.readingMenu')} onClick={(event) => openPopover('reading', event.currentTarget)}>
+        <button className="sb" id="status-delimiter-button" aria-expanded={popover?.anchor?.id === 'status-delimiter-button'} aria-haspopup="dialog" type="button" title={t('csv.wb.readingMenu')} onClick={(event) => openPopover('reading', event.currentTarget)}>
           {statusDelimiter} · {statusEncoding} · {statusLineEnding}
         </button>
         <span className="sb-sep" />
@@ -3166,6 +3183,8 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
         <button
           className="ab"
           id="mobile-filter-button"
+          aria-expanded={popover?.anchor?.id === 'mobile-filter-button'}
+          aria-haspopup="dialog"
           type="button"
           onClick={(event) => {
             const position = selectedColumnId === null ? -1 : shownColumnIds.indexOf(selectedColumnId)
@@ -3181,19 +3200,19 @@ export default function CsvViewer({ openedFile, session: untypedSession, confirm
             </span>
           )}
         </button>
-        <button className="ab" id="mobile-sort-button" type="button" onClick={(event) => openPopover('sort', event.currentTarget)}>
+        <button className="ab" id="mobile-sort-button" aria-expanded={popover?.anchor?.id === 'mobile-sort-button'} aria-haspopup="dialog" type="button" onClick={(event) => openPopover('sort', event.currentTarget)}>
           <Icon name="sort" />
           {t('csv.wb.sort')}
         </button>
-        <button className="ab" id="mobile-columns-button" type="button" onClick={(event) => openPopover('columns', event.currentTarget)}>
+        <button className="ab" id="mobile-columns-button" aria-expanded={popover?.anchor?.id === 'mobile-columns-button'} aria-haspopup="dialog" type="button" onClick={(event) => openPopover('columns', event.currentTarget)}>
           <Icon name="columns" />
           {t('csv.wb.columns')}
         </button>
-        <button className="ab" id="mobile-clean-button" type="button" onClick={(event) => openPopover('clean', event.currentTarget)}>
+        <button className="ab" id="mobile-clean-button" aria-expanded={popover?.anchor?.id === 'mobile-clean-button'} aria-haspopup="menu" type="button" onClick={(event) => openPopover('clean', event.currentTarget)}>
           <Icon name="wand" />
           {t('csv.wb.cleanUp')}
         </button>
-        <button className="ab" id="mobile-more-button" type="button" onClick={(event) => openPopover('more', event.currentTarget)}>
+        <button className="ab" id="mobile-more-button" aria-expanded={popover?.anchor?.id === 'mobile-more-button'} aria-haspopup="menu" type="button" onClick={(event) => openPopover('more', event.currentTarget)}>
           <Icon name="more" />
           {t('csv.wb.more')}
         </button>

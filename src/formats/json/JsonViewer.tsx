@@ -1,4 +1,4 @@
-import { Suspense, lazy, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import { MiniFormatIcon, Wordmark, uiIconShapes } from '../../components/KitIcon'
 import type { UiIconName } from '../../components/KitIcon'
@@ -484,6 +484,15 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
     document.addEventListener('fullscreenchange', showFullscreenState)
     return () => document.removeEventListener('fullscreenchange', showFullscreenState)
   }, [])
+
+  // A menu that closes with the focus inside it (a choice was made, or Escape) gives the focus back to its button, so it isn't lost
+  // and a dialog opened from the menu returns there when it closes. Before paint and before the dialog's own effect opens it.
+  const lastOpenMenuRef = useRef(openMenu)
+  useLayoutEffect(() => {
+    const closedMenu = lastOpenMenuRef.current
+    lastOpenMenuRef.current = openMenu
+    if (closedMenu !== null && openMenu === null && document.activeElement === document.body) document.getElementById(`${closedMenu}-button`)?.focus()
+  }, [openMenu])
 
   // A click outside a menu or the query closes it.
   useEffect(() => {
@@ -1346,10 +1355,10 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
           <span className="field">
             <input id="replace-input" dir="ltr" placeholder={t('find.replaceWith')} aria-label={t('find.replaceWith')} value={replaceText} onChange={(event) => setReplaceText(event.target.value)} />
           </span>
-          <button className="btn sm outline" type="button" id="replace-button" disabled={findText === ''} onClick={replaceNextInText}>
+          <button className="btn sm outline" type="button" id="replace-button" disabled={findText === ''} title={findText === '' ? t('disabled.typeToFind') : undefined} onClick={replaceNextInText}>
             {t('find.replace')}
           </button>
-          <button className="btn sm outline" type="button" id="replace-all-button" disabled={findText === ''} onClick={replaceAllInText}>
+          <button className="btn sm outline" type="button" id="replace-all-button" disabled={findText === ''} title={findText === '' ? t('disabled.typeToFind') : undefined} onClick={replaceAllInText}>
             {t('find.replaceAll')}
           </button>
         </div>
@@ -2137,7 +2146,7 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
       <WorkbenchDialog id="json-dialog" titleId="json-dialog-title" isOpen={openDialog !== null} onClose={() => setOpenDialog(null)}>
         {openDialog && (
           <div className="jdlg">
-            <div className="jdlg-head">
+            <div className="dlg-head">
               <h2 id="json-dialog-title">
                 {openDialog.kind === 'repair' ? t('json.repair.previewTitle') : openDialog.kind === 'empties' ? t('json.empties.menu') : openDialog.kind === 'url' ? t('json.url.menu') : openDialog.title}
               </h2>
@@ -2147,18 +2156,20 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
             </div>
             {openDialog.kind === 'repair' && (
               <>
-                <p className="jdlg-note">{describeRepairFixes(openDialog.fixes, locale)}</p>
-                <div className="jdlg-diff" id="repair-preview" dir="ltr">
-                  {openDialog.changes.map((change, position) => (
-                    <div key={position} className={`dl ${change.kind}`}>
-                      <span className="ln">{change.lineNumber}</span>
-                      <span className="sg">{change.kind === 'added' ? '+' : '−'}</span>
-                      {change.text}
-                    </div>
-                  ))}
+                <div className="dlg-body">
+                  <p className="jdlg-note">{describeRepairFixes(openDialog.fixes, locale)}</p>
+                  <div className="jdlg-diff" id="repair-preview" dir="ltr">
+                    {openDialog.changes.map((change, position) => (
+                      <div key={position} className={`dl ${change.kind}`}>
+                        <span className="ln">{change.lineNumber}</span>
+                        <span className="sg">{change.kind === 'added' ? '+' : '−'}</span>
+                        {change.text}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="jdlg-foot">
-                  <button className="btn" type="button" id="repair-cancel-button" onClick={() => setOpenDialog(null)}>
+                <div className="dlg-foot">
+                  <button className="btn outline" type="button" id="repair-cancel-button" onClick={() => setOpenDialog(null)}>
                     {t('json.dialog.cancel')}
                   </button>
                   <button className="btn primary" type="button" id="repair-apply-button" onClick={() => void applyRepair(openDialog.repairedText, openDialog.fixes)}>
@@ -2169,15 +2180,17 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
             )}
             {openDialog.kind === 'empties' && (
               <>
-                {(['nulls', 'emptyStrings', 'emptyObjects', 'emptyArrays'] as const).map((kind) => (
-                  <label key={kind} className="jdlg-check">
-                    <input type="checkbox" id={`empties-${kind}-checkbox`} checked={emptyKinds[kind]} onChange={(event) => setEmptyKinds({ ...emptyKinds, [kind]: event.target.checked })} />
-                    {t(`json.empties.${kind}` as MessageKey)}
-                  </label>
-                ))}
-                <p className="jdlg-note">{root !== null && tp('json.empties.preview', withoutEmptyValues(root, emptyKinds).removedCount)}</p>
-                <div className="jdlg-foot">
-                  <button className="btn" type="button" id="empties-cancel-button" onClick={() => setOpenDialog(null)}>
+                <div className="dlg-body">
+                  {(['nulls', 'emptyStrings', 'emptyObjects', 'emptyArrays'] as const).map((kind) => (
+                    <label key={kind} className="jdlg-check">
+                      <input type="checkbox" id={`empties-${kind}-checkbox`} checked={emptyKinds[kind]} onChange={(event) => setEmptyKinds({ ...emptyKinds, [kind]: event.target.checked })} />
+                      {t(`json.empties.${kind}` as MessageKey)}
+                    </label>
+                  ))}
+                  <p className="jdlg-note">{root !== null && tp('json.empties.preview', withoutEmptyValues(root, emptyKinds).removedCount)}</p>
+                </div>
+                <div className="dlg-foot">
+                  <button className="btn outline" type="button" id="empties-cancel-button" onClick={() => setOpenDialog(null)}>
                     {t('json.dialog.cancel')}
                   </button>
                   <button className="btn primary" type="button" id="empties-apply-button" onClick={() => void removeEmptyValues()}>
@@ -2188,11 +2201,13 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
             )}
             {openDialog.kind === 'text' && (
               <>
-                <pre className="jdlg-text" id="converted-text" dir="ltr">
-                  {openDialog.text}
-                </pre>
-                <div className="jdlg-foot">
-                  <button className="btn" type="button" id="converted-copy-button" onClick={() => void copyText(openDialog.text, t('json.convert.copied'))}>
+                <div className="dlg-body">
+                  <pre className="jdlg-text" id="converted-text" dir="ltr">
+                    {openDialog.text}
+                  </pre>
+                </div>
+                <div className="dlg-foot">
+                  <button className="btn outline" type="button" id="converted-copy-button" onClick={() => void copyText(openDialog.text, t('json.convert.copied'))}>
                     {t('json.convert.copy')}
                   </button>
                   <button className="btn primary" type="button" id="converted-download-button" onClick={() => downloadTextFile(openDialog.fileName, openDialog.text, openDialog.mimeType)}>
@@ -2208,6 +2223,7 @@ export default function JsonViewer({ openedFile, session: untypedSession, onOpen
                     setOpenDialog(null)
                     onOpenFile(file)
                   }}
+                  onCancel={() => setOpenDialog(null)}
                 />
               </Suspense>
             )}
