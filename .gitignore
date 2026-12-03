@@ -25,6 +25,7 @@ dist-ssr
 /.agents
 /test-files
 /.claude
+/docs/design
 /.config
 CLAUDE.md
 DECISIONS.md
