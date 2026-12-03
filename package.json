@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node --experimental-strip-types scripts/build-static-pages.mjs",
     "lint": "oxlint --ignore-pattern public/models",
     "og:images": "node --experimental-strip-types scripts/generate-og-images.mjs",
+    "seo:check": "node scripts/seo-check.mjs",
     "preview": "vite preview",
     "test:privacy": "npm run build && node scripts/test-whats-new.mjs",
     "test:unit": "node --experimental-strip-types --test scripts/test-mask-data.mjs"
