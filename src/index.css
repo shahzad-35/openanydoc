@@ -1075,7 +1075,13 @@ html[lang="ar"] .type-h2 {
     to { opacity: 1; transform: none; }
   }
 
+  @keyframes recent-file-in {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: none; }
+  }
+
   .demo-viewer { animation: demo-viewer-in 360ms var(--ease-spring) both; }
+  .recent-file-in { animation: recent-file-in 240ms ease-out both; }
   /* The one page-load moment: the hero settles in, line by line, then the stage fades in. */
   .hero-in { animation: hero-in 500ms ease-out both; }
   .demo-stage.hero-in { animation-name: hero-stage-in; }
@@ -1086,6 +1092,15 @@ html[lang="ar"] .type-h2 {
 }
 
 }
+
+/* Height of the home page's recent files panel before it is drawn (src/components/home/RecentFiles.tsx): mt-2 (0.5rem) + border-2 (4px) + p-2 (1rem) + header h-11 (2.75rem) + list mt-1 (0.25rem) + N rows of h-14 (3.5rem). Keep in step with those classes. */
+#recent-files-slot:not(:empty),
+html[data-recent-files] #recent-files-slot { display: flow-root; }
+html[data-recent-files="1"] #recent-files-slot { min-height: calc(4.5rem + 4px + 1 * 3.5rem); }
+html[data-recent-files="2"] #recent-files-slot { min-height: calc(4.5rem + 4px + 2 * 3.5rem); }
+html[data-recent-files="3"] #recent-files-slot { min-height: calc(4.5rem + 4px + 3 * 3.5rem); }
+html[data-recent-files="4"] #recent-files-slot { min-height: calc(4.5rem + 4px + 4 * 3.5rem); }
+html[data-recent-files="5"] #recent-files-slot { min-height: calc(4.5rem + 4px + 5 * 3.5rem); }
 
 /* "Open from a URL" (src/formats/json/JsonUrlLoader.tsx), on the JSON tool pages and in the JSON file page's dialog. */
 .url-loader {

@@ -6,11 +6,13 @@ import SiteFooter, { PageLink } from '../components/SiteFooter'
 import SiteNav from '../components/SiteNav'
 import WhatsNewBanner from '../components/WhatsNewBanner'
 import DemoStage from '../components/home/DemoStage'
+import RecentFiles from '../components/home/RecentFiles'
 import { FaqSection, FormatGrid, GoalCards, PrivacyContrast, StatsRow } from '../components/home/HomeSections'
 import { Wordmark } from '../components/KitIcon'
 import { useIsMacKeyboard } from '../components/home/ShortcutTabs'
 import { LOCALES, localizePath, useT } from '../i18n'
 import { REPOSITORY_URL, SITE_ORIGIN, getShareImage, openGraphLocales, pageSeo } from '../seo'
+import { rememberOpenedFile, useRecentFiles } from '../recentFiles'
 import { useFileIntake } from '../useFileIntake'
 import { VIDEO_FILES } from '../tools/registry'
 import { supportedExtensions, viewers } from '../viewers'
@@ -96,8 +98,10 @@ export default function HomePage({
     onFileLoaded,
     handoffFile,
     onHandoffConsumed,
+    rememberOpenedFile,
     onVideoFile: (file) => onOpenInViewer(file, localizePath(locale, '/video-player')),
   })
+  const hasRecentFiles = useRecentFiles().entries.length > 0
   const seo = pageSeo[locale]['/']
   usePageHead('/', seo.title, seo.description)
 
@@ -131,7 +135,8 @@ export default function HomePage({
         </button>
       </header>
 
-      {!isBannerDismissed && <WhatsNewBanner onNavigate={onNavigate} onDismiss={onDismissBanner} />}
+      {/* Someone with recent files has already used the viewers, and on a phone the floating card would cover the list. */}
+      {!isBannerDismissed && !hasRecentFiles && <WhatsNewBanner onNavigate={onNavigate} onDismiss={onDismissBanner} />}
 
       <main id="main" className="mx-auto max-w-[1120px] px-5 pb-24">
         <section id="hero" className="pt-10 md:pt-16">
@@ -157,6 +162,9 @@ export default function HomePage({
                 showExtensions={false}
                 pasteHint={t('hero.pasteHint', { shortcut: isMac ? '⌘' : 'Ctrl' })}
               />
+              <div id="recent-files-slot">
+                <RecentFiles intake={intake} />
+              </div>
             </div>
             <nav id="hero-quick-links" aria-label={t('hero.quickLinks')} className="hero-in mt-5">
               <ul className="flex flex-wrap justify-center gap-2">

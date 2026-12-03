@@ -98,7 +98,16 @@ type FileIntakeOptions = {
   pageMaxFileBytes?: number
   // The home page hands a video to the video player unread (a video can be gigabytes; the player reads it itself).
   onVideoFile?: (file: File) => void
+  // The home page's recent files: called with every file from the chooser, a drop, a handoff or openRememberedFile once it has been
+  // read (never a sample or pasted text). `handle` is the browser's permission to open the file again, where the browser gives one.
+  rememberOpenedFile?: (file: File, handle: FileSystemFileHandle | null) => void
 }
+
+type PickerWindow = Window & { showOpenFilePicker?: (options: { types: { description: string; accept: Record<string, string[]> }[] }) => Promise<FileSystemFileHandle[]> }
+type DroppedItem = DataTransferItem & { getAsFileSystemHandle?: () => Promise<FileSystemHandle | null> }
+type LoadOptions = { remember?: boolean; handle?: FileSystemFileHandle | null }
+// 'gone': a remembered file the browser can no longer read (moved, deleted or locked), reported to the caller instead of a toast.
+export type LoadResult = 'done' | 'gone'
 
 // A file whose type another viewer opens: shown as an offer to open it there instead of as an error.
 export type RedirectSuggestion = { viewer: Viewer; file: File }
@@ -115,7 +124,7 @@ export function getLargeFileWarning(file: File, locale: Locale) {
 }
 
 // Everything a drop zone needs, with no markup of its own, so each layout can build its own UI.
-export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = true, handoffFile = null, onHandoffConsumed, allowsSeveralFiles = false, acceptsComingSoonFormats = false, pageMaxFileBytes, onVideoFile }: FileIntakeOptions) {
+export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = true, handoffFile = null, onHandoffConsumed, allowsSeveralFiles = false, acceptsComingSoonFormats = false, pageMaxFileBytes, onVideoFile, rememberOpenedFile }: FileIntakeOptions) {
   const { locale, t } = useT()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   // The grey line under an error toast, for the rejection that can say what to do instead.
@@ -142,7 +151,7 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
     return acceptedExtensions.some((extension) => lowerCaseFileName.endsWith(extension))
   }
 
-  async function loadFile(file: File) {
+  async function loadFile(file: File, { remember = false, handle = null }: LoadOptions = {}, reportsGoneFile = false): Promise<LoadResult> {
     setAttemptCount((count) => count + 1)
     setErrorMessage(null)
     setErrorDetail(null)
@@ -154,24 +163,24 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
     const droppedViewer = findViewerForFileName(file.name)
     if (droppedViewer && getFormatCapabilities(droppedViewer.id)?.isComingSoon && !acceptsComingSoonFormats) {
       setComingSoonViewer(droppedViewer)
-      return
+      return 'done'
     }
 
     // Old binary Word and PowerPoint files cannot be read in the browser; say how to get a .docx or .pptx instead of the generic "cannot open".
     if (file.name.toLowerCase().endsWith('.doc')) {
       setErrorMessage(t('intake.legacyWord'))
       setErrorDetail(t('intake.legacyWordDetail'))
-      return
+      return 'done'
     }
     if (file.name.toLowerCase().endsWith('.ppt')) {
       setErrorMessage(t('intake.legacyPowerPoint'))
       setErrorDetail(t('intake.legacyPowerPointDetail'))
-      return
+      return 'done'
     }
 
     if (onVideoFile && VIDEO_FILES.some((extension) => file.name.toLowerCase().endsWith(extension))) {
       onVideoFile(file)
-      return
+      return 'done'
     }
 
     const maxFileBytes = findFormatForFileName(file.name)?.maxFileBytes ?? pageMaxFileBytes
@@ -179,7 +188,7 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
       const formatLabel = droppedViewer?.label ?? (/\.([^.]+)$/.exec(file.name)?.[1].toUpperCase() ?? '')
       setErrorMessage(t('intake.tooLarge', { size: isolateLeftToRight(formatFileSize(file.size)) }))
       setErrorDetail(t('intake.tooLargeDetail', { format: formatLabel, limit: isolateLeftToRight(`${maxFileBytes / (1024 * 1024)} MB`) }))
-      return
+      return 'done'
     }
 
     if (!hasAcceptedExtension(file.name)) {
@@ -188,13 +197,13 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
       const releasedFormat = otherViewer && findReleasedFormat(otherViewer.id)
       if (releasedFormat) {
         setRedirectSuggestion({ viewer: releasedFormat.viewer, file })
-        return
+        return 'done'
       }
       setErrorMessage(t('intake.cannotOpen'))
       // A page that takes every format (home) names them all; a viewer or tool page names only the files it takes.
       const isEveryFormatAccepted = [...releasedExtensions].every((extension) => acceptedExtensions.includes(extension))
       setErrorDetail(isEveryFormatAccepted ? t('intake.tryThese') : t('intake.pageTakes', { extensions: isolateLeftToRight(choosableExtensions.join(', ')) }))
-      return
+      return 'done'
     }
 
     setLargeFileWarning(getLargeFileWarning(file, locale))
@@ -205,22 +214,25 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
       if (OFFICE_PACKAGE_EXTENSION.test(file.name) && (await unpackedSizeOf(fileContents)) > MAX_UNPACKED_OFFICE_BYTES) {
         setErrorMessage(t('intake.unpacksTooLarge'))
         setErrorDetail(t('intake.unpacksTooLargeDetail'))
-        return
+        return 'done'
       }
+      if (remember) rememberOpenedFile?.(file, handle)
       onFileLoaded(file, fileContents)
-    } catch {
+    } catch (error) {
+      if (reportsGoneFile && error instanceof DOMException && (error.name === 'NotReadableError' || error.name === 'NotFoundError')) return 'gone'
       setErrorMessage(t('intake.readFailed'))
     } finally {
       setIsReading(false)
     }
+    return 'done'
   }
 
-  function openChosenFiles(files: File[]) {
+  function openChosenFiles(files: File[], handle: FileSystemFileHandle | null = null, remember = true) {
     if (files.length === 0) return
     if (allowsSeveralFiles) {
       // One after another, so the files keep the order they were chosen in (a large file would otherwise arrive last).
       void (async () => {
-        for (const file of files) await loadFile(file)
+        for (const file of files) await loadFile(file, { remember })
       })()
       return
     }
@@ -228,7 +240,7 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
       setErrorMessage(t('intake.oneFile'))
       return
     }
-    loadFile(files[0])
+    void loadFile(files[0], { remember, handle })
   }
 
   // Opens the file another page handed over, once (a second run of this effect in development would open it twice).
@@ -237,7 +249,7 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
     if (!handoffFile || handledHandoffRef.current === handoffFile) return
     handledHandoffRef.current = handoffFile
     onHandoffConsumed?.()
-    void loadFile(handoffFile)
+    void loadFile(handoffFile, { remember: true })
     // loadFile and onHandoffConsumed are new functions on every render; the file itself is what starts this.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [handoffFile])
@@ -252,7 +264,7 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
       const pastedFiles = Array.from(event.clipboardData?.files ?? [])
       const pastedText = event.clipboardData?.getData('text/plain') ?? ''
       if (pastedFiles.length > 0) {
-        openChosenFiles(pastedFiles)
+        openChosenFiles(pastedFiles, null, false)
       } else if (pastedText.trim() !== '') {
         // Text that starts like JSON (or any text on the JSON page) opens as JSON; other text as CSV, or as the page's markup format
         // where CSV is not taken (on the home page, which also takes YAML, CSV text once opened as YAML).
@@ -280,7 +292,15 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
     onDrop: (event: DragEvent<HTMLElement>) => {
       event.preventDefault()
       setIsDraggingOver(false)
-      openChosenFiles(Array.from(event.dataTransfer.files))
+      const droppedFiles = Array.from(event.dataTransfer.files)
+      const firstItem = event.dataTransfer.items[0] as DroppedItem | undefined
+      // The handle must be asked for inside the event; it is awaited after.
+      const handlePromise = rememberOpenedFile && droppedFiles.length === 1 && firstItem?.kind === 'file' ? firstItem.getAsFileSystemHandle?.() : undefined
+      if (!handlePromise) {
+        openChosenFiles(droppedFiles)
+        return
+      }
+      void handlePromise.catch(() => null).then((handle) => openChosenFiles(droppedFiles, handle?.kind === 'file' ? (handle as FileSystemFileHandle) : null))
     },
   }
 
@@ -306,6 +326,20 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
     />
   )
 
+  async function openFilePickerWithHandle() {
+    const acceptByMimeType: Record<string, string[]> = {}
+    for (const extension of pickerExtensions) {
+      for (const mimeType of PICKER_MIME_TYPES[extension] ?? ['application/octet-stream']) (acceptByMimeType[mimeType] ??= []).push(extension)
+    }
+    try {
+      const [handle] = await (window as PickerWindow).showOpenFilePicker!({ types: [{ description: t('intake.fileInputLabel', { extensions: choosableExtensions.join(', ') }), accept: acceptByMimeType }] })
+      openChosenFiles([await handle.getFile()], handle)
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return
+      setErrorMessage(t('intake.readFailed'))
+    }
+  }
+
   return {
     acceptsPastedText,
     pastedTextFormats,
@@ -319,10 +353,12 @@ export function useFileIntake({ acceptedExtensions, onFileLoaded, allowPaste = t
     isDraggingOver,
     isReading,
     largeFileWarning,
-    openFilePicker: () => fileInputRef.current?.click(),
+    openFilePicker: () => (rememberOpenedFile && 'showOpenFilePicker' in window ? void openFilePickerWithHandle() : fileInputRef.current?.click()),
     openFiles: openChosenFiles,
     // A sample file ("Try a sample file"), made in memory: it opens like a chosen file.
     openSampleFile: (file: File) => loadFile(file),
+    // A file from the recent files list: read like a chosen one, but a file that is gone resolves 'gone' so the list shows its own message.
+    openRememberedFile: (file: File, handle: FileSystemFileHandle | null) => loadFile(file, { remember: true, handle }, true),
     redirectSuggestion,
   }
 }

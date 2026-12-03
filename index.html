@@ -23,6 +23,13 @@ try {
   }
 } catch {}
 
+try {
+  const keptRecentFiles = JSON.parse(localStorage.getItem('openanydoc-recent-files') || 'null')
+  if (Array.isArray(keptRecentFiles) && keptRecentFiles.length > 0) {
+    document.documentElement.dataset.recentFiles = String(Math.min(keptRecentFiles.length, 5))
+  }
+} catch {}
+
 // The extension pills on the home and format pages get ten hues in an order shuffled once per browser session (kept in
 // sessionStorage until the tab or browser session ends). Set here, before the first paint, so the colours never change after
 // the page appears. Setting a custom property from a script is allowed by the Content-Security-Policy (a style attribute is not).

@@ -160,6 +160,7 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
           list: [
             'Your light or dark theme choice, kept until you clear your browser\'s site data.',
             'In the ePub reader, your reading settings and, for each book you open, your place in it and your bookmarks, highlights and notes, kept until you remove them or clear your browser\'s site data. A book is recognised by a fingerprint of the file; its text is not kept.',
+            'If you choose "Keep on this device" under Recent files on the home page: the name, format, size and date of up to five files you opened there, and your browser\'s permission to open each file again. The files\' contents are not copied. Kept until you press Clear or clear your browser\'s site data.',
             'The order of the colours in the list of file types, kept only until you close the tab.',
             'A copy of the site itself: its pages, code and fonts, and the AI models of the tools you have used, so the tools work offline and as an installed app. It holds nothing about you or your files, and it is replaced when the site is updated; clearing the site\'s data removes it.',
             'A file you share to the installed app on Android, kept only until the page has opened it (a moment), then deleted.',
@@ -340,6 +341,7 @@ export const infoPages: Record<Locale, Record<string, InfoPageContent>> = {
           list: [
             'اختيارك للمظهر الفاتح أو الداكن، ويبقى حتى تمسح بيانات الموقع من متصفحك.',
             'في قارئ ePub: إعدادات القراءة، ولكل كتاب تفتحه موضعك فيه وإشاراتك المرجعية وتظليلاتك وملاحظاتك، وتبقى حتى تحذفها أو تمسح بيانات الموقع من متصفحك. يُعرف الكتاب ببصمة من ملفه، ولا يُحفظ نصه.',
+            'إذا اخترت «الاحتفاظ بها على هذا الجهاز» تحت «الملفات الأخيرة» في الصفحة الرئيسية: اسم ما يصل إلى خمسة ملفات فتحتها هناك ونوعها وحجمها وتاريخها، وإذن متصفحك بفتح كل ملف مرة أخرى. لا يُنسخ محتوى الملفات. تبقى حتى تضغط «مسح» أو تمسح بيانات الموقع من متصفحك.',
             'ترتيب الألوان في قائمة أنواع الملفات، ويبقى حتى تغلق التبويب فقط.',
             'نسخة من الموقع نفسه: صفحاته وكوده وخطوطه، ونماذج الذكاء الاصطناعي للأدوات التي استخدمتها، لتعمل الأدوات دون اتصال وكتطبيق مثبَّت. لا تحتوي شيئًا عنك أو عن ملفاتك، وتُستبدَل عند تحديث الموقع، ويحذفها مسح بيانات الموقع.',
             'ملف تشاركه مع التطبيق المثبَّت على Android، ويبقى فقط حتى تفتحه الصفحة (لحظة)، ثم يُحذَف.',

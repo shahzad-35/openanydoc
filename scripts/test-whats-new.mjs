@@ -172,12 +172,15 @@ const recorderScript = `(() => {
   const originalSetItem = Storage.prototype.setItem
   Storage.prototype.setItem = function (key, value) {
     // The ePub reader keeps its settings and each book's place, bookmarks and highlights (openanydoc-epub-*).
-    if (!allowedKeys[storageName(this)].includes(key) && !(storageName(this) === 'localStorage' && key.startsWith('openanydoc-epub-'))) violations.push(storageName(this) + '.setItem(' + key + ')')
+    // Recent files kept on this device (opt-in) store names, formats, sizes and dates under openanydoc-recent-files.
+    const isRecentFilesKey = storageName(this) === 'localStorage' && key === 'openanydoc-recent-files'
+    if (!allowedKeys[storageName(this)].includes(key) && !isRecentFilesKey && !(storageName(this) === 'localStorage' && key.startsWith('openanydoc-epub-'))) violations.push(storageName(this) + '.setItem(' + key + ')')
     return originalSetItem.call(this, key, value)
   }
   const originalRemoveItem = Storage.prototype.removeItem
   Storage.prototype.removeItem = function (key) {
-    if (!allowedKeys[storageName(this)].includes(key)) violations.push(storageName(this) + '.removeItem(' + key + ')')
+    // Clear on the home page's Recent files forgets the kept list.
+    if (!allowedKeys[storageName(this)].includes(key) && !(storageName(this) === 'localStorage' && key === 'openanydoc-recent-files')) violations.push(storageName(this) + '.removeItem(' + key + ')')
     return originalRemoveItem.call(this, key)
   }
   const originalClear = Storage.prototype.clear
@@ -193,12 +196,14 @@ const recorderScript = `(() => {
     const original = owner[name]
     owner[name] = function (...args) { violations.push(label); return original.apply(this, args) }
   }
-  watch(window.indexedDB, 'open', 'indexedDB.open')
   const watchUnless = (owner, name, allowedFirstArgument) => {
     if (!owner || typeof owner[name] !== 'function') return
     const original = owner[name]
     owner[name] = function (...args) { if (args[0] !== allowedFirstArgument) violations.push(name + '(' + args[0] + ')'); return original.apply(this, args) }
   }
+  // The only IndexedDB database is the kept Recent files list's file handles (no contents).
+  watchUnless(window.indexedDB, 'open', 'openanydoc-recent-files')
+  watchUnless(window.indexedDB, 'deleteDatabase', 'openanydoc-recent-files')
   watchUnless(window.caches, 'open', 'shared-files')
   watchUnless(navigator.serviceWorker, 'register', '/sw.js')
   watch(window, 'fetch', 'fetch')
@@ -543,6 +548,20 @@ for (const address of ['/en', '/ar', '/en/changelog', '/ar/changelog', '/en/abou
     await expectCleanIds(address)
   })
 }
+
+for (const locale of ['en', 'ar']) await test(`/${locale}: a file opened from home appears under Recent files, and Clear removes the panel and focuses the choose button`, async () => {
+  await openPage(`/${locale}`)
+  expect(await evaluate(`!document.querySelector('#recent-files')`), `/${locale}: the Recent files panel shows before any file is opened`)
+  await chooseFile(sampleCsv)
+  await waitFor(`document.querySelector('#data-table')`, 'the CSV file to show')
+  await evaluate(`history.back()`)
+  await waitFor(`document.querySelector('#recent-files')`, 'the Recent files panel')
+  expect(await evaluate(`document.querySelectorAll('#recent-files-list > li').length === 1 && !!document.querySelector('#recent-file-open-button-1') && !!document.querySelector('#recent-file-remove-button-1')`), `/${locale}: Recent files does not list one row`)
+  await expectCleanIds(`/${locale} with Recent files`)
+  await evaluate(`document.querySelector('#recent-files-clear-button').click()`)
+  await waitFor(`!document.querySelector('#recent-files')`, 'the Recent files panel to go')
+  expect(await evaluate(`document.activeElement?.id === 'choose-file-button'`), `/${locale}: focus did not move to the choose button after Clear`)
+})
 
 await test('sitemap.xml and robots.txt list the pages', async () => {
   const sitemap = await (await fetch(`${siteOrigin}/sitemap.xml`)).text()
